@@ -1,0 +1,12 @@
+{
+  "$Comment": "Vulnérable à la foudre : +25 % de dégâts de foudre reçus. Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 15,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#303000",
+    "EntityTopTint": "#ffff40"
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_VulnFoudre.png"
+}

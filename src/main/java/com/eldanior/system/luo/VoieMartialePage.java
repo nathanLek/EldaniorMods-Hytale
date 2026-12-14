@@ -31,7 +31,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
-import java.util.List;
+import com.eldanior.system.util.Inv;
 
 /**
  * Serment de la Voie Martiale (Voie/VoieMartiale.ui), ouvert par le Rouleau de la Voie Martiale
@@ -218,8 +218,8 @@ public class VoieMartialePage extends InteractiveCustomUIPage<VoieMartialePage.D
 
     /** Retire un rouleau de l'inventaire (barre d'abord). */
     private static boolean takeScroll(Player player) {
-        if (player.getInventory() == null) return false;
-        ItemContainer all = player.getInventory().getCombinedHotbarFirst();
+        if (player.getReference() == null) return false;
+        ItemContainer all = Inv.of(player).getCombinedHotbarFirst();
         for (short s = 0; s < all.getCapacity(); s++) {
             ItemStack st = all.getItemStack(s);
             if (st == null || st.isEmpty() || !SCROLL.equals(st.getItemId())) continue;

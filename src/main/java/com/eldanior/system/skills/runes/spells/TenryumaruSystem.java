@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Inv;
 
 /**
  * Rengainage des katanas du Clan Luo ({@link LuoKatanas}, dont Tenryumaru) : tant que le joueur attaque, la lame reste au clair ; apres IDLE_MS sans aucune
@@ -75,8 +76,8 @@ public class TenryumaruSystem extends DelayedEntitySystem<EntityStore> {
     static void syncSheath(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
         InventoryComponent hotbar = store.getComponent(ref, InventoryComponent.Hotbar.getComponentType());
-        if (player == null || hotbar == null || player.getInventory() == null) return;
-        short active = player.getInventory().getActiveHotbarSlot();
+        if (player == null || hotbar == null || player.getReference() == null) return;
+        short active = Inv.of(player).getActiveHotbarSlot();
         ItemStack held = active < 0 ? null : hotbar.getInventory().getItemStack(active);
         String id = held == null || held.isEmpty() ? null : held.getItemId();
         manageSheath(ref, player, LuoKatanas.sheathFor(id), store);
@@ -87,8 +88,8 @@ public class TenryumaruSystem extends DelayedEntitySystem<EntityStore> {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (!ref.isValid()) return;
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || player.getInventory() == null) return;
-        short active = player.getInventory().getActiveHotbarSlot();
+        if (player == null || player.getReference() == null) return;
+        short active = Inv.of(player).getActiveHotbarSlot();
 
         sheatheIdle(ref, active, store);
 
@@ -167,7 +168,7 @@ public class TenryumaruSystem extends DelayedEntitySystem<EntityStore> {
             Byte prev = previousUtility.remove(ref);
             if (dirty) {
                 section.markDirty();
-                if (prev != null) player.getInventory().setActiveUtilitySlot(ref, prev, store);
+                if (prev != null) Inv.of(player).setActiveUtilitySlot(ref, prev, store);
             }
             return;
         }
@@ -185,10 +186,10 @@ public class TenryumaruSystem extends DelayedEntitySystem<EntityStore> {
             dirty = true;
         }
         if (dirty) section.markDirty();
-        byte activeUtil = player.getInventory().getActiveUtilitySlot();
+        byte activeUtil = Inv.of(player).getActiveUtilitySlot();
         if (activeUtil != found) {
             previousUtility.putIfAbsent(ref, activeUtil);
-            player.getInventory().setActiveUtilitySlot(ref, (byte) found, store);
+            Inv.of(player).setActiveUtilitySlot(ref, (byte) found, store);
         }
     }
 

@@ -5,16 +5,14 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
-import com.hypixel.hytale.server.core.Message;
 
 import com.eldanior.system.economy.TransactionLogger;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Inv;
 
 public class TradeManager {
-
-    private static final double MAX_DISTANCE = 15.0;
 
     // target UUID -> sender UUID
     private static final Map<UUID, UUID> pendingInvites = new ConcurrentHashMap<>();
@@ -150,7 +148,7 @@ public class TradeManager {
             Player player = store.getComponent(ref, Player.getComponentType());
             if (player == null) return;
 
-            ItemContainer hotbar = player.getInventory().getHotbar();
+            ItemContainer hotbar = Inv.of(player).getHotbar();
             for (ItemStack item : items) {
                 if (item != null && !item.isEmpty()) {
                     var transaction = hotbar.addItemStack(item);
@@ -177,7 +175,7 @@ public class TradeManager {
             Player player = store.getComponent(ref, Player.getComponentType());
             if (player == null) return 0;
 
-            ItemContainer hotbar = player.getInventory().getHotbar();
+            ItemContainer hotbar = Inv.of(player).getHotbar();
             int empty = 0;
             for (short i = 0; i < 9; i++) {
                 ItemStack item = hotbar.getItemStack(i);

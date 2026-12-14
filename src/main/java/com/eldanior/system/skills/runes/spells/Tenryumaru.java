@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Inv;
 
 /**
  * Tenryumaru, Lame du Premier Serment : relique du Clan Luo. Modele, animations, objets et interactions generes par
@@ -49,11 +50,6 @@ public final class Tenryumaru {
     public static final String ITEM = "Artefact_Sword_Tenryumaru";
     public static final String ITEM_DRAWN = "Artefact_Sword_Tenryumaru_Degainee";
 
-    /** true pour les deux formes du katana (au fourreau, au clair). */
-    public static boolean isItem(String id) {
-        return ITEM.equals(id) || ITEM_DRAWN.equals(id);
-    }
-
     /** Identifiant de reference (forme au fourreau) : la forme degainee compte comme la relique elle-meme. */
     public static String base(String id) {
         return ITEM_DRAWN.equals(id) ? ITEM : id;
@@ -68,8 +64,8 @@ public final class Tenryumaru {
     static boolean swapActive(Ref<EntityStore> ref, String from, String to, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
         InventoryComponent hotbar = store.getComponent(ref, InventoryComponent.Hotbar.getComponentType());
-        if (player == null || hotbar == null || player.getInventory() == null) return false;
-        short slot = player.getInventory().getActiveHotbarSlot();
+        if (player == null || hotbar == null || player.getReference() == null) return false;
+        short slot = Inv.of(player).getActiveHotbarSlot();
         if (slot < 0) return false;
         ItemContainer container = hotbar.getInventory();
         ItemStack stack = container.getItemStack(slot);
@@ -87,14 +83,14 @@ public final class Tenryumaru {
         @Override
         public Instance start(Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
             Player player = store.getComponent(caster, Player.getComponentType());
-            ItemStack held = player == null || player.getInventory() == null ? null : player.getInventory().getActiveHotbarItem();
+            ItemStack held = player == null || Inv.of(player) == null ? null : Inv.of(player).getActiveHotbarItem();
             if (held != null && LuoKatanas.isDrawn(held.getItemId())) TenryumaruSystem.sheatheNow(caster, store);
             return null;
         }
     }
 
     static ItemStack swap(ItemStack from, String id) {
-        return new ItemStack(id, Math.max(1, from.getQuantity()), from.getDurability(), from.getMaxDurability(), from.getMetadata());
+        return new ItemStack(id, Math.max(1, from.getQuantity()), from.getDurability(), from.getMaxDurability(), com.eldanior.system.util.ItemMeta.of(from));
     }
 
     /** Fin du degaine (dernier pas des interactions de l'objet au fourreau) : la lame est desormais au clair. */
@@ -104,7 +100,7 @@ public final class Tenryumaru {
         @Override
         public Instance start(Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
             Player player = store.getComponent(caster, Player.getComponentType());
-            ItemStack held = player == null || player.getInventory() == null ? null : player.getInventory().getActiveHotbarItem();
+            ItemStack held = player == null || Inv.of(player) == null ? null : Inv.of(player).getActiveHotbarItem();
             LuoKatanas.Katana k = held == null ? null : LuoKatanas.of(held.getItemId());
             if (k != null && swapActive(caster, k.id(), k.drawn(), store)) TenryumaruSystem.drawn(caster);
             return null;
@@ -137,7 +133,7 @@ public final class Tenryumaru {
 
     /**
      * Lame d'air de couleur lancee par un autre sort (voie martiale : Ki de l'Epee, Croissant de Ki). key = cle du modele
-     * Tenryumaru_Lame_<key> (H/G/D/V or, Aonami_H bleu, Tsukikage_H violet, Shirasagi_H blanc, Hien_H rouge). La lame traverse
+     * Tenryumaru_Lame_&lt;key> (H/G/D/V or, Aonami_H bleu, Tsukikage_H violet, Shirasagi_H blanc, Hien_H rouge). La lame traverse
      * les ennemis, s'arrete sur un mur, et ses coups ne sont pas recopies par les sorts qui ecoutent les coups du lanceur.
      * L'instance renvoyee est a faire avancer par le sort appelant (tick puis cleanup), ou null.
      */
@@ -530,7 +526,7 @@ public final class Tenryumaru {
     /** Katana Luo tenu (forme au fourreau ou au clair), sinon null. */
     private static LuoKatanas.Katana heldKatana(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        ItemStack held = player == null || player.getInventory() == null ? null : player.getInventory().getActiveHotbarItem();
+        ItemStack held = player == null || Inv.of(player) == null ? null : Inv.of(player).getActiveHotbarItem();
         return held == null ? null : LuoKatanas.of(held.getItemId());
     }
 
@@ -753,7 +749,7 @@ public final class Tenryumaru {
     /** Jeu d'animations de la forme tenue (au fourreau ou au clair). */
     private static String animSet(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        ItemStack held = player == null || player.getInventory() == null ? null : player.getInventory().getActiveHotbarItem();
+        ItemStack held = player == null || Inv.of(player) == null ? null : Inv.of(player).getActiveHotbarItem();
         return held != null && ITEM_DRAWN.equals(held.getItemId()) ? "Tenryumaru_Degainee" : "Tenryumaru_Fourreau";
     }
 

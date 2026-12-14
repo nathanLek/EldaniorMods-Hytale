@@ -34,7 +34,6 @@ public class KnightOrderManager {
         public String getOrderName() { return orderName; }
         public String getOrderMotto() { return orderMotto; }
         public String getFamilyId() { return familyId; }
-        public long getRequestedAt() { return requestedAt; }
     }
 
     // ==================== CREATION ====================
@@ -113,11 +112,6 @@ public class KnightOrderManager {
         for (KnightOrder o : orders.values()) o.removeCandidate(playerUUID);
     }
 
-    public static int getOrderCountForFamily(String familyId) {
-        List<KnightOrder> list = familyOrders.get(familyId);
-        return list == null ? 0 : list.size();
-    }
-
     public static Collection<KnightOrder> getAll() { return orders.values(); }
 
     // ==================== MEMBERSHIP ====================
@@ -180,17 +174,5 @@ public class KnightOrderManager {
         return true;
     }
 
-    public static boolean removeLieutenant(UUID capitaineUUID) {
-        KnightOrder order = getPlayerOrder(capitaineUUID);
-        if (order == null || !order.isCapitaine(capitaineUUID)) return false;
-        order.clearLieutenant();
-        return true;
-    }
-
     // ==================== DISCONNECT ====================
-
-    /** Nettoie les donnees d'un joueur qui se deconnecte. */
-    public static void handleDisconnect(UUID playerUUID) {
-        // Placeholder pour le moment
-    }
 }

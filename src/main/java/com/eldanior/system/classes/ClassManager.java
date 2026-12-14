@@ -71,19 +71,8 @@ public class ClassManager {
         return cls;
     }
 
-    public static ClassModel getByDisplayName(String name) {
-        for (ClassModel model : classes.values()) {
-            if (model.getDisplayName().equalsIgnoreCase(name)) {
-                return model;
-            }
-        }
-        return null;
-    }
-
     public static String getAvailableIds() {
         if (classes.isEmpty()) return "AUCUNE (Erreur d'init)";
         return String.join(", ", classes.keySet());
     }
-
-
 }

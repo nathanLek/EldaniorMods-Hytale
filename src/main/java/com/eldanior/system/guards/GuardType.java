@@ -18,7 +18,7 @@ public enum GuardType {
     /** Erre dans un rayon de 200 blocs autour de son poste ; combat les monstres. */
     CHEVALIER_ERRANT("Eldanior_Npc_Chevalier_Errant", "Chevalier errant", "errant", Kind.ROAMER, true,
             "Armor_Steel_Chest", "Armor_Steel_Hands", "Armor_Steel_Legs"),
-    /** Se promene dans sa ville, va voir les autres PNJ et les blocs. */
+    /* Se promene dans sa ville, va voir les autres PNJ et les blocs. */
     /** Habitant (le peuple ; ancien villageois et pelerin reunis) : se promene, va voir les autres PNJ, prie parfois. */
     VILLAGEOIS("Eldanior_Npc_Villageois", "Habitant", "habitant", Kind.VILLAGER, true),
     /** Recrutable contre de l'or : suit le joueur, revient a son poste a sa mort ou a la fin du contrat. */
@@ -48,7 +48,18 @@ public enum GuardType {
     /** Forgeron legendaire (LegendarySmiths : Humain du Clan Luo, Nain, Elfe) : seul a forger le fer divin ; pose par un admin. */
     LEGENDAIRE("Eldanior_Npc_Forgeron_Legendaire", "Forgeron légendaire", "legendaire", Kind.SERVICE, true),
     /** Sensei (2026-11-10) : un par famille, tenue noble ; techniques de la famille, duel d'entrainement (Sensei). */
-    SENSEI("Eldanior_Npc_Sensei", "Sensei", "sensei", Kind.SERVICE, true);
+    SENSEI("Eldanior_Npc_Sensei", "Sensei", "sensei", Kind.SERVICE, true),
+    /**
+     * Guide (PNJ Tutoriel, 2026-12-03) : pres de la statue des classes, explique le royaume, les gestes, la progression et les
+     * premiers pas aux nouveaux joueurs (accueil.TutorialPage). Pose par un admin ; invincible, ne combat pas.
+     */
+    TUTORIEL("Eldanior_Npc_Tutoriel", "Guide", "tutoriel", Kind.SERVICE, true,
+            "Armor_Cloth_Linen_Chest", "Armor_Cloth_Linen_Hands", "Armor_Cloth_Linen_Legs"),
+    /**
+     * Artisan (2026-12-06) : tient un atelier de metier (ateliers.Atelier : Scierie, Fonderie, Forge, Cuisine, Tannerie,
+     * Sellerie, Metier a tisser, Couture) ; F ouvre sa fenetre (ateliers.AtelierPage). Post.shop = « ATELIER:&lt;NOM> ».
+     */
+    ARTISAN("Eldanior_Npc_Artisan", "Artisan", "artisan", Kind.SERVICE, true);
 
     public enum Kind { GUARD, ROAMER, VILLAGER, ADVENTURER, HUNTER, CRIMINAL, SERVICE }
 
@@ -88,6 +99,7 @@ public enum GuardType {
     public static GuardType fromArg(String s) {
         if (s == null) return null;
         if (s.equalsIgnoreCase("villageois") || s.equalsIgnoreCase("pelerin") || s.equalsIgnoreCase("peuple")) return VILLAGEOIS;
+        if (s.equalsIgnoreCase("guide")) return TUTORIEL;
         for (GuardType t : values()) if (t.arg.equalsIgnoreCase(s) || t.name().equalsIgnoreCase(s)) return t;
         return null;
     }

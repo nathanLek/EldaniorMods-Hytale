@@ -1,0 +1,13 @@
+// Genere par scripts/system/gen_ui_fx.py : modifier le script, pas ce fichier. Joue une fois (gui/UiFx).
+Group {
+  Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0);
+  HitTestVisible: false;
+  Sprite {
+    Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0);
+    TexturePath: "FxShine.png";
+    Frame: (Width: 48, Height: 48, PerRow: 8, Count: 16);
+    FramesPerSecond: 26;
+    RepeatCount: 1;
+    KeepLastFrame: true;
+  }
+}

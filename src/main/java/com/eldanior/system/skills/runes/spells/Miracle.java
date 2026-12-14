@@ -7,7 +7,6 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import org.joml.Vector3d;
 
 /**
@@ -21,7 +20,6 @@ public final class Miracle implements RuneSpell {
     // ===== Reglages (equilibrage) =====
     private static final double RANGE = 20.0, BLAST_RADIUS = 4.0;
     private static final float HEAL = 0.40f, BLAST_MAX = 180f, BLAST_MIN = 20f, UNDEAD_MULTIPLIER = 2f;
-    private static final String[] UNDEAD = {"Skeleton", "Zombie", "Undead", "Ghoul", "Wraith", "Mummy", "Lich", "Ghost"};
 
     // ===== Assets =====
     private static final String FX_HEAL = "Apollo_Heal_Pulse", FX_LIGHT = "Bifrost_Divine", FX_FLASH = "Chaos_Flash";
@@ -55,16 +53,9 @@ public final class Miracle implements RuneSpell {
             if (q == null) continue;
             Vector3d away = new Vector3d(q.x - p.x, 0, q.z - p.z);
             if (away.lengthSquared() < 1e-6) away.set(1, 0, 0);
-            SpellFx.damage(caster, e, "Elemental", isUndead(e, store) ? blast * UNDEAD_MULTIPLIER : blast, away.normalize().mul(6).add(0, 3, 0), "Impact_Light", cb);
+            SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? blast * UNDEAD_MULTIPLIER : blast, away.normalize().mul(6).add(0, 3, 0), "Impact_Light", cb);
         }
         return null;
     }
 
-    private static boolean isUndead(Ref<EntityStore> e, Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
-        String type = npc != null ? npc.getNPCTypeId() : null;
-        if (type == null) return false;
-        for (String k : UNDEAD) if (type.contains(k)) return true;
-        return false;
-    }
 }

@@ -38,6 +38,38 @@
       }
     },
     {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Etabli_Forge",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Diamond_Coins",
+            "Quantity": 4
+          }
+        ],
+        "Stock": 2
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Banniere_Metier_Forge",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 4
+      }
+    },
+    {
       "Type": "Pool",
       "SlotCount": 12,
       "Trades": [

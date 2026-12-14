@@ -5,8 +5,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
@@ -142,12 +140,8 @@ public final class RetourEnArriere implements RuneSpell {
         private boolean free(Vector3d feet) {
             if (world == null) return false;
             int x = (int) Math.floor(feet.x), y = (int) Math.floor(feet.y), z = (int) Math.floor(feet.z);
-            return passable(x, y, z) && passable(x, y + 1, z);
+            return WorldBlockUtil.isPassable(world, x, y, z) && WorldBlockUtil.isPassable(world, x, y + 1, z);
         }
 
-        private boolean passable(int x, int y, int z) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-            return t != null && t.getMaterial() != BlockMaterial.Solid;
-        }
     }
 }

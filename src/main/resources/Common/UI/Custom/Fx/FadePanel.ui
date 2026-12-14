@@ -1,0 +1,13 @@
+// Genere par scripts/system/gen_ui_fx.py : modifier le script, pas ce fichier. Joue une fois (gui/UiFx).
+Group {
+  Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0);
+  HitTestVisible: false;
+  Sprite {
+    Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0);
+    TexturePath: "FxFadePanel.png";
+    Frame: (Width: 8, Height: 8, PerRow: 10, Count: 10);
+    FramesPerSecond: 36;
+    RepeatCount: 1;
+    KeepLastFrame: true;
+  }
+}

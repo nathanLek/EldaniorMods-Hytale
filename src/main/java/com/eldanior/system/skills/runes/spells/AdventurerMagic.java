@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
@@ -203,7 +203,7 @@ public class AdventurerMagic extends EntityTickingSystem<EntityStore> {
                      @Nonnull CommandBuffer<EntityStore> cb) {
         Ref<EntityStore> me = chunk.getReferenceTo(index);
         if (!me.isValid()) return;
-        NPCEntity npc = store.getComponent(me, Objects.requireNonNull(NPCEntity.getComponentType()));
+        NPCComponent npc = store.getComponent(me, Objects.requireNonNull(NPCComponent.getComponentType()));
         if (npc == null || GuardType.fromRole(npc.getRoleName()) != GuardType.AVENTURIER) return;
         tickInstances(me, store, cb);
         GuardManager.Post post = GuardManager.adventurerPost(me, store);
@@ -335,7 +335,7 @@ public class AdventurerMagic extends EntityTickingSystem<EntityStore> {
     /** Lanceur aventurier (ses sorts de rune visent selon isFoe). */
     static boolean isAdventurer(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (ref == null || !ref.isValid() || store.getComponent(ref, Player.getComponentType()) != null) return false;
-        NPCEntity n = store.getComponent(ref, Objects.requireNonNull(NPCEntity.getComponentType()));
+        NPCComponent n = store.getComponent(ref, Objects.requireNonNull(NPCComponent.getComponentType()));
         return n != null && GuardType.fromRole(n.getRoleName()) == GuardType.AVENTURIER;
     }
 
@@ -346,7 +346,7 @@ public class AdventurerMagic extends EntityTickingSystem<EntityStore> {
         Ref<EntityStore> locked = MarkedEntitySupport.get(me, store).getMarkedEntityRef(MarkedEntitySupport.DEFAULT_TARGET_SLOT);
         if (e.equals(locked)) return true;
         if (store.getComponent(e, Player.getComponentType()) != null) return false;
-        NPCEntity n = store.getComponent(e, Objects.requireNonNull(NPCEntity.getComponentType()));
+        NPCComponent n = store.getComponent(e, Objects.requireNonNull(NPCComponent.getComponentType()));
         if (n == null || GuardType.isAlly(n.getRoleName())) return false;                              // criminels : ennemis
         return GuardType.isOutlaw(n.getRoleName()) || WorldSupport.get(e, store).getDefaultPlayerAttitude() == Attitude.HOSTILE;
     }
@@ -361,6 +361,6 @@ public class AdventurerMagic extends EntityTickingSystem<EntityStore> {
 
     @Override
     public @Nullable Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 }

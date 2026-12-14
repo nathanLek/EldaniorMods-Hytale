@@ -102,7 +102,7 @@ public final class ColossePierre implements RuneSpell {
         return new Model(m.getModelAssetId(), m.getScale() * f, m.getRandomAttachmentIds(), m.getAttachments(),
                 m.getBoundingBox() != null ? m.getBoundingBox().clone().scale(f) : null, m.getModel(), m.getTexture(), m.getGradientSet(), m.getGradientId(),
                 m.getEyeHeight() * f, m.getCrouchOffset() * f, m.getSittingOffset() * f, m.getSleepingOffset() * f, m.getAnimationSetMap(),
-                m.getCamera() != null ? m.getCamera().clone().scale(f) : null, m.getLight(), particles, m.getTrails(), physics, details,
+                m.getCamera() != null ? m.getCamera().clone().scale(f) : null, m.getLight(), particles, m.getTrails(), m.getBlockCollisionEffects(), physics, details,
                 m.getPhobia(), m.getPhobiaModelAssetId());
     }
 

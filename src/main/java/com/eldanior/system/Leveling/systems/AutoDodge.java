@@ -12,18 +12,14 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import org.joml.Vector3d;
-import com.hypixel.hytale.protocol.ChangeVelocityType;
 import com.hypixel.hytale.protocol.InteractionType;
-import com.hypixel.hytale.protocol.VelocityThresholdStyle;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
-import com.hypixel.hytale.server.core.entity.knockback.KnockbackComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
-import com.hypixel.hytale.server.core.modules.splitvelocity.VelocityConfig;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.Map;
@@ -36,14 +32,16 @@ import java.util.concurrent.ThreadLocalRandom;
  * Esquive automatique des joueurs (refonte du 2026-11-25, docs/plan-equilibrage-stats.md).
  *
  * <p>Chance : {@link StatConfig#DODGE_CHANCE} (courbe de l'Agilite, 30 % vers 3 500 points, passifs Esquive compris,
- * plafond dur 30 %), puis ecart de niveau (dans les deux sens) et moitie de chance contre un coup dans le dos.
+ * plafond dur 30 %), puis ecart de niveau (dans les deux sens). Les coups dans le dos s'esquivent comme les autres
+ * (la moitie de chance du 2026-11-25 a ete retiree le 2026-11-29 : de dos, l'esquive ne se declenchait presque jamais).
  *
  * <p>Jamais : chute, feu, poison, sorts elementaires (seulement coups physiques et projectiles d'une entite) ;
  * pendant sa propre attaque ou sa garde (l'animation d'attaque n'est plus coupee) ; etourdi ou immobilise ;
  * sans endurance ; moins de {@link #COOLDOWN_MS} ms apres la precedente ; contre un Spectre.
  *
  * <p>Reussite : le coup est annule, le joueur dashe a l'oppose de l'ennemi (ennemi a gauche -> a droite, devant -> en
- * arriere, derriere -> en avant, en diagonale pour ces deux-la), pas de cote court, animation d'esquive gauche/droite,
+ * arriere, derriere -> en avant, en diagonale pour ces deux-la) sur 8 blocs en laissant un hologramme ; la direction evite
+ * murs et rebords et suit le deplacement du joueur (EsquiveDash.choose). Animation d'esquive gauche/droite,
  * trainee, son de roulade, secousse de camera. Coute de l'endurance comme l'esquive vanilla.
  */
 public final class AutoDodge {
@@ -59,18 +57,19 @@ public final class AutoDodge {
 
     public static final long COOLDOWN_MS = 5000L;     // 2 s au premier essai : esquives en rafale sous 25 squelettes
     private static final float STAMINA_COST = 2f;     // comme l'esquive vanilla
-    private static final float DASH_SPEED = 9f;       // pas de cote court (13 = esquive vanilla, trop long : effet de teleportation)
     private static final String FX_LEFT = "Eldanior_Esquive_Gauche", FX_RIGHT = "Eldanior_Esquive_Droite";   // animation + trainee
     private static final String SFX = "SFX_Player_Roll";
     private static final String CAMERA = "Daggers_Dash_Side";
-    private static final double DIAGONAL_SIDE = 0.7;  // part laterale du dash avant/arriere
+    /** Directions essayees (degres depuis « a l'oppose de l'ennemi »), par ordre de preference. */
+    private static final double[] SIDE_ANGLES = {0, 30, -30, 60, -60, 90, -90};      // ennemi sur le cote
+    private static final double[] DIAGONAL_ANGLES = {40, -40, 70, -70, 0, 90, -90};  // ennemi devant ou derriere
 
     private static final Map<UUID, Long> lastDodge = new ConcurrentHashMap<>();
 
     /** Le coup vient d'une entite (attaque, projectile) et sa cause peut s'esquiver. Sert aussi aux aventuriers. */
     public static boolean isDodgeable(Damage damage) {
         if (!(damage.getSource() instanceof Damage.EntitySource src) || !src.getRef().isValid()) return false;
-        String cause = damage.getCause() != null ? damage.getCause().getId() : null;
+        String cause = com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : null;
         return cause != null && DODGEABLE.contains(cause);
     }
 
@@ -79,7 +78,7 @@ public final class AutoDodge {
                                    StringBuilder log) {
         PlayerLevelData data = store.getComponent(victim, EldaniorSystem.get().getPlayerLevelDataType());
         if (data == null) return false;
-        if (!isDodgeable(damage)) return why(log, "impossible (cause " + (damage.getCause() != null ? damage.getCause().getId() : "?") + ")");
+        if (!isDodgeable(damage)) return why(log, "impossible (cause " + (com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : "?") + ")");
         Ref<EntityStore> attacker = ((Damage.EntitySource) damage.getSource()).getRef();
         if (attacker.equals(victim)) return false;
 
@@ -100,8 +99,9 @@ public final class AutoDodge {
         long now = System.currentTimeMillis();
         if (uuid != null) {
             Long last = lastDodge.get(uuid);
-            if (last != null && now - last < COOLDOWN_MS)
-                return why(log, "en attente (" + String.format("%.1f", (COOLDOWN_MS - (now - last)) / 1000f) + " s)");
+            long cooldown = com.eldanior.system.skills.skillsInteraction.PassiveHooks.dodgeCooldownMs(data, COOLDOWN_MS);   // Reflexes Aiguises
+            if (last != null && now - last < cooldown)
+                return why(log, "en attente (" + String.format("%.1f", (cooldown - (now - last)) / 1000f) + " s)");
         }
         if (isBusy(victim, store)) return why(log, "impossible (en attaque ou en garde)");
         for (String e : BLOCKING_EFFECTS) if (EffectsManager.hasEffect(victim, e, store)) return why(log, "impossible (" + e + ")");
@@ -128,7 +128,6 @@ public final class AutoDodge {
                 r = to.dot(right);
             }
         }
-        if (f < -0.5) chance *= 0.5f;                                         // frappe dans le dos : moitie de chance
         chance = Math.min(chance, StatConfig.DODGE_MAX);
 
         String pct = String.format("%.1f %%", chance) + (f < -0.5 ? " (dans le dos)" : "");
@@ -139,8 +138,10 @@ public final class AutoDodge {
         damage.setCancelled(true);
         if (uuid != null) lastDodge.put(uuid, now);
         stats.addStatValue(stamina, -STAMINA_COST);
-        dash(victim, fwd, right, f, r, store, cb);
+        dash(victim, pos, ap, fwd, right, f, r, store, cb);
+        com.eldanior.system.skills.skillsInteraction.PassiveHooks.onDodge(victim, store, data);   // passifs d'esquive (2026-11-29)
         creditPassives(victim, data, cb);
+        com.eldanior.system.skills.skillsInteraction.PassiveNotifier.dodge(victim, store);   // « Esquive ! » en bas a droite
         return true;
     }
 
@@ -174,45 +175,32 @@ public final class AutoDodge {
 
     /**
      * Dash a l'oppose de l'ennemi. f / r : position de l'ennemi dans le repere du regard (avant / droite).
-     * Ennemi sur le cote : dash lateral pur. Devant ou derriere : dash arriere / avant, en diagonale d'un cote au hasard.
-     * L'animation est toujours l'esquive gauche ou droite du jeu, du cote du deplacement lateral.
+     * Ennemi sur le cote : dash lateral. Devant ou derriere : dash arriere / avant, en diagonale (cote au hasard en
+     * premier choix). EsquiveDash.choose ecarte les murs et les rebords et prefere le sens du deplacement du joueur.
+     * L'animation est l'esquive gauche ou droite du jeu, du cote du deplacement lateral.
      */
-    private static void dash(Ref<EntityStore> victim, Vector3d fwd, Vector3d right, double f, double r,
+    private static void dash(Ref<EntityStore> victim, Vector3d pos, Vector3d ap, Vector3d fwd, Vector3d right, double f, double r,
                              Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
-        double main, side;
-        if (Math.abs(r) > Math.abs(f)) {                                      // ennemi a gauche ou a droite
-            main = 0;
-            side = r > 0 ? -1 : 1;
-        } else {                                                              // devant -> arriere, derriere -> avant
-            main = f > 0 ? -1 : 1;
-            side = ThreadLocalRandom.current().nextBoolean() ? DIAGONAL_SIDE : -DIAGONAL_SIDE;
-        }
-        Vector3d dir = new Vector3d(fwd).mul(main).add(new Vector3d(right).mul(side));
-        dir.y = 0;
-        if (dir.lengthSquared() < 1e-6) dir.set(right);
-        dir.normalize().mul(DASH_SPEED);
+        Vector3d away = pos != null && ap != null ? new Vector3d(pos).sub(ap) : new Vector3d(fwd).negate();
+        away.y = 0;
+        if (away.lengthSquared() < 1e-6) away.set(right);
+        double[] angles = Math.abs(r) > Math.abs(f) ? SIDE_ANGLES : DIAGONAL_ANGLES.clone();
+        if (angles != SIDE_ANGLES && ThreadLocalRandom.current().nextBoolean())
+            for (int i = 0; i < angles.length; i++) angles[i] = -angles[i];          // diagonale d'un cote au hasard
+        com.eldanior.system.skills.runes.spells.EsquiveDash.Path path = null;
         try {
-            KnockbackComponent kb = new KnockbackComponent();
-            kb.setVelocity(dir);
-            kb.setVelocityType(ChangeVelocityType.Set);
-            VelocityConfig vc = new VelocityConfig();                         // memes reglages que Dodge_Left/Right vanilla
-            vc.setAirResistance(0.97f);
-            vc.setAirResistanceMax(0.96f);
-            vc.setGroundResistance(0.94f);
-            vc.setGroundResistanceMax(0.82f);
-            vc.setThreshold(5.0f);
-            vc.setStyle(VelocityThresholdStyle.Exp);
-            kb.setVelocityConfig(vc);
-            cb.putComponent(victim, KnockbackComponent.getComponentType(), kb);
+            path = com.eldanior.system.skills.runes.spells.EsquiveDash.choose(victim, away, angles, store);
+            com.eldanior.system.skills.runes.spells.EsquiveDash.start(victim, path, store, cb);
         } catch (Exception e) {
             EldaniorLogger.error("AutoDodge: dash", e);
         }
+        double side = path != null ? path.dir().dot(right) : 1;
         // Retours visibles (2026-11-25, 2e version) : animation + trainee + particules a la 1re personne, son de roulade,
         // secousse laterale de la camera du joueur (sinon, a la 1re personne, le dash ressemble a une teleportation).
         // Plus d'invulnerabilite : le coup est deja annule, et l'attente de 5 s empeche les series.
         try {
             EffectsManager.applyEffect(victim, side > 0 ? FX_RIGHT : FX_LEFT, store);
-            Vector3d pos = position(victim, store);
+            // son au point de depart (pos)
             int sfx = com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent.getAssetMap().getIndex(SFX);
             if (pos != null && sfx >= 0)
                 com.hypixel.hytale.server.core.universe.world.SoundUtil.playSoundEvent3d(sfx,
@@ -250,7 +238,4 @@ public final class AutoDodge {
         if (d.lengthSquared() < 1e-6) d.set(0, 0, 1);
         return d.normalize();
     }
-
-    /** Oublie le joueur (deconnexion). */
-    public static void forget(UUID uuid) { if (uuid != null) lastDodge.remove(uuid); }
 }

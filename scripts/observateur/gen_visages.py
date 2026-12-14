@@ -38,7 +38,7 @@ CATEGORY = {
 }
 ROOT_FILES = {'NPC_Elf': 'pnj', 'NPC_Santa': 'pnj', 'Warrior_Quest': 'pnj'}
 # sous-dossiers du mod (Server/Models/Eldanior/<x>)
-MOD_CATEGORY = {'Guards': 'pnj', 'Dojo': 'pnj', 'Familiers': 'animal', 'Summons': 'monstre'}
+MOD_CATEGORY = {'Guards': 'pnj', 'Dojo': 'pnj', 'Familiers': 'animal', 'Montures': 'animal', 'Summons': 'monstre'}
 MOD_FILES = {'Eldanior_Dragon_Avatar': 'monstre'}
 SKIP_WORDS = ('Test', 'Marker', 'Transition')
 # dossiers ou un OBJET a le droit de prendre son modele et sa texture (validation du serveur, vue le 2026-11-17 :

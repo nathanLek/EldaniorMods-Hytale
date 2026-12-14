@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Livres lisibles (2026-11-14) : histoires (Eldanior_Histoire_*) et Tomes Imperiaux (Eldanior_Tome_*), poses ou tenus en main.
- * Les textes sont dans le server.lang (scripts/histoires/gen_histoires.py) : items.<Id>.page1, .page2... et .surtitre.
+ * Les textes sont dans le server.lang (scripts/histoires/gen_histoires.py) : items.&lt;Id>.page1, .page2... et .surtitre.
  */
 public final class Livres {
 

@@ -4,14 +4,13 @@ import com.eldanior.system.util.NpcFacing;
 import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
 
@@ -64,7 +63,7 @@ final class PostMovement {
     }
 
     /** A l'apparition (ou au rechargement) : premier point. */
-    static void start(GuardManager.Post p, NPCEntity npc, World world) {
+    static void start(GuardManager.Post p, NPCComponent npc, World world) {
         p.round = null;
         p.target = null;
         p.pauseUntil = 0;
@@ -72,7 +71,7 @@ final class PostMovement {
     }
 
     /** Chaque seconde (thread du monde). */
-    static void tick(GuardManager.Post p, Ref<EntityStore> ref, NPCEntity npc, Vector3d at, World world, Store<EntityStore> store) {
+    static void tick(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Vector3d at, World world, Store<EntityStore> store) {
         StateSupport st = StateSupport.get(ref, store);
         String state = st != null ? st.getStateName() : null;
         long now = System.currentTimeMillis();
@@ -117,7 +116,7 @@ final class PostMovement {
 
     // ===== Patrouilleur : ronde en cercle =====
 
-    static void startRound(GuardManager.Post p, NPCEntity npc, World world) {
+    static void startRound(GuardManager.Post p, NPCComponent npc, World world) {
         List<Vector3d> points = new ArrayList<>();
         int py = (int) Math.floor(p.y);
         for (int i = 0; i < PATROL_POINTS; i++) {
@@ -132,7 +131,7 @@ final class PostMovement {
         if (npc != null) npc.setLeashPoint(new Vector3d(points.get(p.waypoint)));
     }
 
-    private static void tickRound(GuardManager.Post p, NPCEntity npc, Vector3d at, World world, long now) {
+    private static void tickRound(GuardManager.Post p, NPCComponent npc, Vector3d at, World world, long now) {
         if (p.round == null || (p.round.size() <= 1 && (now / 1000) % 10 == 0)) startRound(p, npc, world);   // terrain pas encore charge
         Vector3d target = p.round.get(p.waypoint);
         double d = Math.hypot(target.x - at.x, target.z - at.z);
@@ -195,7 +194,7 @@ final class PostMovement {
     private static boolean visitNpc(GuardManager.Post p, Ref<EntityStore> self, Vector3d at, World world, Store<EntityStore> store) {
         List<Ref<EntityStore>> others = new ArrayList<>();
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(at, NPC_VISIT_RANGE, store))) {
-            if (e == null || e.equals(self) || store.getComponent(e, NPCEntity.getComponentType()) == null) continue;
+            if (e == null || e.equals(self) || store.getComponent(e, NPCComponent.getComponentType()) == null) continue;
             TransformComponent t = store.getComponent(e, TransformComponent.getComponentType());
             if (t != null && Math.hypot(t.getPosition().x - p.x, t.getPosition().z - p.z) <= VILLAGE_RADIUS + 5) others.add(e);
         }
@@ -245,7 +244,7 @@ final class PostMovement {
         for (int[] s : sides) {
             int x = bx + s[0], z = bz + s[1];
             for (int y = by + 1; y >= by - 1; y--) {
-                if (!solid(world, x, y - 1, z) || solid(world, x, y, z) || solid(world, x, y + 1, z)) continue;
+                if (!WorldBlockUtil.isSolid(world, x, y - 1, z) || WorldBlockUtil.isSolid(world, x, y, z) || WorldBlockUtil.isSolid(world, x, y + 1, z)) continue;
                 double d = Math.hypot(x + 0.5 - from.x, z + 0.5 - from.z);
                 if (d < bestD) { bestD = d; best = new Vector3d(x + 0.5, y, z + 0.5); }
                 break;
@@ -271,16 +270,11 @@ final class PostMovement {
     /** Hauteur des pieds si la colonne est praticable a +/- range blocs : sol plein, 2 blocs d'air, ciel libre sur 8. */
     static Integer standY(World world, int x, int baseY, int z, int range) {
         for (int y = baseY + range; y >= baseY - range; y--) {
-            if (!solid(world, x, y - 1, z) || solid(world, x, y, z) || solid(world, x, y + 1, z)) continue;
-            for (int k = 2; k <= 8; k++) if (solid(world, x, y + k, z)) return null;     // sous un toit : dans un batiment
+            if (!WorldBlockUtil.isSolid(world, x, y - 1, z) || WorldBlockUtil.isSolid(world, x, y, z) || WorldBlockUtil.isSolid(world, x, y + 1, z)) continue;
+            for (int k = 2; k <= 8; k++) if (WorldBlockUtil.isSolid(world, x, y + k, z)) return null;     // sous un toit : dans un batiment
             return y;
         }
         return null;
-    }
-
-    private static boolean solid(World world, int x, int y, int z) {
-        BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-        return t != null && t.getMaterial() == BlockMaterial.Solid;
     }
 
     static java.util.UUID uuid(Ref<EntityStore> ref, com.hypixel.hytale.component.ComponentAccessor<EntityStore> store) {

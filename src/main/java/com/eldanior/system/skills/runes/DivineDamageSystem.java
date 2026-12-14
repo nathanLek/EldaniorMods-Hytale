@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 
 /**
  * Modificateurs de degats des sorts divins :
@@ -32,7 +33,7 @@ public class DivineDamageSystem extends DamageEventSystem {
         if (damage.isCancelled() || damage.getAmount() <= 0) return;
         Ref<EntityStore> target = chunk.getReferenceTo(index);
         if (target == null || !target.isValid()) return;
-        String cause = damage.getCause() != null ? damage.getCause().getId() : null;
+        String cause = com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : null;
         // Sanctuaire d'Apollon : invulnerabilite de la Grace, puis Grace si le coup est mortel
         if (com.eldanior.system.skills.runes.spells.ApolloSanctuary.isInvulnerable(target)) { damage.setCancelled(true); return; }
         // Sablier de Chronos : un coup sur une cible figee est mis en reserve (il s'abattra a la reprise du temps)
@@ -70,21 +71,10 @@ public class DivineDamageSystem extends DamageEventSystem {
     }
 
     // Meme groupe que les autres filtres de degats du mod (FallDamageSystem)
-    private static SystemGroup<EntityStore> damageGroup = null;
-
     @Nullable
     @Override
-    @SuppressWarnings("unchecked")
     public SystemGroup<EntityStore> getGroup() {
-        if (damageGroup != null) return damageGroup;
-        try {
-            Class<?> mod = Class.forName("com.hypixel.hytale.server.core.modules.entity.damage.DamageModule");
-            Object inst = mod.getMethod("get").invoke(null);
-            damageGroup = (SystemGroup<EntityStore>) mod.getMethod("getFilterDamageGroup").invoke(inst);
-            return damageGroup;
-        } catch (Throwable e) {
-            return null;
-        }
+        return DamageModule.get().getFilterDamageGroup();
     }
 
     @Nonnull

@@ -2,9 +2,7 @@ package com.eldanior.system.quest.dialogue;
 
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.quest.PlayerQuest;
 import com.eldanior.system.quest.QuestManager;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -23,6 +21,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Ecran de completion de quete.
@@ -65,7 +64,7 @@ public class QuestCompletionScreen extends InteractiveCustomUIPage<QuestCompleti
                                 @Nonnull CompletionEventData data) {
         if (!"claim".equals(data.action)) return;
 
-        UUID playerUUID = getPlayerUUID(ref, store);
+        UUID playerUUID = Players.uuid(ref, store);
         if (playerUUID == null) { this.close(); return; }
 
         var type = EldaniorSystem.get().getPlayerLevelDataType();
@@ -96,7 +95,7 @@ public class QuestCompletionScreen extends InteractiveCustomUIPage<QuestCompleti
         // Donner recompenses
         int oldLevel = pData.getLevel();
         pData.addExperience(quest.getRewardXP());
-        pData.addMoney(quest.getRewardGold());
+        pData.addMoney(com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(pData, quest.getRewardGold()));
         if (quest.getRewardTitleId() != null) pData.addTitle(quest.getRewardTitleId());
 
         // Marquer comme completee et retirer de la liste (evite double claim via QuestTab)
@@ -157,12 +156,6 @@ public class QuestCompletionScreen extends InteractiveCustomUIPage<QuestCompleti
         com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, pData, pRef3);
 
         this.close();
-    }
-
-    private UUID getPlayerUUID(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        try { return UUIDExtractor.getUUID(pRef); } catch (Exception e) { return null; }
     }
 
     public static class CompletionEventData {

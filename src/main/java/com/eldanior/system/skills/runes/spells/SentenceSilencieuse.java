@@ -1,21 +1,17 @@
 package com.eldanior.system.skills.runes.spells;
 
-import com.eldanior.system.EldaniorSystem;
-import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.skills.system.InvisibilityManager;
 import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.Map;
@@ -89,12 +85,6 @@ public final class SentenceSilencieuse implements RuneSpell {
         SpellFx.sound(SFX_VANISH, me, cb);
         SpellFx.fxFor(FX_MARK, new Vector3d(tp).add(0, 2.2, 0), 0.8f, caster, store);
         return new Strike(caster, uuid, target, SansVisage.isDisguised(uuid), now);
-    }
-
-    /** Recharge restante (ms), 0 si prete : pour le HUD ou d'autres sorts. */
-    public static long remaining(UUID uuid) {
-        Long r = uuid == null ? null : READY_AT.get(uuid);
-        return r == null ? 0 : Math.max(0, r - System.currentTimeMillis());
     }
 
     private static final class Strike implements Instance {
@@ -178,7 +168,7 @@ public final class SentenceSilencieuse implements RuneSpell {
     static boolean isBoss(Ref<EntityStore> e, Store<EntityStore> store) {
         UUID id = SpellFx.uuid(e, store);
         if (id != null && com.eldanior.system.boards.DungeonBosses.isBoss(id)) return true;
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
         String role = npc != null ? npc.getNPCTypeId() : null;
         return role != null && role.toLowerCase().contains("boss");
     }
@@ -187,13 +177,7 @@ public final class SentenceSilencieuse implements RuneSpell {
     private static boolean free(World world, Vector3d feet) {
         if (world == null) return false;
         int x = (int) Math.floor(feet.x), y = (int) Math.floor(feet.y), z = (int) Math.floor(feet.z);
-        return passable(world, x, y, z) && passable(world, x, y + 1, z);
+        return WorldBlockUtil.isPassable(world, x, y, z) && WorldBlockUtil.isPassable(world, x, y + 1, z);
     }
 
-    private static boolean passable(World world, int x, int y, int z) {
-        BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-        return t != null && t.getMaterial() != BlockMaterial.Solid;
-    }
-
-    public static void handleDisconnect(UUID uuid) { /* la recharge survit a une reconnexion */ }
 }

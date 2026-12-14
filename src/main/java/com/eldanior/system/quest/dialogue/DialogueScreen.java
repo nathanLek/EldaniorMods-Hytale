@@ -5,7 +5,6 @@ import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.quest.QuestManager;
 import com.eldanior.system.quest.QuestModel;
 import com.eldanior.system.quest.PlayerQuest;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -26,6 +25,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Fenetre de dialogue pour les quetes PNJ.
@@ -99,7 +99,7 @@ public class DialogueScreen extends InteractiveCustomUIPage<DialogueScreen.Dialo
             if (quest.isInfoOnly()) {
                 // Mode info : bouton VALIDER seulement si le joueur a la quete parente
                 boolean hasParentQuest = false;
-                UUID checkUUID = getPlayerUUID(ref, store);
+                UUID checkUUID = Players.uuid(ref, store);
                 if (checkUUID != null && quest.getValidatesObjective() != null) {
                     // Chercher une quete en cours qui a cet objectif comme condition
                     for (PlayerQuest pq : QuestManager.getPlayerQuests(checkUUID)) {
@@ -139,7 +139,7 @@ public class DialogueScreen extends InteractiveCustomUIPage<DialogueScreen.Dialo
     }
 
     private void handleAccept(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID playerUUID = getPlayerUUID(ref, store);
+        UUID playerUUID = Players.uuid(ref, store);
         if (playerUUID == null) return;
 
         ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
@@ -193,7 +193,7 @@ public class DialogueScreen extends InteractiveCustomUIPage<DialogueScreen.Dialo
                             // Donner recompenses
                             int oldLevel = data.getLevel();
                             data.addExperience(quest.getRewardXP());
-                            data.addMoney(quest.getRewardGold());
+                            data.addMoney(com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(data, quest.getRewardGold()));
                             if (quest.getRewardTitleId() != null) data.addTitle(quest.getRewardTitleId());
                             if (quest.getCooldownMinutes() > 0) {
                                 QuestManager.setCooldown(playerUUID, quest.getId(), quest.getCooldownMinutes());
@@ -222,14 +222,14 @@ public class DialogueScreen extends InteractiveCustomUIPage<DialogueScreen.Dialo
                             this.close();
                             return;
                         } else {
-                            if (player != null) player.getPlayerRef().sendMessage(
+                            if (player != null) Players.send(player, 
                                     Message.raw("Il vous manque des items ! " + count + "/" + quest.getTargetAmount()));
                             this.close();
                             return;
                         }
                     }
                 }
-                if (player != null) player.getPlayerRef().sendMessage(Message.raw("Quete deja en cours !"));
+                if (player != null) Players.send(player, Message.raw("Quete deja en cours !"));
                 this.close();
                 return;
             }
@@ -258,12 +258,6 @@ public class DialogueScreen extends InteractiveCustomUIPage<DialogueScreen.Dialo
         }
 
         this.close();
-    }
-
-    private UUID getPlayerUUID(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        try { return UUIDExtractor.getUUID(pRef); } catch (Exception e) { return null; }
     }
 
     public static class DialogueEventData {

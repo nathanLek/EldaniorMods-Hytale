@@ -1,0 +1,20 @@
+{
+  "$Comment": "Passif Frappe Étourdissante : étourdissement bref (durée posée par le code). Aucune particule (passifs sans visuel).",
+  "Duration": 1,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "MovementEffects": {
+      "DisableAll": true
+    },
+    "AbilityEffects": {
+      "Disabled": [
+        "Primary",
+        "Secondary",
+        "Ability1",
+        "Ability3"
+      ]
+    }
+  },
+  "Locale": "Étourdi"
+}

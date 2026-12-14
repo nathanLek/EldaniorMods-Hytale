@@ -213,7 +213,7 @@ public class DuelManager {
                                 if (wData != null) {
                                     PlayerLevelData wCopy = (PlayerLevelData) wData.clone();
                                     if (wCopy == null) return;
-                                    wCopy.addExperience(xpLost);
+                                    wCopy.addExperienceRaw(xpLost);
                                     wCopy.addDuelWin();
                                     String loserName = loserRef.getUsername();
                                     wCopy.addDuelHistory(loserName, true, winnerHPPercent, loserHPPercent);
@@ -312,7 +312,7 @@ public class DuelManager {
 
     // ==================== CLEANUP ====================
 
-    /**
+    /*
      * Retourne le nombre de duels actifs (chaque duel = 2 entrees dans la map).
      */
     /** Duels en cours, chacun une fois (tableau des duels). */

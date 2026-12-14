@@ -1,0 +1,129 @@
+// Bas de l'ecran facon MMO (v3, 2026-11-30), rempli par hud/SkillBarHud.java. Largeur = barre d'objets du jeu (702),
+// juste au-dessus d'elle (son haut est a 114). Genere par scripts/system/gen_hud_ui.py.
+//  - rangee du haut (900 de large) : A (arme tenue, jauge d'energie), E, R et T (competences 1 a 3 : icone de la
+//    competence, soutiens en petit, voile et secondes de recharge) a gauche ; avis « point de caracteristique » a droite ; l'endurance du jeu (260 de large,
+//    centree) passe entre les deux ;
+//  - rangee du bas : vie et mana avec les nombres (les barres du jeu sont masquees).
+Group {
+  Anchor: (Bottom: 118, Width: 900, Height: 126);
+  LayoutMode: Top;
+
+  // rangee des competences plus large que la barre d'objets (900) : A, E, R, T a gauche ne touchent pas l'endurance
+  // du jeu (260 de large, centree : de 320 a 580) ; l'avis reste a droite
+  Group {
+    Anchor: (Height: 96);
+    LayoutMode: Left;
+
+    // ===== A : arme tenue =====
+    Group {
+      Anchor: (Width: 80, Height: 96);
+      Group #SkQ {
+        Anchor: (Left: 0, Top: 0, Width: 80, Height: 80);
+        Background: "HudSkillSig.png";
+        ItemIcon #SkQIcon { Anchor: (Left: 17, Top: 17, Width: 46, Height: 46); Visible: false; }
+        CircularProgressBar #SkQGauge { Anchor: (Left: 0, Top: 0, Width: 80, Height: 80); Value: 0.0; Color: #ffd66b; MaskTexturePath: "HudRingMask.png"; }
+      }
+      Group {
+        Anchor: (Left: 28, Top: 70, Width: 24, Height: 24);
+        Background: "HudSkillKey.png";
+        Label { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Text: "A"; Style: (FontSize: 14, RenderBold: true, TextColor: #fff0c8, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      }
+    }
+    Group { Anchor: (Width: 6); }
+    // ===== E : competence 1 =====
+    Group {
+      Anchor: (Width: 64, Height: 96);
+      Group #SkE {
+        Anchor: (Left: 0, Top: 8, Width: 64, Height: 64);
+        Background: "HudSkillSlot.png";
+        ItemIcon #SkEIcon { Anchor: (Left: 6, Top: 6, Width: 52, Height: 52); Visible: false; }
+        CircularProgressBar #SkECd { Anchor: (Left: 4, Top: 4, Width: 56, Height: 56); Value: 0.0; Color: #000000(0.65); MaskTexturePath: "HudDiscMask.png"; }
+        Label #SkECdText { Anchor: (Left: 0, Top: 0, Width: 64, Height: 64); Style: (FontSize: 22, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        ItemIcon #SkESup0 { Anchor: (Left: 42, Top: 3, Width: 20, Height: 20); Visible: false; }
+        ItemIcon #SkESup1 { Anchor: (Left: 42, Top: 22, Width: 20, Height: 20); Visible: false; }
+      }
+      Group {
+        Anchor: (Left: 20, Top: 68, Width: 24, Height: 24);
+        Background: "HudSkillKey.png";
+        Label { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Text: "E"; Style: (FontSize: 14, RenderBold: true, TextColor: #fff0c8, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      }
+    }
+    Group { Anchor: (Width: 6); }
+    // ===== R : competence 2 =====
+    Group {
+      Anchor: (Width: 64, Height: 96);
+      Group #SkR {
+        Anchor: (Left: 0, Top: 8, Width: 64, Height: 64);
+        Background: "HudSkillSlot.png";
+        ItemIcon #SkRIcon { Anchor: (Left: 6, Top: 6, Width: 52, Height: 52); Visible: false; }
+        CircularProgressBar #SkRCd { Anchor: (Left: 4, Top: 4, Width: 56, Height: 56); Value: 0.0; Color: #000000(0.65); MaskTexturePath: "HudDiscMask.png"; }
+        Label #SkRCdText { Anchor: (Left: 0, Top: 0, Width: 64, Height: 64); Style: (FontSize: 22, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        ItemIcon #SkRSup0 { Anchor: (Left: 42, Top: 3, Width: 20, Height: 20); Visible: false; }
+        ItemIcon #SkRSup1 { Anchor: (Left: 42, Top: 22, Width: 20, Height: 20); Visible: false; }
+      }
+      Group {
+        Anchor: (Left: 20, Top: 68, Width: 24, Height: 24);
+        Background: "HudSkillKey.png";
+        Label { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Text: "R"; Style: (FontSize: 14, RenderBold: true, TextColor: #fff0c8, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      }
+    }
+    Group { Anchor: (Width: 6); }
+    // ===== T : competence 3 =====
+    Group {
+      Anchor: (Width: 64, Height: 96);
+      Group #SkT {
+        Anchor: (Left: 0, Top: 8, Width: 64, Height: 64);
+        Background: "HudSkillSlot.png";
+        ItemIcon #SkTIcon { Anchor: (Left: 6, Top: 6, Width: 52, Height: 52); Visible: false; }
+        CircularProgressBar #SkTCd { Anchor: (Left: 4, Top: 4, Width: 56, Height: 56); Value: 0.0; Color: #000000(0.65); MaskTexturePath: "HudDiscMask.png"; }
+        Label #SkTCdText { Anchor: (Left: 0, Top: 0, Width: 64, Height: 64); Style: (FontSize: 22, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        ItemIcon #SkTSup0 { Anchor: (Left: 42, Top: 3, Width: 20, Height: 20); Visible: false; }
+        ItemIcon #SkTSup1 { Anchor: (Left: 42, Top: 22, Width: 20, Height: 20); Visible: false; }
+      }
+      Group {
+        Anchor: (Left: 20, Top: 68, Width: 24, Height: 24);
+        Background: "HudSkillKey.png";
+        Label { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Text: "T"; Style: (FontSize: 14, RenderBold: true, TextColor: #fff0c8, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      }
+    }
+
+    Group { FlexWeight: 1; }
+
+    // ===== avis : points de caracteristique a repartir =====
+    Group #SkNotice {
+      Anchor: (Width: 220, Height: 34, Top: 46);
+      // 2026-12-02 : plus de fond (HudNoticePlate) derriere l avis, a la demande de l utilisateur ; le losange du nombre reste
+      Visible: false;
+      Group {
+        Anchor: (Left: 1, Top: 1, Width: 32, Height: 32);
+        Background: "HudNoticeBadge.png";
+        Label #SkNoticeCount { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Style: (FontSize: 15, RenderBold: true, TextColor: #ffe08a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9); }
+      }
+      Label #SkNoticeText { Anchor: (Left: 40, Top: 0, Width: 178, Height: 34); Style: (FontSize: 14, RenderBold: true, TextColor: #f6e3b4, VerticalAlignment: Center, Wrap: true, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10); }
+    }
+  }
+
+  Group { Anchor: (Height: 8); }
+
+  Group {
+    Anchor: (Height: 22);
+    LayoutMode: Center;
+    Group {
+      Anchor: (Width: 702, Height: 22);
+      LayoutMode: Left;
+    Group {
+      Anchor: (Width: 344, Height: 22);
+      Background: (TexturePath: "HudBarFrame.png", Border: 6);
+      ProgressBar #SkHpBar { Anchor: (Left: 3, Top: 3, Width: 338, Height: 16); BarTexturePath: "HudHpFill.png"; Value: 1.0; }
+      Label #SkHpText { Anchor: (Left: 0, Top: 0, Width: 344, Height: 22); Style: (FontSize: 15, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center); }
+    }
+      Group { FlexWeight: 1; }
+    Group {
+      Anchor: (Width: 344, Height: 22);
+      Background: (TexturePath: "HudBarFrame.png", Border: 6);
+      ProgressBar #SkManaBar { Anchor: (Left: 3, Top: 3, Width: 338, Height: 16); BarTexturePath: "HudManaFill.png"; Value: 1.0; }
+      Label #SkManaText { Anchor: (Left: 0, Top: 0, Width: 344, Height: 22); Style: (FontSize: 15, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center); }
+    }
+    }
+  }
+}

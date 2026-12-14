@@ -24,6 +24,14 @@ public final class NoPocketCrafting {
 
     /** Fenetre de fabrication rapide qui s'ouvre (l'inventaire en depend) mais ne fabrique rien. */
     static final class NoCraft extends FieldCraftingWindow {
+        /** 2026-11-29 : la demande de cette fenetre = le joueur ouvre son inventaire -> menu systeme (gui.InventoryKey). */
+        @Override
+        public boolean onOpen0(Ref<EntityStore> ref, Store<EntityStore> store) {
+            boolean ok = super.onOpen0(ref, store);
+            if (ok) com.eldanior.system.gui.InventoryKey.onInventoryOpened(ref, store, this);
+            return ok;
+        }
+
         @Override
         public void handleAction(Ref<EntityStore> ref, Store<EntityStore> store, WindowAction action) {
             if (action instanceof CraftRecipeAction) {

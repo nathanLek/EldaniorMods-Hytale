@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.church.ChurchManager;
 import com.eldanior.system.titles.church.ChurchRank;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -23,8 +22,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class ChurchPromoteCommand extends AbstractAsyncCommand {
+public final class ChurchPromoteCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> playerArg;
     private final RequiredArg<String> rankArg;
@@ -44,7 +44,7 @@ public class ChurchPromoteCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String targetName = this.playerArg.get(ctx);
@@ -63,26 +63,26 @@ public class ChurchPromoteCommand extends AbstractAsyncCommand {
                     return;
                 }
 
-                UUID senderUUID = getSenderUUID(sender);
+                UUID senderUUID = Players.uuid(sender);
                 if (senderUUID == null || !senderUUID.equals(ChurchManager.getCurrentPopeUUID())) {
-                    if (!sender.getPlayerRef().hasPermission("eldanior.command.church.promote")) {
-                        sender.getPlayerRef().sendMessage(Message.raw("Seul le Pape ou un Admin peut promouvoir."));
+                    if (!Players.can(sender, "eldanior.command.church.promote")) {
+                        Players.send(sender, Message.raw("Seul le Pape ou un Admin peut promouvoir."));
                         return;
                     }
                 }
 
                 if (!ChurchManager.canPopePromote(newRank)) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Plus de places pour " + newRank.getFormattedName()
+                    Players.send(sender, Message.raw("Plus de places pour " + newRank.getFormattedName()
                             + " (" + ChurchManager.getRemainingSlots(newRank) + "/" + newRank.getMaxPerChurch() + ")"));
                     return;
                 }
 
                 PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-                if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+                if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-                UUID targetUUID = extractUUID(targetRef);
+                UUID targetUUID = Players.uuid(targetRef);
                 PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-                if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+                if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
                 var ref = targetPlayer.getReference();
                 if (ref == null) return;
@@ -99,23 +99,11 @@ public class ChurchPromoteCommand extends AbstractAsyncCommand {
 
                 ChurchManager.recordPopePromotion(newRank);
 
-                sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " promu au rang de " + newRank.getFormattedName()));
+                Players.send(sender, Message.raw("" + targetName + " promu au rang de " + newRank.getFormattedName()));
                 com.eldanior.system.Leveling.utils.NotificationHelper.showEventTitle(targetPlayer,
                         "PROMOTION EGLISE", newRank.getFormattedName(), true);
             } catch (Exception e) { e.printStackTrace(); }
         }, world);
     }
 
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
-
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return extractUUID(pRef);
-    }
 }

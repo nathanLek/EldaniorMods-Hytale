@@ -15,9 +15,10 @@ import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
+import com.eldanior.system.util.Inv;
 
 /**
- * Manuels secrets du Clan Luo (Eldanior_Manuel_Luo_<Technique>, scripts/familles/gen_voie_martiale_objets.py) : les techniques
+ * Manuels secrets du Clan Luo (Eldanior_Manuel_Luo_&lt;Technique>, scripts/familles/gen_voie_martiale_objets.py) : les techniques
  * de la voie martiale (runes du type Luo) s'apprennent en les lisant. Maintenir le clic droit ouvre le livre (animation
  * Lecture : pages qui tournent) ; au bout de 2,5 s le sort LuoManuelApprendre donne la rune dans le sac de runes et le manuel
  * se consume. Condition : palier de la voie martiale suffisant (admins exemptes ; la voie n'exige pas d'etre du Clan Luo) ;
@@ -51,8 +52,8 @@ public final class LuoManuels {
     /** true si le joueur porte deja ce manuel (sac, barre, reserve). */
     public static boolean hasBook(Ref<EntityStore> ref, Store<EntityStore> store, String bookId) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || player.getInventory() == null) return false;
-        ItemContainer all = player.getInventory().getCombinedBackpackStorageHotbar();
+        if (player == null || player.getReference() == null) return false;
+        ItemContainer all = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short s = 0; s < all.getCapacity(); s++) {
             ItemStack st = all.getItemStack(s);
             if (st != null && !st.isEmpty() && bookId.equals(st.getItemId())) return true;
@@ -69,8 +70,8 @@ public final class LuoManuels {
     /** Donne un manuel (barre puis reserve). false si l'inventaire est plein. */
     public static boolean giveBook(Ref<EntityStore> ref, Store<EntityStore> store, String bookId) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || player.getInventory() == null) return false;
-        ItemContainer inv = player.getInventory().getCombinedHotbarFirst();
+        if (player == null || player.getReference() == null) return false;
+        ItemContainer inv = Inv.of(player).getCombinedHotbarFirst();
         ItemStack stack = new ItemStack(bookId, 1);
         if (!inv.canAddItemStack(stack)) return false;
         inv.addItemStack(stack);
@@ -118,8 +119,8 @@ public final class LuoManuels {
         @Override
         public Instance start(Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
             Player player = store.getComponent(caster, Player.getComponentType());
-            if (player == null || player.getInventory() == null) return null;
-            short slot = player.getInventory().getActiveHotbarSlot();
+            if (player == null || player.getReference() == null) return null;
+            short slot = Inv.of(player).getActiveHotbarSlot();
             InventoryComponent hotbarSection = store.getComponent(caster, InventoryComponent.Hotbar.getComponentType());
             if (slot < 0 || hotbarSection == null) return null;
             ItemContainer hotbar = hotbarSection.getInventory();
@@ -176,7 +177,7 @@ public final class LuoManuels {
             }
             if (!RuneManager.giveRune(caster, store, rune)) {
                 MartialKi.notify(caster, store, "<color:red>Votre sac de runes est plein.</color> <color:gray>Libérez une place dans</color> "
-                        + "<color:gold>/es system</color><color:gray>, onglet Compétences.</color>", NotificationStyle.Warning);
+                        + "<color:gold>le menu</color><color:gray> (touche d'inventaire), onglet Classes.</color>", NotificationStyle.Warning);
                 return null;
             }
             if (held.getQuantity() > 1) hotbar.setItemStackForSlot(slot, held.withQuantity(held.getQuantity() - 1));
@@ -188,8 +189,8 @@ public final class LuoManuels {
                 SpellFx.fx(FX_GOLD, new Vector3d(pos).add(0, 1.4, 0), 1.2f, store, cb);
                 SpellFx.sound(SFX_LEARN, pos, cb);
             }
-            String where = " <color:gray>Ouvrez</color> <color:gold>/es system</color><color:gray>, onglet</color> "
-                    + "<color:gold>Compétences</color><color:gray>, pour l'équiper.</color>";              // 2026-11-26
+            String where = " <color:gray>Ouvrez</color> <color:gold>le menu</color><color:gray> (touche d'inventaire), onglet</color> "
+                    + "<color:gold>Classes</color><color:gray>, pour l'équiper.</color>";              // 2026-11-26
             MartialKi.notify(caster, store, (mv != null
                     ? "<color:gold>" + mv.title() + " appris !</color>"
                     : "<color:gold>Technique du Clan Luo apprise !</color>") + where,

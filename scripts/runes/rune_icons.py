@@ -1488,6 +1488,91 @@ def e_sentence_silencieuse(u, v):
     drop = min(circle(u, v, 0, 0.86, 0.06), poly(u, v, [(-0.05, 0.84), (0.05, 0.84), (0, 0.74)]))
     return min(crown, dagger, moon, drop)
 
+# ---------------- Signatures natives des armes (runes de combat, 2026-12-13) ----------------
+def _arrow(u, v, tx, ty, hx, hy, w, head=0.22, fins=True):
+    """Fleche de la queue (tx, ty) a la pointe (hx, hy) : hampe, pointe triangulaire, empennage."""
+    dx, dy = hx - tx, hy - ty
+    n = math.hypot(dx, dy) or 1; dx, dy = dx / n, dy / n
+    px, py = -dy, dx
+    d = seg(u, v, tx, ty, hx - dx * head * 0.7, hy - dy * head * 0.7, w)
+    d = min(d, poly(u, v, [(hx, hy), (hx - dx * head + px * head * 0.5, hy - dy * head + py * head * 0.5),
+                            (hx - dx * head - px * head * 0.5, hy - dy * head - py * head * 0.5)]))
+    if fins:
+        for s in (-1, 1):
+            d = min(d, seg(u, v, tx + dx * 0.1, ty + dy * 0.1, tx - dx * 0.04 + px * head * 0.5 * s, ty - dy * 0.04 + py * head * 0.5 * s, w * 0.8))
+    return d
+
+def e_frappe_vortex(u, v):
+    """Frappe Vortex : epee dressee en diagonale au centre d'une spirale a deux bras (tournoiement puis estoc)."""
+    blade = _arrow(u, v, -0.42, 0.42, 0.62, -0.62, 0.07, head=0.2, fins=False)
+    guard = seg(u, v, -0.52, 0.22, -0.22, 0.52, 0.05)
+    hilt = min(seg(u, v, -0.38, 0.38, -0.6, 0.6, 0.045), circle(u, v, -0.66, 0.66, 0.08))
+    swirl = min(arc(u, v, 0, 0, 0.78, 0.045, -0.2, 2.4), arc(u, v, 0, 0, 0.78, 0.045, -3.0, -0.75),
+                arc(u, v, 0, 0, 0.56, 0.035, 0.6, 2.6))
+    tips = min(poly(u, v, [(0.78 * math.cos(2.4) - 0.02, 0.78 * math.sin(2.4) - 0.16), (0.78 * math.cos(2.4) - 0.17, 0.78 * math.sin(2.4) + 0.06),
+                           (0.78 * math.cos(2.4) + 0.12, 0.78 * math.sin(2.4) + 0.08)]),
+               poly(u, v, [(0.78 * math.cos(-0.75) + 0.02, 0.78 * math.sin(-0.75) + 0.16), (0.78 * math.cos(-0.75) + 0.17, 0.78 * math.sin(-0.75) - 0.06),
+                           (0.78 * math.cos(-0.75) - 0.12, 0.78 * math.sin(-0.75) - 0.08)]))
+    return min(blade, guard, hilt, swirl, tips)
+
+def e_lame_rasoir(u, v):
+    """Lame Rasoir : deux dagues croisees, pointes en haut, et trois entailles paralleles en travers."""
+    d = 9.0
+    for s in (-1, 1):
+        d = min(d, _arrow(u, v, -0.45 * s, 0.6, 0.38 * s, -0.62, 0.055, head=0.24, fins=False))
+        d = min(d, seg(u, v, -0.45 * s - 0.14, 0.44, -0.45 * s + 0.12, 0.62, 0.04))
+        d = min(d, circle(u, v, -0.6 * s, 0.78, 0.07))
+    for k in (-1, 0, 1):
+        ox, oy = 0.2 * k, -0.2 * k
+        d = min(d, seg(u, v, -0.78 + ox, -0.12 + oy, 0.12 + ox, -0.86 + oy, 0.035))
+    return d
+
+def e_fracas(u, v):
+    """Fracas : masse a tete cloutee qui frappe une ligne de sol fendue, ondes de choc de part et d'autre."""
+    head = circle(u, v, 0.05, 0.12, 0.26)
+    spikes = min(poly(u, v, [(0.05 + 0.24 * math.cos(a) + 0.06 * math.cos(a + 1.57), 0.12 + 0.24 * math.sin(a) + 0.06 * math.sin(a + 1.57)),
+                             (0.05 + 0.24 * math.cos(a) - 0.06 * math.cos(a + 1.57), 0.12 + 0.24 * math.sin(a) - 0.06 * math.sin(a + 1.57)),
+                             (0.05 + 0.42 * math.cos(a), 0.12 + 0.42 * math.sin(a))]) for a in (-2.6, -1.57, -0.55, 0.0, 3.14))
+    shaft = seg(u, v, -0.05, -0.08, -0.48, -0.85, 0.055)
+    ground = min(seg(u, v, -0.95, 0.55, -0.3, 0.55, 0.04), seg(u, v, 0.4, 0.55, 0.95, 0.55, 0.04))
+    crack = min(seg(u, v, -0.3, 0.55, -0.12, 0.72, 0.03), seg(u, v, -0.12, 0.72, 0.08, 0.62, 0.03), seg(u, v, 0.08, 0.62, 0.22, 0.9, 0.03),
+                seg(u, v, 0.08, 0.62, 0.4, 0.55, 0.03))
+    waves = min(arc(u, v, -0.7, 0.55, 0.22, 0.03, -2.6, -1.4), arc(u, v, 0.78, 0.55, 0.22, 0.03, -1.7, -0.5),
+                arc(u, v, -0.7, 0.55, 0.38, 0.03, -2.4, -1.55), arc(u, v, 0.78, 0.55, 0.38, 0.03, -1.6, -0.75))
+    return min(head, spikes, shaft, ground, crack, waves)
+
+def e_tourbillon_acier(u, v):
+    """Tourbillon d'Acier : hache de bataille a double fer au centre, cercle de rotation en trois fleches courbes."""
+    shaft = seg(u, v, 0, -0.55, 0, 0.62, 0.05)
+    heads = min(poly(u, v, [(0.04, -0.48), (0.42, -0.66), (0.5, -0.38), (0.42, -0.1), (0.04, -0.26)]),
+                poly(u, v, [(-0.04, -0.48), (-0.42, -0.66), (-0.5, -0.38), (-0.42, -0.1), (-0.04, -0.26)]))
+    d = min(shaft, heads, circle(u, v, 0, 0.66, 0.07))
+    for k in range(3):
+        a0 = k * 2 * math.pi / 3 - math.pi
+        d = min(d, arc(u, v, 0, 0, 0.84, 0.04, a0, a0 + 1.5))
+        a1 = a0 + 1.5
+        tx, ty = 0.84 * math.cos(a1), 0.84 * math.sin(a1)
+        nx, ny = -math.sin(a1), math.cos(a1)
+        d = min(d, poly(u, v, [(tx + nx * 0.16, ty + ny * 0.16), (tx - math.cos(a1) * 0.11, ty - math.sin(a1) * 0.11),
+                                (tx + math.cos(a1) * 0.11, ty + math.sin(a1) * 0.11)]))
+    return d
+
+def e_volee(u, v):
+    """Volee : trois fleches tirees en eventail depuis un meme point, en bas a gauche."""
+    d = 9.0
+    for ang in (-1.05, -0.78, -0.51):
+        hx, hy = -0.72 + 1.6 * math.cos(ang), 0.72 + 1.6 * math.sin(ang)
+        d = min(d, _arrow(u, v, -0.72 + 0.35 * math.cos(ang), 0.72 + 0.35 * math.sin(ang), hx, hy, 0.035, head=0.2))
+    return min(d, arc(u, v, -0.72, 0.72, 0.3, 0.035, -1.3, -0.25))
+
+def e_carreau_colossal(u, v):
+    """Carreau Colossal : un carreau epais en diagonale qui perce un eclat d'impact a sa pointe."""
+    d = _arrow(u, v, -0.82, 0.82, 0.42, -0.42, 0.085, head=0.36)
+    for k in range(6):
+        a = k * math.pi / 3 + 0.3
+        d = min(d, seg(u, v, 0.52 + 0.2 * math.cos(a), -0.52 + 0.2 * math.sin(a), 0.52 + 0.4 * math.cos(a), -0.52 + 0.4 * math.sin(a), 0.03))
+    return min(d, seg(u, v, -0.95, 0.38, -0.5, 0.38, 0.03), seg(u, v, -0.38, 0.95, -0.38, 0.5, 0.03))
+
 EMBLEMS = {"Feu": e_feu, "Glace": e_glace, "Terre": e_terre, "Air": e_air, "Tenebres": e_tenebres, "Lumiere": e_lumiere,
            "Temps": e_temps, "Espace": e_espace, "Combat": e_combat, "Spatial": e_spatial, "Dragonic": e_dragonic, "Foudre": e_foudre,
            "Puits": e_puits, "Autorite": e_autorite, "Cyclone": e_cyclone, "Telekinesie": e_telekinesie, "Clonage": e_clonage, "Miroir": e_miroir,
@@ -1527,7 +1612,9 @@ EMBLEMS = {"Feu": e_feu, "Glace": e_glace, "Terre": e_terre, "Air": e_air, "Tene
            "RenforcementCorps": e_renforcement_corps, "PasLeger": e_pas_leger, "SensMartial": e_sens_martial, "ArkiesDomini": e_arkies_domini,
            "ProjectionEpeeAura": e_projection_epee_aura, "VolEpeeKi": e_vol_epee_ki, "IncarnationAme": e_incarnation_ame,
            "DomaineDivin": e_domaine_divin, "ExecutionCeleste": e_execution_celeste,
-           "SansVisage": e_sans_visage, "SentenceSilencieuse": e_sentence_silencieuse}
+           "SansVisage": e_sans_visage, "SentenceSilencieuse": e_sentence_silencieuse,
+           "FrappeVortex": e_frappe_vortex, "LameRasoir": e_lame_rasoir, "Fracas": e_fracas, "TourbillonAcier": e_tourbillon_acier,
+           "Volee": e_volee, "CarreauColossal": e_carreau_colossal}
 
 # ---------------- Dessin ----------------
 def blend(p, col, a):

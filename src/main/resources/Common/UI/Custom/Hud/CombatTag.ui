@@ -1,0 +1,13 @@
+// Indicateur « En combat » (2026-12-06), genere par scripts/system/gen_combat_tag.py, affiche par hud/SkillBarHud.java
+// (#SkCombat) selon hud/CombatState.java. Centre juste au-dessus de la barre d'endurance du jeu.
+Group {
+  Anchor: (Bottom: 194, Width: 168, Height: 28);
+
+  Group #SkCombat {
+    Anchor: (Left: 0, Top: 0, Width: 168, Height: 28);
+    Background: "HudCombatPlate.png";
+    Visible: false;
+    Group { Anchor: (Left: 14, Top: 3, Width: 22, Height: 22); Background: "HudCombatSwords.png"; }
+    Label { Anchor: (Left: 40, Top: 0, Width: 122, Height: 28); Text: "EN COMBAT"; Style: (FontSize: 15, RenderBold: true, TextColor: #ffd2c4, HorizontalAlignment: Center, VerticalAlignment: Center); }
+  }
+}

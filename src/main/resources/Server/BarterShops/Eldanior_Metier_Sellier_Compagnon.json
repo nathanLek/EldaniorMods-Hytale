@@ -1,0 +1,251 @@
+{
+  "DisplayNameKey": "Sellier — Compagnon",
+  "RefreshInterval": {
+    "Days": 2
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Etabli_Sellerie",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Diamond_Coins",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 2
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Banniere_Metier_Cuir",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 4
+      }
+    },
+    {
+      "Type": "Pool",
+      "SlotCount": 12,
+      "Trades": [
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Raven_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Heavy_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Heavy_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Heavy_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Heavy_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Raven_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Raven_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Medium_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Medium_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Medium_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Medium_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Light_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        }
+      ]
+    }
+  ]
+}

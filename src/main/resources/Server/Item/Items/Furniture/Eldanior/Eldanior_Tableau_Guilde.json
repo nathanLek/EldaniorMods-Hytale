@@ -16,11 +16,11 @@
     "BlockParticleSetId": "Wood",
     "BlockSoundSetId": "Wood",
     "PhysicalMaterialId": "Wood",
-    "CustomModel": "Blocks/Eldanior/Tableaux/Tableau.blockymodel",
+    "CustomModel": "Blocks/Eldanior/Tableaux/Tableau_Pied.blockymodel",
     "CustomModelScale": 1,
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Eldanior/Tableaux/Tableau_Guilde_Texture.png",
+        "Texture": "Blocks/Eldanior/Tableaux/Tableau_Pied_Guilde_Texture.png",
         "Weight": 1
       }
     ],
@@ -30,12 +30,12 @@
         "IsWeaponBreakable": false
       }
     },
-    "HitboxType": "Tableau_3x3",
+    "HitboxType": "Tableau_Pied_3x3",
     "Material": "Solid",
     "Opacity": "Transparent",
     "ParticleColor": "#543022",
     "Support": {
-      "North": [
+      "Down": [
         {
           "FaceType": "Full"
         }

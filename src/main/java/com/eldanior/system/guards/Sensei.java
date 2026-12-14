@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * Sensei (2026-11-10, demande de l'utilisateur) : un par famille, en tenue noble. Maitre d'armes de sa famille (celle du
  * reglage du poste, sinon celle du territoire) :
- *  - Commercer : il enseigne (vend) les manuels secrets des techniques de la famille (boutique Eldanior_Sensei_<Famille>,
+ *  - Commercer : il enseigne (vend) les manuels secrets des techniques de la famille (boutique Eldanior_Sensei_&lt;Famille>,
  *    scripts/guards/gen_sensei.py), aux seuls membres de la famille (et aux admins) ;
  *  - Duel : duel d'entrainement sans mort (spells.SenseiDuel) ;
  *  - Quetes : a venir (les quetes des PNJ sont desactivees, NpcServices.QUESTS_ENABLED).
@@ -172,8 +172,8 @@ public final class Sensei {
      */
     public static boolean onAttacked(Ref<EntityStore> target, Ref<EntityStore> attacker, Store<EntityStore> store) {
         if (target == null || !target.isValid()) return false;
-        com.hypixel.hytale.server.npc.entities.NPCEntity npc = store.getComponent(target,
-                com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+        com.hypixel.hytale.server.npc.components.NPCComponent npc = store.getComponent(target,
+                com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
         GuardType type = npc != null ? GuardType.fromRole(npc.getRoleName()) : null;
         if (type != GuardType.SENSEI && type != GuardType.DISCIPLE) return false;          // disciples aussi (2026-11-13)
         if (attacker == null || !attacker.isValid() || store.getComponent(attacker, Player.getComponentType()) == null) return true;

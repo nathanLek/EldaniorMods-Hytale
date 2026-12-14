@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Especes de familiers (2026-11-13 : 18 especes, de Commun a Legendaire). Chaque espece a son oeuf (bloc Eldanior_Oeuf_<Cle> : meme nid
+ * Especes de familiers (2026-11-13 : 18 especes, de Commun a Legendaire). Chaque espece a son oeuf (bloc Eldanior_Oeuf_&lt;Cle> : meme nid
  * de paille et meme forme pour toutes, seules la texture de la coquille et la rarete changent) et un role par age
- * (Eldanior_Familier_<Cle>_<Age>), generes par scripts/familiers/gen_familiers.py (table ESPECES, meme ordre et memes cles).
+ * (Eldanior_Familier_&lt;Cle>_&lt;Age>), generes par scripts/familiers/gen_familiers.py (table ESPECES, meme ordre et memes cles).
  * PV et degats de base par age (Jeune, Adolescent, Adulte), multiplies par le niveau dans Familier.
  * skills : competences propres a l'espece, tirees au hasard (avec celle de son element) quand le maitre la fait evoluer a
  * l'age adulte (Competence, FamilierManager.evolve).
@@ -50,7 +50,7 @@ public enum Espece {
     DRAGON_FEU("DragonFeu", "Dragon de feu", Element.Rarete.LEGENDAIRE, Element.DRAGONIC, "#ff7a4a", Age.ADOLESCENT, "un dragonneau de feu",
             new float[]{130f, 340f, 760f}, new float[]{12f, 25f, 45f}, new float[]{0f, 1.0f, 1.55f}, Competence.DRAGONIC, Competence.COUP_DE_PATTE, Competence.RUGISSEMENT);
 
-    /** Cle des identifiants (Eldanior_Oeuf_<cle>, Eldanior_Familier_<cle>_<Age>) ; nom affiche ; couleur ; petit a l'eclosion. */
+    /** Cle des identifiants (Eldanior_Oeuf_&lt;cle>, Eldanior_Familier_&lt;cle>_&lt;Age>) ; nom affiche ; couleur ; petit a l'eclosion. */
     public final String key, label, color, young, eggItem, rolePrefix;
     /** Rarete de la bete : niveau maximal, element (Element.roll) et oeufs proposes (boutique : Commun, Inhabituel ; quete : plus). */
     public final Element.Rarete rarete;
@@ -74,7 +74,46 @@ public enum Espece {
 
     public String role(Age age) { return rolePrefix + age.label; }
 
+    /**
+     * Portrait 3D de l'onglet Familier du menu Systeme (2026-12-07, FamilierTab) : objet Eldanior_Visage_&lt;modele du jeu>
+     * (scripts/observateur/gen_visages.py), le modele vanilla de l'espece (gen_familiers.py ESPECES) ; Fenrir : le loup blanc.
+     */
+    public String portrait() {
+        String v = switch (this) {
+            case RENARD -> "Fox";
+            case CHAT -> "Cat";
+            case CHIEN -> "Dog";
+            case CORBEAU -> "Crow";
+            case LOUP -> "Wolf_Black";
+            case CHEVAL -> "Horse";
+            case FAUCON -> "Hawk";
+            case OURS -> "Bear_Grizzly";
+            case OURS_POLAIRE -> "Bear_Polar";
+            case LEOPARD -> "Leopard_Snow";
+            case LOUP_BLANC, FENRIR -> "Wolf_White";
+            case CHOUETTE -> "Owl_Snow";
+            case TIGRE -> "Tiger_Sabertooth";
+            case RAPTOR -> "Raptor_Cave";
+            case PTERODACTYLE -> "Pterodactyl";
+            case DRAGON_GIVRE -> "Dragon_Frost";
+            case DRAGON_FEU -> "Dragon_Fire";
+        };
+        return "Eldanior_Visage_" + v;
+    }
+
     public boolean mountable(Age age) { return mountFrom != null && age.ordinal() >= mountFrom.ordinal(); }
+
+    /**
+     * Bete volante (2026-12-06, demande de l'utilisateur : « les familiers volants peuvent voler ») : elle vole en suivant son
+     * maitre (gabarit Template_Eldanior_Familier_Volant, gen_familiers.py VOLANTS : meme liste) et, montee, son cavalier vole
+     * (FamilierManager.mount : vol du moteur autorise, double saut pour decoller).
+     */
+    public boolean flies() {
+        return switch (this) {
+            case CORBEAU, FAUCON, CHOUETTE, PTERODACTYLE, DRAGON_GIVRE, DRAGON_FEU -> true;
+            default -> false;
+        };
+    }
 
     public int maxLevel() { return rarete.maxLevel; }
 

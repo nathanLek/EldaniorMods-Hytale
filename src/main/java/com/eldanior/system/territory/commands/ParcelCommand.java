@@ -3,7 +3,6 @@ package com.eldanior.system.territory.commands;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -23,8 +22,9 @@ import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class ParcelCommand extends AbstractAsyncCommand {
+public final class ParcelCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
 
@@ -42,7 +42,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -53,7 +53,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
                 if (!isAdmin) {                                    // 2026-11-12 : biens achetes et loues aux pancartes de propriete
@@ -67,7 +67,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
                     case "info" -> handleInfo(sender, senderUUID);
                     case "list" -> handleList(sender, senderUUID, isAdmin);
                     case "buy" -> handleBuy(sender, senderUUID);
-                    default -> sender.getPlayerRef().sendMessage(Message.raw("Usage: /es parcel <pos1|pos2|info|list|buy>"));
+                    default -> Players.send(sender, Message.raw("Usage: /es parcel <pos1|pos2|info|list|buy>"));
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -90,7 +90,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
         int z = (int) Math.floor(pos.z);
 
         ParcelManager.setPos1(uuid, x, y, z);
-        sender.getPlayerRef().sendMessage(Message.raw("Position 1 definie : " + x + ", " + y + ", " + z));
+        Players.send(sender, Message.raw("Position 1 definie : " + x + ", " + y + ", " + z));
     }
 
     private void handlePos2(Player sender, UUID uuid) {
@@ -106,7 +106,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
         int z = (int) Math.floor(pos.z);
 
         ParcelManager.setPos2(uuid, x, y, z);
-        sender.getPlayerRef().sendMessage(Message.raw("Position 2 definie : " + x + ", " + y + ", " + z));
+        Players.send(sender, Message.raw("Position 2 definie : " + x + ", " + y + ", " + z));
     }
 
     // ==================== INFO ====================
@@ -123,26 +123,26 @@ public class ParcelCommand extends AbstractAsyncCommand {
         ParcelData parcel = ParcelManager.getParcelAt(worldStr, pos.x, pos.y, pos.z);
 
         if (parcel == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Vous etes en zone sauvage (aucune parcelle)."));
+            Players.send(sender, Message.raw("Vous etes en zone sauvage (aucune parcelle)."));
             return;
         }
 
-        sender.getPlayerRef().sendMessage(Message.raw("=== " + parcel.getType().getLabel() + " : " + parcel.getName() + " ==="));
-        sender.getPlayerRef().sendMessage(Message.raw("ID: " + parcel.getId()));
-        sender.getPlayerRef().sendMessage(Message.raw("Proprietaire: " + parcel.getOwnerName()));
-        sender.getPlayerRef().sendMessage(Message.raw("Protection: " + (parcel.isProtectedByDefault() ? "Activee" : "Desactivee")));
-        sender.getPlayerRef().sendMessage(Message.raw("Membres: " + parcel.getMembers().size()));
+        Players.send(sender, Message.raw("=== " + parcel.getType().getLabel() + " : " + parcel.getName() + " ==="));
+        Players.send(sender, Message.raw("ID: " + parcel.getId()));
+        Players.send(sender, Message.raw("Proprietaire: " + parcel.getOwnerName()));
+        Players.send(sender, Message.raw("Protection: " + (parcel.isProtectedByDefault() ? "Activee" : "Desactivee")));
+        Players.send(sender, Message.raw("Membres: " + parcel.getMembers().size()));
 
         int sizeX = parcel.getMaxX() - parcel.getMinX() + 1;
         int sizeY = parcel.getMaxY() - parcel.getMinY() + 1;
         int sizeZ = parcel.getMaxZ() - parcel.getMinZ() + 1;
-        sender.getPlayerRef().sendMessage(Message.raw("Taille: " + sizeX + "x" + sizeY + "x" + sizeZ));
+        Players.send(sender, Message.raw("Taille: " + sizeX + "x" + sizeY + "x" + sizeZ));
 
-        if (parcel.isForSale()) sender.getPlayerRef().sendMessage(Message.raw("En vente : " + parcel.getPrice() + " Or"));
-        if (parcel.isForRent()) sender.getPlayerRef().sendMessage(Message.raw("En location : " + parcel.getRentPrice() + " Or/7j"));
+        if (parcel.isForSale()) Players.send(sender, Message.raw("En vente : " + parcel.getPrice() + " Or"));
+        if (parcel.isForRent()) Players.send(sender, Message.raw("En location : " + parcel.getRentPrice() + " Or/7j"));
 
         ParcelRole myRole = parcel.getRole(uuid);
-        sender.getPlayerRef().sendMessage(Message.raw("Votre role: " + (myRole != null ? myRole.name() : "Aucun")));
+        Players.send(sender, Message.raw("Votre role: " + (myRole != null ? myRole.name() : "Aucun")));
     }
 
     // ==================== LIST ====================
@@ -151,14 +151,14 @@ public class ParcelCommand extends AbstractAsyncCommand {
         List<ParcelData> myParcels = ParcelManager.getParcelsOwnedBy(uuid);
 
         if (isAdmin) {
-            sender.getPlayerRef().sendMessage(Message.raw("=== Toutes les parcelles (" + ParcelManager.getAll().size() + ") ==="));
+            Players.send(sender, Message.raw("=== Toutes les parcelles (" + ParcelManager.getAll().size() + ") ==="));
             for (ParcelData p : ParcelManager.getAll()) {
-                sender.getPlayerRef().sendMessage(Message.raw("[" + p.getType().getLabel() + "] " + p.getName() + " par " + p.getOwnerName() + " (ID: " + p.getId() + ")"));
+                Players.send(sender, Message.raw("[" + p.getType().getLabel() + "] " + p.getName() + " par " + p.getOwnerName() + " (ID: " + p.getId() + ")"));
             }
         } else {
-            sender.getPlayerRef().sendMessage(Message.raw("=== Mes parcelles (" + myParcels.size() + ") ==="));
+            Players.send(sender, Message.raw("=== Mes parcelles (" + myParcels.size() + ") ==="));
             for (ParcelData p : myParcels) {
-                sender.getPlayerRef().sendMessage(Message.raw("[" + p.getType().getLabel() + "] " + p.getName() + " (ID: " + p.getId() + ")"));
+                Players.send(sender, Message.raw("[" + p.getType().getLabel() + "] " + p.getName() + " (ID: " + p.getId() + ")"));
             }
         }
     }
@@ -174,12 +174,12 @@ public class ParcelCommand extends AbstractAsyncCommand {
 
         String worldStr = sender.getWorld().getName();
         ParcelData parcel = ParcelManager.getParcelAt(worldStr, transform.getPosition().x, transform.getPosition().y, transform.getPosition().z);
-        if (parcel == null) { sender.getPlayerRef().sendMessage(Message.raw("Aucune parcelle ici.")); return; }
+        if (parcel == null) { Players.send(sender, Message.raw("Aucune parcelle ici.")); return; }
 
         // Synchronized on the parcel object to prevent double-purchase race condition (ELD-82)
         synchronized (parcel) {
-            if (!parcel.isForSale()) { sender.getPlayerRef().sendMessage(Message.raw("Cette parcelle n'est pas en vente.")); return; }
-            if (parcel.isOwner(uuid)) { sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja proprietaire.")); return; }
+            if (!parcel.isForSale()) { Players.send(sender, Message.raw("Cette parcelle n'est pas en vente.")); return; }
+            if (parcel.isOwner(uuid)) { Players.send(sender, Message.raw("Vous etes deja proprietaire.")); return; }
 
             PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
             if (data == null) return;
@@ -192,7 +192,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
 
             // Transfert — prelever le montant total au joueur (atomique, refuse si fonds insuffisants)
             if (!data.removeMoney(totalPrice)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Pas assez d'or ! Il faut " + totalPrice + " Or."));
+                Players.send(sender, Message.raw("Pas assez d'or ! Il faut " + totalPrice + " Or."));
                 return;
             }
             store.putComponent(ref, EldaniorSystem.get().getPlayerLevelDataType(), data);
@@ -215,7 +215,7 @@ public class ParcelCommand extends AbstractAsyncCommand {
                                 oldStore.putComponent(oldEntRef, EldaniorSystem.get().getPlayerLevelDataType(), oldData);
                             }
                         }
-                        oldRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a achete votre parcelle " + parcel.getName() + " pour " + totalPrice + " Or ! (net: " + netAmount + " Or, taxe: " + taxAmount + " Or)"));
+                        oldRef.sendMessage(Message.raw("" + Players.name(sender) + " a achete votre parcelle " + parcel.getName() + " pour " + totalPrice + " Or ! (net: " + netAmount + " Or, taxe: " + taxAmount + " Or)"));
                     } catch (Exception e) { EldaniorLogger.error("ParcelCommand", e); }
                 } else {
                     // Proprietaire offline — stocker les gains NET en attente
@@ -229,12 +229,12 @@ public class ParcelCommand extends AbstractAsyncCommand {
             }
 
             parcel.setOwnerUUID(uuid);
-            parcel.setOwnerName(sender.getPlayerRef().getUsername());
+            parcel.setOwnerName(Players.name(sender));
             parcel.getMembers().clear();
             parcel.addMember(uuid, ParcelRole.OWNER);
             ParcelManager.save();
 
-            sender.getPlayerRef().sendMessage(Message.raw("Parcelle achetee : " + parcel.getName() + " pour " + totalPrice + " Or (taxe: " + taxAmount + " Or) !"));
+            Players.send(sender, Message.raw("Parcelle achetee : " + parcel.getName() + " pour " + totalPrice + " Or (taxe: " + taxAmount + " Or) !"));
         }
     }
 }

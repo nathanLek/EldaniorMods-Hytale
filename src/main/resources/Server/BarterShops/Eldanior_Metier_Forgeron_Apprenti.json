@@ -38,9 +38,1129 @@
       }
     },
     {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Etabli_Forge",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Diamond_Coins",
+            "Quantity": 4
+          }
+        ],
+        "Stock": 2
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Banniere_Metier_Forge",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 4
+      }
+    },
+    {
       "Type": "Pool",
       "SlotCount": 16,
       "Trades": [
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Alchimie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Alchimie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Alchimie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Alchimie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Arcanes_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Arcanes_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Arcanes_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Arcanes_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Charpente_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Charpente_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Charpente_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Charpente_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ferronnerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ferronnerie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ferronnerie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ferronnerie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Fonderie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Fonderie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Fonderie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Fonderie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Forge_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Forge_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Forge_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Forge_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Jardin_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Jardin_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Jardin_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Jardin_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Scierie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Scierie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Scierie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Scierie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Sellerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Sellerie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Sellerie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Sellerie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tannerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tannerie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tannerie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tannerie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tissage_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tissage_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tissage_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tissage_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
         {
           "Output": {
             "ItemId": "Armor_Bronze_Chest",
@@ -2549,6 +3669,40 @@
             {
               "ItemId": "Elda_Diamond_Coins",
               "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Mousquet",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 5
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Mousquet_Baionnette",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 5
             }
           ],
           "Stock": [

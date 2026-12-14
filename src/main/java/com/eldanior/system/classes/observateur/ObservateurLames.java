@@ -18,6 +18,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
+import com.eldanior.system.util.Inv;
 
 /**
  * Mumei et Kagero, Lames de l'Observateur (2026-11-17) : deux kodachi (objet dague, rendu dans les deux mains) que l'on porte
@@ -46,7 +47,7 @@ public class ObservateurLames extends DelayedEntitySystem<EntityStore> {
         if (!ref.isValid()) return;
         Player player = store.getComponent(ref, Player.getComponentType());
         ModelComponent mc = store.getComponent(ref, ModelComponent.getComponentType());
-        if (player == null || player.getInventory() == null || mc == null || mc.getModel() == null) return;
+        if (player == null || player.getReference() == null || mc == null || mc.getModel() == null) return;
         Model model = mc.getModel();
         if (!PLAYER_MODEL.equals(model.getModelAssetId())) return;              // transformation en cours : on n'y touche pas
 
@@ -63,9 +64,9 @@ public class ObservateurLames extends DelayedEntitySystem<EntityStore> {
 
     /** Fourreaux a montrer : vides si les lames sont en main, pleins si elles sont dans l'inventaire, sinon aucun. */
     private static String wanted(Player player) {
-        ItemStack held = player.getInventory().getActiveHotbarItem();
+        ItemStack held = Inv.of(player).getActiveHotbarItem();
         if (held != null && !held.isEmpty() && ITEM.equals(held.getItemId())) return BACK_EMPTY;
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         if (bag == null) return null;
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);
@@ -86,14 +87,14 @@ public class ObservateurLames extends DelayedEntitySystem<EntityStore> {
         return new Model(m.getModelAssetId(), m.getScale(), m.getRandomAttachmentIds(), atts.toArray(new ModelAttachment[0]),
                 m.getBoundingBox(), m.getModel(), m.getTexture(), m.getGradientSet(), m.getGradientId(), m.getEyeHeight(),
                 m.getCrouchOffset(), m.getSittingOffset(), m.getSleepingOffset(), m.getAnimationSetMap(), m.getCamera(), m.getLight(),
-                m.getParticles(), m.getTrails(), m.getPhysicsValues(), m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
+                m.getParticles(), m.getTrails(), m.getBlockCollisionEffects(), m.getPhysicsValues(), m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
     }
 
     /** Donne les lames au joueur s'il ne les a pas deja (nomination). true si elles ont ete ajoutees. */
     static boolean give(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || player.getInventory() == null) return false;
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        if (player == null || player.getReference() == null) return false;
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);
             if (stack != null && !stack.isEmpty() && ITEM.equals(stack.getItemId())) return false;

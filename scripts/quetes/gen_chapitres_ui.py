@@ -32,7 +32,13 @@ CARDS, NOTES, OBJECTIVES, REWARDS = 3, 3, 4, 3
 ARTS = ["Aube", "Nuit", "Duel", "Trone",              # ChapterQuests.Art (Trone : quete principale, 2026-11-14)
         "Dojo", "Vent", "Brigands", "Trork", "Sensei",  # Epreuves du Dojo, une par etape (2026-11-14)
         "Lisiere", "Marais", "Forge", "Dunes", "Outlanders", "Arene", "Vide", "Ombre",   # QuetesMetiers (2026-11-14)
-        "Rumeurs", "Hameau", "Azur", "Mine"]             # quete du Roi, etape 1 et temoins (QueteRoi, 2026-11-14)
+        "Rumeurs", "Hameau", "Azur", "Mine",             # quete du Roi, etape 1 et temoins (QueteRoi, 2026-11-14)
+        "Guide",                                         # quete Tutoriel : trouver le Guide (2026-12-03)
+        "Habitants", "Tableaux", "Galerie", "Bosquet", "Cirque", "Portail"]   # tutoriel du Hub, une par etape (2026-12-09)
+# 2026-12-09 (atlas d'interface presque plein) : la carte grisee reutilise la texture couleur teintee (Color) ; seules les
+# versions grisees reprises par l'ecran d'accueil (scripts/accueil/gen_accueil_ui.py, QUEST_ARTS) restent des images.
+GRAY_FILES = {"Dojo", "Aube", "Arene", "Rumeurs"}
+GRAY_TINT = "#8c93a6"
 
 # Jetons du client (ChaptersTokens.xaml)
 PAGE_L, PAGE_T, PANEL_W = 94, 114, 419
@@ -1357,11 +1363,333 @@ def scene_mine(u, v, rnd):
     return col
 
 
+def scene_guide(u, v, rnd):
+    """Quete Tutoriel « Le Guide des voyageurs » (2026-12-03) : a l'aube, sur une place dallee, la statue des classes
+    (Gardienne encapuchonnee en marbre, yeux cyan, orbe, aureole d'or aux 5 medaillons) ; devant elle le Guide en lin,
+    barbe blanche et baton a lanterne ; le nouveau venu vu de dos, et un chemin de lumiere doree qui mene de lui au Guide."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "18203c"), (0.35, "3a4a7e"), (0.62, "e3a877"), (1, "e3a877")], v)
+    # aureole d'or et medaillons derriere la statue
+    sx, sy = 104, 178
+    d = math.hypot(x - sx, y - sy)
+    if d < 92: col = mix(col, hexc("ffe2a0"), (92 - d) / 92 * 0.35)
+    if abs(d - 70) < 4.5: col = hexc("e8b34f")
+    for k in range(5):
+        a = math.radians(-90 + (k - 2) * 38)
+        mxp, myp = sx + 70 * math.cos(a), sy + 70 * math.sin(a)
+        dm = math.hypot(x - mxp, y - myp)
+        if dm < 13: col = hexc("f6d27a") if dm < 10 else hexc("8a5a22")
+    # socle de la statue
+    if 104 - 46 < x < 104 + 46 and 330 < y < 372: col = hexc("8e8a96") if y > 336 else hexc("b9b5c2")
+    # la Gardienne (marbre), orbe flottant
+    pal = {'hood': "d8d8e2", 'face': "1c2230", 'sleeve': "c4c4d0", 'gi': "cfcfdb", 'inner': "e6e6f0", 'belt': "a8a8b8",
+           'hakama': "bcbcc8", 'skin': "cfcfdb"}
+    part = _person(x, y, 104, 332, 1.25, (104, 242), hood=True, wide=True)
+    if part: col = hexc(pal.get(part, "cfcfdb"))
+    for ex in (99, 109):
+        if math.hypot(x - ex, y - 160) < 2.4: col = hexc("6ff2ff")
+    do = math.hypot(x - 104, y - 226)
+    if do < 13: col = mix(hexc("e8fdff"), hexc("4ec9e8"), do / 13)
+    elif do < 22: col = mix(col, hexc("9fe8f8"), (22 - do) / 9 * 0.5)
+    # place dallee
+    if y > 372:
+        col = mix(hexc("b49a86"), hexc("5a4a44"), (y - 372) / 232)
+        if (y - 372) % 30 < 2 or (x + (y // 30) * 17) % 46 < 2: col = mix(col, hexc("2a2020"), 0.6)
+    # chemin de lumiere : du nouveau venu au Guide
+    for k in range(7):
+        t = k / 6
+        px, py = 70 + (232 - 70) * t, 560 + (488 - 560) * t
+        dl = math.hypot((x - px) / 1.8, y - py)
+        if dl < 7 - 3 * t: col = mix(hexc("fff2c0"), hexc("f2c45e"), dl / 7)
+    # le Guide, baton a lanterne
+    gpal = {'weapon': "5a3a1e", 'skin': "e0b894", 'sleeve': "9a7a48", 'hair': "f0ece4", 'beard': "f4f0e8", 'gi': "7a5a32",
+            'inner': "efe6cf", 'belt': "c58643", 'hakama': "4a3a2a"}
+    gp = _person(x, y, 232, 486, 1.25, (262, 340), (276, 214), beard=True)
+    if gp:
+        col = hexc(gpal[gp])
+        if gp in ('gi', 'sleeve', 'hakama') and not _person(x + 3, y, 232, 486, 1.25, (262, 340), (276, 214), beard=True):
+            col = mix(col, hexc("ffe6b0"), 0.55)                                      # lisere de l'aube
+    dlan = math.hypot(x - 278, y - 206)
+    if dlan < 9: col = mix(hexc("fffbe0"), hexc("f2a83a"), dlan / 9)
+    elif dlan < 30: col = mix(col, hexc("ffd98a"), (30 - dlan) / 21 * 0.45)
+    # le nouveau venu, de dos, premier plan
+    if (math.hypot(x - 64, y - 486) < 24 or inpoly(x, y, [(18, 604), (28, 520), (64, 504), (102, 520), (112, 604)])):
+        col = hexc("141018")
+        if math.hypot(x - 64, y - 486) < 24 and y < 478: col = hexc("2a2026")
+    return col
+
+
+def scene_habitants(u, v, rnd):
+    """Tutoriel du Hub 2 « Les Habitants du Hub » (2026-12-09) : place du Hub en plein jour, maisons a colombages, trois
+    habitants (marchande, forgeron, vieille herboriste) avec, au-dessus de la tete, l'icone de ce qu'ils proposent (bourse
+    d'or, enclume, « ! » de quete) ; le nouveau venu de dos au premier plan."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "4a86c8"), (0.4, "a8d0ee"), (1, "a8d0ee")], v)
+    for cx0, cy0, r in ((60, 70, 22), (250, 100, 30), (300, 60, 18)):                          # nuages
+        if math.hypot((x - cx0) / 1.8, y - cy0) < r: col = mix(col, hexc("f4f8fc"), 0.8)
+    for x0, x1, base, rh, wall, roof, lit in ((-14, 104, 330, 44, "d8c8a8", "8a3a2a", False), (110, 226, 318, 52, "e0d4b8", "6a3a2a", False),
+                                              (232, 350, 334, 40, "d0c0a0", "8a4a2a", False)):
+        c = _house(x, y, x0, x1, base, rh, wall, roof, lit)
+        if c:
+            col = c
+            if c == hexc(wall) and ((x - x0) % 28 < 3 or abs(y - (base - (x1 - x0) * 0.3)) < 2): col = hexc("5a3a22")   # colombages
+    if y > 330:
+        col = mix(hexc("c0ab90"), hexc("6a5a4a"), (y - 330) / 274)
+        if (y - 330) % 26 < 2 or (x + (int((y - 330) / 26) % 2) * 19) % 38 < 2: col = mix(col, hexc("3a3028"), 0.55)
+    pals = [{'weapon': "c58643", 'skin': "e2b48a", 'sleeve': "2a6a4a", 'hair': "7a3a1a", 'gi': "3a8a5a", 'inner': "efe6cf",
+             'belt': "c58643", 'hakama': "2a4a3a"},
+            {'weapon': "6a6a74", 'skin': "c89870", 'sleeve': "4a3a2a", 'hair': "1a1410", 'beard': "2a2018", 'gi': "6a4a2a",
+             'inner': "8a6a4a", 'belt': "2a1a10", 'hakama': "3a3028"},
+            {'weapon': "6b4a2a", 'skin': "e0c0a0", 'sleeve': "6a4a8a", 'hair': "e8e4da", 'gi': "7a5a9a", 'inner': "d8d0e0",
+             'belt': "c58643", 'hakama': "4a3a5a"}]
+    people = ((62, 452, 0.95, (84, 372), None, False, False), (168, 440, 1.05, (192, 360), (204, 330), True, True),
+              (272, 456, 0.9, (290, 380), (296, 456), False, True))
+    for (cx, feet, sc, hand, tip, beard, wide), pal in zip(people, pals):
+        part = _person(x, y, cx, feet, sc, hand, tip, beard=beard, wide=wide)
+        if part:
+            col = _paint(col, part, pal)
+            if part in ('gi', 'sleeve', 'hakama') and not _person(x + 3, y, cx, feet, sc, hand, tip, beard=beard, wide=wide):
+                col = mix(col, hexc("fff2d0"), 0.4)
+    # icones au-dessus des tetes : bourse d'or, enclume, « ! »
+    for cx, cy, kind in ((62, 268, 0), (168, 248, 1), (272, 278, 2)):
+        d = math.hypot(x - cx, y - cy)
+        if d < 20: col = hexc("1e1a2a") if d > 17 else mix(hexc("3a3450"), hexc("2a2440"), d / 17)
+        if kind == 0 and (math.hypot(x - cx, (y - cy - 3) * 1.1) < 10 or inpoly(x, y, [(cx - 5, cy - 12), (cx + 5, cy - 12), (cx + 3, cy - 6), (cx - 3, cy - 6)])):
+            col = hexc("f2c45e") if y < cy + 6 else hexc("c58643")
+        if kind == 1 and (inpoly(x, y, [(cx - 12, cy - 6), (cx + 13, cy - 6), (cx + 7, cy + 1), (cx - 6, cy + 1)])
+                          or (abs(x - cx) < 4 and cy < y < cy + 8) or (abs(x - cx) < 9 and cy + 7 < y < cy + 11)):
+            col = hexc("c9ccd6")
+        if kind == 2 and ((abs(x - cx) < 3.5 and cy - 13 < y < cy + 4) or math.hypot(x - cx, y - cy - 10) < 3.5): col = hexc("f2c45e")
+    # le nouveau venu, de dos
+    if math.hypot(x - 300, y - 500) < 22 or inpoly(x, y, [(258, 604), (266, 530), (300, 516), (334, 530), (342, 604)]):
+        col = hexc("1a1420") if not (math.hypot(x - 300, y - 500) < 22 and y < 492) else hexc("3a2a20")
+    return col
+
+
+def scene_tableaux(u, v, rnd):
+    """Tutoriel du Hub 3 « Les Tableaux des Quetes » (2026-12-09) : tableau des quetes sur pieds au crepuscule (poteaux, toit
+    de bardeaux, enseigne au sceau), affiches clouees a pictos (patte, pioche, epees, crane) et cachets de couleur ; une
+    lanterne ; le nouveau venu, de profil, lit une affiche."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "2a2448"), (0.4, "7a4a6a"), (0.62, "e8a06a"), (1, "e8a06a")], v)
+    if y > ridge(u, 330, 16, 5, 11, 0.3): col = hexc("4a5a3a")
+    if y > 380: col = mix(hexc("5a6a3a"), hexc("2a3020"), (y - 380) / 224)
+    # poteaux, toit, panneau
+    for px_ in (58, 276):
+        if abs(x - px_) < 8 and 120 < y < 470: col = hexc("4a2c18") if abs(x - px_) > 5 else hexc("6b4a2a")
+    if inpoly(x, y, [(34, 128), (167, 70), (300, 128), (300, 142), (167, 86), (34, 142)]):
+        col = hexc("5a2a20") if int((x + y) / 9) % 2 else hexc("6a3426")
+    if 66 < x < 268 and 150 < y < 380:
+        col = hexc("8a6038") if int((y - 150) / 23) % 2 else hexc("7a5430")
+        if (y - 150) % 23 < 2: col = hexc("4a3020")
+    # enseigne au sceau
+    d = math.hypot(x - 167, y - 116)
+    if d < 18: col = hexc("c58643") if d > 14 else hexc("8a1a2a")
+    if d < 7: col = hexc("f2c45e")
+    # affiches : (x, y, picto, cachet)
+    notes = ((82, 162, "patte", "6ab04a"), (142, 168, "pioche", "4a7ad0"), (202, 160, "epees", "e8b34f"),
+             (88, 270, "crane", "c0392b"), (148, 276, "pioche", "6ab04a"), (208, 268, "patte", "4a7ad0"))
+    for nx, ny, picto, seal in notes:
+        if nx <= x <= nx + 50 and ny <= y <= ny + 80:
+            col = hexc("efe2c0") if (x - nx) > 2 and (y - ny) > 2 else hexc("b8a880")
+            cx, cy = nx + 25, ny + 32
+            if picto == "patte" and (math.hypot(x - cx, y - cy - 4) < 8 or any(math.hypot(x - cx - ox, y - cy + 10) < 3.5 for ox in (-9, -3, 3, 9))):
+                col = hexc("3a2a1a")
+            if picto == "pioche" and (seg_dist(x, y, cx - 10, cy + 14, cx + 8, cy - 10) < 2.5 or seg_dist(x, y, cx - 4, cy - 14, cx + 16, cy - 4) < 3):
+                col = hexc("3a2a1a")
+            if picto == "epees" and (seg_dist(x, y, cx - 12, cy + 12, cx + 12, cy - 12) < 2.2 or seg_dist(x, y, cx + 12, cy + 12, cx - 12, cy - 12) < 2.2):
+                col = hexc("3a2a1a")
+            if picto == "crane" and (math.hypot(x - cx, y - cy) < 11 and not (math.hypot(x - cx - 4, y - cy) < 3 or math.hypot(x - cx + 4, y - cy) < 3)):
+                col = hexc("3a2a1a")
+            if math.hypot(x - (nx + 40), y - (ny + 68)) < 6: col = hexc(seal)
+            if math.hypot(x - (nx + 25), y - (ny + 5)) < 2.2: col = hexc("2a2a30")        # clou
+    # lanterne sur le poteau
+    ld = math.hypot(x - 290, y - 200)
+    if ld < 7: col = hexc("ffe08a")
+    elif ld < 70: col = mix(col, hexc("ffb050"), (70 - ld) / 63 * 0.3)
+    # le nouveau venu de profil, a gauche, regarde le tableau
+    adv = {'weapon': "c9ccd6", 'skin': "e2b48a", 'sleeve': "2a3a6a", 'hair': "3a2010", 'gi': "3a4a7a", 'inner': "c9c2b2",
+           'belt': "c58643", 'hakama': "1a2040"}
+    part = _person(x, y, 120, 560, 0.9, (150, 470), None)
+    if part:
+        col = _paint(col, part, adv)
+        if part in ('gi', 'sleeve', 'hakama') and not _person(x - 3, y, 120, 560, 0.9, (150, 470), None): col = mix(col, hexc("ffd8a0"), 0.45)
+    return col
+
+
+def scene_galerie(u, v, rnd):
+    """Tutoriel du Hub 4 « La Mine du Hub » (2026-12-09) : entree de mine creusee dans une falaise au grand jour (cadre
+    d'etais, rails qui sortent, wagonnet), veines de cuivre orange a patine verte dans la roche, pioche plantee dans un bloc
+    de cuivre au premier plan."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "5a9ad8"), (0.3, "b8dcf0"), (1, "b8dcf0")], v)
+    rock_top = ridge(u, 70, 30, 3, 7, 0.6)
+    if y > rock_top:
+        col = mix(hexc("8a7a6a"), hexc("5a4e44"), min(1, (y - rock_top) / 300))
+        if rnd(int(x / 14), int(y / 14)) > 0.7: col = mix(col, hexc("3a322c"), 0.25)
+    # veines de cuivre
+    for k in range(14):
+        ox, oy = rnd(k, 31) * 334, 110 + rnd(k, 32) * 300
+        if 90 < ox < 244 and 170 < oy < 420: continue
+        dd = math.hypot(x - ox, (y - oy) * 1.3)
+        if dd < 8 + 4 * rnd(k, 33) and y > rock_top: col = hexc("4ab09a") if dd < 3 else hexc("d0772e")
+        elif dd < 22 and y > rock_top: col = mix(col, hexc("d0772e"), (22 - dd) / 14 * 0.2)
+    # ouverture et cadre d'etais
+    if 100 < x < 234 and 190 < y < 430:
+        col = mix(hexc("1a1410"), hexc("050403"), min(1, (y - 190) / 120))
+    for (x0, x1, y0, y1) in ((88, 106, 180, 432), (228, 246, 180, 432), (80, 254, 170, 194)):
+        if x0 < x < x1 and y0 < y < y1: col = hexc("8a5a32") if (x - x0) > 3 and (y - y0) > 3 else hexc("5a3a20")
+    ld = math.hypot(x - 167, y - 214)                                                          # lanterne au linteau
+    if ld < 7: col = hexc("ffe08a")
+    elif ld < 46 and 100 < x < 234 and y > 194: col = mix(col, hexc("ffb050"), (46 - ld) / 39 * 0.4)
+    # sol, rails qui sortent
+    if y > 430: col = mix(hexc("8a7a5a"), hexc("4a4030"), (y - 430) / 174)
+    if y > 400:
+        k = (y - 400) / 204
+        for side in (-1, 1):
+            if abs(x - (167 + side * (20 + 70 * k))) < 1.5 + 2.5 * k: col = hexc("9a9aa8")
+        if y > 432 and ((y - 400) ** 0.5 * 2.6) % 1.0 < 0.2 and abs(x - 167) < 22 + 70 * k: col = hexc("4a2c18")
+    # wagonnet de minerai a la sortie
+    if inpoly(x, y, [(124, 382), (210, 382), (202, 424), (132, 424)]): col = hexc("4a4a52") if y > 388 else hexc("6a6a74")
+    for fx, fy in ((140, 376), (160, 372), (180, 376), (196, 374)):
+        if math.hypot(x - fx, y - fy) < 9: col = hexc("d0772e") if math.hypot(x - fx + 2, y - fy + 2) > 3 else hexc("f0a060")
+    # bloc de cuivre et pioche plantee, premier plan
+    if inpoly(x, y, [(214, 470), (300, 456), (320, 520), (230, 536)]):
+        col = hexc("6a5a4e")
+        if any(math.hypot(x - bx, y - by) < 7 for bx, by in ((240, 486), (272, 500), (294, 478), (258, 518))): col = hexc("d0772e")
+    if seg_dist(x, y, 238, 560, 284, 452) < 4: col = hexc("6b4a2a")
+    if seg_dist(x, y, 256, 446, 304, 470) < 5.5: col = hexc("9a9aa8")
+    return col
+
+
+def scene_bosquet(u, v, rnd):
+    """Tutoriel du Hub 5 « La Foret du Hub » (2026-12-09) : clairiere au matin, rayons de soleil entre de grands troncs, une
+    souche fraichement coupee avec une hache plantee, un tas de buches, feuillage."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "2a4a2a"), (0.35, "6a9a4a"), (0.7, "a8c070"), (1, "6a8a3a")], v)
+    for k in range(5):                                                                         # rayons
+        bx = 40 + k * 70
+        if abs((x - bx) - (y - 0) * 0.35) < 10 and y < 470: col = mix(col, hexc("fff2c0"), 0.22)
+    # troncs (fond puis premier plan)
+    for tx, w, c in ((30, 14, "3a2a1a"), (110, 10, "4a3420"), (215, 12, "3a2a1a"), (300, 18, "4a3420"), (8, 26, "2a1e14"), (326, 30, "2a1e14")):
+        if abs(x - tx) < w and y < 460:
+            col = hexc(c)
+            if (y + tx) % 34 < 3: col = mix(col, hexc("1a1008"), 0.5)
+            if x - tx > w - 3: col = mix(col, hexc("c8b070"), 0.25)
+    # feuillage
+    for k in range(26):
+        fx, fy = rnd(k, 41) * 334, rnd(k, 42) * 150
+        if math.hypot((x - fx) / 1.3, y - fy) < 26 + 12 * rnd(k, 43): col = mix(hexc("3a6a2a"), hexc("6aa040"), rnd(k, 44))
+    if y > 440:
+        col = mix(hexc("6a8a3a"), hexc("2a3a1a"), (y - 440) / 164)
+        if rnd(int(x / 3), int(y / 5)) > 0.9: col = mix(col, hexc("9ac060"), 0.5)
+    # souche et hache
+    if 110 < x < 196 and 392 < y < 452:
+        col = hexc("6b4a2a") if y > 400 else hexc("d8b880")
+        if y <= 400 and math.hypot(x - 153, (y - 396) * 6) % 9 < 1.5: col = hexc("a88a5a")
+    if math.hypot((x - 153) / 43, (y - 396) / 8) < 1 and y < 400: col = hexc("d8b880")
+    if seg_dist(x, y, 150, 394, 196, 300) < 4: col = hexc("8a5a32")
+    if inpoly(x, y, [(136, 392), (162, 380), (170, 404), (146, 410)]): col = hexc("b8bcc8")
+    # tas de buches
+    for lx, ly in ((236, 470), (270, 470), (304, 470), (253, 444), (287, 444), (270, 418)):
+        d = math.hypot(x - lx, y - ly)
+        if d < 14: col = hexc("d8b880") if d < 10 else hexc("5a3a20")
+        if d < 10 and d % 4 < 1: col = hexc("a88a5a")
+    return col
+
+
+def scene_cirque(u, v, rnd):
+    """Tutoriel du Hub 6 « L'Arene » (2026-12-09) : vue depuis l'arche d'entree d'une arene de pierre vide au soir, sable,
+    gradins circulaires, mannequin d'entrainement et ratelier d'armes au centre, bannieres ; le nouveau venu entre."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "1e2448"), (0.3, "5a4a7a"), (0.5, "e89a6a"), (1, "e89a6a")], v)
+    # gradins en ellipse
+    e = math.hypot((x - 167) / 230, (y - 330) / 120)
+    if 0.62 < e < 1.0 and y > 200:
+        col = hexc("8a7a68") if int(e * 30) % 2 else hexc("6a5a48")
+    if y > 330 and e < 0.62: col = mix(hexc("e0c890"), hexc("b8985a"), min(1, (y - 330) / 160))
+    if y > 330 and e >= 1.0: col = mix(hexc("b8985a"), hexc("5a4630"), min(1, (y - 330) / 274))       # sable du premier plan
+    if 0.6 < e < 0.64: col = hexc("4a3a2a")
+    # bannieres sur le mur
+    for bx in (70, 167, 264):
+        if abs(x - bx) < 11 and 196 < y < 262 - (6 if abs(x - bx) < 3 else 0): col = hexc("2a4aa0") if bx != 167 else hexc("8a1a2a")
+    # mannequin d'entrainement
+    if abs(x - 140) < 3 and 330 < y < 410: col = hexc("6b4a2a")
+    if seg_dist(x, y, 116, 350, 164, 350) < 3: col = hexc("6b4a2a")
+    if math.hypot((x - 140) / 13, (y - 362) / 20) < 1: col = hexc("d8c090")
+    if math.hypot(x - 140, y - 328) < 9: col = hexc("d8c090")
+    if math.hypot(x - 140, y - 362) < 5 or math.hypot(x - 140, y - 362) % 10 < 1.5 and math.hypot(x - 140, y - 362) < 14: col = hexc("c0392b")
+    # ratelier d'armes
+    if 190 < x < 236 and 360 < y < 366: col = hexc("5a3a20")
+    for k, wx in enumerate((196, 208, 220, 232)):
+        if abs(x - wx) < 1.8 and 318 - k * 4 < y < 400: col = hexc("c9ccd6")
+    for wx in (192, 234):
+        if abs(x - wx) < 3 and 340 < y < 404: col = hexc("6b4a2a")
+    # arche d'entree (premier plan)
+    inner = math.hypot((x - 167) / 130, (y - 300) / 230)
+    if (x < 37 or x > 297 or (y < 300 and inner > 1)) and y < 604: col = mix(hexc("5a5048"), hexc("3a322c"), rnd(int(x / 22), int(y / 14)) * 0.6)
+    if (x < 37 or x > 297 or (y < 300 and inner > 1)) and (int(y / 14) % 2 == 0 and x % 44 < 2 or y % 14 < 1.5): col = hexc("2a2420")
+    if 0.97 < inner < 1.05 and y < 300 and 37 < x < 297: col = hexc("8a7a68")
+    # le nouveau venu, de dos
+    if math.hypot(x - 167, y - 486) < 20 or inpoly(x, y, [(132, 604), (140, 530), (167, 512), (194, 530), (202, 604)]):
+        col = hexc("1a1420") if not (math.hypot(x - 167, y - 486) < 20 and y < 478) else hexc("3a2a20")
+    return col
+
+
+def scene_portail(u, v, rnd):
+    """Tutoriel du Hub 7 « Le Gardien du Portail » (2026-12-09) : nuit etoilee, grand portail de pierre runique au voile
+    tourbillonnant bleu-violet, le Gardien du portail (robe, baton) qui l'ouvre d'un geste ; le nouveau venu s'avance."""
+    x, y = u * AW, v * AH
+    col = vgrad([(0, "0a0c22"), (0.5, "1e2450"), (1, "2a2a3e")], v)
+    if y < 300 and rnd(int(x / 2), int(y / 2)) > 0.992: col = hexc("f0f0ff")
+    if y > 420: col = mix(hexc("4a4a58"), hexc("1a1a24"), (y - 420) / 184)
+    if y > 420 and ((y - 420) % 24 < 1.5 or (x + (int((y - 420) / 24) % 2) * 20) % 40 < 1.5): col = mix(col, hexc("0a0a10"), 0.5)
+    # portail : piliers et arc
+    cx, cy, R = 150, 260, 104
+    d = math.hypot(x - cx, (y - cy) * 0.95)
+    inside_gate = (y < cy and d < R - 16) or (y >= cy and abs(x - cx) < R - 16 and y < 430)
+    frame = (y < cy and R - 16 <= d < R + 8) or (y >= cy and R - 16 <= abs(x - cx) < R + 8 and y < 434)
+    if inside_gate:
+        a = math.atan2(y - cy, x - cx)
+        sw = math.sin(a * 3 + d * 0.06)
+        col = mix(hexc("3a2aa0"), hexc("6ad8ff"), (sw + 1) / 2 * 0.8)
+        if d < 26 and y < cy + 30: col = mix(col, hexc("e8f8ff"), (26 - d) / 26)
+    if frame:
+        col = hexc("6a6478") if int((d if y < cy else y) / 12) % 2 else hexc("5a5468")
+        for k in range(7):
+            a = math.radians(200 + k * 23.3)
+            rx, ry = cx + (R - 4) * math.cos(a), cy + (R - 4) * math.sin(a) / 0.95
+            if math.hypot(x - rx, y - ry) < 4.5 and y < cy: col = hexc("8ae8ff")
+    # halo du portail
+    if not inside_gate and not frame and d < R + 50: col = mix(col, hexc("6a8aff"), (R + 50 - d) / 50 * 0.2)
+    # le Gardien du portail, a droite, baton leve
+    gpal = {'weapon': "4a3a5a", 'skin': "d8b090", 'sleeve': "2a3a6a", 'hair': "c8c8d8", 'beard': "e0e0ea", 'gi': "1e2a5a",
+            'inner': "8ae8ff", 'belt': "c58643", 'hakama': "1a2040"}
+    gp = _person(x, y, 286, 470, 1.0, (270, 330), (262, 236), beard=True, wide=True)
+    if gp:
+        col = hexc(gpal[gp])
+        if gp in ('gi', 'sleeve', 'hakama') and not _person(x + 3, y, 286, 470, 1.0, (270, 330), (262, 236), beard=True, wide=True):
+            col = mix(col, hexc("8ae8ff"), 0.45)
+    ds = math.hypot(x - 262, y - 232)
+    if ds < 7: col = hexc("e8fdff")
+    elif ds < 26: col = mix(col, hexc("8ae8ff"), (26 - ds) / 19 * 0.5)
+    # le nouveau venu, de dos, eclaire par le voile
+    if math.hypot(x - 120, y - 500) < 22 or inpoly(x, y, [(78, 604), (86, 530), (120, 514), (154, 530), (162, 604)]):
+        col = hexc("141022")
+        if math.hypot(x - 120, y - 500) < 22 and y < 490: col = hexc("2a2030")
+        edge = math.hypot(x - 120, y - 500) > 19 and math.hypot(x - 120, y - 500) < 22 and y < 500
+        if edge: col = mix(col, hexc("8ae8ff"), 0.6)
+    return col
+
+
 SCENES = {"Aube": scene_aube, "Nuit": scene_nuit, "Duel": scene_duel, "Trone": scene_trone, "Dojo": scene_dojo,
           "Vent": scene_vent, "Brigands": scene_brigands, "Trork": scene_trork, "Sensei": scene_sensei,
           "Lisiere": scene_lisiere, "Marais": scene_marais, "Forge": scene_forge, "Dunes": scene_dunes,
           "Outlanders": scene_outlanders, "Arene": scene_arene, "Vide": scene_vide, "Ombre": scene_ombre,
-          "Rumeurs": scene_rumeurs, "Hameau": scene_hameau, "Azur": scene_azur, "Mine": scene_mine}
+          "Rumeurs": scene_rumeurs, "Hameau": scene_hameau, "Azur": scene_azur, "Mine": scene_mine,
+          "Guide": scene_guide,
+          "Habitants": scene_habitants, "Tableaux": scene_tableaux, "Galerie": scene_galerie, "Bosquet": scene_bosquet,
+          "Cirque": scene_cirque, "Portail": scene_portail}
 
 
 def paint_art(name, mask):
@@ -1400,6 +1728,10 @@ def paint_art(name, mask):
             col = mix(col, hexc("120e18"), max(0.0, vig - 0.42) * 1.2)
             img[y][x] = [col[0], col[1], col[2], a]
     save(f"ChapArt{name}C@2x.png", img)
+    gray_path = os.path.join(OUT, f"ChapArt{name}G@2x.png")
+    if name not in GRAY_FILES:                                                    # grisee = texture couleur teintee (2026-12-09)
+        if os.path.exists(gray_path): os.remove(gray_path)
+        return
     gray = blank(AW, AH)
     for y in range(AH):
         for x in range(AW):
@@ -1473,7 +1805,8 @@ def card(i):
     x = CARD_L0 + i * CARD_PITCH
     arts = "\n".join(
         f'      Group #ChapArt{t}{k}{i} {{ Anchor: (Left: {ART_DX - FRAME_DX}, Top: {ART_DY - FRAME_DY}, Width: {ART_W}, Height: {ART_H}); '
-        f'Background: (TexturePath: "ChapArt{t}{k}.png"); Visible: false; }}'
+        + (f'Background: (TexturePath: "ChapArt{t}C.png", Color: {GRAY_TINT}); Visible: false; }}' if k == "G"
+           else f'Background: (TexturePath: "ChapArt{t}C.png"); Visible: false; }}')
         for t in ARTS for k in ("G", "C"))
     shard_groups = "\n".join(
         f'        Group {{ Anchor: (Left: {round(x)}, Top: {round(y)}, Width: {w}, Height: {h}); '

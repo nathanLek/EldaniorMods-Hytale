@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
@@ -482,7 +482,7 @@ public final class Telekinesie implements RuneSpell {
         }
 
         private boolean living(Ref<EntityStore> e, Store<EntityStore> store) {
-            return store.getComponent(e, Player.getComponentType()) != null || store.getComponent(e, NPCEntity.getComponentType()) != null;
+            return store.getComponent(e, Player.getComponentType()) != null || store.getComponent(e, NPCComponent.getComponentType()) != null;
         }
 
         private void removeBlocks(List<int[]> cells, List<String> ids) {

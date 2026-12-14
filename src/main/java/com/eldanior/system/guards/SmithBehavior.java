@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,7 +52,7 @@ final class SmithBehavior {
     private static final Map<String, State> STATES = new ConcurrentHashMap<>();
 
     /** Thread du monde. Renvoie false quand il est a son poste et que rien n'est en cours (le poste reprend la main : regard). */
-    static boolean tick(GuardManager.Post p, Ref<EntityStore> ref, NPCEntity npc, Vector3d at, World world, Store<EntityStore> store) {
+    static boolean tick(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Vector3d at, World world, Store<EntityStore> store) {
         State s = STATES.computeIfAbsent(p.id, k -> new State());
         long now = System.currentTimeMillis();
         try {
@@ -115,11 +115,6 @@ final class SmithBehavior {
         return true;
     }
 
-    /** Assis : on le releve avant de le faire parler ou de le deplacer (fin de session, poste retire). */
-    static void forget(String postId) {
-        STATES.remove(postId);
-    }
-
     private static void choose(GuardManager.Post p, State s, Vector3d at, World world, long now) {
         List<int[]> benches = new ArrayList<>(), seats = new ArrayList<>();
         int px = (int) Math.floor(p.x), py = (int) Math.floor(p.y), pz = (int) Math.floor(p.z);
@@ -147,7 +142,7 @@ final class SmithBehavior {
         s.since = now;
     }
 
-    private static void back(GuardManager.Post p, State s, NPCEntity npc, long now) {
+    private static void back(GuardManager.Post p, State s, NPCComponent npc, long now) {
         s.mode = Mode.RETURN;
         s.since = now;
         npc.setLeashPoint(p.position());

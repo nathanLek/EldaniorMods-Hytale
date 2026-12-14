@@ -1,0 +1,49 @@
+{
+  "$Comment": "Kitsune Ambre : monture renard a neuf queues. Genere par scripts/montures/gen_kitsune.py.",
+  "Parent": "Fox",
+  "Model": "NPC/Eldanior/Montures/Kitsune/Kitsune.blockymodel",
+  "Texture": "NPC/Eldanior/Montures/Kitsune/Kitsune_Ambre.png",
+  "MinScale": 1.9,
+  "MaxScale": 1.9,
+  "Icon": "Icons/ModelsGenerated/Fox.png",
+  "AnimationSets": {
+    "HurtHeavy": {
+      "Animations": [
+        {
+          "Animation": "NPC/Beast/Fox/Animations/Damage/Hurt.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false,
+          "SoundEventId": "SFX_Fox_Hurt"
+        }
+      ]
+    },
+    "Eat": {
+      "Animations": [
+        {
+          "Animation": "NPC/Beast/Fox/Animations/Default/Crouch_Walk.blockyanim",
+          "Speed": 2
+        }
+      ]
+    },
+    "Curious": {
+      "Animations": [
+        {
+          "Animation": "NPC/Beast/Fox/Animations/Flavor/Tilt_Head.blockyanim"
+        }
+      ]
+    }
+  },
+  "Particles": [
+    {
+      "SystemId": "Fire_Blue",
+      "TargetNodeName": "Tail",
+      "Color": "#ff9a3a",
+      "Scale": 0.55,
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.35,
+        "Z": -0.35
+      }
+    }
+  ]
+}

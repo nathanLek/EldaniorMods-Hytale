@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
+import com.eldanior.system.util.WorldBlockUtil;
 
 /** Un presentoir garni ne se casse que par son proprietaire ou un admin ; son contenu tombe alors au sol. */
 public class PresentoirBreakEvent extends EntityEventSystem<EntityStore, BreakBlockEvent> {
@@ -28,7 +29,7 @@ public class PresentoirBreakEvent extends EntityEventSystem<EntityStore, BreakBl
         PlayerRef pr = chunk.getComponent(index, PlayerRef.getComponentType());
         World world = player != null ? player.getWorld() : null;
         if (pr == null || world == null || !PresentoirManager.isStand(event.getBlockType())) return;
-        Vector3i base = PresentoirManager.base(world, event.getTargetBlock());
+        Vector3i base = WorldBlockUtil.baseBlock(world, event.getTargetBlock());
         if (PresentoirManager.canBreak(world.getName(), base, pr.getUuid(), pr.hasPermission(EldaniorLogger.ADMIN_PERMISSION))) {
             PresentoirManager.broken(world, base);
             return;

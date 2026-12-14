@@ -22,6 +22,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
+import com.eldanior.system.util.Inv;
 
 /**
  * Banque, ouverte par le banquier (NpcTrades.Metier.BANQUIER) : Npc/Banque.ui, generee par scripts/npcs/gen_banque_ui.py.
@@ -414,11 +415,11 @@ public class BankPage extends InteractiveCustomUIPage<BankPage.BankEventData> {
         if (i < 0 || i >= COINS.size() - 1) return;
         String coin = COINS.get(i), down = COINS.get(i + 1);
         if (CoinWallet.count(player, coin) <= 0) { fail("Vous n'avez pas de pièce " + LABELS[i].toLowerCase() + " à casser."); return; }
-        if (!player.getInventory().getCombinedBackpackStorageHotbar().canAddItemStack(new com.hypixel.hytale.server.core.inventory.ItemStack(down, 10))) {
+        if (!Inv.of(player).getCombinedBackpackStorageHotbar().canAddItemStack(new com.hypixel.hytale.server.core.inventory.ItemStack(down, 10))) {
             fail("Votre sac est plein."); return;
         }
         CoinWallet.takeCoins(player, coin, 1);
-        player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new com.hypixel.hytale.server.core.inventory.ItemStack(down, 10));
+        Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new com.hypixel.hytale.server.core.inventory.ItemStack(down, 10));
         message = "1 " + CoinWallet.coinName(coin, 1) + " -> 10 " + CoinWallet.coinName(down, 10) + ".";
     }
 

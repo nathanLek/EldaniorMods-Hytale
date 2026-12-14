@@ -1,18 +1,14 @@
 package com.eldanior.system.territory.teleport;
 
-import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelType;
-import com.eldanior.system.titles.nobility.family.FamilyManager;
-import com.eldanior.system.titles.nobility.family.FamilyRole;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 
 /**
  * Reseau des Portails Continentaux (2026-11-18/19) : un seul par Marquisat (Grand Territoire), bati par un admin
@@ -76,17 +72,6 @@ public final class ContinentalTeleporters {
         }
         out.sort(java.util.Comparator.comparing(ParcelData::getName, String.CASE_INSENSITIVE_ORDER));
         return out;
-    }
-
-    /** Le Marquis (maitre du Marquisat), le Patriarche ou le Seigneur de sa maison, un admin. */
-    public static boolean canManage(ParcelData m, UUID u, PlayerLevelData data, boolean admin) {
-        if (admin) return true;
-        if (m == null || u == null) return false;
-        if (m.isOwner(u)) return true;
-        String h = m.getFamilyId().isEmpty() ? "" : FamilyManager.migrateId(m.getFamilyId());
-        if (h.isEmpty() || data == null || data.getNobleFamilyId() == null || !h.equals(FamilyManager.migrateId(data.getNobleFamilyId()))) return false;
-        FamilyRole r = data.isPatriarch() ? FamilyRole.PATRIARCH : data.getFamilyRole();
-        return r == FamilyRole.PATRIARCH || r == FamilyRole.VICE;
     }
 
     /** Ouvre ou ferme le portail (le voile, lui, ne s'allume qu'apres un passage paye). */

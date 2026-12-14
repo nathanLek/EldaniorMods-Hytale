@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
@@ -31,13 +31,13 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Combat martial des PNJ de poste (decision du 2026-11-10, docs/plan-clan-luo.md, C) : gardes, patrouilleurs, chevaliers,
  * chevaliers errants, assassins et disciples ont un rang martial (guards.MartialRanks) et se battent avec les competences de
  * leur rang et les techniques de leur clan :
- *   Apprenti et plus     aura de Ki du palier pendant le combat (effet Ki_Visual_<palier>) ;
+ *   Apprenti et plus     aura de Ki du palier pendant le combat (effet Ki_Visual_&lt;palier>) ;
  *   Disciple et plus     Renforcement corporel permanent : degats subis reduits comme la rune (DivineDamageSystem -> hurtFactor) ;
  *   Expert et plus       Pas leger : ruee vers sa cible quand elle est a 5-14 blocs (toutes les 8 s) ;
  *   Grand Maitre et plus Projection d'epee d'Aura (toutes les 45 s) ;
  *   Saint et plus        lame de Ki vers sa cible a 4-14 blocs (toutes les 2,5 s) ; rafale du combo au corps a corps (12 s) ;
- *   Maitre Supreme       Incarnation de l'Ame (toutes les 90 s) ;
- *   Dieu Martial         Domaine Divin (toutes les 60 s) ;
+ *   Maitre Supreme       Domaine Divin (toutes les 60 s) ;
+ *   Dieu Martial         Incarnation de l'Ame (toutes les 90 s ; echangees le 2026-11-29) ;
  *   membre d'un clan     ses techniques de clan dont il a le niveau (LuoClans.TECHNIQUES : Paume de Ki, Frappe des Meridiens,
  *                        Croissant de Ki, Domaine de l'Epee, Fleur de Prunier, Unite du Ciel et de la Terre ; Garde du Fleuve et
  *                        Transformation Hwakyung, liees au joueur, sont exclues), une toutes les 15 s.
@@ -105,7 +105,7 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
         if (lt != null && now - lt < THINK_MS) return;
         Brain b = enlisted.get(me);
         if (b == null) {
-            NPCEntity npc = store.getComponent(me, Objects.requireNonNull(NPCEntity.getComponentType()));
+            NPCComponent npc = store.getComponent(me, Objects.requireNonNull(NPCComponent.getComponentType()));
             if (npc == null || !MartialRanks.applies(GuardType.fromRole(npc.getRoleName()))) return;
             b = brain(me, now, store);
         }
@@ -154,10 +154,10 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
         if (now - since < FIRST_DELAY_MS) return;                              // il jauge d'abord son adversaire
         double dist = tp.distance(at);
         Map<String, Long> cds = ready.computeIfAbsent(me, k -> new ConcurrentHashMap<>());
-        if (b.tier() >= 8 && free(cds, "DomaineDivin", now) && !SpellFx.enemiesAround(me, at, 15, store).isEmpty()) {
+        if (b.tier() >= 7 && free(cds, "DomaineDivin", now) && !SpellFx.enemiesAround(me, at, 15, store).isEmpty()) {
             if (cast(me, "DomaineDivin", tp, store, cb)) { cds.put("DomaineDivin", now + DOMAIN_CD); return; }
         }
-        if (b.tier() >= 7 && free(cds, "IncarnationAme", now) && dist <= 10) {    // Maitre Supreme : l'ame combat a ses cotes
+        if (b.tier() >= 8 && free(cds, "IncarnationAme", now) && dist <= 10) {    // Dieu Martial : l'ame combat a ses cotes
             if (cast(me, "IncarnationAme", tp, store, cb)) { cds.put("IncarnationAme", now + INCARNATION_CD); return; }
         }
         if (b.tier() >= 5 && free(cds, "ProjectionEpeeAura", now) && dist <= 12) {
@@ -291,6 +291,6 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
 
     @Override
     public @Nullable Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 }

@@ -7,8 +7,6 @@ import com.eldanior.system.TreasureChest.components.OpenedContainerComponent;
 import com.eldanior.system.TreasureChest.components.PlayerChestData;
 import com.eldanior.system.TreasureChest.resources.TreasureChestTemplate;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.configs.LootTableConfig;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
@@ -109,7 +107,7 @@ public class TreasureChestInteractEvent extends EntityEventSystem<EntityStore, U
                     try {
                         com.hypixel.hytale.server.core.universe.PlayerRef pRefQ = store.getComponent(playerRef, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
                         if (pRefQ != null) {
-                            java.util.UUID pUUID = com.eldanior.system.config.UUIDExtractor.getUUID(pRefQ);
+                            java.util.UUID pUUID = pRefQ.getUuid();
                             com.eldanior.system.quest.QuestManager.onChestDiscovered(pUUID);
                         }
                     } catch (Exception e) { EldaniorLogger.error("TreasureChestInteractEvent", e); }

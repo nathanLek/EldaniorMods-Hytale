@@ -16,7 +16,7 @@ import java.util.Map;
 
 /**
  * Visages de l'Observateur (2026-11-17), generes par scripts/observateur/gen_visages.py :
- *  - un objet portrait cache par modele d'entite (Eldanior_Visage_<ModelId>), que l'element ItemPreviewComponent d'un .ui
+ *  - un objet portrait cache par modele d'entite (Eldanior_Visage_&lt;ModelId>), que l'element ItemPreviewComponent d'un .ui
  *    dessine en 3D (carte du HUD d'Arkies Domini, fenetre Sans Visage) ;
  *  - le catalogue classe /eldanior/visages.json (pnj, animal, monstre) de la fenetre Sans Visage.
  */

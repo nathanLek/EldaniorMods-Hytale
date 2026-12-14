@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 public class PartyManager {
 
@@ -131,31 +132,11 @@ public class PartyManager {
             if (currentHud instanceof com.eldanior.system.hud.CombinedHud) {
                 currentHud.show();
             }
-            System.out.println("[Party] Groupe rejoint pour " + player.getPlayerRef().getUsername() + " (HUD gere par CombinedHud)");
+            System.out.println("[Party] Groupe rejoint pour " + Players.name(player) + " (HUD gere par CombinedHud)");
         } catch (Exception e) {
             System.out.println("[Party] Erreur HUD: " + e.getMessage());
             e.printStackTrace();
         }
-    }
-
-    public static void removeHudForPlayer(Player player, UUID playerUUID) {
-        try {
-            var ref = player.getReference();
-            if (ref == null) return;
-            var store = ref.getStore();
-            PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
-            if (playerRef == null) return;
-
-            var hudManager = player.getHudManager();
-            if (hudManager == null) return;
-
-            // Ne pas supprimer le HUD - le CombinedHud gere tout
-            // Il masquera le panel groupe automatiquement au prochain tick
-            var currentHud = hudManager.getCustomHud("combined_hud");
-            if (currentHud instanceof com.eldanior.system.hud.CombinedHud) {
-                currentHud.show(); // Force refresh
-            }
-        } catch (Exception e) { EldaniorLogger.error("PartyManager", e); }
     }
 
     public static void removeHudByUUID(UUID playerUUID) {

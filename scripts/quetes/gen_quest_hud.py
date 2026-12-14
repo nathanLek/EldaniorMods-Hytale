@@ -96,117 +96,138 @@ def rank_badge(hexcol, ss=3):
     return n, n, img
 
 
+def downscale(w, h, img, m):
+    """Reduction par moyenne de surface (alpha premultiplie) : image w x h -> m x m, nette a la taille d'affichage."""
+    k = w / m
+    out = []
+    for ty in range(m):
+        row = []
+        for tx in range(m):
+            acc, aa, ww = [0.0, 0.0, 0.0], 0.0, 0.0
+            y0, y1, x0, x1 = ty * k, (ty + 1) * k, tx * k, (tx + 1) * k
+            for sy in range(int(y0), min(h, int(math.ceil(y1)))):
+                fy = min(y1, sy + 1) - max(y0, sy)
+                for sx in range(int(x0), min(w, int(math.ceil(x1)))):
+                    f = fy * (min(x1, sx + 1) - max(x0, sx))
+                    px = img[sy][sx]
+                    a = px[3] / 255 * f
+                    for i in range(3): acc[i] += px[i] * a
+                    aa += a
+                    ww += f
+            row.append([int(acc[i] / aa) for i in range(3)] + [int(255 * aa / ww)] if aa > 0 else [0, 0, 0, 0])
+        out.append(row)
+    return m, m, out
+
+
+TRACK_W = 380                          # largeur du suivi (2026-11-29)
+TRACK_BADGE = 32                       # blason du rang dans le suivi
+
+
 def badges(p):
-    return "\n".join(f'                                Group #{p}Badge{r} {{ Anchor: (Left: 0, Top: 0, Width: {BADGE}, Height: {BADGE}); '
-                     f'Background: (TexturePath: "QHudRank{r}.png"); Visible: false; }}' for r in RANKS)
+    return "\n".join(f'                Group #{p}Badge{r} {{ Anchor: (Left: 0, Top: 0, Width: {TRACK_BADGE}, Height: {TRACK_BADGE}); '
+                     f'Background: (TexturePath: "QTrackRank{r}.png"); Visible: false; }}' for r in RANKS)
 
 
 def obj_rows(p):
     rows = []
     for i in range(OBJECTIVES):
         rows.append(f"""                    Group #{p}Obj{i} {{
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {{
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #{p}ObjOff{i} {{ Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }}
                             Group #{p}ObjOn{i} {{ Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }}
                         }}
                         Label #{p}ObjText{i} {{
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }}
                         Label #{p}ObjCount{i} {{
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }}
                     }}""")
     return "\n".join(rows)
 
 
 def panel(p, comment):
-    """Carte : bandeau de rang a gauche (fond teinte du type, filet de sa couleur, « RANG » et la lettre), type et nom, attendus.
-    2026-11-13 : plus de ligne de récompense (demande de l'utilisateur)."""
-    return f"""            // === {comment} ===
-            Group #{p}Panel {{
-                LayoutMode: Top;
-                Visible: false;
-                Padding: (Full: 2);
-                Background: #f2c45e;
+    """Suivi compact facon MMO (2026-11-29, demande de l'utilisateur d'apres les captures d'un serveur MMO) : blason du rang
+    et nom de la quete sur une ligne, type en petites capitales, puis les attendus le long d'un filet a la couleur du type
+    (#..RankLine, petit trait devant le type). Plus de carte encadree : texte cerne de noir sur un voile qui s'assombrit vers le bord de l'ecran."""
+    return f"""        // === {comment} ===
+        Group #{p}Panel {{
+            LayoutMode: Top;
+            Visible: false;
+            Background: "QTrackFade.png";
+            Padding: (Left: 12, Right: 14, Top: 8, Bottom: 10);
 
+            Group {{
+                Anchor: (Height: {TRACK_BADGE});
+                LayoutMode: Left;
                 Group {{
-                    LayoutMode: Top;
-                    Background: (TexturePath: "QHudPatch.png", Border: 16);
-                    Padding: (Left: 8, Right: 14, Top: 8, Bottom: 10);
-
-                    Group {{
-                        Anchor: (Height: {BADGE});
-                        LayoutMode: Left;
-                        Group #{p}RankTab {{
-                            Anchor: (Width: {BADGE + 4}, Height: {BADGE});
-                            LayoutMode: Left;
-                            Group {{
-                                Anchor: (Width: {BADGE}, Height: {BADGE});
+                    Anchor: (Width: {TRACK_BADGE}, Height: {TRACK_BADGE});
 {badges(p)}
-                                Label #{p}Rank {{
-                                    Anchor: (Left: 0, Top: 0, Width: {BADGE}, Height: {BADGE});
-                                    Style: (FontName: "Secondary", FontSize: 24, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 14);
-                                }}
-                            }}
-                            Group {{ Anchor: (Width: 2); }}
-                            Group #{p}RankLine {{ Anchor: (Width: 2); Background: #f2c45e; }}
-                        }}
-                        Group {{
-                            FlexWeight: 1;
-                            LayoutMode: Top;
-                            Padding: (Left: 10, Top: 4);
-                            Label #{p}Type {{
-                                Anchor: (Height: 16);
-                                Style: (FontSize: 10, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
-                            }}
-                            Label #{p}Name {{
-                                Style: (FontSize: 15, RenderBold: true, TextColor: #f2c45e, Wrap: true);
-                            }}
-                        }}
+                    Label #{p}Rank {{
+                        Anchor: (Left: 0, Top: 0, Width: {TRACK_BADGE}, Height: {TRACK_BADGE});
+                        Style: (FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10);
                     }}
-                    Group {{ Anchor: (Top: 4, Height: 1); Background: #ffffff(0.14); }}
-                    Group {{ Anchor: (Height: 4); }}
-{obj_rows(p)}
                 }}
-            }}"""
+                Label #{p}Name {{
+                    FlexWeight: 1;
+                    Anchor: (Left: 10);
+                    Style: (FontSize: 18, RenderBold: true, TextColor: #f2c45e, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13);
+                }}
+            }}
+            Group {{
+                Anchor: (Top: 2, Height: 18);
+                LayoutMode: Left;
+                Padding: (Left: 16);
+                Group #{p}RankLine {{ Anchor: (Width: 18, Height: 2, Top: 8); Background: #f2c45e; }}
+                Label #{p}Type {{
+                    FlexWeight: 1;
+                    Anchor: (Left: 6);
+                    Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
+                }}
+            }}
+            Group {{
+                LayoutMode: Top;
+                Padding: (Left: 18, Top: 4);
+{obj_rows(p)}
+            }}
+        }}"""
 
 
 def hud_ui():
-    return f"""// HUD des quetes en cours (quest/QuestHud.java), genere par scripts/quetes/gen_quest_hud.py.
+    return f"""// Suivi des quetes en cours a droite de l'ecran (quest/QuestHud.java), genere par scripts/quetes/gen_quest_hud.py.
+// 2026-11-29 : style compact facon MMO (la quete principale, la quete suivie, l'autre quete en cours).
 Group {{
+    Anchor: (Right: 16, Top: 290, Width: {TRACK_W}, Height: 620);
     LayoutMode: Top;
-    Padding: (Top: 10);
 
     Group {{
+        Anchor: (Height: 22);
         LayoutMode: Left;
-        Anchor: (Height: 520);
-
-        Group {{ Anchor: (Width: 10); }}
-
-        Group {{
-            Anchor: (Width: {WIDTH});
-            LayoutMode: Top;
+        Group {{ Anchor: (Width: 260, Height: 16, Top: 3); Background: "QTrackHeader.png"; }}
+        Label {{
+            FlexWeight: 1;
+            Text: "Quêtes";
+            Style: (FontSize: 14, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: #e8b34f, HorizontalAlignment: End, VerticalAlignment: Center);
+        }}
+    }}
+    Group {{ Anchor: (Height: 4); }}
 
 {panel("QHudMain", "QUETE PRINCIPALE")}
 
-            Group {{ Anchor: (Height: 6); }}
+        Group {{ Anchor: (Height: 6); }}
 
 {panel("QHud", "QUETE SUIVIE")}
 
-            Group {{ Anchor: (Height: 6); }}
+        Group {{ Anchor: (Height: 6); }}
 
 {panel("QHudAlt", "AUTRE QUETE EN COURS (limite : 2 + la principale)")}
-        }}
-
-        Group {{ FlexWeight: 1; }}
-    }}
 }}
 """
 
@@ -217,6 +238,8 @@ png.write(os.path.join(OUT, "QHudPatch@2x.png"), w, h, img)
 for r, col in RANKS.items():
     w, h, img = rank_badge(col)
     png.write(os.path.join(OUT, f"QHudRank{r}@2x.png"), w, h, img)
+    # 2026-11-30 : blason du suivi rendu a sa taille d'affichage (2x de TRACK_BADGE) : plus net que le grand reduit par le client
+    png.write(os.path.join(OUT, f"QTrackRank{r}@2x.png"), *downscale(w, h, img, TRACK_BADGE * 2))
 with open(os.path.join(OUT, "QuestHud.ui"), "w", encoding="utf-8") as fh:
     fh.write(hud_ui())
 print("HUD des quetes ecrit dans", OUT)

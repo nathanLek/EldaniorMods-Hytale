@@ -19,6 +19,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
+import com.eldanior.system.util.WorldBlockUtil;
 
 /**
  * Touche d'interaction sur un tableau : ouvre sa fenetre (BoardScreen). Le bloc declare une interaction Use sans effet
@@ -40,11 +41,16 @@ public class BoardInteractEvent extends EntityEventSystem<EntityStore, UseBlockE
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
         World world = player != null ? player.getWorld() : null;
         if (pr == null || world == null) return;
-        Vector3i at = event.getTargetBlock();
+        Vector3i aimed = event.getTargetBlock();
+        Vector3i at = WorldBlockUtil.baseBlock(world, aimed);                                  // 2026-12-07 : bloc de base, quelle que soit la case visee
+        BoardQuests.move(BoardQuests.key(world.getName(), aimed.x(), aimed.y(), aimed.z()), BoardQuests.key(world.getName(), at.x(), at.y(), at.z()));
+        BoardNotices.register(world.getName(), at, type);                              // affiches cloues (tableaux sur pieds)
         Vector3d pos = new Vector3d(at.x() + 0.5, at.y() + 0.5, at.z() + 0.5);
         ParcelData town = BountyHunter.treasuryAt(world.getName(), pos);
         ParcelData parcel = town != null ? town : ParcelManager.getParcelAt(world.getName(), at.x(), at.y(), at.z());
         String place = parcel != null ? parcel.getName() : null;
+        if (type == BoardType.QUETES || type == BoardType.PRIME || type == BoardType.GUILDE)      // tutoriel du Hub (2026-12-09)
+            com.eldanior.system.quest.chapitres.TutorielHub.onBoard(ref, store);
         BoardScreen screen = switch (type) {
             case PRIME -> {                                                               // 2026-11-13 : primes et contrats en cartes
                 com.eldanior.system.quest.chapitres.QuestChaptersPage.openBountyBoard(ref, store, place, world.getName(), pos,

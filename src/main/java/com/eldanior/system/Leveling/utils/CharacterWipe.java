@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.UUID;
+import com.eldanior.system.util.Inv;
 
 /**
  * Perte totale d'un personnage (sorti de guards.BankLoans le 2026-11-16 pour etre partage) : comme le serment de la voie
@@ -94,8 +95,8 @@ public final class CharacterWipe {
         com.eldanior.system.quest.QuestManager.unregisterBounty(uuid);
         try { com.eldanior.system.quest.QuestManager.getPlayerQuests(uuid).clear(); } catch (Exception e) { EldaniorLogger.error("[Remise a zero] quetes", e); }
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null && player.getInventory() != null) {                         // tout l'inventaire : barre, sac, armure, outils
-            var inv = player.getInventory();
+        if (player != null && player.getReference() != null) {                         // tout l'inventaire : barre, sac, armure, outils
+            var inv = Inv.of(player);
             for (ItemContainer c : new ItemContainer[]{inv.getCombinedArmorHotbarUtilityStorage(), inv.getCombinedBackpackStorageHotbar(), inv.getTools()}) {
                 if (c == null) continue;
                 for (short s = 0; s < c.getCapacity(); s++) {
@@ -107,9 +108,8 @@ public final class CharacterWipe {
         com.eldanior.system.skills.runes.RuneManager.wipeAllRunes(ref, store);
         com.eldanior.system.Leveling.utils.StatCalculator.updatePlayerStats(ref, store, d);
         try {
-            Transform[] spawns = world.getWorldConfig().getSpawnProvider().getSpawnPoints();
-            if (spawns != null && spawns.length > 0 && spawns[0] != null)
-                store.addComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(spawns[0]));
+            Transform spawn = com.eldanior.system.util.Spawns.point(world, com.eldanior.system.util.Players.uuid(ref, store));
+            if (spawn != null) store.addComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(spawn));
         } catch (Exception e) { EldaniorLogger.error("[Remise a zero] retour au point d'apparition", e); }
         return true;
     }

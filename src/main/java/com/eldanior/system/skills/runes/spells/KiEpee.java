@@ -55,7 +55,7 @@ public final class KiEpee implements RuneSpell {
     static final double FISSURE = 12.0;
 
     /**
-     * Sort KiEpeeCoup_<H|G|D|V>, insere dans chaque coup du kata des katanas Luo (gen_luo_katanas.py, KATA_ORIENT) : si le Ki
+     * Sort KiEpeeCoup_&lt;H|G|D|V>, insere dans chaque coup du kata des katanas Luo (gen_luo_katanas.py, KATA_ORIENT) : si le Ki
      * de l'Epee est actif au Saint ou au-dela, le coup projette une lame de Ki inclinee comme le coup (horizontale, vers la
      * gauche, vers la droite, verticale ; retour du 2026-11-10 : elles etaient toutes horizontales). 250 ms minimum entre deux.
      * KiEpeeCoup (sans suffixe) = horizontale, garde pour les interactions plus anciennes.

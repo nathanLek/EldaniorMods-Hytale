@@ -1,0 +1,15 @@
+{
+  "$Comment": "Passif Lame Venimeuse, rang 6 : poison, 10 dégâts par seconde (PassiveEffects.venin). Aucune particule (passifs sans visuel).",
+  "Duration": 4,
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Poison.png",
+  "DamageCalculatorCooldown": 1,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Poison": 10
+    }
+  },
+  "DeathMessageKey": "server.general.deathCause.poison"
+}

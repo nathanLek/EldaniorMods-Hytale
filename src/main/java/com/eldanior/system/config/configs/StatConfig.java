@@ -2,7 +2,6 @@ package com.eldanior.system.config.configs;
 
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.classes.models.ClassModel;
-import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 
 import java.util.function.ToIntFunction;
@@ -75,7 +74,6 @@ public enum StatConfig {
     LUCK_EVENT(StatType.MECHANIC, -1, "Luck_Event", 0.0f, 0.005f, 0.0f, 50.0f,
             PlayerLevelData::getLuck, ClassModel::getBonusLck);
 
-
     // --- DÉFINITIONS ---
     public enum StatType {
         ATTRIBUTE,      // Vie, Mana...
@@ -133,10 +131,7 @@ public enum StatConfig {
     public float getBaseValue() { return baseValue; }
     public float getRatio() { return ratio; }
     public float getRegenRate() { return regenRate; }
-    public float getCap() { return cap; } // NOUVEAU GETTER
-
-    public ToIntFunction<PlayerLevelData> getPlayerProvider() { return playerProvider; }
-    public ToIntFunction<ClassModel> getClassProvider() { return classProvider; }
+ // NOUVEAU GETTER
 
     // --- MÉTHODES UTILES ---
 
@@ -155,7 +150,11 @@ public enum StatConfig {
                 }
             }
         }
-        int total = playerPoints + classPoints + titlePoints;
+        // Arbre de talents (2026-12-02) : points de caracteristique des talents appris (classes/talents/Talents)
+        int talentPoints = data != null ? com.eldanior.system.classes.talents.Talents.attributePoints(this, data, model) : 0;
+        // Equipement fabrique chez les artisans (2026-12-06) : bonus de caracteristique des objets portes (ateliers/CraftBonuses)
+        int craftPoints = com.eldanior.system.ateliers.CraftBonuses.points(this, data);
+        int total = playerPoints + classPoints + titlePoints + talentPoints + craftPoints;
         return data != null ? data.boosted(total) : total;   // x2 pendant la rune Arkies Domini (2026-11-17)
     }
 
@@ -201,9 +200,24 @@ public enum StatConfig {
         }
         // ------------------------------------
 
+        // Arbre de talents (2026-12-02) : pourcentages de critique, esquive, defense, degats, vitesse
+        if (data != null) value += com.eldanior.system.classes.talents.Talents.flat(this, data, model);
+        // Equipement fabrique porte (2026-12-06) : critique, esquive, defense, degats en %
+        value += com.eldanior.system.ateliers.CraftBonuses.flat(this, data);
+
         // Bonus physique de la Rune d'Aura active (scale sur le palier de dignite)
         if (data != null && data.getAuraPhysicalBonus() > 0 && isAuraPhysicalStat()) {
             value *= 1f + data.getAuraPhysicalBonus();
+        }
+
+        if (data != null) {
+            // Effets de statut : maledictions et effets de combat (package statuts, 2026-11-29)
+            value *= com.eldanior.system.statuts.Statuts.statMultiplier(data, name());
+            // Aura de dignite (2026-11-29) : domination du porteur, soumission de celui qui plie. Pas la vie (boucle de soin).
+            if (this != VITALITY) {
+                if (data.getAuraDominationBonus() > 0) value *= 1f + data.getAuraDominationBonus();
+                if (data.getAuraSubmissionMalus() > 0) value *= 1f - Math.min(0.9f, data.getAuraSubmissionMalus());
+            }
         }
 
         // Rendements décroissants au-delà du cap (soft cap)

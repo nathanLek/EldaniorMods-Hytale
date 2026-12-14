@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.awt.Color;
@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import com.eldanior.system.util.Inv;
 
 /**
  * Rune Arkies Domini (Tenebres, Legendaire), competence de l'Observateur (classe unique du Roi et de l'Empereur Luo ;
@@ -46,7 +47,7 @@ import java.util.UUID;
  *  - Tout entendre : arrivees et departs des joueurs, combats (vie qui baisse) et morts dans le domaine, rapportes dans le
  *    chat avec la distance et le cote (devant, derriere, gauche, droite).
  *  - Un regard : l'entite visee au viseur, meme derriere un mur, donne sa carte complete dans le HUD (ArkiesDominiHud),
- *    avec son modele en 3D (2026-11-17 : portrait Eldanior_Visage_<modele> dans un ItemPreviewComponent, voir Visages ;
+ *    avec son modele en 3D (2026-11-17 : portrait Eldanior_Visage_&lt;modele> dans un ItemPreviewComponent, voir Visages ;
  *    remplace la miniature privee qui flottait dans le monde). L'Oeil voit a travers Sans Visage (vrai nom, vraie classe).
  * Fiche de conception : scripts/runes/specs/Rune_ArkiesDomini.json
  */
@@ -176,7 +177,7 @@ public final class ArkiesDomini implements RuneSpell {
             List<Ref<EntityStore>> all = new ArrayList<>();
             for (Ref<EntityStore> e : TargetUtil.getAllEntitiesInSphere(me, RADIUS, store)) {
                 if (e == null || !e.isValid() || e.equals(caster) || walls.isGhost(e)) continue;
-                if (store.getComponent(e, Player.getComponentType()) == null && store.getComponent(e, NPCEntity.getComponentType()) == null) continue;
+                if (store.getComponent(e, Player.getComponentType()) == null && store.getComponent(e, NPCComponent.getComponentType()) == null) continue;
                 UUID id = SpellFx.uuid(e, store);
                 if (id != null && InvisibilityManager.isInvisible(id)) {
                     InvisibilityManager.removeInvisibility(id, e, store);
@@ -376,7 +377,7 @@ public final class ArkiesDomini implements RuneSpell {
                     rows.add("Fortune : " + com.eldanior.system.shop.CoinWallet.format(d.getMoney()));
                 }
                 Player pl = store.getComponent(e, Player.getComponentType());
-                var held = pl != null && pl.getInventory() != null ? pl.getInventory().getActiveHotbarItem() : null;
+                var held = pl != null && Inv.of(pl) != null ? Inv.of(pl).getActiveHotbarItem() : null;
                 if (held != null && !held.isEmpty()) rows.add("En main : " + pretty(held.getItemId()));
                 // l'Oeil voit a travers Sans Visage : modele porte en 3D, mais vrai nom au titre et vraie classe
                 hud.show(new ArkiesDominiHud.Profile(ArkiesDominiHud.Kind.PLAYER, "Joueur" + (level >= 0 ? "  ·  Niveau " + level : ""),
@@ -384,7 +385,7 @@ public final class ArkiesDomini implements RuneSpell {
                         trim(rows), dist, wall));
                 return;
             }
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
             String role = npc != null ? npc.getNPCTypeId() : null;
             var mob = store.getComponent(e, EldaniorSystem.get().getMobLevelDataType());
             int level = mob != null && mob.isStatsApplied() ? mob.getLevel() : -1;
@@ -494,7 +495,9 @@ public final class ArkiesDomini implements RuneSpell {
         if (pr != null) return pr.getUsername();
         Nameplate np = store.getComponent(e, Nameplate.getComponentType());
         if (np != null && np.getText() != null && !np.getText().isBlank()) return np.getText();
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+        String post = com.eldanior.system.guards.GuardManager.postName(e, store);   // PNJ de poste : nom vide sous la plaque 3D
+        if (post != null) return post;
+        NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
         return npc != null ? pretty(npc.getNPCTypeId()) : "Inconnu";
     }
 

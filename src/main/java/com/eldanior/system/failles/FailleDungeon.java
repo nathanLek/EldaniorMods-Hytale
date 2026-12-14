@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Plan d'un donjon de faille, genere par scripts/failles/gen_donjons.py (resources/eldanior/failles/<id>.json) : pieces vanilla
+ * Plan d'un donjon de faille, genere par scripts/failles/gen_donjons.py (resources/eldanior/failles/&lt;id>.json) : pieces vanilla
  * a coller (sans rotation), couche « sceau » (notre prefab), salles (boite, points d'apparition, monstres, mini-boss, boss) et
  * repères (arrivee, sorties, coffres, barriere). Coordonnees relatives a l'origine du donjon (FailleManager.BASE dans le monde).
  */
@@ -57,7 +57,7 @@ public final class FailleDungeon {
     /** Coffres au tresor poses dans le donjon (bloc, table de butin) : cle de boss, recompenses pres du boss. */
     public record Chest(int x, int y, int z, String block, String table) {}
 
-    /** Porte de boss du mod (Eldanior_Porte_Boss_<palier>), posee par le code (cases de remplissage comprises). */
+    /** Porte de boss du mod (Eldanior_Porte_Boss_&lt;palier>), posee par le code (cases de remplissage comprises). */
     public record Door(String block, int x, int y, int z, int rotation) {}
 
     public final List<Chest> chests = new ArrayList<>();
@@ -180,12 +180,5 @@ public final class FailleDungeon {
     public Room bossRoom() {
         for (Room r : rooms) if (r.boss != null) return r;
         return rooms.get(rooms.size() - 1);
-    }
-
-    /** Nombre de monstres prevus (sans mini-boss ni boss), pour l'affichage. */
-    public int mobCount() {
-        int n = 0;
-        for (Room r : rooms) for (Mob m : r.mobs) n += m.count();
-        return n;
     }
 }

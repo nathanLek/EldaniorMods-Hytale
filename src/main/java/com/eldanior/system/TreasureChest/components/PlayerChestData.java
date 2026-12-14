@@ -29,24 +29,16 @@ import org.bson.BsonString;
 import org.bson.BsonValue;
 
 public class PlayerChestData implements Component<EntityStore> {
-    private static final String KEY_ITEMS = "Items";
-    private static final String KEY_DISCOVERED = "Discovered";
-    private static final String KEY_ID = "id";
-    private static final String KEY_Q = "q";
-    private static final String KEY_D = "d";
-    private static final String KEY_MD = "md";
-    private static final String KEY_META = "meta";
-
     private transient int tickTimer = 0;
 
     // Mise à jour du CODEC principal pour inclure notre nouvelle Map de Cooldowns
     public static final BuilderCodec<PlayerChestData> CODEC = BuilderCodec.builder(PlayerChestData.class, PlayerChestData::new)
-            .addField(new KeyedCodec<>("Templates", new MapCodec<>(new LegacyChestDataCodec(), ConcurrentHashMap::new)),
+            .append(new KeyedCodec<>("Templates", new MapCodec<>(new LegacyChestDataCodec(), ConcurrentHashMap::new)),
                     (data, value) -> data.lootData = new ConcurrentHashMap<>(value),
-                    (data) -> data.lootData)
-            .addField(new KeyedCodec<>("Cooldowns", new MapCodec<>(Codec.LONG, ConcurrentHashMap::new)), // AJOUT POUR LE COOLDOWN
+                    (data) -> data.lootData).add()
+            .append(new KeyedCodec<>("Cooldowns", new MapCodec<>(Codec.LONG, ConcurrentHashMap::new)), // AJOUT POUR LE COOLDOWN
                     (data, value) -> data.chestCooldowns = new ConcurrentHashMap<>(value),
-                    (data) -> data.chestCooldowns)
+                    (data) -> data.chestCooldowns).add()
             .build();
 
     private Map<String, ChestData> lootData = new ConcurrentHashMap<>();
@@ -119,13 +111,6 @@ public class PlayerChestData implements Component<EntityStore> {
         // Reset du cooldown aussi
         if (this.chestCooldowns != null) {
             this.chestCooldowns.remove(getKey(x, y, z, world_name));
-        }
-    }
-
-    public void resetAllChests() {
-        this.lootData.clear();
-        if (this.chestCooldowns != null) {
-            this.chestCooldowns.clear();
         }
     }
 
@@ -206,13 +191,13 @@ public class PlayerChestData implements Component<EntityStore> {
         static {
             BuilderCodec.Builder<ChestData> builder = BuilderCodec.builder(ChestData.class, ChestData::new);
 
-            builder.addField(new KeyedCodec<>("Items", new ItemStackListCodec()),
+            builder.append(new KeyedCodec<>("Items", new ItemStackListCodec()),
                     (ChestData d, List<ItemStack> v) -> d.items = v,
-                    (ChestData d) -> d.items);
+                    (ChestData d) -> d.items).add();
 
-            builder.addField(new KeyedCodec<>("Discovered", Codec.BOOLEAN),
+            builder.append(new KeyedCodec<>("Discovered", Codec.BOOLEAN),
                     (ChestData d, Boolean v) -> d.discovered = v,
-                    (ChestData d) -> d.discovered);
+                    (ChestData d) -> d.discovered).add();
 
             INTERNAL_CODEC = builder.build();
         }
@@ -346,6 +331,9 @@ public class PlayerChestData implements Component<EntityStore> {
             }
         }
 
+        // readBsonDocument est deprecie sans remplacement dans le serveur 0.8.1 (BsonDocumentCodec l est aussi) : seul moyen de relire
+        // les metadonnees d un objet ecrites en JSON. A remplacer quand le moteur fournira une alternative.
+        @SuppressWarnings("deprecation")
         private ItemStack decodeItemStackJson(RawJsonReader reader) throws IOException {
             reader.expect('{');
             reader.consumeWhiteSpace();
@@ -380,7 +368,6 @@ public class PlayerChestData implements Component<EntityStore> {
                 }
             }
         }
-
 
         /** Un coffre sans aucun item reel = liste vide (c'est ce qui declenche le re-loot apres cooldown). */
         public static List<ItemStack> normalize(List<ItemStack> items) {
@@ -421,7 +408,8 @@ public class PlayerChestData implements Component<EntityStore> {
                     doc.append("q", new BsonInt32(stack.getQuantity()));
                     doc.append("d", new BsonDouble(stack.getDurability()));
                     doc.append("md", new BsonDouble(stack.getMaxDurability()));
-                    if (stack.getMetadata() != null) doc.append("meta", stack.getMetadata());
+                    BsonDocument meta = com.eldanior.system.util.ItemMeta.of(stack);
+                    if (meta != null) doc.append("meta", meta);
                     array.add(doc);
                 } else {
                     array.add(new BsonNull());

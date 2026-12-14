@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.guards.LawGuards;
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
@@ -32,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Inv;
 
 /**
  * Application des lois des domaines (DomainLaws), chaque seconde pour chaque joueur hors admins :
@@ -84,7 +84,7 @@ public class DomainLawSystem extends DelayedEntitySystem<EntityStore> {
             if (player == null || pr == null || t == null || world == null || data == null) return;
             com.eldanior.system.guards.CityStewards.weekly();                            // gages des Baillis (une fois par minute)
             if (pr.hasPermission(EldaniorLogger.ADMIN_PERMISSION)) return;
-            UUID uuid = UUIDExtractor.getUUID(pr);
+            UUID uuid = pr.getUuid();
             if (uuid == null) return;
             Vector3d pos = new Vector3d(t.getPosition());
             List<ParcelData> chain = DomainLaws.chain(world.getName(), pos.x, pos.y, pos.z);
@@ -134,7 +134,7 @@ public class DomainLawSystem extends DelayedEntitySystem<EntityStore> {
 
             // ---- armes rengainees ----
             ParcelData arms = DomainLaws.armsHere(chain);
-            ItemStack hand = player.getInventory().getActiveHotbarItem();
+            ItemStack hand = Inv.of(player).getActiveHotbarItem();
             if (arms != null && hand != null && !hand.isEmpty() && DomainLaws.isWeapon(hand.getItemId()) && !DomainLaws.official(arms, data)) {
                 Offence o = st.arms;
                 o.reset(arms.getId(), now);
@@ -155,7 +155,7 @@ public class DomainLawSystem extends DelayedEntitySystem<EntityStore> {
 
     private void borderCheck(Offence o, ParcelData d, Ref<EntityStore> ref, PlayerRef pr, Player player, PlayerLevelData data, Vector3d pos,
                              Store<EntityStore> store, CommandBuffer<EntityStore> cb, long now) {
-        UUID uuid = UUIDExtractor.getUUID(pr);
+        UUID uuid = pr.getUuid();
         DomainLaws.Border b = DomainLaws.border(d);
         if (b == DomainLaws.Border.TOLL && DomainLaws.paidUntil(d, uuid) > now) return;
         boolean fresh = o.reset(d.getId(), now);

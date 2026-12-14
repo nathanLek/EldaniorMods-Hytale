@@ -39,13 +39,6 @@ public final class RayonArcanique implements RuneSpell {
         return new Channel(caster, SpellFx.world(store), System.currentTimeMillis());
     }
 
-    private static double distanceToSegment(Vector3d p, Vector3d a, Vector3d b) {
-        Vector3d ab = new Vector3d(b).sub(a);
-        double len2 = ab.lengthSquared();
-        double t = len2 < 1e-9 ? 0 : Math.max(0, Math.min(1, new Vector3d(p).sub(a).dot(ab) / len2));
-        return p.distance(new Vector3d(a).add(ab.mul(t)));
-    }
-
     private static final class Channel implements Instance {
         final Ref<EntityStore> caster;
         final World world;
@@ -77,7 +70,7 @@ public final class RayonArcanique implements RuneSpell {
                 Vector3d mid = new Vector3d(from).add(to).mul(0.5);
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, mid, from.distance(to) / 2 + WIDTH + 1, store)) {
                     Vector3d p = SpellFx.position(e, store);
-                    if (p == null || distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
+                    if (p == null || SpellFx.distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
                     SpellFx.damage(caster, e, "Elemental", DAMAGE, null, null, cb);
                     SpellFx.fx(FX_END, p, 0.4f, store, cb);
                 }

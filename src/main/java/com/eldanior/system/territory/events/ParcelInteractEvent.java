@@ -4,7 +4,6 @@ import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelPermission;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
@@ -18,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 public class ParcelInteractEvent extends EntityEventSystem<EntityStore, UseBlockEvent.Pre> {
 
@@ -32,7 +32,7 @@ public class ParcelInteractEvent extends EntityEventSystem<EntityStore, UseBlock
         Player player = store.getComponent(playerRef, Player.getComponentType());
         if (player == null) return;
 
-        if (player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)) return;
+        if (Players.can(player, EldaniorLogger.ADMIN_PERMISSION)) return;
         if (event.getBlockType() != null && com.eldanior.system.boards.BoardType.of(event.getBlockType().getId()) != null) return;   // tableaux : pour tous
         if (com.eldanior.system.territory.pancarte.Pancartes.isPancarte(event.getBlockType())) return;   // pancartes de propriete : pour tous
         if (com.eldanior.system.locks.DoorLock.of(event.getBlockType()) != null) return;   // portes verrouillees : la cle decide, pas la parcelle
@@ -41,7 +41,7 @@ public class ParcelInteractEvent extends EntityEventSystem<EntityStore, UseBlock
         Vector3i target = event.getTargetBlock();
         String world = player.getWorld() != null ? player.getWorld().getName() : "";
 
-        UUID playerUUID = getUUID(store, playerRef);
+        UUID playerUUID = Players.uuid(playerRef, store);
         if (playerUUID == null) return;
 
         ParcelData parcel = ParcelManager.getParcelAt(world, target.x(), target.y(), target.z());
@@ -58,14 +58,6 @@ public class ParcelInteractEvent extends EntityEventSystem<EntityStore, UseBlock
                 }
             } catch (Exception e) { EldaniorLogger.error("ParcelInteractEvent", e); }
         }
-    }
-
-    private UUID getUUID(Store<EntityStore> store, Ref<EntityStore> ref) {
-        try {
-            PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-            if (pRef == null) return null;
-            return UUIDExtractor.getUUID(pRef);
-        } catch (Exception e) { return null; }
     }
 
     @Override

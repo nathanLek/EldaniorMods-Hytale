@@ -20,7 +20,12 @@ public enum Metier {
     CRAFT_ALCHIMIE("Alchimie", "Permet d'utiliser l'établi d'alchimie.", "Eldanior_Parchemin_Metier_Alchimie"),
     CRAFT_SCIERIE("Scierie", "Permet d'utiliser la scierie.", "Eldanior_Parchemin_Metier_Scierie"),
     CRAFT_AGRICULTURE("Agriculture", "Permet d'utiliser l'établi de ferme.", "Eldanior_Parchemin_Metier_Agriculture"),
-    CRAFT_RECYCLAGE("Recyclage", "Permet d'utiliser l'établi de recyclage.", "Eldanior_Parchemin_Metier_Recyclage");
+    CRAFT_RECYCLAGE("Recyclage", "Permet d'utiliser l'établi de recyclage.", "Eldanior_Parchemin_Metier_Recyclage"),
+    CRAFT_COUTURE("Couture", "Permet d'utiliser le métier à tisser.", "Eldanior_Parchemin_Metier_Couture"),
+    CRAFT_MACONNERIE("Maçonnerie", "Permet d'utiliser l'atelier du tailleur de pierre.", "Eldanior_Parchemin_Metier_Maconnerie"),
+    CRAFT_EBENISTERIE("Ébénisterie", "Permet d'utiliser l'atelier de l'ébéniste.", "Eldanior_Parchemin_Metier_Ebenisterie"),
+    CRAFT_PECHE("Pêche", "Permet d'utiliser la pêcherie.", "Eldanior_Parchemin_Metier_Peche"),
+    CRAFT_ARCANES("Arcanes", "Permet d'utiliser l'atelier de l'arcaniste.", "Eldanior_Parchemin_Metier_Arcanes");
 
     private final String displayName;
     private final String description;

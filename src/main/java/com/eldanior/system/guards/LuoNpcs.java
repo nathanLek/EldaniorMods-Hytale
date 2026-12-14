@@ -9,10 +9,10 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.eldanior.system.skills.runes.spells.LuoKatanas;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
-import com.hypixel.hytale.server.core.inventory.Inventory;
+import com.eldanior.system.npc.NpcInventory;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
@@ -130,7 +130,7 @@ public final class LuoNpcs {
     private static final long SHEATHE_MS = 700;
 
     /** Apres l'equipement : complete les emplacements du katana du clan (aventurier libre : toujours rengaine). */
-    static void equipSheath(GuardManager.Post p, Ref<EntityStore> ref, Inventory inv, Store<EntityStore> store) {
+    static void equipSheath(GuardManager.Post p, Ref<EntityStore> ref, NpcInventory inv, Store<EntityStore> store) {
         ItemContainer bar = inv.getHotbar(), util = inv.getUtility();
         // role sans main gauche (role civil) : rien a equiper, sinon « Slot is outside capacity » fait echouer l'apparition
         // (disciple invisible, 2026-11-13)
@@ -150,9 +150,9 @@ public final class LuoNpcs {
     }
 
     /** Chaque seconde : au repos, rengainage (animation, puis lame et fourreau plein) ; en combat, lame au clair. */
-    static void sheathTick(GuardManager.Post p, Ref<EntityStore> ref, NPCEntity npc, Store<EntityStore> store) {
+    static void sheathTick(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Store<EntityStore> store) {
         if (p.type == GuardType.DISCIPLE || (p.type == GuardType.AVENTURIER && p.owner == null)) return;   // kata au bokken ; recrutable
-        Inventory inv = npc.getInventory();
+        NpcInventory inv = NpcInventory.of(ref, store);
         ItemContainer bar = inv != null ? inv.getHotbar() : null, util = inv != null ? inv.getUtility() : null;
         if (bar == null || util == null || bar.getCapacity() < 2 || util.getCapacity() < 1) return;
         ItemStack s0 = bar.getItemStack((short) 0);
@@ -186,7 +186,7 @@ public final class LuoNpcs {
     }
 
     /** Fourreau plein (avec la poignee) ou vide dans l'emplacement 0 de la main gauche, s'il n'y est pas deja. */
-    private static void sheath(Inventory inv, Ref<EntityStore> ref, LuoKatanas.Katana k, boolean full, Store<EntityStore> store) {
+    private static void sheath(NpcInventory inv, Ref<EntityStore> ref, LuoKatanas.Katana k, boolean full, Store<EntityStore> store) {
         String wanted = full ? k.sheath() : k.sheathEmpty();
         ItemStack cur = inv.getUtility().getItemStack((short) 0);
         if (cur == null || cur.isEmpty() || !wanted.equals(cur.getItemId()))

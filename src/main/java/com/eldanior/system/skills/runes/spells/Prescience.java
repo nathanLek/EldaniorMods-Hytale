@@ -6,8 +6,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
@@ -118,12 +116,7 @@ public final class Prescience implements RuneSpell {
         private boolean free(Vector3d feet) {
             if (world == null) return false;
             int x = (int) Math.floor(feet.x), y = (int) Math.floor(feet.y), z = (int) Math.floor(feet.z);
-            return passable(x, y, z) && passable(x, y + 1, z) && !passable(x, y - 1, z);   // pas de pas dans le vide
-        }
-
-        private boolean passable(int x, int y, int z) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-            return t != null && t.getMaterial() != BlockMaterial.Solid;
+            return WorldBlockUtil.isPassable(world, x, y, z) && WorldBlockUtil.isPassable(world, x, y + 1, z) && !WorldBlockUtil.isPassable(world, x, y - 1, z);   // pas de pas dans le vide
         }
 
         @Override

@@ -154,21 +154,6 @@ public final class LuoPassives {
         return true;
     }
 
-    /** Retire frac de l'endurance maximale ; false (et message) s'il n'en reste pas assez. Percee (2026-11-11). */
-    public static boolean payFraction(Ref<EntityStore> ref, Store<EntityStore> store, float frac) {
-        if (ref == null || npc(ref)) return true;
-        int st = com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getStamina();
-        float max = CloneFx.maxStat(ref, st, store), cur = MartialKi.stat(ref, st, store);
-        if (max <= 0 || cur < 0) return true;
-        if (cur + 0.01f < max * frac) {
-            MartialKi.notify(ref, store, "<color:gray>Endurance insuffisante.</color>",
-                    com.hypixel.hytale.protocol.packets.interface_.NotificationStyle.Warning);
-            return false;
-        }
-        MartialKi.addStat(ref, st, -max * frac, store);
-        return true;
-    }
-
     /** Suite d'un coup maintenu : true si KiEpeeCharge vient de l'encaisser (sinon on l'encaisse ici). */
     public static boolean heldAllowed(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (ref == null || npc(ref)) return true;
@@ -202,7 +187,7 @@ public final class LuoPassives {
     private static final Map<Ref<EntityStore>, Long> tierMarked = new ConcurrentHashMap<>();
 
     /**
-     * Pose l'effet invisible Voie_Combo_<N> (N = longueur du combo) sur le porteur du Bokken, rafraichi toutes les 0,5 s :
+     * Pose l'effet invisible Voie_Combo_&lt;N> (N = longueur du combo) sur le porteur du Bokken, rafraichi toutes les 0,5 s :
      * l'interaction Luo_Combo_Bokken choisit la chaine par EffectCondition (gen_luo_katanas.py). Appele par TenryumaruSystem.
      */
     static void trackTier(Ref<EntityStore> ref, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {

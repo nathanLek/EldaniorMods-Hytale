@@ -6,7 +6,7 @@ import java.util.Map;
 
 /**
  * Les Mouvements de famille (demande de l'utilisateur, 2026-11-12) : chaque famille a environ 12 competences propres, les
- * « Mouvements », enseignees par des manuels de famille (Eldanior_Mouvement_<Famille>_<NN>, modele stylise par famille,
+ * « Mouvements », enseignees par des manuels de famille (Eldanior_Mouvement_&lt;Famille>_&lt;NN>, modele stylise par famille,
  * scripts/familles/gen_voie_martiale_objets.py). Chaque Mouvement est une technique evolutive selon le rang martial.
  *
  *  - en rejoignant la famille, le membre recoit le manuel du 1er Mouvement (locks.FamilyKeySystem, une seule fois :
@@ -15,8 +15,8 @@ import java.util.Map;
  *    (guards.Sensei) ; hors de la voie martiale, on compte comme Apprenti ;
  *  - un Mouvement sans technique (rune null) a deja son manuel : la lecture dit « technique a venir », le manuel reste.
  *
- * Rangs du Clan Luo (choix de l'utilisateur, « gros mouvements en fin de voie ») : Apprenti 1, Disciple 2, Expert 3, Maitre 4,
- * Grand Maitre 5, Saint 6-7, Maitre Supreme 8-10, Dieu Martial 11-12.
+ * 2026-12-09 (demande de l'utilisateur) : le Clan Luo n'a plus qu'UN Mouvement, l'Execution Celeste (Apprenti) ; les manuels
+ * Eldanior_Mouvement_Luo_02 a _12 sont supprimes (objets, icones, textures, boutique du Sensei, prix).
  * A garder en accord avec MOVEMENTS dans gen_voie_martiale_objets.py (identifiants, rangs, runes).
  */
 public final class FamilyMovements {
@@ -51,9 +51,9 @@ public final class FamilyMovements {
 
     private static List<Movement> luo() {
         List<Movement> out = new ArrayList<>();
-        for (int i = 1; i <= 12; i++) {
+        for (int i = 1; i <= 1; i++) {                       // 2026-12-09 : seul le 1er Mouvement reste (2 a 12 retires)
             String rune = null, name = null;
-            if (i == 1) { rune = "Rune_ExecutionCeleste"; name = "Exécution Céleste"; }   // geste a refaire (retour du 2026-11-12)
+            if (i == 1) { rune = "Rune_ExecutionCeleste"; name = "Exécution Céleste"; }   // 7 gestes par rang (refaits le 2026-11-29)
             out.add(new Movement("luo", i, LUO_TIERS[i - 1], rune, name));
         }
         return List.copyOf(out);

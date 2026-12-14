@@ -25,26 +25,33 @@ public class ShopManager {
         listings.add(new ShopListing(sellerUUID, sellerName, item, price));
     }
 
-    public static ShopListing getListing(int index) {
-        if (index < 0 || index >= listings.size()) return null;
-        return listings.get(index);
-    }
-
-    /** Achat atomique : retire et retourne le listing, ou null si deja achete. */
-    public static synchronized ShopListing buyListing(int index) {
-        if (index < 0 || index >= listings.size()) return null;
-        return listings.remove(index);
-    }
-
-    public static synchronized ShopListing removeListing(int index) {
-        if (index >= 0 && index < listings.size()) {
-            return listings.remove(index);
-        }
-        return null;
+    /** Annonce relue du disque, avec sa date de mise en vente (0 = inconnue : maintenant). */
+    public static void loadListing(UUID sellerUUID, String sellerName, ItemStack item, long price, long timestamp, boolean blackMarket) {
+        (blackMarket ? blackMarketListings : listings).add(new ShopListing(sellerUUID, sellerName, item, price,
+                timestamp > 0 ? timestamp : System.currentTimeMillis()));
     }
 
     public static List<ShopListing> getListings() {
         return Collections.unmodifiableList(listings);
+    }
+
+    /**
+     * Retrait atomique d'une annonce precise (marche refait en cartes, 2026-12-02) : la carte cliquee garde l'objet
+     * annonce, plus besoin d'un index qui glisse quand une autre annonce part. false si elle n'est plus en vente.
+     */
+    public static boolean take(ShopListing listing, boolean blackMarket) {
+        if (listing == null) return false;
+        List<ShopListing> list = blackMarket ? blackMarketListings : listings;
+        synchronized (ShopManager.class) {
+            for (int i = 0; i < list.size(); i++)
+                if (list.get(i) == listing) { list.remove(i); return true; }
+        }
+        return false;
+    }
+
+    /** Remet une annonce retiree (achat ou retrait rate) en gardant sa date de mise en vente. */
+    public static void restore(ShopListing listing, boolean blackMarket) {
+        if (listing != null) (blackMarket ? blackMarketListings : listings).add(listing);
     }
 
     public static final int MAX_LISTINGS_PER_PLAYER = 3;
@@ -53,22 +60,6 @@ public class ShopManager {
 
     public static void addBlackMarketListing(UUID sellerUUID, String sellerName, ItemStack item, long price) {
         blackMarketListings.add(new ShopListing(sellerUUID, sellerName, item, price));
-    }
-
-    public static ShopListing getBlackMarketListing(int index) {
-        if (index < 0 || index >= blackMarketListings.size()) return null;
-        return blackMarketListings.get(index);
-    }
-
-    public static synchronized ShopListing removeBlackMarketListing(int index) {
-        if (index >= 0 && index < blackMarketListings.size()) return blackMarketListings.remove(index);
-        return null;
-    }
-
-    /** Achat atomique Black Market. */
-    public static synchronized ShopListing buyBlackMarketListing(int index) {
-        if (index < 0 || index >= blackMarketListings.size()) return null;
-        return blackMarketListings.remove(index);
     }
 
     public static List<ShopListing> getBlackMarketListings() { return Collections.unmodifiableList(blackMarketListings); }
@@ -82,10 +73,6 @@ public class ShopManager {
     }
 
     // ==================== COMMON ====================
-
-    public static int getListingCount() {
-        return listings.size();
-    }
 
     public static int getPlayerListingCount(UUID playerUUID) {
         int count = 0;
@@ -117,11 +104,15 @@ public class ShopManager {
         private final long timestamp;
 
         public ShopListing(UUID sellerUUID, String sellerName, ItemStack item, long price) {
+            this(sellerUUID, sellerName, item, price, System.currentTimeMillis());
+        }
+
+        public ShopListing(UUID sellerUUID, String sellerName, ItemStack item, long price, long timestamp) {
             this.sellerUUID = sellerUUID;
             this.sellerName = sellerName;
             this.item = item;
             this.price = price;
-            this.timestamp = System.currentTimeMillis();
+            this.timestamp = timestamp;
         }
 
         public UUID getSellerUUID() { return sellerUUID; }

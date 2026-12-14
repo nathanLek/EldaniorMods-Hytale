@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
@@ -37,6 +37,7 @@ import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.eldanior.system.util.Inv;
 
 /**
  * Balises de route des PNJ (bloc Eldanior_Route_PNJ, admins) : bloc invisible et traversable, comme le poste de PNJ ; seuls les
@@ -107,7 +108,7 @@ public final class NpcRouteBlocks {
     }
 
     /** Fait suivre la route au PNJ ; false s'il n'y a pas de route (moins de 2 balises dans son rayon d'action). */
-    static boolean follow(GuardManager.Post p, NPCEntity npc, Vector3d at, long now) {
+    static boolean follow(GuardManager.Post p, NPCComponent npc, Vector3d at, long now) {
         if (blocks.isEmpty()) { routes.remove(p.id); return false; }
         Route r = routes.computeIfAbsent(p.id, k -> new Route());
         int v = version.get();
@@ -290,7 +291,7 @@ public final class NpcRouteBlocks {
                     Vector3d pos = com.eldanior.system.config.Player.PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid());
                     if (r == null || !r.isValid() || pos == null) continue;
                     Player player = store.getComponent(r, Player.getComponentType());
-                    var hand = player != null ? player.getInventory().getActiveHotbarItem() : null;
+                    var hand = player != null ? Inv.of(player).getActiveHotbarItem() : null;
                     if (hand != null && !hand.isEmpty() && (ITEM.equals(hand.getItemId()) || NpcPostBlocks.ITEM.equals(hand.getItemId()))) {
                         holders.add(r);                                                      // balise ou poste de PNJ en main
                         where.add(pos);

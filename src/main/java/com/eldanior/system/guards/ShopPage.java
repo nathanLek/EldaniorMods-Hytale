@@ -33,6 +33,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 /**
  * Boutique d'un PNJ (Npc/Shop.ui, scripts/npcs/gen_shop_ui.py). Refaite le 2026-11-18 comme la fenetre de l'intendant (habillage
@@ -177,6 +179,19 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         return v;
     }
 
+    /** Prix en cuivres d'un echange pour un acheteur (Langue d'Argent : factor &lt; 1, 2026-11-29) ; jamais 0 s'il etait payant. */
+    private static long price(BarterTrade t, float factor) {
+        long base = price(t);
+        return base <= 0 || factor == 1f ? base : Math.max(1, Math.round(base * (double) factor));
+    }
+
+    /** Facteur des prix d'achat du joueur de cette fenetre. */
+    private float buyFactor() { return com.eldanior.system.skills.skillsInteraction.PassiveHooks.priceFactor(playerRef, true); }
+
+    private static float buyFactor(Player player) {
+        return player != null ? com.eldanior.system.skills.skillsInteraction.PassiveHooks.priceFactor(Players.ref(player), true) : 1f;
+    }
+
     /** Part en objets (troc) du prix d'un echange. */
     private static List<BarterItemStack> barter(BarterTrade t) {
         List<BarterItemStack> out = new ArrayList<>();
@@ -191,7 +206,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
 
     private static int count(Player player, String id) {
         if (player == null) return 0;
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         int n = 0;
         for (short s = 0; s < bag.getCapacity(); s++) {
             ItemStack st = bag.getItemStack(s);
@@ -201,7 +216,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
     }
 
     private static void take(Player player, String id, int qty) {
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short s = 0; s < bag.getCapacity() && qty > 0; s++) {
             ItemStack st = bag.getItemStack(s);
             if (st == null || st.isEmpty() || !id.equals(st.getItemId())) continue;
@@ -210,19 +225,6 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
             else bag.setItemStackForSlot(s, new ItemStack(id, st.getQuantity() - t));
             qty -= t;
         }
-    }
-
-    /** Montant decompose en pieces, les plus grosses d'abord : (identifiant de la piece, nombre). */
-    private static List<Map.Entry<String, Long>> split(long value) {
-        List<Map.Entry<String, Long>> out = new ArrayList<>();
-        for (Map.Entry<String, Long> c : CoinWallet.COINS.entrySet()) {
-            long n = value / c.getValue();
-            if (n > 0) {
-                out.add(Map.entry(c.getKey(), n));
-                value -= n * c.getValue();
-            }
-        }
-        return out;
     }
 
     /** Pieces vraiment portees (sac, reserve, barre), les plus grosses d'abord. */
@@ -236,22 +238,9 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         return out;
     }
 
-    /** Remplit une rangee de pieces (#<prefix>Icon<j> + #<prefix>N<j>) ; color null : couleur du .ui. */
-    private static void showCoins(UICommandBuilder ui, String prefix, int slots, List<Map.Entry<String, Long>> coins, String color) {
-        for (int j = 0; j < slots; j++) {
-            boolean on = j < coins.size();
-            ui.set("#" + prefix + "Icon" + j + ".Visible", on);
-            ui.set("#" + prefix + "N" + j + ".Visible", on);
-            if (!on) continue;
-            ui.set("#" + prefix + "Icon" + j + ".ItemId", coins.get(j).getKey());
-            ui.set("#" + prefix + "N" + j + ".Text", String.valueOf(coins.get(j).getValue()));
-            if (color != null) ui.set("#" + prefix + "N" + j + ".Style.TextColor", color);
-        }
-    }
-
     /** Nombre de lots que le joueur peut payer (bourse et objets du troc), sans tenir compte du stock. */
     private static int affordable(BarterTrade t, Player player, long wallet) {
-        long unit = price(t);
+        long unit = price(t, buyFactor(player));
         long n = unit > 0 ? wallet / unit : Integer.MAX_VALUE;
         for (BarterItemStack in : barter(t)) n = Math.min(n, count(player, in.getItemId()) / Math.max(1, in.getQuantity()));
         return (int) Math.max(0, Math.min(n, Integer.MAX_VALUE));
@@ -289,7 +278,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
      *  Toujours une chaine simple : un Message compose (raw + insert) dans un .Text fait planter le client
      *  (« No parameterless constructor defined for type 'System.String' ») et le deconnecte. */
     private String priceText(BarterTrade t) {
-        long coins = price(t);
+        long coins = price(t, buyFactor());
         StringBuilder s = new StringBuilder(coins > 0 ? CoinWallet.format(coins) : "");
         for (BarterItemStack in : barter(t)) {
             if (s.length() > 0) s.append(" + ");
@@ -475,9 +464,12 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
     /** Prix de rachat d'un objet chez ce marchand (sa liste d'abord, sinon le bareme) ; 0 : il ne le rachete pas. */
     private long sellPrice(View v, String id) {
         Long listed = buyList(v).get(id);
-        if (listed != null) return listed;
-        if (!accepts(v, id)) return 0;
-        return pricing != null && buyback(id) > 0 ? pricing.applyAsLong(id) : buyback(id);
+        long base;
+        if (listed != null) base = listed;
+        else if (!accepts(v, id)) return 0;
+        else base = pricing != null && buyback(id) > 0 ? pricing.applyAsLong(id) : buyback(id);
+        float f = com.eldanior.system.skills.skillsInteraction.PassiveHooks.priceFactor(playerRef, false);   // Langue d'Argent
+        return base <= 0 || f == 1f ? base : Math.round(base * (double) f);
     }
 
     /**
@@ -487,7 +479,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
     private Map<String, Integer> sellables(View v, Player player) {
         Map<String, Integer> owned = new LinkedHashMap<>();
         if (player != null) {
-            ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+            ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
             for (short s = 0; s < bag.getCapacity(); s++) {
                 ItemStack st = bag.getItemStack(s);
                 if (st != null && !st.isEmpty()) owned.merge(st.getItemId(), st.getQuantity(), Integer::sum);
@@ -537,7 +529,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         playerLevel = levelData != null ? Math.max(1, levelData.getLevel()) : 1;
         long wallet = player != null ? CoinWallet.value(player) : 0;
         List<Map.Entry<String, Long>> held = purse(player);
-        showCoins(ui, "ShopWallet", WALLET, held, null);
+        CoinWallet.showCoins(ui, "ShopWallet", WALLET, held, null);
         ui.set("#ShopWalletEmpty.Visible", held.isEmpty());
         ui.set("#ShopAccount.Text", levelData != null && levelData.getMoney() > 0
                 ? "·   Banque : " + CoinWallet.format(levelData.getMoney()) : "");
@@ -558,7 +550,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
     private void quantity(UICommandBuilder ui, int max, long unit, boolean troc) {
         qty = Math.max(1, Math.min(qty, Math.max(1, max)));
         ui.set("#ShopQty.Text", String.valueOf(qty));
-        List<Map.Entry<String, Long>> total = split(unit * qty);
+        List<Map.Entry<String, Long>> total = CoinWallet.coinBreakdown(unit * qty);
         for (int j = 0; j < PRICE; j++) {                                              // cases de recompense (2026-11-19)
             boolean on = j < total.size();
             ui.set("#ShopTotalSlot" + j + ".Visible", on);
@@ -577,7 +569,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         ui.set("#ShopCellName" + k + ".Text", name);
         ui.set("#ShopCellName" + k + ".Style.TextColor", q);
         ui.set("#ShopCellBar" + k + ".Background", q);
-        showCoins(ui, "ShopCell" + k + "C", CELL_COINS, pc.size() > CELL_COINS ? pc.subList(0, CELL_COINS) : pc, coinColor);
+        CoinWallet.showCoins(ui, "ShopCell" + k + "C", CELL_COINS, pc.size() > CELL_COINS ? pc.subList(0, CELL_COINS) : pc, coinColor);
         ui.set("#ShopCellInfo" + k + ".Text", pc.size() > CELL_COINS ? "+" : info);
         ui.set("#ShopCellInfo" + k + ".Style.TextColor", coinColor);
         ui.set("#ShopCellTag" + k + ".Text", tag);
@@ -614,7 +606,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
             if (lot > 1) tag.add("lot de " + lot);
             if (troc) tag.add("+ ingrédients");
             if (item != null && item.getItemLevel() > 0) tag.add("niv. " + item.getItemLevel());
-            card(ui, k, id, itemName(id), item, split(price(t)), color, troc && price(t) == 0 ? "troc" : price(t) == 0 ? "gratuit" : "",
+            card(ui, k, id, itemName(id), item, CoinWallet.coinBreakdown(price(t, buyFactor())), color, troc && price(t, buyFactor()) == 0 ? "troc" : price(t, buyFactor()) == 0 ? "gratuit" : "",
                     String.join("  ·  ", tag), stock <= 0 ? KO : troc ? COIN : GREY, idx == selected);
         }
         ui.set("#ShopEmpty.Visible", items.isEmpty());
@@ -643,11 +635,11 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         BarterTrade t = v.trades()[selected];
         String id = t.getOutput().getItemId();
         int stock = selected < v.stock().length ? v.stock()[selected] : 0;
-        long unit = price(t);
+        long unit = price(t, buyFactor());
         boolean troc = !barter(t).isEmpty();
         detail(ui, id, t.getOutput().getQuantity());
-        List<Map.Entry<String, Long>> pc = split(unit);
-        showCoins(ui, "ShopPriceC", PRICE, pc, wallet >= unit ? COIN : KO);
+        List<Map.Entry<String, Long>> pc = CoinWallet.coinBreakdown(unit);
+        CoinWallet.showCoins(ui, "ShopPriceC", PRICE, pc, wallet >= unit ? COIN : KO);
         ui.set("#ShopPriceText.Text", pc.isEmpty() ? (troc ? "Troc" : "Gratuit") : "");
         ui.set("#ShopPriceCap.Text", t.getOutput().getQuantity() > 1 ? "Prix du lot" : "Prix");
         int can = Math.min(affordable(t, player, wallet), stock);
@@ -695,7 +687,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
             if (!shown) continue;
             String id = list.get(n);
             int q = have.getOrDefault(id, 0);
-            card(ui, k, id, itemName(id), Item.getAssetMap().getAsset(id), split(sellPrice(v, id)), "#00e7b6", "",
+            card(ui, k, id, itemName(id), Item.getAssetMap().getAsset(id), CoinWallet.coinBreakdown(sellPrice(v, id)), "#00e7b6", "",
                     q > 0 ? "vous en avez " + q : "aucun dans votre sac", q > 0 ? "#d3d6db" : "#5a6676", id.equals(sellSelected));
         }
         ui.set("#ShopEmpty.Visible", list.isEmpty());
@@ -713,7 +705,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         long unit = sellPrice(v, sellSelected);
         int q = have.getOrDefault(sellSelected, 0);
         detail(ui, sellSelected, 1);
-        showCoins(ui, "ShopPriceC", PRICE, split(unit), "#00e7b6");
+        CoinWallet.showCoins(ui, "ShopPriceC", PRICE, CoinWallet.coinBreakdown(unit), "#00e7b6");
         ui.set("#ShopPriceText.Text", "");
         ui.set("#ShopPriceCap.Text", "Rachat, l'unité");
         Item item = Item.getAssetMap().getAsset(sellSelected);
@@ -764,7 +756,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         ui.set("#ShopName.Style.TextColor", "#8a96a8");
         ui.set("#ShopKind.Text", "");
         ui.set("#ShopDesc.Text", "");
-        showCoins(ui, "ShopPriceC", PRICE, List.of(), null);
+        CoinWallet.showCoins(ui, "ShopPriceC", PRICE, List.of(), null);
         ui.set("#ShopPriceText.Text", "");
         facts(ui, List.of());
         ui.set("#ShopHint.Text", "");
@@ -849,7 +841,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
     private static com.eldanior.system.territory.ParcelData tradeTax(Ref<EntityStore> ref, Store<EntityStore> store, long paid) {
         try {
             var t = store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
-            String world = ((EntityStore) store.getExternalData()).getWorld().getName();
+            String world = store.getExternalData().getWorld().getName();
             if (t == null) return null;
             var pos = t.getPosition();
             return com.eldanior.system.territory.ParcelEconomyManager.payTradeTax(world, pos.x, pos.y, pos.z, paid);
@@ -868,7 +860,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
     private static Purchase purchase(View v, int index, int qty, Player player) {
         BarterTrade t = v.trades()[index];
         int stock = index < v.stock().length ? v.stock()[index] : 0;
-        long unit = price(t);
+        long unit = price(t, buyFactor(player));
         if (stock <= 0) return new Purchase(false, "Épuisé : revenez après le réassort.");
         int n = qty < 0 ? stock : Math.min(qty, stock);
         if (unit > 0) n = (int) Math.min(n, CoinWallet.value(player) / unit);
@@ -877,15 +869,16 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         if (!v.state().executeTrade(v.asset(), index, n, v.now())) return new Purchase(false, "Cet article n'est plus disponible.");
         long change = CoinWallet.pay(player, unit * n);
         if (change < 0) return new Purchase(false, "Votre bourse ne suffit pas.");
+        com.eldanior.system.skills.skillsInteraction.PassiveHooks.onTrade(Players.ref(player));
         for (BarterItemStack in : barter(t)) take(player, in.getItemId(), in.getQuantity() * n);
         String id = t.getOutput().getItemId();
         Item item = Item.getAssetMap().getAsset(id);
         int left = t.getOutput().getQuantity() * n, max = Math.max(1, item != null ? item.getMaxStack() : 1);
         while (left > 0) {
             int q = Math.min(left, max);
-            var res = player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(id, q));
+            var res = Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(id, q));
             if (!res.succeeded()) {
-                EldaniorLogger.warn("[Boutique] inventaire plein : " + left + " x " + id + " non ranges pour " + player.getPlayerRef().getUsername());
+                EldaniorLogger.warn("[Boutique] inventaire plein : " + left + " x " + id + " non ranges pour " + Players.name(player));
                 return new Purchase(true, "Inventaire plein : une partie de l'achat n'a pas pu être rangée.", unit * n);
             }
             left -= q;
@@ -911,7 +904,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
             Item item = t != null ? Item.getAssetMap().getAsset(t.getOutput().getItemId()) : null;
             if (item == null || isBuyback(t)) continue;
             String id = t.getOutput().getItemId();
-            out.add(new Article(i, id, names.itemName(id), t.getOutput().getQuantity(), i < v.stock().length ? v.stock()[i] : 0, price(t),
+            out.add(new Article(i, id, names.itemName(id), t.getOutput().getQuantity(), i < v.stock().length ? v.stock()[i] : 0, price(t, com.eldanior.system.skills.skillsInteraction.PassiveHooks.priceFactor(pr, true)),
                     names.priceText(t), qualityName(item), qualityColor(item), Math.max(0, item.getItemLevel()), CATEGORIES[category(id)]));
         }
         return out;
@@ -940,7 +933,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         if (v == null || index < 0 || index >= v.trades().length) return new Purchase(false, "Cet article n'est plus disponible.");
         BarterTrade t = v.trades()[index];
         int stock = index < v.stock().length ? v.stock()[index] : 0;
-        long unit = price(t);
+        long unit = price(t, com.eldanior.system.skills.skillsInteraction.PassiveHooks.priceFactor(pr, true));
         if (stock <= 0) return new Purchase(false, "Épuisé : revenez après le réassort.");
         int n = Math.min(Math.max(1, qty), stock);
         if (unit > 0) n = (int) Math.min(n, funds / unit);
@@ -948,13 +941,14 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         if (n <= 0) return new Purchase(false, barter(t).isEmpty() ? "Les fonds ne suffisent pas." : "Il vous manque des objets pour ce troc.");
         if (!v.state().executeTrade(v.asset(), index, n, v.now())) return new Purchase(false, "Cet article n'est plus disponible.");
         pay.accept(unit * n);
+        com.eldanior.system.skills.skillsInteraction.PassiveHooks.onTrade(pr);
         for (BarterItemStack in : barter(t)) take(player, in.getItemId(), in.getQuantity() * n);
         String id = t.getOutput().getItemId();
         Item item = Item.getAssetMap().getAsset(id);
         int left = t.getOutput().getQuantity() * n, max = Math.max(1, item != null ? item.getMaxStack() : 1);
         while (left > 0) {
             int q = Math.min(left, max);
-            if (!player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(id, q)).succeeded())
+            if (!Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(id, q)).succeeded())
                 return new Purchase(true, "Inventaire plein : une partie de l'achat n'a pas pu être rangée.", unit * n);
             left -= q;
         }
@@ -967,7 +961,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         if (player == null || sellSelected == null) return;
         long unit = sellPrice(v, sellSelected);
         if (unit <= 0) { message = "Le marchand ne rachète pas cet objet."; return; }
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         int want = qty < 0 ? Integer.MAX_VALUE : qty, sold = 0;
         for (short s = 0; s < bag.getCapacity() && sold < want; s++) {
             ItemStack st = bag.getItemStack(s);
@@ -979,6 +973,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
         }
         if (sold <= 0) { message = "Vous n'en avez pas."; return; }
         CoinWallet.receive(player, unit * sold);
+        com.eldanior.system.skills.skillsInteraction.PassiveHooks.onTrade(playerRef);
         message = "Vendu : " + sold + " pour " + CoinWallet.format(unit * sold) + ".";
     }
 

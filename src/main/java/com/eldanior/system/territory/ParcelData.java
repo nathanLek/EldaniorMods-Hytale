@@ -131,7 +131,7 @@ public class ParcelData {
     public void setRegen(boolean regen) { this.regen = regen; }
     public String getBorne() { return borne != null ? borne : ""; }
     public String getAnnounce() { return announce != null ? announce : ""; }
-    /** Ville d'une maison retiree du marche des terres par son Patriarche (2026-11-18) ; sinon, sans maitre, elle est a vendre. */
+    /* Ville d'une maison retiree du marche des terres par son Patriarche (2026-11-18) ; sinon, sans maitre, elle est a vendre. */
     /**
      * Lois du domaine (2026-11-18, territory/laws/DomainLaws) : cle -> valeur, vide = loi absente. Cles : curfew ("22-6"),
      * fine (amende en cuivres), border ("" ouvertes, "toll" droit d'entree, "closed" fermees), toll (droit d'entree), arms ("1" :
@@ -372,7 +372,6 @@ public class ParcelData {
     public boolean isProtectedByDefault() { return protectedByDefault; }
     public void setProtectedByDefault(boolean protectedByDefault) { this.protectedByDefault = protectedByDefault; }
     public Map<UUID, ParcelRole> getMembers() { return members; }
-    public Map<ParcelRole, Set<ParcelPermission>> getRolePermissions() { return rolePermissions; }
 
     // Nouveaux champs
     public long getRentPrice() { return rentPrice; }
@@ -423,22 +422,9 @@ public class ParcelData {
 
     public boolean isBought() { return "BOUGHT".equals(purchaseType); }
     public boolean isRented() { return "RENTED".equals(purchaseType); }
-    public boolean isFree() { return ownerUUID == null && (purchaseType == null || purchaseType.isEmpty()); }
-    public boolean isAvailable() {
-        // Disponible si en vente OU en location (sans locataire)
-        if (forSale) return true;
-        if (forRent && renterUUID == null) return true;
-        return false;
-    }
 
     public boolean isRentExpired() {
         return isRented() && rentEndTime > 0 && System.currentTimeMillis() > rentEndTime;
-    }
-    public boolean isInGracePeriod() {
-        // 24h de grace apres expiration
-        return isRented() && rentEndTime > 0
-                && System.currentTimeMillis() > rentEndTime
-                && System.currentTimeMillis() < rentEndTime + 86400000L;
     }
 
     public void clearOwnership() {

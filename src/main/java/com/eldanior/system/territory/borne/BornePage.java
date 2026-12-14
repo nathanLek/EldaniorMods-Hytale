@@ -144,9 +144,13 @@ public class BornePage extends InteractiveCustomUIPage<BornePage.Data> {
         try { type = ParcelType.valueOf(d.type); } catch (Exception e) { type = null; }
         ParcelData current = Bornes.zoneOf(key);
         if (type == null || !(Bornes.TYPES.contains(type) || (current != null && current.getType() == type))) {
-            pr.sendMessage(Message.raw("Type de zone invalide : royaume, grand territoire, territoire, ville, forêt, arène ou parcelle "
+            pr.sendMessage(Message.raw("Type de zone invalide : royaume, grand territoire, territoire, ville, forêt, arène, parcelle ou hub "
                     + "(logements, chambres, fermes, mines et donjons se créent à la main, bloc par bloc)."));
             return;
+        }
+        if (type == ParcelType.HUB) {                                          // un seul Hub (territory/hub, 2026-12-08)
+            for (ParcelData h : ParcelManager.getByType(ParcelType.HUB))
+                if (h != current) { pr.sendMessage(Message.raw("Il existe déjà un Hub (« " + h.getName() + " ») : cassez d'abord sa borne.")); return; }
         }
         String name = d.name == null ? "" : d.name.trim();
         if (name.isEmpty()) { pr.sendMessage(Message.raw("Donnez un nom à la zone.")); return; }

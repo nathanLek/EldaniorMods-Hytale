@@ -22,7 +22,7 @@ import java.util.zip.InflaterInputStream;
  * Memoire de la carte (2026-11-20, retour de l'utilisateur : « la map visitee doit rester chargee », « quand tu refresh tu oublies
  * ce que tu as deja enregistre »). Le moteur ne garde pas les images de carte : il les refait a partir des chunks des qu'un joueur
  * revient ou se reconnecte, et les oublie quand plus personne n'est pres. Ici chaque image produite est gardee sur disque
- * (eldanior_data/carte/<monde>/r.<rx>.<rz>.bin, une region = 32 x 32 chunks), compressee ; KingdomMap la ressert sans recharger
+ * (eldanior_data/carte/&lt;monde>/r.&lt;rx>.&lt;rz>.bin, une region = 32 x 32 chunks), compressee ; KingdomMap la ressert sans recharger
  * ni generer le chunk. Les regions lues restent en memoire (au plus {@link #MAX_REGIONS}, les plus anciennes repartent sur disque).
  */
 final class MapCache {

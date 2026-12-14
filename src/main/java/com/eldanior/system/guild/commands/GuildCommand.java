@@ -5,7 +5,6 @@ import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guild.Guild;
 import com.eldanior.system.guild.GuildManager;
 import com.eldanior.system.guild.GuildRole;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -25,19 +24,20 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class GuildCommand extends AbstractAsyncCommand {
+public final class GuildCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final OptionalArg<String> arg1;
 
     public GuildCommand() {
         super("guild", "Gestion de guilde (invite/kick/promote/demote/info/leave/accept/decline/recruitment/join)");
-        requireNoPermission();                                   // commande joueur : ouverte a tous
+        // 2026-12-03 : reservee aux admins (permission generee). Les joueurs passent par la touche F sur un joueur, le menu
+        // (touche d'inventaire) et sa cloche (NotificationsTab, qui appelle les methodes statiques de cette commande).
         this.actionArg = this.withRequiredArg("action", "invite|kick|promote|demote|info|leave|accept|decline|recruitment|join", ArgTypes.STRING);
         this.arg1 = this.withOptionalArg("arg", "Joueur ou nom de guilde", ArgTypes.STRING);
     }
-
 
     @Nonnull
     @Override
@@ -46,7 +46,7 @@ public class GuildCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -80,7 +80,7 @@ public class GuildCommand extends AbstractAsyncCommand {
     private void handleInvite(Player sender, CommandContext ctx) {
         String targetName = this.arg1.get(ctx);
         if (targetName == null || targetName.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild invite <joueur>"));
+            Players.send(sender, Message.raw("Usage : /es guild invite <joueur>"));
             return;
         }
 
@@ -93,20 +93,20 @@ public class GuildCommand extends AbstractAsyncCommand {
             if (senderData == null) return;
 
             if (!senderData.canInviteToGuild()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Chef ou un Officier peut inviter."));
+                Players.send(sender, Message.raw("Seul le Chef ou un Officier peut inviter."));
                 return;
             }
 
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Guild guild = GuildManager.getPlayerGuild(senderUUID);
-            if (guild == null) { sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucune guilde.")); return; }
+            if (guild == null) { Players.send(sender, Message.raw("Vous n'etes dans aucune guilde.")); return; }
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -116,32 +116,33 @@ public class GuildCommand extends AbstractAsyncCommand {
 
             if (!targetData.canJoinGuild()) {
                 if (targetData.hasGuild()) {
-                    sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est deja dans une guilde."));
+                    Players.send(sender, Message.raw("" + targetName + " est deja dans une guilde."));
                 } else {
-                    sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " fait partie d'une famille noble et ne peut pas rejoindre une guilde."));
+                    Players.send(sender, Message.raw("" + targetName + " fait partie d'une famille noble et ne peut pas rejoindre une guilde."));
                 }
                 return;
             }
 
             GuildManager.sendInvite(targetUUID, senderUUID);
 
-            sender.getPlayerRef().sendMessage(Message.raw("Invitation envoyee a " + targetName + " pour rejoindre " + guild.getFormattedName()));
-            targetPlayer.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " vous invite a rejoindre la guilde " + guild.getFormattedName()));
-            targetPlayer.sendMessage(Message.raw("Tapez /es guild accept pour accepter ou /es guild decline pour refuser."));
+            Players.send(sender, Message.raw("Invitation envoyee a " + targetName + " pour rejoindre " + guild.getFormattedName()));
+            targetPlayer.sendMessage(Message.raw("" + Players.name(sender) + " vous invite a rejoindre la guilde " + guild.getFormattedName()));
+            targetPlayer.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire)."));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ==================== ACCEPT ====================
-    private void handleAccept(Player sender) {
+    /** Aussi appele par les notifications du menu systeme (gui/tabs/NotificationsTab, 2026-11-30). */
+    public static void handleAccept(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             if (!GuildManager.hasPendingInvite(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Aucune invitation en attente.")); return;
+                Players.send(sender, Message.raw("Aucune invitation en attente.")); return;
             }
 
             UUID fromUUID = GuildManager.getPendingInvite(senderUUID);
             Guild guild = GuildManager.getPlayerGuild(fromUUID);
-            if (guild == null) { sender.getPlayerRef().sendMessage(Message.raw("La guilde n'existe plus.")); GuildManager.clearInvite(senderUUID); return; }
+            if (guild == null) { Players.send(sender, Message.raw("La guilde n'existe plus.")); GuildManager.clearInvite(senderUUID); return; }
 
             var ref = sender.getReference();
             if (ref == null) return;
@@ -151,10 +152,10 @@ public class GuildCommand extends AbstractAsyncCommand {
             if (data == null) return;
 
             if (!data.canJoinGuild()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous ne pouvez pas rejoindre de guilde.")); return;
+                Players.send(sender, Message.raw("Vous ne pouvez pas rejoindre de guilde.")); return;
             }
             if (guild.isFull()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Cette guilde est complete (" + guild.getMaxMembers() + " membres).")); return;
+                Players.send(sender, Message.raw("Cette guilde est complete (" + guild.getMaxMembers() + " membres).")); return;
             }
 
             PlayerLevelData copy = (PlayerLevelData) data.clone();
@@ -167,21 +168,22 @@ public class GuildCommand extends AbstractAsyncCommand {
             GuildManager.clearInvite(senderUUID);
 
             // Verifier titres en temps reel apres avoir rejoint une guilde
-            com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, sender.getPlayerRef());
+            com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, Players.ref(sender));
 
-            sender.getPlayerRef().sendMessage(Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
+            Players.send(sender, Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ==================== DECLINE ====================
-    private void handleDecline(Player sender) {
+    /** Aussi appele par les notifications du menu systeme (gui/tabs/NotificationsTab, 2026-11-30). */
+    public static void handleDecline(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             if (!GuildManager.hasPendingInvite(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Aucune invitation en attente.")); return;
+                Players.send(sender, Message.raw("Aucune invitation en attente.")); return;
             }
             GuildManager.clearInvite(senderUUID);
-            sender.getPlayerRef().sendMessage(Message.raw("Invitation refusee."));
+            Players.send(sender, Message.raw("Invitation refusee."));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
@@ -189,30 +191,30 @@ public class GuildCommand extends AbstractAsyncCommand {
     private void handleKick(Player sender, CommandContext ctx) {
         String targetName = this.arg1.get(ctx);
         if (targetName == null || targetName.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild kick <joueur>"));
+            Players.send(sender, Message.raw("Usage : /es guild kick <joueur>"));
             return;
         }
 
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             var senderRef = sender.getReference();
             if (senderRef == null) return;
             Store<EntityStore> senderStore = senderRef.getStore();
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData senderData = senderStore.getComponent(senderRef, type);
             if (senderData == null || !senderData.isGuildChef()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Chef peut exclure un membre.")); return;
+                Players.send(sender, Message.raw("Seul le Chef peut exclure un membre.")); return;
             }
 
             Guild guild = GuildManager.getPlayerGuild(senderUUID);
             if (guild == null) return;
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             if (!guild.hasMember(targetUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur n'est pas dans votre guilde.")); return;
+                Players.send(sender, Message.raw("Ce joueur n'est pas dans votre guilde.")); return;
             }
 
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
@@ -234,7 +236,7 @@ public class GuildCommand extends AbstractAsyncCommand {
             }
 
             GuildManager.leaveGuild(targetUUID);
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " a ete exclu de la guilde."));
+            Players.send(sender, Message.raw("" + targetName + " a ete exclu de la guilde."));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
@@ -242,7 +244,7 @@ public class GuildCommand extends AbstractAsyncCommand {
     private void handlePromote(Player sender, CommandContext ctx) {
         String targetName = this.arg1.get(ctx);
         if (targetName == null || targetName.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild promote <joueur>"));
+            Players.send(sender, Message.raw("Usage : /es guild promote <joueur>"));
             return;
         }
 
@@ -253,15 +255,15 @@ public class GuildCommand extends AbstractAsyncCommand {
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData senderData = senderStore.getComponent(senderRef, type);
             if (senderData == null || !senderData.isGuildChef()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Chef peut promouvoir.")); return;
+                Players.send(sender, Message.raw("Seul le Chef peut promouvoir.")); return;
             }
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -270,7 +272,7 @@ public class GuildCommand extends AbstractAsyncCommand {
             if (targetData == null) return;
 
             if (!"MEMBER".equals(targetData.getGuildRole())) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur est deja Officier ou Chef.")); return;
+                Players.send(sender, Message.raw("Ce joueur est deja Officier ou Chef.")); return;
             }
 
             PlayerLevelData copy = (PlayerLevelData) targetData.clone();
@@ -281,7 +283,7 @@ public class GuildCommand extends AbstractAsyncCommand {
             // Verifier titres en temps reel apres promotion dans la guilde
             com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, targetPlayer);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est maintenant " + GuildRole.OFFICER.getFormattedName()));
+            Players.send(sender, Message.raw("" + targetName + " est maintenant " + GuildRole.OFFICER.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous etes maintenant " + GuildRole.OFFICER.getFormattedName() + " de votre guilde !"));
         } catch (Exception e) { e.printStackTrace(); }
     }
@@ -290,7 +292,7 @@ public class GuildCommand extends AbstractAsyncCommand {
     private void handleDemote(Player sender, CommandContext ctx) {
         String targetName = this.arg1.get(ctx);
         if (targetName == null || targetName.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild demote <joueur>"));
+            Players.send(sender, Message.raw("Usage : /es guild demote <joueur>"));
             return;
         }
 
@@ -301,15 +303,15 @@ public class GuildCommand extends AbstractAsyncCommand {
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData senderData = senderStore.getComponent(senderRef, type);
             if (senderData == null || !senderData.isGuildChef()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Chef peut retrograder.")); return;
+                Players.send(sender, Message.raw("Seul le Chef peut retrograder.")); return;
             }
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -318,7 +320,7 @@ public class GuildCommand extends AbstractAsyncCommand {
             if (targetData == null) return;
 
             if (!"OFFICER".equals(targetData.getGuildRole())) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur n'est pas Officier.")); return;
+                Players.send(sender, Message.raw("Ce joueur n'est pas Officier.")); return;
             }
 
             PlayerLevelData copy = (PlayerLevelData) targetData.clone();
@@ -326,7 +328,7 @@ public class GuildCommand extends AbstractAsyncCommand {
             copy.setGuildRole("MEMBER");
             store.putComponent(ref, type, copy);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " retrogade a " + GuildRole.MEMBER.getFormattedName()));
+            Players.send(sender, Message.raw("" + targetName + " retrogade a " + GuildRole.MEMBER.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete retrogade a " + GuildRole.MEMBER.getFormattedName()));
         } catch (Exception e) { e.printStackTrace(); }
     }
@@ -334,22 +336,22 @@ public class GuildCommand extends AbstractAsyncCommand {
     // ==================== LEAVE ====================
     private void handleLeave(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             var ref = sender.getReference();
             if (ref == null) return;
             Store<EntityStore> store = ref.getStore();
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData data = store.getComponent(ref, type);
             if (data == null || !data.hasGuild()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucune guilde.")); return;
+                Players.send(sender, Message.raw("Vous n'etes dans aucune guilde.")); return;
             }
 
             Guild guild = GuildManager.getPlayerGuild(senderUUID);
 
             if (data.isGuildChef()) {
                 if (guild != null && guild.getMemberCount() > 1) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous devez transferer le role de Chef ou dissoudre la guilde avant de partir."));
-                    sender.getPlayerRef().sendMessage(Message.raw("Utilisez /es guilddisband pour dissoudre."));
+                    Players.send(sender, Message.raw("Vous devez transferer le role de Chef ou dissoudre la guilde avant de partir."));
+                    Players.send(sender, Message.raw("Utilisez /es guilddisband pour dissoudre."));
                     return;
                 }
                 // Seul membre, on dissout
@@ -363,7 +365,7 @@ public class GuildCommand extends AbstractAsyncCommand {
             store.putComponent(ref, type, copy);
 
             GuildManager.leaveGuild(senderUUID);
-            sender.getPlayerRef().sendMessage(Message.raw("Vous avez quitte votre guilde."));
+            Players.send(sender, Message.raw("Vous avez quitte votre guilde."));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
@@ -371,7 +373,7 @@ public class GuildCommand extends AbstractAsyncCommand {
     private void handleInfo(Player sender, CommandContext ctx) {
         String guildName = this.arg1.get(ctx);
         if (guildName == null || guildName.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild info <nom_guilde>"));
+            Players.send(sender, Message.raw("Usage : /es guild info <nom_guilde>"));
             return;
         }
 
@@ -380,22 +382,22 @@ public class GuildCommand extends AbstractAsyncCommand {
         if (guild == null) guild = GuildManager.get(guildName.toLowerCase().replace(" ", "_"));
 
         if (guild == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Guilde '" + guildName + "' introuvable.")); return;
+            Players.send(sender, Message.raw("Guilde '" + guildName + "' introuvable.")); return;
         }
 
-        sender.getPlayerRef().sendMessage(Message.raw("=== " + guild.getFormattedName() + " " + guild.getFormattedTag() + " ==="));
-        sender.getPlayerRef().sendMessage(Message.raw("Fondateur : " + guild.getFounderName()));
-        sender.getPlayerRef().sendMessage(Message.raw("Membres : " + guild.getMemberCount()));
-        sender.getPlayerRef().sendMessage(Message.raw("Mob Kills : " + guild.getTotalMobKills()));
-        sender.getPlayerRef().sendMessage(Message.raw("PvP Kills : " + guild.getTotalPlayerKills()));
-        sender.getPlayerRef().sendMessage(Message.raw("Morts : " + guild.getTotalDeaths()));
+        Players.send(sender, Message.raw("=== " + guild.getFormattedName() + " " + guild.getFormattedTag() + " ==="));
+        Players.send(sender, Message.raw("Fondateur : " + guild.getFounderName()));
+        Players.send(sender, Message.raw("Membres : " + guild.getMemberCount()));
+        Players.send(sender, Message.raw("Mob Kills : " + guild.getTotalMobKills()));
+        Players.send(sender, Message.raw("PvP Kills : " + guild.getTotalPlayerKills()));
+        Players.send(sender, Message.raw("Morts : " + guild.getTotalDeaths()));
     }
 
     // ==================== RECRUITMENT ====================
     private void handleRecruitment(Player sender, CommandContext ctx) {
         String mode = this.arg1.get(ctx);
         if (mode == null || (!mode.equalsIgnoreCase("on") && !mode.equalsIgnoreCase("off"))) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild recruitment <on|off>"));
+            Players.send(sender, Message.raw("Usage : /es guild recruitment <on|off>"));
             return;
         }
 
@@ -406,21 +408,21 @@ public class GuildCommand extends AbstractAsyncCommand {
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData senderData = senderStore.getComponent(senderRef, type);
             if (senderData == null || !senderData.isGuildChef()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Chef peut changer le mode de recrutement."));
+                Players.send(sender, Message.raw("Seul le Chef peut changer le mode de recrutement."));
                 return;
             }
 
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Guild guild = GuildManager.getPlayerGuild(senderUUID);
-            if (guild == null) { sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucune guilde.")); return; }
+            if (guild == null) { Players.send(sender, Message.raw("Vous n'etes dans aucune guilde.")); return; }
 
             boolean open = mode.equalsIgnoreCase("on");
             guild.setOpenRecruitment(open);
 
             if (open) {
-                sender.getPlayerRef().sendMessage(Message.raw("Recrutement ouvert ! Les joueurs peuvent maintenant rejoindre votre guilde librement."));
+                Players.send(sender, Message.raw("Recrutement ouvert ! Les joueurs peuvent maintenant rejoindre votre guilde librement."));
             } else {
-                sender.getPlayerRef().sendMessage(Message.raw("Recrutement ferme. Les joueurs doivent etre invites pour rejoindre."));
+                Players.send(sender, Message.raw("Recrutement ferme. Les joueurs doivent etre invites pour rejoindre."));
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
@@ -429,7 +431,7 @@ public class GuildCommand extends AbstractAsyncCommand {
     private void handleJoin(Player sender, CommandContext ctx) {
         String guildName = this.arg1.get(ctx);
         if (guildName == null || guildName.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es guild join <nom_guilde>"));
+            Players.send(sender, Message.raw("Usage : /es guild join <nom_guilde>"));
             return;
         }
 
@@ -443,9 +445,9 @@ public class GuildCommand extends AbstractAsyncCommand {
 
             if (!data.canJoinGuild()) {
                 if (data.hasGuild()) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja dans une guilde."));
+                    Players.send(sender, Message.raw("Vous etes deja dans une guilde."));
                 } else {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous faites partie d'une famille noble et ne pouvez pas rejoindre une guilde."));
+                    Players.send(sender, Message.raw("Vous faites partie d'une famille noble et ne pouvez pas rejoindre une guilde."));
                 }
                 return;
             }
@@ -455,17 +457,17 @@ public class GuildCommand extends AbstractAsyncCommand {
             if (guild == null) guild = GuildManager.get(guildName.toLowerCase().replace(" ", "_"));
 
             if (guild == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Guilde '" + guildName + "' introuvable.")); return;
+                Players.send(sender, Message.raw("Guilde '" + guildName + "' introuvable.")); return;
             }
 
             if (!guild.isOpenRecruitment()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Cette guilde n'est pas en recrutement ouvert. Demandez une invitation.")); return;
+                Players.send(sender, Message.raw("Cette guilde n'est pas en recrutement ouvert. Demandez une invitation.")); return;
             }
             if (guild.isFull()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Cette guilde est complete (" + guild.getMaxMembers() + " membres).")); return;
+                Players.send(sender, Message.raw("Cette guilde est complete (" + guild.getMaxMembers() + " membres).")); return;
             }
 
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
 
             PlayerLevelData copy = (PlayerLevelData) data.clone();
             if (copy == null) return;
@@ -476,29 +478,16 @@ public class GuildCommand extends AbstractAsyncCommand {
             GuildManager.joinGuild(senderUUID, guild);
 
             // Verifier titres en temps reel
-            com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(senderRef, senderStore, copy, sender.getPlayerRef());
+            com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(senderRef, senderStore, copy, Players.ref(sender));
 
-            sender.getPlayerRef().sendMessage(Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
+            Players.send(sender, Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
 
             // Notifier le fondateur s'il est en ligne
             PlayerRef founderRef = Universe.get().getPlayer(guild.getFounderUUID());
             if (founderRef != null) {
-                founderRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a rejoint votre guilde via recrutement ouvert."));
+                founderRef.sendMessage(Message.raw("" + Players.name(sender) + " a rejoint votre guilde via recrutement ouvert."));
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
 
-    // ==================== UTILS ====================
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
-
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return extractUUID(pRef);
-    }
 }

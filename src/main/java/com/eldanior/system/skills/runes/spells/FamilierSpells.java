@@ -238,6 +238,27 @@ public final class FamilierSpells {
         NiflheimGate.castAt(owner, at, store);
     }
 
+    /** Vol porte (FamilierManager, 2026-12-09) : la bete est tenue a pos, tournee selon yaw, vitesse nulle (chaque tick). */
+    public static void hold(Ref<EntityStore> ref, Vector3d pos, float yaw, Store<EntityStore> store) {
+        com.hypixel.hytale.math.vector.Rotation3f rot = new com.hypixel.hytale.math.vector.Rotation3f();
+        rot.setYaw(yaw);
+        SpellFx.hold(ref, pos, rot, store);
+    }
+
+    /** Vol porte : le cavalier est hisse sur le dos de sa bete (teleportation du joueur, orientation gardee). */
+    public static void lift(Ref<EntityStore> player, Vector3d pos, Store<EntityStore> store) {
+        if (player == null || !player.isValid()) return;
+        var t = store.getComponent(player, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
+        var rot = t != null ? new com.hypixel.hytale.math.vector.Rotation3f(t.getRotation()) : new com.hypixel.hytale.math.vector.Rotation3f();
+        store.putComponent(player, com.hypixel.hytale.server.core.modules.entity.teleport.Teleport.getComponentType(),
+                com.hypixel.hytale.server.core.modules.entity.teleport.Teleport.createForPlayer(new Vector3d(pos), rot));
+    }
+
+    /** Cavalier d'une bete volante (FamilierManager) : pas de degats de chute pendant ms. */
+    public static void fallGuard(Ref<EntityStore> ref, long ms, ComponentAccessor<EntityStore> store) {
+        SpellFx.protectFromFall(ref, ms, store);
+    }
+
     /** Eclosion, croissance : eclats de givre et etincelles. */
     public static void bloom(Vector3d at, float scale, Store<EntityStore> store) {
         SpellFx.fx(FX_SNOW, new Vector3d(at).add(0, 0.8, 0), 2.0f * scale, store, store);

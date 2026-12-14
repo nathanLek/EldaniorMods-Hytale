@@ -1,5 +1,5 @@
 {
-  "$Comment": "Rune de l'Exécution Céleste : incantation puis sort Java 'ExecutionCeleste' (RuneSpell). Genere par rune_tool.py, cout : start.",
+  "$Comment": "Rune de l'Exécution Céleste : sort Java 'ExecutionCeleste' (RuneSpell). Aucune animation ici (2026-11-29) : le sort joue lui-même chaque phase du geste ; IaiCharging + ClearAnimationOnFinish effaçait la posture. Coût : start.",
   "Type": "StatsCondition",
   "UseAbilityCost": true,
   "Failed": "Ability_Cast_Fail",
@@ -9,29 +9,9 @@
       {
         "Interactions": [
           {
-            "Type": "Simple",
-            "RunTime": 0.05,
-            "HorizontalSpeedMultiplier": 0.5,
-            "Effects": {
-              "ItemPlayerAnimationsId": "Tenryumaru_Degainee",
-              "ItemAnimationId": "IaiCharging",
-              "WaitForAnimationToFinish": false
-            }
-          },
-          {
             "Type": "RuneSpell",
             "RunTime": 0.05,
             "Spell": "ExecutionCeleste"
-          },
-          {
-            "Type": "Simple",
-            "RunTime": 0.05,
-            "HorizontalSpeedMultiplier": 0.7,
-            "Effects": {
-              "ItemPlayerAnimationsId": "Tenryumaru_Degainee",
-              "ItemAnimationId": "IaiCharging",
-              "ClearAnimationOnFinish": true
-            }
           }
         ]
       },

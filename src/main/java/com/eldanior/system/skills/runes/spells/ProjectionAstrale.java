@@ -4,8 +4,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
@@ -44,12 +42,7 @@ public final class ProjectionAstrale implements RuneSpell {
     /** Case ou un corps tient : pieds et tete hors d'un bloc solide (null = chunk non charge : refuse). */
     private static boolean free(World world, Vector3d feet) {
         int x = (int) Math.floor(feet.x), y = (int) Math.floor(feet.y), z = (int) Math.floor(feet.z);
-        return passable(world, x, y, z) && passable(world, x, y + 1, z);
-    }
-
-    private static boolean passable(World world, int x, int y, int z) {
-        BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-        return t != null && t.getMaterial() != BlockMaterial.Solid;
+        return WorldBlockUtil.isPassable(world, x, y, z) && WorldBlockUtil.isPassable(world, x, y + 1, z);
     }
 
     private static final class Projection implements Instance {
@@ -84,7 +77,7 @@ public final class ProjectionAstrale implements RuneSpell {
                 next = new Vector3d(origin).add(next.sub(origin).normalize().mul(MAX_DISTANCE));
             Vector3d feet = new Vector3d(next).sub(0, EYE, 0);
             int x = (int) Math.floor(next.x), y = (int) Math.floor(next.y), z = (int) Math.floor(next.z);
-            if (passable(world, x, y, z)) {                                 // un mur arrete l'esprit
+            if (WorldBlockUtil.isPassable(world, x, y, z)) {                                 // un mur arrete l'esprit
                 spirit.set(next);
                 if (free(world, feet)) lastFree = feet;
             }

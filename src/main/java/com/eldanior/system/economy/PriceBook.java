@@ -318,6 +318,4 @@ public final class PriceBook {
         }
         return changed;
     }
-
-    public static synchronized boolean isGame(String id) { return GAME_FIXED.containsKey(id) || GAME_FORCED.containsKey(id); }
 }

@@ -42,20 +42,20 @@ public final class ClassInfo {
     }
 
     /** Texte d'un item : traduit s'il s'agit d'une cle (runes vanilla), tel quel sinon (runes du mod). */
-    private static String text(String value, String fallback) {
+    public static String text(String value, String fallback) {
         if (value == null || value.isEmpty()) return fallback;
         String translated = com.eldanior.system.gui.tabs.InventaireTab.translate(value);
         return translated != null ? translated : (value.startsWith("server.") ? fallback : value);
     }
 
     /** Effet d'une rune : sa description sans la phrase d'introduction (« Sort commun de ... (classes). ») ni le cout. */
-    private static String runeEffect(String desc) {
+    public static String runeEffect(String desc) {
         String d = desc.replaceFirst("^Sort [^.]*\\.\\s*", "");
         int cost = d.indexOf(" Coût");
         return (cost > 0 ? d.substring(0, cost) : d).trim();
     }
 
-    private static String qualityLabel(String quality) {
+    public static String qualityLabel(String quality) {
         return switch (quality) {
             case "Common" -> "Commune";
             case "Uncommon" -> "Peu commune";
@@ -69,7 +69,7 @@ public final class ClassInfo {
     }
 
     /** Couleurs des qualites (Server/Item/Qualities, vanilla et mod). */
-    private static String qualityColor(String quality) {
+    public static String qualityColor(String quality) {
         return switch (quality) {
             case "Uncommon" -> "#3e9049";
             case "Rare" -> "#2770b7";

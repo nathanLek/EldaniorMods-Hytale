@@ -7,7 +7,6 @@ import com.eldanior.system.quest.QuestModel;
 import com.eldanior.system.quest.PlayerQuest;
 import com.eldanior.system.quest.dialogue.DialogueScreen;
 import com.eldanior.system.quest.dialogue.NpcDialogueQuest;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -18,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Interaction generique pour les PNJ donneurs de quetes.
@@ -37,7 +37,7 @@ public class NpcQuestInteraction {
      */
     public static void interact(PlayerRef playerRef, Store<EntityStore> store,
                                 Ref<EntityStore> playerEntityRef, String npcId) {
-        UUID playerUUID = extractUUID(playerRef);
+        UUID playerUUID = Players.uuid(playerRef);
         if (playerUUID == null) return;
 
         List<PlayerQuest> playerQuests = QuestManager.getPlayerQuests(playerUUID);
@@ -174,7 +174,7 @@ public class NpcQuestInteraction {
             if (data == null) return;
 
             data.addExperience(quest.getRewardXP());
-            data.addMoney(quest.getRewardGold());
+            data.addMoney(com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(data, quest.getRewardGold()));
 
             if (quest.getRewardTitleId() != null) {
                 data.addTitle(quest.getRewardTitleId());
@@ -197,8 +197,4 @@ public class NpcQuestInteraction {
         }
     }
 
-    private static UUID extractUUID(PlayerRef playerRef) {
-        if (playerRef == null) return null;
-        try { return UUIDExtractor.getUUID(playerRef); } catch (Exception e) { return null; }
-    }
 }

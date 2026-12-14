@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Effects.EffectsManager;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -38,7 +37,7 @@ import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
@@ -534,7 +533,7 @@ public final class MuspelheimWrath {
     }
 
     private static void removeAdornments(Rain rain, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
-        for (Ref<EntityStore> ref : new Ref[]{rain.wings, rain.crown}) {
+        for (Ref<EntityStore> ref : java.util.Arrays.asList(rain.wings, rain.crown)) {
             if (ref == null || !ref.isValid()) continue;
             Vector3d p = SpellFx.position(ref, store);
             if (p != null) spawnFx(FX_WAVE_HIT, p, 0.8f, 0f, store, cb);   // s'eteignent dans une gerbe de feu
@@ -557,7 +556,7 @@ public final class MuspelheimWrath {
     }
 
     private static World worldOf(Store<EntityStore> store) {
-        return ((EntityStore) store.getExternalData()).getWorld();
+        return store.getExternalData().getWorld();
     }
 
     private static boolean isOnGround(Ref<EntityStore> caster, Store<EntityStore> store) {
@@ -809,7 +808,7 @@ public final class MuspelheimWrath {
     private static boolean isEnemy(Ref<EntityStore> caster, Ref<EntityStore> target, Store<EntityStore> store) {
         if (target == null || !target.isValid() || target.equals(caster)) return false;
         boolean isPlayer = store.getComponent(target, Player.getComponentType()) != null;
-        boolean isNpc = store.getComponent(target, NPCEntity.getComponentType()) != null;
+        boolean isNpc = store.getComponent(target, NPCComponent.getComponentType()) != null;
         if (!isPlayer && !isNpc) return false;
         return !(isPlayer && isAlly(caster, target, store));
     }
@@ -860,7 +859,7 @@ public final class MuspelheimWrath {
 
     // ===================== UTILITAIRES =====================
 
-    /**
+    /*
      * Affiche une particule pour tous les joueurs a moins de {@link #FX_VIEW_RADIUS} blocs.
      * (L'envoi par defaut de ParticleUtil se limite a 75 blocs : le cercle a 100 blocs de haut serait invisible.)
      */
@@ -894,7 +893,7 @@ public final class MuspelheimWrath {
     static UUID getUuid(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         PlayerRef netRef = store.getComponent(ref, PlayerRef.getComponentType());
         if (netRef == null) return null;
-        try { return UUIDExtractor.getUUID(netRef); }
+        try { return netRef.getUuid(); }
         catch (Exception e) { return null; }
     }
 

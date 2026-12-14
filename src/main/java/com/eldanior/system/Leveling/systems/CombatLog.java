@@ -6,7 +6,7 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import java.util.Set;
 import java.util.UUID;
@@ -44,7 +44,7 @@ public final class CombatLog {
     /** Nom court d'une entite pour le journal : type du PNJ ou « joueur ». */
     public static String name(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (ref == null || !ref.isValid()) return "?";
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) return npc.getNPCTypeId();
         PlayerRef p = store.getComponent(ref, PlayerRef.getComponentType());
         return p != null ? p.getUsername() : "?";

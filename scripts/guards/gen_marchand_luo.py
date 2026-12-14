@@ -217,8 +217,35 @@ def wanderer_shops():
             picked = rng.sample(band, min(WANDERER_CANDIDATES, len(band)))
             entries = [(iid, WEIGHT[q], 1, (1, 2) if iid.startswith(("Weapon_", "Armor_", "Tool_")) else (2, 6)) for iid, q, _ in picked]
             shops["Eldanior_Ambulant_B%d_%d" % (b, k)] = shop("Marchand ambulant", 1, [pool(min(WANDERER_SLOTS, len(entries)), entries)])
+            shops["Eldanior_Ambulant_Luo_B%d_%d" % (b, k)] = shop("Marchand ambulant", 1,
+                                                                 dojo_slots() + [pool(min(WANDERER_SLOTS, len(entries)), entries)])
         print("  palier B%d (objets niv. %d-%d) : %d objets possibles" % (b, lo, hi, len(band)))
     return shops
+
+
+# Equipement du dojo (2026-12-08, demande de l'utilisateur : « le Sensei ne doit pas avoir de commerce ») : vendu par le
+# marchand ambulant de l'Empire Luo (Eldanior_Ambulant_Luo_*, LuoMerchants : ambulant dont p.luo), en plus de son assortiment.
+# Le Bokken et le kimono de ronin restent aussi a l'Armurerie et chez le Tailleur Luo (Apprenti). Prix en cuivres.
+DOJO = [
+    ("Eldanior_Parchemin_Voie_Martiale", 1000, 1),
+    ("Eldanior_Weapon_Sword_Katana_Bokken", 250, 3),
+    ("Armor_Kimono_Ronin_Head", 150, 3),
+    ("Armor_Kimono_Ronin_Chest", 300, 3),
+    ("Armor_Kimono_Ronin_Hands", 120, 3),
+    ("Armor_Kimono_Ronin_Legs", 220, 3),
+]
+
+
+def coins(value):
+    for coin, worth in COINS:
+        q = round(value / worth)
+        if q >= 2 or worth == 1:
+            return {"ItemId": coin, "Quantity": min(999, max(1, q))}
+
+
+def dojo_slots():
+    return [{"Type": "Fixed", "Trade": {"Output": {"ItemId": iid, "Quantity": 1}, "Input": [coins(value)], "Stock": stock}}
+            for iid, value, stock in DOJO]
 
 
 def furniture_shop():

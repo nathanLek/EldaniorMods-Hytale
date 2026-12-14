@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Players;
 
 /** Gourmandise (Peche, PK) : chaque joueur tue rend 20 % de la vie max ; 25 % de chance de copier l'un de ses passifs a
  * son rang (recharge d'un jour, propre a la copie : le soin n'en a pas). */
@@ -43,11 +44,11 @@ public class Gourmandise implements IPassiveCombatSkill {
         PassiveSkill p = PassiveSkill.fromName(pick.getKey());
         var result = data.learnPassive(p, pick.getValue());
         if (result == PlayerLevelData.LearnResult.LIMIT) {
-            if (attacker != null) attacker.getPlayerRef().sendMessage(Message.raw("[Gourmandise] Trop de passifs : rien n'a été copié.").color(Color.RED));
+            if (attacker != null) Players.send(attacker, Message.raw("[Gourmandise] Trop de passifs : rien n'a été copié.").color(Color.RED));
             return true;
         }
         data.applyCooldown(COPY_COOLDOWN, 86_400f);
-        if (attacker != null) attacker.getPlayerRef().sendMessage(Message.raw("[Gourmandise] Compétence dévorée : " + p.getDisplayName()
+        if (attacker != null) Players.send(attacker, Message.raw("[Gourmandise] Compétence dévorée : " + p.getDisplayName()
                 + " (" + PassiveSkill.rankLabel(pick.getValue()) + ").").color(Color.MAGENTA));
         return true;
     }

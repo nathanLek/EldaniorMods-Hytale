@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.logger.HytaleLogger;
 
 import javax.annotation.Nonnull;
@@ -44,7 +44,7 @@ public class MobDamageReductionSystem extends DamageEventSystem {
 
         Ref<EntityStore> targetRef = chunk.getReferenceTo(index);
 
-        NPCEntity npc = store.getComponent(targetRef, Objects.requireNonNull(NPCEntity.getComponentType()));
+        NPCComponent npc = store.getComponent(targetRef, Objects.requireNonNull(NPCComponent.getComponentType()));
         if (npc != null && com.eldanior.system.skills.runes.spells.RuneSpellRuntime.isSummonRole(npc.getNPCTypeId())) return;   // copies des sorts : pas de mise a l'echelle par niveau
         if (npc != null) {
             // CORRECTION ICI : On utilise IMobConfig au lieu de MobXP
@@ -68,7 +68,7 @@ public class MobDamageReductionSystem extends DamageEventSystem {
         // Familier : morsure selon son niveau et son age, puis PV virtuels (niveau) du monstre, comme pour les aventuriers
         com.eldanior.system.familiers.Familier pet = attackerPlayer == null ? com.eldanior.system.familiers.FamilierManager.petOf(attackerRef, store) : null;
         if (pet != null) {
-            damage.setAmount(com.eldanior.system.familiers.FamilierManager.biteDamage(pet, damage.getAmount(), damage.getCause() != null ? damage.getCause().getId() : null));
+            damage.setAmount(com.eldanior.system.familiers.FamilierManager.biteDamage(pet, damage.getAmount(), com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : null));
             MobLevelData targetData = store.getComponent(targetRef, mobLevelType);
             if (targetData != null && targetData.isStatsApplied())
                 damage.setAmount(damage.getAmount() / MobVirtualHPSystem.getHPMultiplier(targetData.getLevel(), getBaseHP(store, targetRef)));
@@ -76,7 +76,7 @@ public class MobDamageReductionSystem extends DamageEventSystem {
         }
 
         // PNJ de poste qui frappe un monstre : les PV virtuels (niveau) du monstre comptent, comme contre un joueur
-        NPCEntity attackerNpc = attackerPlayer == null ? store.getComponent(attackerRef, NPCEntity.getComponentType()) : null;
+        NPCComponent attackerNpc = attackerPlayer == null ? store.getComponent(attackerRef, NPCComponent.getComponentType()) : null;
         if (attackerNpc != null && com.eldanior.system.guards.GuardType.fromRole(attackerNpc.getNPCTypeId()) != null
                 && (npc == null || com.eldanior.system.guards.GuardType.fromRole(npc.getNPCTypeId()) == null)) {
             MobLevelData targetData = store.getComponent(targetRef, mobLevelType);

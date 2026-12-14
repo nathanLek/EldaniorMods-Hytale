@@ -1,7 +1,6 @@
 package com.eldanior.system.territory.commands;
 
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -20,11 +19,12 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
 /**
- * /es psetrank <rang> — Definir le rang d'un donjon (admin)
+ * /es psetrank &lt;rang> — Definir le rang d'un donjon (admin)
  */
-public class ParcelSetRankCommand extends AbstractAsyncCommand {
+public final class ParcelSetRankCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> rankArg;
 
@@ -42,7 +42,7 @@ public class ParcelSetRankCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String capturedRank = this.rankArg.get(ctx);
@@ -53,16 +53,16 @@ public class ParcelSetRankCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
                 if (!isAdmin) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Commande admin uniquement."));
+                    Players.send(sender, Message.raw("Commande admin uniquement."));
                     return;
                 }
                 if (capturedRank == null || capturedRank.isEmpty() || !Set.of("E", "D", "C", "B", "A", "S").contains(capturedRank.toUpperCase())) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Usage: /es psetrank <E|D|C|B|A|S>"));
+                    Players.send(sender, Message.raw("Usage: /es psetrank <E|D|C|B|A|S>"));
                     return;
                 }
 
@@ -73,12 +73,12 @@ public class ParcelSetRankCommand extends AbstractAsyncCommand {
                 Vector3d pos = transform.getPosition();
                 ParcelData parcel = ParcelManager.getParcelAt(sender.getWorld().getName(), pos.x, pos.y, pos.z);
                 if (parcel == null || parcel.getType() != ParcelType.DUNGEON) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous devez etre dans un donjon."));
+                    Players.send(sender, Message.raw("Vous devez etre dans un donjon."));
                     return;
                 }
                 parcel.setDungeonRank(capturedRank.toUpperCase());
                 ParcelManager.save();
-                sender.getPlayerRef().sendMessage(Message.raw("Rank du donjon " + parcel.getName() + " defini a " + capturedRank.toUpperCase()));
+                Players.send(sender, Message.raw("Rank du donjon " + parcel.getName() + " defini a " + capturedRank.toUpperCase()));
             } catch (Exception e) {
                 e.printStackTrace();
             }

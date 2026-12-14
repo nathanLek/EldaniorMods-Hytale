@@ -59,7 +59,7 @@ public final class Effacement implements RuneSpell {
         Set<Ref<EntityStore>> seen = new HashSet<>();
         for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, mid, reach, store)) {
             Vector3d p = SpellFx.position(e, store);
-            if (p == null || !seen.add(e) || RuneSpellRuntime.isSummon(e) || distanceToSegment(new Vector3d(p).add(0, 1, 0), from, to) > WIDTH) continue;
+            if (p == null || !seen.add(e) || RuneSpellRuntime.isSummon(e) || SpellFx.distanceToSegment(new Vector3d(p).add(0, 1, 0), from, to) > WIDTH) continue;
             erase(caster, e, p, store, cb);
         }
         return null;
@@ -87,10 +87,4 @@ public final class Effacement implements RuneSpell {
 
     private static float clamp(float v) { return Math.max(MIN_DAMAGE, Math.min(MAX_DAMAGE, v)); }
 
-    private static double distanceToSegment(Vector3d p, Vector3d a, Vector3d b) {
-        Vector3d ab = new Vector3d(b).sub(a);
-        double len2 = ab.lengthSquared();
-        double t = len2 < 1e-9 ? 0 : Math.max(0, Math.min(1, new Vector3d(p).sub(a).dot(ab) / len2));
-        return p.distance(new Vector3d(a).add(ab.mul(t)));
-    }
 }

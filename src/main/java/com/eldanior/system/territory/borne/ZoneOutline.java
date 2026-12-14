@@ -49,6 +49,7 @@ final class ZoneOutline {
             case FARM -> new Vector3f(0.75f, 0.95f, 0.3f);
             case MINE -> new Vector3f(0.6f, 0.6f, 0.65f);
             case DUNGEON -> new Vector3f(0.6f, 0.1f, 0.15f);
+            case HUB -> new Vector3f(0.3f, 0.9f, 1.0f);
         };
     }
 
@@ -83,7 +84,7 @@ final class ZoneOutline {
 
     private static void send(PlayerRef viewer, int x, int y, int z, Vector3f color) {
         Matrix4d m = new Matrix4d().translate(x + 0.5, y + 0.5, z + 0.5).scale(1.02, 1.02, 1.02);
-        viewer.getPacketHandler().write(new DisplayDebug(DebugShape.Cube, Matrix4dUtil.asFloatData(m), color, LIFE_S, FLAGS, null, OPACITY));
+        viewer.getPacketHandler().write(new DisplayDebug(DebugShape.Cube, Matrix4dUtil.asFloatData(m), color, LIFE_S, FLAGS, null, OPACITY, null));
     }
 
     /** Sol de la colonne : premier bloc plein en descendant de hint+16 a hint-24 (hint - 1 si rien, ou chunk non charge). */

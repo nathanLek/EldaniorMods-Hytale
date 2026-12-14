@@ -1,0 +1,76 @@
+{
+  "$Comment": "Minerai Divin dans Rock_Stone (Update 8 : remplace Server/WorldGen/Modifier/Minerai_Divin.json).",
+  "Name": "Minerai_Divin_Stone",
+  "SeedName": "Minerai_Divin_Stone",
+  "Entry": "Minerai_Divin_Stone_Placement",
+  "EntryPoints": {
+    "Seed": "Eldanior-Minerai-Divin-Stone",
+    "Scale": 0.009,
+    "Density": [
+      0.0,
+      1.0
+    ],
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Eldanior_Minerai_Divin_Stone",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone3_Tier3",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shallow_Ocean_Tier3",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shore_Tier3",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier4",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier4",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier5",
+      "Order": 20,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier5",
+      "Order": 20,
+      "ConvertedPin": true
+    }
+  ]
+}

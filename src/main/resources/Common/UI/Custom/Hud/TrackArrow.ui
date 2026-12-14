@@ -1,0 +1,39 @@
+// Fleche de suivi sous la boussole (2026-12-02, capture de reference) : 24 fleches deja tournees (crans de 15 degres,
+// sens horaire, 0 = devant ; une interface de mod ne tourne pas une image), une seule visible ; losange #TrkHere a l'arrivee.
+// Dessous : distance (« 40 m · 3 m plus bas ») et nom de la cible. Rempli par tracking/TrackHud.java.
+// Images : scripts/system/gen_suivi.py. Genere par scripts/system/gen_hud_ui.py.
+Group #Trk {
+  Anchor: (Top: 50, Width: 320, Height: 82);
+  Visible: false;
+
+  Group {
+    Anchor: (Left: 140, Top: 0, Width: 40, Height: 40);
+    Group #TrkDir0 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk0.png"; Visible: false; }
+    Group #TrkDir1 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk1.png"; Visible: false; }
+    Group #TrkDir2 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk2.png"; Visible: false; }
+    Group #TrkDir3 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk3.png"; Visible: false; }
+    Group #TrkDir4 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk4.png"; Visible: false; }
+    Group #TrkDir5 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk5.png"; Visible: false; }
+    Group #TrkDir6 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk6.png"; Visible: false; }
+    Group #TrkDir7 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk7.png"; Visible: false; }
+    Group #TrkDir8 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk8.png"; Visible: false; }
+    Group #TrkDir9 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk9.png"; Visible: false; }
+    Group #TrkDir10 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk10.png"; Visible: false; }
+    Group #TrkDir11 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk11.png"; Visible: false; }
+    Group #TrkDir12 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk12.png"; Visible: false; }
+    Group #TrkDir13 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk13.png"; Visible: false; }
+    Group #TrkDir14 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk14.png"; Visible: false; }
+    Group #TrkDir15 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk15.png"; Visible: false; }
+    Group #TrkDir16 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk16.png"; Visible: false; }
+    Group #TrkDir17 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk17.png"; Visible: false; }
+    Group #TrkDir18 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk18.png"; Visible: false; }
+    Group #TrkDir19 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk19.png"; Visible: false; }
+    Group #TrkDir20 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk20.png"; Visible: false; }
+    Group #TrkDir21 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk21.png"; Visible: false; }
+    Group #TrkDir22 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk22.png"; Visible: false; }
+    Group #TrkDir23 { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrk23.png"; Visible: false; }
+    Group #TrkHere { Anchor: (Left: 0, Top: 0, Width: 40, Height: 40); Background: "HudTrkHere.png"; Visible: false; }
+  }
+  Label #TrkDist { Anchor: (Left: 0, Top: 42, Width: 320, Height: 20); Style: (FontSize: 16, RenderBold: true, TextColor: #f6f2e8, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13); }
+  Label #TrkName { Anchor: (Left: 0, Top: 62, Width: 320, Height: 20); Style: (FontSize: 14, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13); }
+}

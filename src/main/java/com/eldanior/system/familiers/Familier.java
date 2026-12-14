@@ -52,6 +52,15 @@ public final class Familier {
     volatile boolean queued;
     /** Assis pres de son maitre (il ne le suit plus tant qu'il reste a moins de 5 blocs). */
     boolean sitting;
+    /** Invoque depuis le menu Systeme : eclat a son apparition pres du maitre (2026-12-06). */
+    boolean summoned;
+    /** Son maitre vole sur son dos (bete volante montee) ; riderFlightSent : etat « en vol » deja envoye au client. */
+    boolean riderFlying, riderFlightSent;
+    /** Vol porte (2026-12-09) : role d'avant (rendu a l'atterrissage), debut du vol, repoussement retire, atterrissage en cours. */
+    int carryRole = -1;
+    long carryStart;
+    com.hypixel.hytale.server.core.modules.entity.repulsion.Repulsion carryRepulsion;
+    volatile boolean landing;
 
     Familier(UUID owner, String ownerName, Espece espece) {
         this.owner = owner;
@@ -69,8 +78,6 @@ public final class Familier {
     boolean hasEgg() { return eggWorld != null; }
 
     boolean hatched() { return hatchedAt > 0; }
-
-    boolean incubating() { return !hatched(); }
 
     /** Age selon le temps ecoule depuis l'eclosion. */
     Age age(long now) {

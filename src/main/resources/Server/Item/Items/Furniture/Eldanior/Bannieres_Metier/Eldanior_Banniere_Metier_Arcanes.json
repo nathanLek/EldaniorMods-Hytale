@@ -1,0 +1,72 @@
+{
+  "TranslationProperties": {
+    "Name": "Bannière de métier - Arcanes",
+    "Description": "Bannière des artisans du métier : Arcanes. Signale un atelier ou une échoppe. Bannière sur pied : se pose au sol, haute de quatre blocs et demi."
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Eldanior_System.Autres",
+    "Furniture.Signs"
+  ],
+  "Icon": "Icons/ItemsGenerated/Eldanior_Banniere_Metier_Arcanes.png",
+  "IconProperties": {
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Scale": 0.25,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "BlockType": {
+    "BlockParticleSetId": "Wood",
+    "CustomModel": "Blocks/Eldanior/Banniere_Pied.blockymodel",
+    "CustomModelAnimation": "Blocks/Decorative_Sets/Human_Ruins/Banner_Swing.blockyanim",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Eldanior/Banniere_Metier_Arcanes_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": {
+      "Soft": {
+        "IsWeaponBreakable": false
+      }
+    },
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#3a2f8f",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "BlockSoundSetId": "Cloth",
+    "PhysicalMaterialId": "Wool",
+    "Looping": true,
+    "HitboxType": "Eldanior_Banniere_Pied",
+    "TextureComputedColor": "#3a2f8f"
+  },
+  "Quality": "Rare",
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Eldanior"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Cloth"
+}

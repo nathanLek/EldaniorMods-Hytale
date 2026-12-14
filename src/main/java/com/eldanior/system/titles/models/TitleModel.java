@@ -47,13 +47,6 @@ public abstract class TitleModel {
         return effects.stream().anyMatch(e -> e.type() == type);
     }
 
-    public double getEffectValue(TitleEffect.TitleEffectType type, String target) {
-        return effects.stream()
-                .filter(e -> e.type() == type && (target == null || target.equalsIgnoreCase(e.target())))
-                .mapToDouble(TitleEffect::value)
-                .sum();
-    }
-
     public String getFormattedName() {
         return rarity.getColorCode() + displayName;
     }

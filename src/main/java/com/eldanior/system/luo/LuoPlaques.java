@@ -8,6 +8,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 
 import java.util.UUID;
+import com.eldanior.system.util.Inv;
 
 /**
  * Plaques d'identification du Clan Luo (objets de scripts/familles/gen_plaques_luo.py) : une par rang, plus celle des
@@ -104,14 +105,14 @@ public final class LuoPlaques {
 
     /** Plaque tenue en main, ou null. */
     public static Plaque held(Player player) {
-        ItemStack hand = player.getInventory().getActiveHotbarItem();
+        ItemStack hand = Inv.of(player).getActiveHotbarItem();
         return hand == null || hand.isEmpty() ? null : Plaque.of(hand.getItemId());
     }
 
     /** Le joueur porte-t-il cette plaque (sac, reserve ou barre d'action) ? */
     public static boolean carries(Player player, Plaque plaque) {
         if (plaque == null) return false;
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);
             if (stack != null && !stack.isEmpty() && plaque.itemId.equals(stack.getItemId())) return true;
@@ -135,13 +136,13 @@ public final class LuoPlaques {
 
     /** Fin de validite du laissez-passer (0 : pas encore date). */
     static long passEnd(ItemStack stack) {
-        org.bson.BsonDocument md = stack != null ? stack.getMetadata() : null;
+        org.bson.BsonDocument md = stack != null ? com.eldanior.system.util.ItemMeta.of(stack) : null;
         return md != null && md.isInt64(PASS_END) ? md.getInt64(PASS_END).getValue() : 0;
     }
 
     /** Le joueur porte-t-il un laissez-passer encore valable ? */
     public static boolean carriesPass(Player player) {
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         long now = System.currentTimeMillis();
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);

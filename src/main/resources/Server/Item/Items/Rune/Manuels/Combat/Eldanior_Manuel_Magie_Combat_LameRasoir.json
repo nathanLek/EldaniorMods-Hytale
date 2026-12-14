@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_LameRasoir (remplace le parchemin rune_page_lame_rasoir).",
+  "TranslationProperties": {
+    "Name": "Manuel de Combat : Lame Rasoir",
+    "Description": "Sort peu commun de combat (Assassin, Dragon), d'après la signature des dagues. Trois coups en avançant : une taillade (30 dégâts), un large balayage (30 dégâts) puis une fente (70 dégâts). Chaque coup porté dans le dos inflige 50 % de dégâts en plus. Épargne votre groupe, votre guilde et votre famille. Coût : 60 mana. Recharge : 30 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Combat"
+  ],
+  "Quality": "Uncommon",
+  "ItemLevel": 25,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Combat_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Combat_LameRasoir.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

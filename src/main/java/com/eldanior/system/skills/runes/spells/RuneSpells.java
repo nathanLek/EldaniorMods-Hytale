@@ -209,6 +209,19 @@ public final class RuneSpells {
         RuneSpellRuntime.register(new SansVisage());
         RuneSpellRuntime.register(new SentenceSilencieuse());
         RuneSpellRuntime.register(new BouleDeFeu());
+        RuneSpellRuntime.register(new FrappeVortex());
+        RuneSpellRuntime.register(new FrappeVortex.FrappeVortexEstoc());
+        RuneSpellRuntime.register(new LameRasoir());
+        RuneSpellRuntime.register(new LameRasoir.LameRasoirBalayage());
+        RuneSpellRuntime.register(new LameRasoir.LameRasoirFente());
+        RuneSpellRuntime.register(new Fracas());
+        RuneSpellRuntime.register(new Fracas.FracasEnvol());
+        RuneSpellRuntime.register(new TourbillonAcier());
+        RuneSpellRuntime.register(new TourbillonAcier.TourbillonAcierFin());
+        RuneSpellRuntime.register(new Volee());
+        RuneSpellRuntime.register(new Volee.VoleeBandee());
+        RuneSpellRuntime.register(new Volee.VoleeTendue());
+        RuneSpellRuntime.register(new CarreauColossal());
         // <rune-tool:register>
     }
 }

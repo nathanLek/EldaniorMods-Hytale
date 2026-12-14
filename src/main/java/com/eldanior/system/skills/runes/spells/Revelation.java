@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.asset.type.attitude.Attitude;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.List;
@@ -45,7 +45,7 @@ public final class Revelation implements RuneSpell {
         for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, RADIUS, store)) {
             Vector3d p = SpellFx.position(e, store);
             if (p == null || RuneSpellRuntime.isSummon(e)) continue;
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
             SpellFx.damage(caster, e, "Elemental", isUndead(npc) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, null, "Impact_Light", cb);
             SpellFx.effect(e, REVEALED, cb);
             RuneSpellRuntime.expose(e, VULNERABILITY, until);
@@ -69,7 +69,7 @@ public final class Revelation implements RuneSpell {
         return null;
     }
 
-    private static boolean isUndead(NPCEntity npc) {
+    private static boolean isUndead(NPCComponent npc) {
         String type = npc != null ? npc.getNPCTypeId() : null;
         if (type == null) return false;
         for (String k : UNDEAD) if (type.contains(k)) return true;

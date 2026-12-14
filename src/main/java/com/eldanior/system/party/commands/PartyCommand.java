@@ -2,7 +2,6 @@ package com.eldanior.system.party.commands;
 
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -21,19 +20,20 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class PartyCommand extends AbstractAsyncCommand {
+public final class PartyCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final OptionalArg<String> playerArg;
 
     public PartyCommand() {
         super("party", "Groupe (create/invite/kick/leave/disband/accept/decline/list)");
-        requireNoPermission();                                   // commande joueur : ouverte a tous
+        // 2026-12-03 : reservee aux admins (permission generee). Les joueurs passent par la touche F sur un joueur, le menu
+        // (touche d'inventaire) et sa cloche (NotificationsTab, qui appelle les methodes statiques de cette commande).
         this.actionArg = this.withRequiredArg("action", "create|invite|kick|leave|disband|accept|decline|list", ArgTypes.STRING);
         this.playerArg = this.withOptionalArg("joueur", "Joueur cible", ArgTypes.STRING);
     }
-
 
     @Nonnull
     @Override
@@ -42,7 +42,7 @@ public class PartyCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -73,20 +73,20 @@ public class PartyCommand extends AbstractAsyncCommand {
     // ==================== CREATE ====================
     private void handleCreate(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             if (PartyManager.hasParty(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja dans un groupe."));
+                Players.send(sender, Message.raw("Vous etes deja dans un groupe."));
                 return;
             }
 
-            Party party = PartyManager.createParty(senderUUID, sender.getPlayerRef().getUsername());
+            Party party = PartyManager.createParty(senderUUID, Players.name(sender));
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Impossible de creer le groupe."));
+                Players.send(sender, Message.raw("Impossible de creer le groupe."));
                 return;
             }
 
-            sender.getPlayerRef().sendMessage(Message.raw("Groupe cree ! Vous etes le Capitaine."));
-            sender.getPlayerRef().sendMessage(Message.raw("Invitez des joueurs avec /es party invite <joueur>"));
+            Players.send(sender, Message.raw("Groupe cree ! Vous etes le Capitaine."));
+            Players.send(sender, Message.raw("Invitez des joueurs : touche F en regardant un joueur, ou onglet Groupe du menu."));
 
             // Afficher le HUD
             PartyManager.showHudForPlayer(sender, senderUUID);
@@ -96,62 +96,63 @@ public class PartyCommand extends AbstractAsyncCommand {
     // ==================== INVITE ====================
     private void handleInvite(Player sender, CommandContext ctx) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Party party = PartyManager.getParty(senderUUID);
 
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucun groupe. Creez-en un avec /es party create"));
+                Players.send(sender, Message.raw("Vous n'etes dans aucun groupe : invitez un joueur (touche F en le regardant)."));
                 return;
             }
 
             if (!party.isCaptain(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Capitaine peut inviter."));
+                Players.send(sender, Message.raw("Seul le Capitaine peut inviter."));
                 return;
             }
 
             if (party.isFull()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Groupe plein (max " + Party.MAX_MEMBERS + " membres)."));
+                Players.send(sender, Message.raw("Groupe plein (max " + Party.MAX_MEMBERS + " membres)."));
                 return;
             }
 
             String targetName = this.playerArg.get(ctx);
             if (targetName == null || targetName.isEmpty()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Usage : /es party invite <joueur>"));
+                Players.send(sender, Message.raw("Usage : /es party invite <joueur>"));
                 return;
             }
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
             if (targetRef == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Joueur '" + targetName + "' introuvable."));
+                Players.send(sender, Message.raw("Joueur '" + targetName + "' introuvable."));
                 return;
             }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
 
             if (PartyManager.hasParty(targetUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est deja dans un groupe."));
+                Players.send(sender, Message.raw("" + targetName + " est deja dans un groupe."));
                 return;
             }
 
             PartyManager.sendInvite(targetUUID, senderUUID);
 
-            sender.getPlayerRef().sendMessage(Message.raw("Invitation envoyee a " + targetName));
-            targetRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " vous invite a rejoindre son groupe !"));
-            targetRef.sendMessage(Message.raw("Tapez /es party accept pour accepter ou /es party decline pour refuser."));
+            Players.send(sender, Message.raw("Invitation envoyee a " + targetName));
+            targetRef.sendMessage(Message.raw("" + Players.name(sender) + " vous invite a rejoindre son groupe !"));
+            targetRef.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire)."));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ==================== ACCEPT ====================
-    private void handleAccept(Player sender) {
+    /** Aussi appele par les notifications du menu systeme (gui/tabs/NotificationsTab, 2026-11-30). */
+    public static void handleAccept(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
 
             if (!PartyManager.hasPendingInvite(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Aucune invitation en attente."));
+                Players.send(sender, Message.raw("Aucune invitation en attente."));
                 return;
             }
 
             if (PartyManager.hasParty(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja dans un groupe."));
+                Players.send(sender, Message.raw("Vous etes deja dans un groupe."));
                 PartyManager.clearInvite(senderUUID);
                 return;
             }
@@ -160,62 +161,63 @@ public class PartyCommand extends AbstractAsyncCommand {
             Party party = PartyManager.getParty(captainUUID);
 
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Le groupe n'existe plus."));
+                Players.send(sender, Message.raw("Le groupe n'existe plus."));
                 PartyManager.clearInvite(senderUUID);
                 return;
             }
 
             if (party.isFull()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Le groupe est plein."));
+                Players.send(sender, Message.raw("Le groupe est plein."));
                 PartyManager.clearInvite(senderUUID);
                 return;
             }
 
-            PartyManager.joinParty(senderUUID, sender.getPlayerRef().getUsername(), party);
+            PartyManager.joinParty(senderUUID, Players.name(sender), party);
             PartyManager.clearInvite(senderUUID);
 
             // Notifier tous les membres
             for (UUID memberUUID : party.getMemberUUIDs()) {
                 PlayerRef memberRef = Universe.get().getPlayer(memberUUID);
                 if (memberRef != null) {
-                    memberRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a rejoint le groupe ! (" + party.getSize() + "/" + Party.MAX_MEMBERS + ")"));
+                    memberRef.sendMessage(Message.raw("" + Players.name(sender) + " a rejoint le groupe ! (" + party.getSize() + "/" + Party.MAX_MEMBERS + ")"));
                 }
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ==================== DECLINE ====================
-    private void handleDecline(Player sender) {
+    /** Aussi appele par les notifications du menu systeme (gui/tabs/NotificationsTab, 2026-11-30). */
+    public static void handleDecline(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             if (!PartyManager.hasPendingInvite(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Aucune invitation en attente."));
+                Players.send(sender, Message.raw("Aucune invitation en attente."));
                 return;
             }
             PartyManager.clearInvite(senderUUID);
-            sender.getPlayerRef().sendMessage(Message.raw("Invitation refusee."));
+            Players.send(sender, Message.raw("Invitation refusee."));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ==================== KICK ====================
     private void handleKick(Player sender, CommandContext ctx) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Party party = PartyManager.getParty(senderUUID);
 
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucun groupe."));
+                Players.send(sender, Message.raw("Vous n'etes dans aucun groupe."));
                 return;
             }
 
             if (!party.isCaptain(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Capitaine peut exclure."));
+                Players.send(sender, Message.raw("Seul le Capitaine peut exclure."));
                 return;
             }
 
             String targetName = this.playerArg.get(ctx);
             if (targetName == null || targetName.isEmpty()) {
-                sender.getPlayerRef().sendMessage(Message.raw("Usage : /es party kick <joueur>"));
+                Players.send(sender, Message.raw("Usage : /es party kick <joueur>"));
                 return;
             }
             UUID targetUUID = null;
@@ -227,12 +229,12 @@ public class PartyCommand extends AbstractAsyncCommand {
             }
 
             if (targetUUID == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " n'est pas dans votre groupe."));
+                Players.send(sender, Message.raw("" + targetName + " n'est pas dans votre groupe."));
                 return;
             }
 
             if (targetUUID.equals(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous ne pouvez pas vous exclure. Utilisez /es party leave"));
+                Players.send(sender, Message.raw("Vous ne pouvez pas vous exclure. Utilisez /es party leave"));
                 return;
             }
 
@@ -260,19 +262,19 @@ public class PartyCommand extends AbstractAsyncCommand {
     // ==================== LEAVE ====================
     private void handleLeave(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Party party = PartyManager.getParty(senderUUID);
 
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucun groupe."));
+                Players.send(sender, Message.raw("Vous n'etes dans aucun groupe."));
                 return;
             }
 
-            String leaverName = sender.getPlayerRef().getUsername();
+            String leaverName = Players.name(sender);
             boolean wasCaptain = party.isCaptain(senderUUID);
 
             PartyManager.leaveParty(senderUUID);
-            sender.getPlayerRef().sendMessage(Message.raw("Vous avez quitte le groupe."));
+            Players.send(sender, Message.raw("Vous avez quitte le groupe."));
 
             // Notifier les membres restants
             // Le capitaine a pu changer si c'etait lui qui partait
@@ -294,16 +296,16 @@ public class PartyCommand extends AbstractAsyncCommand {
     // ==================== DISBAND ====================
     private void handleDisband(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Party party = PartyManager.getParty(senderUUID);
 
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucun groupe."));
+                Players.send(sender, Message.raw("Vous n'etes dans aucun groupe."));
                 return;
             }
 
             if (!party.isCaptain(senderUUID)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Capitaine peut dissoudre le groupe."));
+                Players.send(sender, Message.raw("Seul le Capitaine peut dissoudre le groupe."));
                 return;
             }
 
@@ -322,33 +324,20 @@ public class PartyCommand extends AbstractAsyncCommand {
     // ==================== LIST ====================
     private void handleList(Player sender) {
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             Party party = PartyManager.getParty(senderUUID);
 
             if (party == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucun groupe."));
+                Players.send(sender, Message.raw("Vous n'etes dans aucun groupe."));
                 return;
             }
 
-            sender.getPlayerRef().sendMessage(Message.raw("=== Groupe (" + party.getSize() + "/" + Party.MAX_MEMBERS + ") ==="));
+            Players.send(sender, Message.raw("=== Groupe (" + party.getSize() + "/" + Party.MAX_MEMBERS + ") ==="));
             for (var entry : party.getMembers().entrySet()) {
                 String prefix = party.isCaptain(entry.getKey()) ? "[CAP] " : " - ";
-                sender.getPlayerRef().sendMessage(Message.raw(prefix + "" + entry.getValue()));
+                Players.send(sender, Message.raw(prefix + "" + entry.getValue()));
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
 
-    // ==================== UTILS ====================
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
-
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        var store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return extractUUID(pRef);
-    }
 }

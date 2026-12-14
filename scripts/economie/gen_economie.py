@@ -194,6 +194,10 @@ def excluded_reason(items, iid):
     it = items[iid]
     if iid in TRANSIENT or iid.endswith("_Baionnette"):
         return "forme temporaire d'une arme (transformation, baïonnette)"
+    if iid == "Eldanior_Portail_Hub":
+        return "bloc d'admin : portail de sortie du Hub (scripts/portail/gen_portail_hub.py), jamais vendu"
+    if iid.startswith("Armor_Artisan_"):
+        return "tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue"
     if iid.startswith("skill_page_") and "Categories" not in it["json"]:
         return "ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25)"
     q = inherited(items, iid, "Quality")

@@ -35,7 +35,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *   - Mission de guilde (MissionType.MISSION_GUILDE) = mission individuelle du jour : vraie quete de chasse (KILL), au plus
  *     GuildBoard.MAX_TAKEN a la fois, hors limite des quetes (comme l'ancien tableau) ; rendue au tableau : pieces et XP
  *     (bonus Fortune et Sagesse de la guilde, familier), contribution pour sa guilde. Abandon possible depuis la carte.
- * Chaines creees a la volee (comme Primes) ; identifiants : chap_guilde_q_<semaine>_<i>_1, chap_guilde_m_<jour>_<i>_1. Une
+ * Chaines creees a la volee (comme Primes) ; identifiants : chap_guilde_q_&lt;semaine>_<i>_1, chap_guilde_m_&lt;jour>_<i>_1. Une
  * mission prise un autre jour se reconstruit d'apres sa date (GuildBoard.missionsFor).
  */
 public final class GuildQuests {

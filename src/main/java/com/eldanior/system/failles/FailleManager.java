@@ -34,19 +34,16 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.ProjectileComponent;
 import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
-import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.prefab.PrefabStore;
-import com.hypixel.hytale.server.core.prefab.selection.standard.BlockSelection;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
@@ -56,7 +53,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -64,9 +60,10 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Players;
 
 /**
- * Failles-donjons (2026-11-22/23, docs/plan-failles-donjons.md). Une faille s'ouvre dans le monde (bloc Eldanior_Faille_<Rang>,
+ * Failles-donjons (2026-11-22/23, docs/plan-failles-donjons.md). Une faille s'ouvre dans le monde (bloc Eldanior_Faille_&lt;Rang>,
  * couleur et taille selon le rang, compteur d'entrees au-dessus, marqueur sur la carte) ; on y entre en marchant dedans
  * (Eldanior_EntrerFaille). Le premier entre cree le donjon : un monde d'instance vide ou l'on colle les pieces vanilla et la
  * couche « sceau » du plan (FailleDungeon). Le groupe suit par le meme bloc (une entree par joueur, groupSize au plus, membres
@@ -229,6 +226,8 @@ public final class FailleManager {
     public static String open(World world, int x, int y, int z, FailleRank rank, int groupSize, Faille.Source source, String dungeonId, int delayS) {
         if (isRiftWorld(world.getName()) || isEditWorld(world.getName())) return "Impossible d'ouvrir une faille ici.";
         if (inCity(world.getName(), x + 0.5, y + 0.5, z + 0.5)) return "Les failles ne s'ouvrent jamais dans une ville.";
+        if (com.eldanior.system.territory.hub.Hub.near(world.getName(), x + 0.5, z + 0.5, HUB_MARGIN))
+            return "Les failles ne s'ouvrent jamais dans le Hub ni à ses abords.";
         FailleDungeon d = dungeonId != null ? FailleDungeon.get(dungeonId) : FailleDungeon.forRank(rank);
         if (d == null) return "Aucun donjon de faille n'est disponible.";
         FailleRank r = d.rank;
@@ -489,7 +488,7 @@ public final class FailleManager {
         String name = EDITING.get(dungeonId);
         World w = name != null ? Universe.get().getWorld(name) : null;
         if (w == null) { EDITING.remove(dungeonId); return; }
-        if (!playersIn(w).isEmpty()) {                                                          // quelqu'un y est encore : plus tard
+        if (!Players.playersIn(w).isEmpty()) {                                                          // quelqu'un y est encore : plus tard
             EldaniorLogger.SCHEDULER.schedule(() -> closeEditWorld(dungeonId), 10, TimeUnit.SECONDS);
             return;
         }
@@ -536,6 +535,10 @@ public final class FailleManager {
         if (isRiftWorld(world.getName())) { NotificationHelper.sendWarning(pr, "Impossible d'ouvrir une faille dans une faille."); return false; }
         if (inCity(world.getName(), pos.x() + 0.5, pos.y() + 0.5, pos.z() + 0.5)) {
             NotificationHelper.sendWarning(pr, "Les failles ne s'ouvrent jamais dans une ville.");
+            return false;
+        }
+        if (com.eldanior.system.territory.hub.Hub.near(world.getName(), pos.x() + 0.5, pos.z() + 0.5, HUB_MARGIN)) {
+            NotificationHelper.sendWarning(pr, "Les failles ne s'ouvrent jamais dans le Hub.");
             return false;
         }
         Party party = PartyManager.getParty(pr.getUuid());
@@ -677,23 +680,6 @@ public final class FailleManager {
         return buildBlocks(f, w, d);
     }
 
-    /**
-     * Balises d'apparition du plan (NPC_Spawn_Marker). Un monde d'instance ou aucun joueur n'est encore entre REFUSE les
-     * entites (vu au serveur isole, 2026-11-23) : on les colle donc quand un joueur est la. Modele : a la premiere edition
-     * (memorise par FaillePack.markMarkers, ensuite ce sont les balises retouchees qui comptent). Faille dont le modele n'a pas
-     * encore ses balises : a l'arrivee du premier joueur.
-     */
-    static int pasteMarkers(World w, FailleDungeon d) {
-        if (d.markersPrefab == null) return 0;
-        Store<EntityStore> store = w.getEntityStore().getStore();
-        int before = store.getEntityCount();
-        try { paste(d.markersPrefab, w, new Vector3i(BASE_X, BASE_Y, BASE_Z), store, true); }
-        catch (Exception e) { EldaniorLogger.error("[Failles] balises de " + d.id, e); }
-        int n = store.getEntityCount() - before;
-        EldaniorLogger.info("[Failles] balises d'apparition de " + d.id + " posees dans " + w.getName() + " : " + n);
-        return n;
-    }
-
     private static CompletableFuture<Void> buildBlocks(Faille f, World w, FailleDungeon d) {
         List<CompletableFuture<?>> chunks = new ArrayList<>();
         for (int cx = (BASE_X + d.min[0]) >> 5; cx <= (BASE_X + d.max[0]) >> 5; cx++)
@@ -701,7 +687,7 @@ public final class FailleManager {
                 chunks.add(w.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunkFromBlock(cx << 5, cz << 5),
                         com.hypixel.hytale.server.core.universe.world.storage.GetChunkFlags.SET_TICKING));   // actifs : sinon PNJ refuses
         CompletableFuture<Void> out = new CompletableFuture<>();
-        CompletableFuture.allOf(chunks.toArray(new CompletableFuture[0])).whenComplete((v, err) -> w.execute(() -> {
+        CompletableFuture.allOf(chunks.toArray(new CompletableFuture<?>[0])).whenComplete((v, err) -> w.execute(() -> {
             try {
                 f.pastingUntil = Long.MAX_VALUE;
                 Store<EntityStore> store = w.getEntityStore().getStore();
@@ -741,8 +727,9 @@ public final class FailleManager {
         Path path = PrefabStore.get().findAssetPrefabPath(prefab);
         if (path == null) throw new IllegalStateException("prefab introuvable : " + prefab);
         var buffer = com.hypixel.hytale.server.core.prefab.selection.buffer.PrefabBufferUtil.getCached(path);
+        // drapeaux de collage : 1 = forcer, 8 = sans entites (equivalent de l'ancien paste(..., true, RNG, 0, false, false, entities, store))
         com.hypixel.hytale.server.core.util.PrefabUtil.paste(buffer, w, at, com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None,
-                true, RNG, 0, false, false, entities, store);
+                RNG, entities ? 1 : 1 | 8, 0, store);
     }
 
     // =====================================================================================================================
@@ -780,7 +767,7 @@ public final class FailleManager {
             if (now >= f.openAt) { if (t != null) reveal(f, world); return; }
         } else if (f.state == Faille.State.OUVERTE && now >= f.expireAt) { fail(f, "personne ne l'a fermée à temps"); return; }
         Vector3d top = new Vector3d(f.x + 1.5, f.y + 5.2, f.z + 0.5);
-        boolean near = MonsterContracts.playerNear(f.world, top, HOLO_RANGE);
+        boolean near = com.eldanior.system.util.Players.playerNear(f.world, top, HOLO_RANGE);
         if (!near || t == null) return;                                                          // personne, ou chunk pas charge
         if (f.revealed && !f.rank.blockId().equals(t.getId()) && f.anchor != null && site(f.rank) != null) {             // structure perdue (outil, redemarrage...)
             try { paste(site(f.rank).prefab(), world, new Vector3i(f.anchor[0], f.anchor[1], f.anchor[2]), world.getEntityStore().getStore()); }
@@ -827,7 +814,7 @@ public final class FailleManager {
         FailleDungeon d = f.dungeon();
         if (d == null) return;
         Store<EntityStore> store = w.getEntityStore().getStore();
-        List<PlayerRef> inside = playersIn(w);
+        List<PlayerRef> inside = Players.playersIn(w);
         // fin apres la victoire : on laisse le temps de piller les coffres
         if (f.bossDead) {
             if (now >= f.closeInstanceAt) {
@@ -885,23 +872,6 @@ public final class FailleManager {
         return r != null && r.isValid() && store.getComponent(r, DeathComponent.getComponentType()) != null;
     }
 
-    private static boolean alive(World w, Store<EntityStore> store, UUID u) {
-        if (u == null) return false;
-        Ref<EntityStore> r = w.getEntityStore().getRefFromUUID(u);
-        return r != null && r.isValid() && store.getComponent(r, DeathComponent.getComponentType()) == null;
-    }
-
-    private static List<PlayerRef> playersIn(World w) {
-        List<PlayerRef> out = new ArrayList<>();
-        for (PlayerRef pr : Universe.get().getPlayers()) {
-            Ref<EntityStore> r = pr.getReference();
-            if (r != null && r.isValid() && r.getStore().getExternalData().getWorld() == w) out.add(pr);
-        }
-        return out;
-    }
-
-    private static int playersEntered(Faille f) { return Math.max(1, f.entered.size()); }
-
     /** Une salle s'eveille : ses monstres apparaissent (plus nombreux selon le groupe), etoiles au hasard, mini-boss. */
     static UUID spawn(Faille f, World w, Store<EntityStore> store, String role, int[] p, int level, String room) {
         try {
@@ -921,22 +891,6 @@ public final class FailleManager {
             EldaniorLogger.error("[Failles] apparition " + role, e);
             return null;
         }
-    }
-
-    /** Monstre etoile : niveau x eliteFor, etoiles au-dessus de la tete, prime au tueur (comme un contrat). */
-    private static void star(Faille f, World w, Store<EntityStore> store, UUID mob) {
-        Ref<EntityStore> r = w.getEntityStore().getRefFromUUID(mob);
-        if (r == null || !r.isValid()) return;
-        double roll = RNG.nextDouble();
-        int stars = roll < 0.70 ? 1 : roll < 0.95 ? 2 : 3;
-        MobLevelData data = store.getComponent(r, EldaniorSystem.get().getMobLevelDataType());
-        int lvl = data != null ? (int) Math.round(data.getLevel() * MonsterContracts.eliteFor(stars)) : 1;
-        store.putComponent(r, EldaniorSystem.get().getMobLevelDataType(), new MobLevelData(lvl, data != null ? data.getMobTypeId() : "", true));
-        MonsterContracts.dress(r, store, 1.15f, MonsterContracts.starsEmblem(stars));
-        f.starred.put(mob, stars);
-        NPCEntity npc = store.getComponent(r, NPCEntity.getComponentType());
-        String species = npc != null ? npc.getNPCTypeId().replace("Dungeon_", "").replace('_', ' ') : "Monstre";
-        f.titles.put(mob, species + " étoilé, " + MonsterContracts.stars(stars) + " · Lv." + lvl);
     }
 
     private static void freeze(Ref<EntityStore> ref, Store<EntityStore> store, boolean on) {
@@ -1007,7 +961,7 @@ public final class FailleManager {
         if (f == null || OWN_SPAWN.get()) return false;                                        // nos monstres : on garde
         if (System.currentTimeMillis() < f.pastingUntil) return true;                         // PNJ arrive avec les pieces : retire
         UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (u == null || npc == null || f.mobs.containsKey(u.getUuid())) return false;
         FailleDungeon d = f.dungeon();
         String bossRole = d != null ? bossRole(f, d) : null;
@@ -1052,7 +1006,7 @@ public final class FailleManager {
             int[] e = d.exitEnd;
             WorldBlockUtil.setBlock(w, BASE_X + e[0], BASE_Y + e[1], BASE_Z + e[2], EXIT_BLOCK);
         }
-        for (PlayerRef pr : playersIn(w)) {
+        for (PlayerRef pr : Players.playersIn(w)) {
             NotificationHelper.showEventTitle(pr, "Faille refermée", bossName(f, d) + " est vaincu", true);
             pr.sendMessage(Message.raw("[Faille] Pillez les coffres au trésor et prenez la sortie : la faille vous rejette dans "
                     + CLOSE_DELAY_MS / 60_000 + " min.").color("#00e7b6"));
@@ -1093,7 +1047,7 @@ public final class FailleManager {
         f.bossBar.hide(); f.miniBar.hide();
         World inst = f.instanceName != null ? Universe.get().getWorld(f.instanceName) : null;
         if (inst != null) inst.execute(() -> {
-            for (PlayerRef pr : playersIn(inst)) { var r = pr.getReference(); if (r != null && r.isValid()) InstancesPlugin.exitInstance(r, r.getStore()); }
+            for (PlayerRef pr : Players.playersIn(inst)) { var r = pr.getReference(); if (r != null && r.isValid()) InstancesPlugin.exitInstance(r, r.getStore()); }
             dropInstance(f, inst);
         });
         else BY_INSTANCE.values().remove(f);
@@ -1153,7 +1107,7 @@ public final class FailleManager {
         closeOutside(f);
         World inst = f.instanceName != null ? Universe.get().getWorld(f.instanceName) : null;
         if (inst != null) inst.execute(() -> {
-            for (PlayerRef pr : playersIn(inst)) { var r = pr.getReference(); if (r != null && r.isValid()) InstancesPlugin.exitInstance(r, r.getStore()); }
+            for (PlayerRef pr : Players.playersIn(inst)) { var r = pr.getReference(); if (r != null && r.isValid()) InstancesPlugin.exitInstance(r, r.getStore()); }
             dropInstance(f, inst);
         });
         World world = Universe.get().getWorld(f.world);
@@ -1182,6 +1136,8 @@ public final class FailleManager {
             World w = r.getStore().getExternalData().getWorld();
             if (w == null || isRiftWorld(w.getName()) || w.getName().startsWith(InstancesPlugin.INSTANCE_PREFIX)) continue;
             online++;
+            Vector3d where = PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid());       // joueur du Hub : pas de faille pres de lui
+            if (where != null && com.eldanior.system.territory.hub.Hub.near(w.getName(), where.x, where.z, 0)) continue;
             candidates.add(pr);
         }
         if (candidates.isEmpty()) return "Aucun joueur dans le monde.";
@@ -1219,6 +1175,7 @@ public final class FailleManager {
                 int x = (int) Math.floor(at.x + Math.cos(a) * dist), z = (int) Math.floor(at.z + Math.sin(a) * dist);
                 Integer y = surface(world, x, z, (int) Math.floor(at.y));
                 if (y == null || inCity(world.getName(), x + 0.5, y + 1.0, z + 0.5)) continue;
+                if (com.eldanior.system.territory.hub.Hub.near(world.getName(), x + 0.5, z + 0.5, HUB_MARGIN)) continue;   // jamais pres du Hub
                 res.complete(open(world, x, y + 1, z, dungeon.rank, DEFAULT_GROUP, Faille.Source.NATURELLE, dungeon.id, ADMIN_DELAY_S));
                 return;
             }
@@ -1230,6 +1187,9 @@ public final class FailleManager {
     // =====================================================================================================================
     // Outils
     // =====================================================================================================================
+
+    /** Distance minimale d'une faille au Hub de la premiere connexion (2026-12-09). */
+    static final double HUB_MARGIN = 48;
 
     static boolean inCity(String world, double x, double y, double z) {
         for (ParcelData p : DomainLaws.chain(world, x, y, z)) if (p.getType() == ParcelType.CITY) return true;
@@ -1283,7 +1243,7 @@ public final class FailleManager {
             if (data == null) return;
             var copy = (PlayerLevelData) data.clone();
             if (copy == null) return;
-            if (money > 0) copy.addMoney(money);
+            if (money > 0) copy.addMoney(com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(copy, money));   // Fortune
             if (xp > 0) copy.addExperience(xp);
             r.getStore().putComponent(r, type, copy);
             pr.sendMessage(Message.raw("[Faille] " + message).color("#00e7b6"));
@@ -1298,17 +1258,5 @@ public final class FailleManager {
             if (w == null || !w.getName().equals(world) || p == null || p.distanceSquared(at) > range * range) continue;
             pr.sendMessage(Message.raw("[Faille] " + text).color(color));
         }
-    }
-
-    /** Pour la carte : la faille d'un monde d'instance (null : pas une faille). */
-    static Faille ofInstance(String worldName) { return BY_INSTANCE.get(worldName); }
-
-    static Map<String, Faille> byInstance() { return BY_INSTANCE; }
-
-    @SuppressWarnings("unused")
-    private static Map<String, Object> debug(Faille f) {
-        Map<String, Object> m = new HashMap<>();
-        m.put("id", f.id); m.put("etat", f.state); m.put("entres", f.entered.size());
-        return m;
     }
 }

@@ -20,7 +20,6 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
@@ -34,6 +33,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
 
 /**
  * Referme les portes ouvertes avec une cle : une salle au tresor ne reste pas ouverte derriere le Patriarche, et une porte de boss
@@ -81,13 +81,6 @@ public final class DoorLockManager {
 
     // ===== Etat d'une porte =====
 
-    /** Bloc de base d'une porte visee sur l'une de ses cases de remplissage. */
-    static Vector3i anchor(World world, Vector3i at) {
-        int filler = WorldBlockUtil.getFiller(world, at.x(), at.y(), at.z());
-        if (filler <= 0) return new Vector3i(at.x(), at.y(), at.z());
-        return new Vector3i(at.x() - FillerBlockUtil.unpackX(filler), at.y() - FillerBlockUtil.unpackY(filler), at.z() - FillerBlockUtil.unpackZ(filler));
-    }
-
     static boolean isOpen(BlockType type) {
         return DoorState.fromBlockState(type.getStateForBlock(type)) != DoorState.CLOSED;
     }
@@ -114,7 +107,7 @@ public final class DoorLockManager {
     // ===== Cles =====
 
     static boolean hasKey(Player player, String keyItem) {
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);
             if (stack != null && !stack.isEmpty() && keyItem.equals(stack.getItemId())) return true;
@@ -123,7 +116,7 @@ public final class DoorLockManager {
     }
 
     static boolean takeKey(Player player, String keyItem) {
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);
             if (stack != null && !stack.isEmpty() && keyItem.equals(stack.getItemId())) return bag.removeItemStackFromSlot(slot, 1).succeeded();
@@ -183,7 +176,7 @@ public final class DoorLockManager {
         for (int[] side : sides) {
             for (int step = 1; step <= PARTNER_RANGE; step++) {
                 Vector3i cell = new Vector3i(door.x + side[0] * step, door.y, door.z + side[1] * step);
-                Vector3i base = anchor(world, cell);
+                Vector3i base = WorldBlockUtil.baseBlock(world, cell);
                 BlockType type = WorldBlockUtil.getBlockType(world, base.x(), base.y(), base.z());
                 if (type != null && lock.equals(DoorLock.of(type)) && isOpen(type) && done.add(base)) close(world, base.x(), base.y(), base.z(), type);
             }

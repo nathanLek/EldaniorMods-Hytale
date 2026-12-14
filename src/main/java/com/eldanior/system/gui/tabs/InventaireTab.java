@@ -1,61 +1,13 @@
 package com.eldanior.system.gui.tabs;
 
-import com.eldanior.system.EldaniorSystem;
-import com.eldanior.system.Inventory.components.PlayerPersonalChestData;
 import com.eldanior.system.config.EldaniorLogger;
-import com.hypixel.hytale.component.ComponentType;
-import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.asset.type.item.config.ItemQuality;
 import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
-import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
-import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 public class InventaireTab {
-
-    public static void populate(UICommandBuilder ui, UIEventBuilder events,
-                                Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerPersonalChestData chestData = getChestData(ref, store);
-
-        // Chest slots
-        for (int i = 0; i < PlayerPersonalChestData.CHEST_SIZE; i++) {
-            String slotId = "#InvSlot" + i;
-            ItemStack item = chestData.getItem(i);
-            renderSlot(ui, slotId, item);
-
-            if (events != null) {
-                events.addEventBinding(CustomUIEventBindingType.Activating, slotId,
-                        EventData.of("Action", "inv_take").append("Param", String.valueOf(i)));
-            }
-        }
-
-        // Hotbar slots
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) {
-            ItemContainer hotbar = player.getInventory().getHotbar();
-            for (int i = 0; i < 9; i++) {
-                String slotId = "#InvHotbar" + i;
-                ItemStack item = hotbar.getItemStack((short) i);
-                renderSlot(ui, slotId, item);
-
-                if (events != null) {
-                    events.addEventBinding(CustomUIEventBindingType.Activating, slotId,
-                            EventData.of("Action", "inv_deposit").append("Param", String.valueOf(i)));
-                }
-            }
-        }
-    }
-
-    public static void refreshOnly(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store) {
-        populate(ui, null, ref, store);
-    }
 
     private static void renderSlot(UICommandBuilder ui, String slotId, ItemStack item) {
         String iconPath = slotId + " #Icon";
@@ -161,7 +113,6 @@ public class InventaireTab {
             if (itemConfig.isConsumable()) {
                 sb.append("\n\nConsommable");
             }
-
         } catch (Exception e) { EldaniorLogger.error("InventaireTab", e); }
 
         return sb.toString();
@@ -204,55 +155,5 @@ public class InventaireTab {
             }
         }
         return sb.toString();
-    }
-
-    public static boolean handleTake(Ref<EntityStore> ref, Store<EntityStore> store, int slotIndex) {
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || slotIndex < 0 || slotIndex >= PlayerPersonalChestData.CHEST_SIZE) return false;
-
-        PlayerPersonalChestData chestData = getChestData(ref, store);
-        ItemStack item = chestData.getItem(slotIndex);
-        if (item == null || item.isEmpty()) return false;
-
-        var result = player.getInventory().getHotbar().addItemStack(item);
-        if (result.succeeded()) {
-            chestData.clearSlot(slotIndex);
-            persistChest(ref, store, chestData);
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean handleDeposit(Ref<EntityStore> ref, Store<EntityStore> store, int hotbarSlot) {
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || hotbarSlot < 0 || hotbarSlot >= 9) return false;
-
-        ItemContainer hotbar = player.getInventory().getHotbar();
-        ItemStack item = hotbar.getItemStack((short) hotbarSlot);
-        if (item == null || item.isEmpty()) return false;
-
-        PlayerPersonalChestData chestData = getChestData(ref, store);
-        int emptySlot = chestData.findFirstEmptySlot();
-        if (emptySlot == -1) return false;
-
-        chestData.setItem(emptySlot, item);
-        hotbar.removeItemStackFromSlot((short) hotbarSlot);
-        persistChest(ref, store, chestData);
-        return true;
-    }
-
-    private static PlayerPersonalChestData getChestData(Ref<EntityStore> ref, Store<EntityStore> store) {
-        ComponentType<EntityStore, PlayerPersonalChestData> type = EldaniorSystem.get().getPlayerPersonalChestDataType();
-        PlayerPersonalChestData data = store.getComponent(ref, type);
-        if (data == null) {
-            data = new PlayerPersonalChestData();
-            store.putComponent(ref, type, data);
-        }
-        return data;
-    }
-
-    private static void persistChest(Ref<EntityStore> ref, Store<EntityStore> store, PlayerPersonalChestData data) {
-        ComponentType<EntityStore, PlayerPersonalChestData> type = EldaniorSystem.get().getPlayerPersonalChestDataType();
-        store.putComponent(ref, type, data);
     }
 }

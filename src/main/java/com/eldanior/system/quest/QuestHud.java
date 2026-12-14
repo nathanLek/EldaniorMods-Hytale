@@ -18,6 +18,7 @@ import java.util.UUID;
  * 2026-11-13 (demande de l'utilisateur) : chaque quete est encadree comme une carte de la fenetre Chapitres (contour a la couleur
  * de son type), avec son rang de mission dans un bandeau a gauche (teinte du type), son type, son nom et ses attendus comme dans
  * la fenetre de quete (case, texte, avancement). Pas de recompense affichee (2026-11-13). Panneau du haut : la quete principale ; panneau du bas : la quete suivie (si ce n'est pas la principale).
+ * 2026-11-29 : suivi compact a droite de l'ecran facon MMO (plus de carte encadree ; la couleur du type va au trait #..RankLine).
  */
 public class QuestHud extends CustomUIHud {
 
@@ -42,6 +43,7 @@ public class QuestHud extends CustomUIHud {
     @Override
     protected void build(UICommandBuilder ui) {
         ui.append("Quest/QuestHud.ui");
+        ui.append("Quest/QuestGuide.ui");                                                   // render() le remplit aussi
         render(ui);
     }
 
@@ -64,6 +66,22 @@ public class QuestHud extends CustomUIHud {
         if (active != null && main != null && active.getQuestId().equals(main.getQuestId())) active = null;
         renderPanel(ui, "QHud", active);
         renderPanel(ui, "QHudAlt", other(main, active));                                    // 2 quetes en cours + la principale
+        renderGuide(ui, active != null ? active : main);
+    }
+
+    /**
+     * Guide sous la boussole (Quest/QuestGuide.ui, 2026-11-30, facon MMO) : la quete suivie (sinon la principale) et son
+     * premier attendu pas encore rempli.
+     */
+    private void renderGuide(UICommandBuilder ui, PlayerQuest pq) {
+        QuestModel model = pq != null ? QuestManager.getQuest(pq.getQuestId()) : null;
+        if (model instanceof NpcDialogueQuest nq && nq.isInfoOnly()) model = null;
+        Row next = null;
+        if (model != null) for (Row r : rows(model, pq)) if (!r.ok()) { next = r; break; }
+        if (model == null || next == null) { ui.set("#QGuide.Visible", false); return; }
+        ui.set("#QGuide.Visible", true);
+        ui.set("#QGuideName.Text", model instanceof ChapterQuests.ActQuest aq ? aq.act.name : model.getName());
+        ui.set("#QGuideObj.Text", next.text() + (next.count() != null && !next.count().isEmpty() ? "  ·  " + next.count() : ""));
     }
 
     private void renderPanel(UICommandBuilder ui, String p, PlayerQuest pq) {
@@ -73,8 +91,7 @@ public class QuestHud extends CustomUIHud {
         ui.set("#" + p + "Panel.Visible", true);
 
         String[] type = typeOf(model);
-        ui.set("#" + p + "Panel.Background", type[1]);                                       // contour de la carte
-        ui.set("#" + p + "RankLine.Background", type[1]);
+        ui.set("#" + p + "RankLine.Background", type[1]);                                     // trait a la couleur du type
         ui.set("#" + p + "Type.Text", type[0]);
         ui.set("#" + p + "Type.Style.TextColor", type[1]);
         // blason du rang (2026-11-14) : losange a la couleur du rang (QHudRank<R>, gen_quest_hud.py), lettre claire dessus

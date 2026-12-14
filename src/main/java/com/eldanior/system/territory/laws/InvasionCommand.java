@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
  * /es invasion lancer|arreter|liste [vagues] [niveau] [prime] (admin seulement, regle de l'utilisateur du 2026-11-18) : sur le
  * domaine ou se tient l'admin (la ville, sinon le territoire ou le Marquisat). Les monstres n'apparaissent jamais en ville.
  */
-public class InvasionCommand extends AbstractAsyncCommand {
+public final class InvasionCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final OptionalArg<Integer> wavesArg, levelArg, prizeArg;

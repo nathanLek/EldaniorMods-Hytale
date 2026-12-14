@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
@@ -85,7 +85,7 @@ public final class AdventurerPassives {
 
     /** Poste de l'aventurier (null si ce PNJ n'en est pas un). */
     private static GuardManager.Post adventurer(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
-        NPCEntity npc = ref != null && ref.isValid() ? store.getComponent(ref, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = ref != null && ref.isValid() ? store.getComponent(ref, NPCComponent.getComponentType()) : null;
         if (npc == null || GuardType.fromRole(npc.getNPCTypeId()) != GuardType.AVENTURIER) return null;
         return GuardManager.postOf(ref, store);
     }

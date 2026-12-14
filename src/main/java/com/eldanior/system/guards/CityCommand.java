@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
  * /es ville (joueurs, 2026-11-19) : ouvre le registre de la ville dont le joueur est le Comte (celle ou il se tient, sinon la
  * premiere), la meme fenetre que la borne de la ville et le Bailli. Admin : la ville ou il se tient.
  */
-public class CityCommand extends AbstractAsyncCommand {
+public final class CityCommand extends AbstractAsyncCommand {
 
     public CityCommand() {
         super("ville", "Registre de votre ville (Comte) : trésor, règles, lois, biens, Bailli");

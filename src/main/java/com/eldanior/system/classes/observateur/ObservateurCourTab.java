@@ -30,10 +30,15 @@ import java.util.UUID;
  *  - Observateur : qui il sert, nom d'emprunt, Rendre son titre (deux clics). Il n'a pas le bouton (la barre des onglets
  *    deborderait avec son Marche noir) : « Ma charge » de Sans Visage et /es observateur menu ouvrent le menu sur ce panneau.
  * Les actions reprennent celles de ObservateurCommand (memes regles, memes messages dans le chat). Un objet par menu ouvert.
+ *
+ * 2026-12-03 (« ameliore la fenetre de l'Observateur ») : style des onglets v4 (bandeau, 3 tuiles : les deux trones et le
+ * role, carte d'action a gauche, « La charge » a droite) ; tete de l'Observateur en ligne (PlayerPortrait) ; liste des
+ * joueurs a nommer qui defile (plus de pages).
  */
 public final class ObservateurCourTab {
 
-    static final int ROWS = 6;
+    /** Lignes de la liste des joueurs a nommer (= PICK_ROWS de scripts/observateur/gen_ui.py) ; elle defile (2026-12-03). */
+    static final int ROWS = 20;
     /** Prefixe des actions de ce panneau dans les evenements du menu Systeme. */
     public static final String PREFIX = "oc_";
     /** Cle du champ du nom d'emprunt dans les evenements du menu Systeme. */
@@ -41,7 +46,6 @@ public final class ObservateurCourTab {
 
     private final PlayerRef playerRef;
     private ObservateurManager.Throne adminThrone = ObservateurManager.Throne.ROI;
-    private int page;
     private boolean confirmExecute, confirmRenounce;
     private String status = "";
     /** Joueurs proposes sur la page affichee (uuid), dans l'ordre des lignes. */
@@ -88,8 +92,6 @@ public final class ObservateurCourTab {
         events.addEventBinding(CustomUIEventBindingType.Activating, "#OcExecute", EventData.of("Action", PREFIX + "execute"), false);
         for (int i = 0; i < ROWS; i++)
             events.addEventBinding(CustomUIEventBindingType.Activating, "#OcPB" + i, EventData.of("Action", PREFIX + "propose").append("Param", String.valueOf(i)), false);
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#OcPrev", EventData.of("Action", PREFIX + "prev"), false);
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#OcNext", EventData.of("Action", PREFIX + "next"), false);
         events.addEventBinding(CustomUIEventBindingType.Activating, "#OcAliasOk", EventData.of("Action", PREFIX + "alias").append(ALIAS_KEY, "#OcAlias.Value"), false);
         events.addEventBinding(CustomUIEventBindingType.Activating, "#OcAliasOff", EventData.of("Action", PREFIX + "alias_off"), false);
         events.addEventBinding(CustomUIEventBindingType.Activating, "#OcRenounce", EventData.of("Action", PREFIX + "renounce"), false);
@@ -103,7 +105,7 @@ public final class ObservateurCourTab {
         ObservateurManager.Throne t = throne(data);
         boolean self = ObservateurManager.isObservateur(data);
 
-        ui.set("#OcSub.Text", t != null ? "Cour du " + t.label + (own == null ? " (admin)" : "")
+        ui.set("#OcSub.Text", t != null ? "Cour " + du(t) + (own == null ? " (admin)" : "")
                 : self ? "Au service de la couronne" : "Réservé au Roi, à l'Empereur Luo et à leur Observateur");
         ui.set("#OcLead.Text", t != null ? "Votre Observateur est " + t.role + " : il ne répond qu'à vous."
                 : self ? "L'Œil et les Oreilles de l'Empereur, l'assassin privé du Roi." : "");
@@ -117,6 +119,9 @@ public final class ObservateurCourTab {
         ObservateurManager.Holder h = t != null ? ObservateurManager.holder(t) : null;
         ui.set("#OcHolderCard.Visible", t != null && h != null);
         ui.set("#OcPickCard.Visible", t != null && h == null);
+        ui.set("#OcCardTitle.Text", t != null ? (h != null ? "Votre Observateur" : "Nommer un Observateur") : "Votre serment");
+        ui.set("#OcTRole.Text", t != null ? "Souverain" + (own == null ? " (admin)" : "") : self ? "Observateur" : "Admin");
+        ui.clear("#OcHolderPortraitSlot");
         if (t != null && h != null) {
             PlayerRef online = Universe.get().getPlayer(h.uuid());
             String alias = ObservateurManager.rawAlias(h.uuid());
@@ -126,7 +131,10 @@ public final class ObservateurCourTab {
             ui.set("#OcHolderName.Text", h.name());
             ui.set("#OcHolderState.Text", online != null ? "En ligne" : "Hors ligne");
             ui.set("#OcHolderState.Style.TextColor", online != null ? "#7ed47e" : "#878e9c");
-            ui.set("#OcHolderBar.Background", online != null ? "#7ed47e" : "#c99436");
+            ui.set("#OcHolderBar.Background", online != null ? "#7ed47e" : "#878e9c");
+            if (online != null && com.eldanior.system.hud.ProfileHud.portraitEnabled())          // tete du joueur (2026-12-03)
+                ui.appendInline("#OcHolderPortraitSlot", "PlayerPortrait #OcHolderPortrait { Anchor: (Left: 0, Top: 0, Width: 84, Height: 84); "
+                        + "PlayerUuid: \"" + h.uuid() + "\"; }");
             ui.set("#OcHolderInfo0.Text", "Nom d'emprunt : " + (alias != null ? "« " + alias + " »" : "aucun"));
             ui.set("#OcHolderInfo1.Text", "Déguisement : " + (mask != null ? mask.label() : "aucun"));
             ui.set("#OcHolderInfo2.Text", "Ancienne classe (rendue s'il est révoqué) : " + (before != null ? before.getDisplayName() : "Novice"));
@@ -146,27 +154,26 @@ public final class ObservateurCourTab {
                 candidates.add(pr);
             }
             candidates.sort(Comparator.comparing(PlayerRef::getUsername, String.CASE_INSENSITIVE_ORDER));
-            int pages = Math.max(1, (candidates.size() + ROWS - 1) / ROWS);
-            page = Math.max(0, Math.min(page, pages - 1));
             ui.set("#OcPickInfo.Text", candidates.isEmpty() ? "Aucun joueur en ligne à nommer pour le moment."
-                    : "Le joueur choisi reçoit une proposition (2 minutes pour accepter). Il garde niveau, caractéristiques, runes et objets.");
+                    : "Le joueur choisi reçoit une proposition (2 minutes pour accepter). Il garde niveau, caractéristiques, runes et objets."
+                    + (candidates.size() > ROWS ? " " + ROWS + " premiers sur " + candidates.size() + "." : ""));
             for (int i = 0; i < ROWS; i++) {
-                int k = page * ROWS + i;
+                int k = i;
                 PlayerRef pr = k < candidates.size() ? candidates.get(k) : null;
                 ui.set("#OcP" + i + ".Visible", pr != null);
                 if (pr == null) continue;
                 shown.add(pr.getUuid());
                 ui.set("#OcPL" + i + ".Text", pr.getUsername());
+                ui.set("#OcPI" + i + ".Text", pr.getUsername().isEmpty() ? "?" : pr.getUsername().substring(0, 1).toUpperCase());
                 ui.set("#OcPS" + i + ".Text", describe(pr));
             }
-            ui.set("#OcPage.Text", "Page " + (page + 1) + " / " + pages);
         }
 
         // ---- l'Observateur lui-meme
         ui.set("#OcSelfCard.Visible", self);
         if (self) {
             ObservateurManager.Throne served = ObservateurManager.throneHeldBy(playerRef.getUuid());
-            ui.set("#OcSelfTitle.Text", served != null ? "Au service du " + served.label : "Observateur sans trône");
+            ui.set("#OcSelfTitle.Text", served != null ? "Au service " + du(served) : "Observateur sans trône");
             ui.set("#OcSelfInfo.Text", served != null ? "Vous êtes " + served.role + ". Toutes les armes et tous les savoirs du royaume vous sont ouverts."
                     : "Vous portez la classe d'Observateur sans être inscrit à la Cour (classe donnée par un admin).");
             String alias = ObservateurManager.alias(playerRef.getUuid(), data);
@@ -177,15 +184,14 @@ public final class ObservateurCourTab {
             ui.set("#OcRenounceWarn.Style.TextColor", confirmRenounce ? "#e07070" : "#878e9c");
         }
 
-        // ---- l'autre trone, statut
-        StringBuilder other = new StringBuilder();
+        // ---- les deux trones (tuiles), statut
         for (ObservateurManager.Throne x : ObservateurManager.Throne.values()) {
-            if (x == t) continue;
             ObservateurManager.Holder oh = ObservateurManager.holder(x);
-            if (other.length() > 0) other.append("   ·   ");
-            other.append(x.label).append(" : ").append(oh != null ? oh.name() : "place libre");
+            String id = x == ObservateurManager.Throne.ROI ? "#OcTRoi" : "#OcTEmp";
+            ui.set(id + ".Text", oh != null ? oh.name() : "Place libre");
+            ui.set(id + ".Style.TextColor", oh != null ? (x == t ? "#f2c45e" : "#eef2f8") : "#8a94a8");
         }
-        ui.set("#OcOther.Text", other.toString());
+        ui.set("#OcOther.Text", t != null ? "Vous agissez au nom " + du(t) + "." : self ? "Ouvrez Sans Visage pour changer de visage." : "");
         ui.set("#OcStatus.Text", status);
     }
 
@@ -216,10 +222,8 @@ public final class ObservateurCourTab {
         switch (a) {
             case "throne" -> {
                 ObservateurManager.Throne x = ObservateurManager.Throne.parse(param);
-                if (x != null && admin()) { adminThrone = x; page = 0; }
+                if (x != null && admin()) adminThrone = x;
             }
-            case "prev" -> page = Math.max(0, page - 1);
-            case "next" -> page++;
             case "propose" -> {
                 int i = parse(param);
                 if (t == null || i < 0 || i >= shown.size()) break;
@@ -255,6 +259,11 @@ public final class ObservateurCourTab {
             }
             default -> { }
         }
+    }
+
+    /** « du Roi d'Eldanior » / « de l'Empereur Luo ». */
+    private static String du(ObservateurManager.Throne t) {
+        return t == ObservateurManager.Throne.ROI ? "du " + t.label : "de l'" + t.label;
     }
 
     private static int parse(String s) {

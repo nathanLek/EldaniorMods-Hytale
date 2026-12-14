@@ -28,7 +28,7 @@ import java.util.concurrent.CompletableFuture;
  * Ils ne se connectent jamais : un changement de rang reste « a sa prochaine visite ». Identifiants fixes : la commande peut
  * etre relancee sans doublon.
  */
-public class IntendantCommand extends AbstractCommandCollection {
+public final class IntendantCommand extends AbstractCommandCollection {
 
     static final String FAMILY = "luo";
     static final String ORDER = "Lames du Dragon d'Or";

@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.guards.LuoNpcs;
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
@@ -73,7 +72,7 @@ public class LuoClanSystem extends DelayedEntitySystem<EntityStore> {
             TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
             World world = store.getExternalData().getWorld();
             if (player == null || pr == null || t == null || world == null) return;
-            UUID uuid = UUIDExtractor.getUUID(pr);
+            UUID uuid = pr.getUuid();
             if (uuid == null) return;
             Vector3d pos = new Vector3d(t.getPosition());
             long now = System.currentTimeMillis();

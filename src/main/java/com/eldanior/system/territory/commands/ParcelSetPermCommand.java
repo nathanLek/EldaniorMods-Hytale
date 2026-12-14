@@ -1,7 +1,6 @@
 package com.eldanior.system.territory.commands;
 
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -18,11 +17,13 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.territory.ParcelManager;
+import com.eldanior.system.util.Players;
 
 /**
- * /es psetperm <role:permission> <true|false> — Changer les permissions d'une parcelle
+ * /es psetperm &lt;role:permission> &lt;true|false> — Changer les permissions d'une parcelle
  */
-public class ParcelSetPermCommand extends AbstractAsyncCommand {
+public final class ParcelSetPermCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> rolePermArg;
     private final RequiredArg<String> valueArg;
@@ -42,7 +43,7 @@ public class ParcelSetPermCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String capturedRolePerm = this.rolePermArg.get(ctx);
@@ -54,21 +55,21 @@ public class ParcelSetPermCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
-                ParcelData parcel = getParcelAtPlayer(sender);
-                if (parcel == null) { sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucune parcelle.")); return; }
+                ParcelData parcel = ParcelManager.getParcelAtPlayer(sender);
+                if (parcel == null) { Players.send(sender, Message.raw("Vous n'etes dans aucune parcelle.")); return; }
                 if (!isAdmin && !parcel.isOwner(senderUUID)) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Seul le proprietaire peut changer les permissions.")); return;
+                    Players.send(sender, Message.raw("Seul le proprietaire peut changer les permissions.")); return;
                 }
 
                 String[] parts = capturedRolePerm.split(":");
                 if (parts.length != 2) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Format: /es psetperm <ROLE:PERMISSION> <true|false>"));
-                    sender.getPlayerRef().sendMessage(Message.raw("Roles: OWNER, OFFICER, MEMBER, VISITOR"));
-                    sender.getPlayerRef().sendMessage(Message.raw("Permissions: BUILD, BREAK, INTERACT, PVP, ENTER"));
+                    Players.send(sender, Message.raw("Format: /es psetperm <ROLE:PERMISSION> <true|false>"));
+                    Players.send(sender, Message.raw("Roles: OWNER, OFFICER, MEMBER, VISITOR"));
+                    Players.send(sender, Message.raw("Permissions: BUILD, BREAK, INTERACT, PVP, ENTER"));
                     return;
                 }
 
@@ -80,9 +81,9 @@ public class ParcelSetPermCommand extends AbstractAsyncCommand {
                     parcel.setRolePermission(role, perm, allowed);
                     ParcelManager.save();
 
-                    sender.getPlayerRef().sendMessage(Message.raw("Permission " + perm.name() + " pour " + role.name() + " = " + (allowed ? "OUI" : "NON")));
+                    Players.send(sender, Message.raw("Permission " + perm.name() + " pour " + role.name() + " = " + (allowed ? "OUI" : "NON")));
                 } catch (Exception e) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Role ou permission invalide."));
+                    Players.send(sender, Message.raw("Role ou permission invalide."));
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -90,14 +91,4 @@ public class ParcelSetPermCommand extends AbstractAsyncCommand {
         }, world);
     }
 
-    private ParcelData getParcelAtPlayer(Player sender) {
-        try {
-            var ref = sender.getReference();
-            if (ref == null) return null;
-            var store = ref.getStore();
-            var transform = store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
-            if (transform == null || sender.getWorld() == null) return null;
-            return ParcelManager.getParcelAt(sender.getWorld().getName(), transform.getPosition().x, transform.getPosition().y, transform.getPosition().z);
-        } catch (Exception e) { return null; }
-    }
 }

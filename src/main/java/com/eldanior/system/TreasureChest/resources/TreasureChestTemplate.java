@@ -35,9 +35,9 @@ public class TreasureChestTemplate implements Resource<ChunkStore> {
     private static final String DEFAULT_DROPLIST = "undefined";
 
     public static final BuilderCodec<TreasureChestTemplate> CODEC = BuilderCodec.builder(TreasureChestTemplate.class, TreasureChestTemplate::new)
-            .addField(new KeyedCodec<>("Templates", new MapCodec<>(new LegacyChestDataCodec(), ConcurrentHashMap::new)),
+            .append(new KeyedCodec<>("Templates", new MapCodec<>(new LegacyChestDataCodec(), ConcurrentHashMap::new)),
                     (data, value) -> data.templates = new ConcurrentHashMap<>(value),
-                    (data) -> data.templates).build();
+                    (data) -> data.templates).add().build();
 
     private Map<String, ChestData> templates = new ConcurrentHashMap<>();
 
@@ -67,21 +67,9 @@ public class TreasureChestTemplate implements Resource<ChunkStore> {
         return this.templates.containsKey(getKey(x, y, z));
     }
 
-    public List<ItemStack> getTemplate(int x, int y, int z) {
-        ChestData data = this.templates.get(getKey(x, y, z));
-        return data != null ? new ArrayList<>(data.items) : new ArrayList<>();
-    }
-
     public String getDropList(int x, int y, int z) {
         ChestData data = this.templates.get(getKey(x, y, z));
         return data != null ? data.dropList : DEFAULT_DROPLIST;
-    }
-
-    public void setDropList(int x, int y, int z, String dropList) {
-        ChestData data = this.templates.get(getKey(x, y, z));
-        if (data != null) {
-            data.dropList = dropList != null ? dropList : DEFAULT_DROPLIST;
-        }
     }
 
     public void saveTemplate(int x, int y, int z, List<ItemStack> items, String dropList) {
@@ -117,14 +105,14 @@ public class TreasureChestTemplate implements Resource<ChunkStore> {
         static {
             BuilderCodec.Builder<ChestData> builder = BuilderCodec.builder(ChestData.class, ChestData::new);
 
-            builder.addField(new KeyedCodec<>("Items", new ItemStackListCodec()),
-                    (d, v) -> d.items = v, (d) -> d.items);
+            builder.append(new KeyedCodec<>("Items", new ItemStackListCodec()),
+                    (d, v) -> d.items = v, (d) -> d.items).add();
 
-            builder.addField(new KeyedCodec<>("DropList", Codec.STRING),
-                    (d, v) -> d.dropList = v, (d) -> d.dropList);
+            builder.append(new KeyedCodec<>("DropList", Codec.STRING),
+                    (d, v) -> d.dropList = v, (d) -> d.dropList).add();
 
-            builder.addField(new KeyedCodec<>("Discovered", Codec.BOOLEAN),
-                    (d, v) -> d.discovered = v, (d) -> d.discovered);
+            builder.append(new KeyedCodec<>("Discovered", Codec.BOOLEAN),
+                    (d, v) -> d.discovered = v, (d) -> d.discovered).add();
 
             INTERNAL_CODEC = builder.build();
         }
@@ -243,6 +231,9 @@ public class TreasureChestTemplate implements Resource<ChunkStore> {
             }
         }
 
+        // readBsonDocument est deprecie sans remplacement dans le serveur 0.8.1 (BsonDocumentCodec l est aussi) : seul moyen de relire
+        // les metadonnees d un objet ecrites en JSON. A remplacer quand le moteur fournira une alternative.
+        @SuppressWarnings("deprecation")
         private ItemStack decodeItemStackJson(RawJsonReader reader) throws IOException {
             reader.expect('{');
             reader.consumeWhiteSpace();
@@ -271,7 +262,6 @@ public class TreasureChestTemplate implements Resource<ChunkStore> {
                 reader.expect(',');
             }
         }
-
 
         /** Un coffre sans aucun item reel = liste vide (c'est ce qui declenche le re-loot apres cooldown). */
         public static List<ItemStack> normalize(List<ItemStack> items) {
@@ -311,7 +301,8 @@ public class TreasureChestTemplate implements Resource<ChunkStore> {
                     doc.append("q", new BsonInt32(stack.getQuantity()));
                     doc.append("d", new BsonDouble(stack.getDurability()));
                     doc.append("md", new BsonDouble(stack.getMaxDurability()));
-                    if (stack.getMetadata() != null) doc.append("meta", stack.getMetadata());
+                    BsonDocument meta = com.eldanior.system.util.ItemMeta.of(stack);
+                    if (meta != null) doc.append("meta", meta);
                     array.add(doc);
                 } else {
                     array.add(new BsonNull());

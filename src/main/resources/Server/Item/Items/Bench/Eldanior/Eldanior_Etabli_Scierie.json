@@ -1,0 +1,68 @@
+{
+  "$Comment": "Etabli dedie (ateliers/Etablis) : F ouvre l'atelier Scierie. Genere par scripts/ateliers/gen_etablis.py.",
+  "TranslationProperties": {
+    "Name": "Billot du scieur",
+    "Description": "Établi du Scieur, à poser chez vous. Touche F : vous fabriquez vous-même les recettes de l'atelier, sans payer d'artisan. Il faut la compétence du métier (son parchemin) et le niveau des recettes."
+  },
+  "Categories": [
+    "Eldanior_System.Autres"
+  ],
+  "Quality": "Rare",
+  "ItemLevel": 10,
+  "PlayerAnimationsId": "Block",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Etabli_Scierie.png",
+  "IconProperties": {
+    "Scale": 0.27,
+    "Translation": [
+      0,
+      -15
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Eldanior/Etablis/Scierie.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Eldanior/Etablis/Scierie_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Eldanior_Etabli_Scierie",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Benches"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#7a5233",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "Simple"
+          }
+        ]
+      }
+    },
+    "TextureComputedColor": "#7a5233"
+  },
+  "MaxStack": 1,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

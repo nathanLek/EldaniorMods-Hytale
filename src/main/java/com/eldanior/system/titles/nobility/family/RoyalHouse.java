@@ -3,7 +3,6 @@ package com.eldanior.system.titles.nobility.family;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.titles.nobility.NobilityManager;
 import com.eldanior.system.titles.nobility.NobilityRank;
@@ -36,7 +35,7 @@ public final class RoyalHouse {
         if (data == null || ref == null || store == null) return false;
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
         UUID me;
-        try { me = pr != null ? UUIDExtractor.getUUID(pr) : null; } catch (Exception e) { me = null; }
+        try { me = pr != null ? pr.getUuid() : null; } catch (Exception e) { me = null; }
         if (me == null) return false;
         boolean king = NobilityRank.fromString(data.getNobilityRank()) == NobilityRank.ROI;
         String fam = data.getNobleFamilyId() != null ? FamilyManager.migrateId(data.getNobleFamilyId()) : "";
@@ -101,7 +100,7 @@ public final class RoyalHouse {
         var type = EldaniorSystem.get().getPlayerLevelDataType();
         for (PlayerRef other : Universe.get().getPlayers()) {
             try {
-                if (other == null || newKing.equals(UUIDExtractor.getUUID(other))) continue;
+                if (other == null || newKing.equals(other.getUuid())) continue;
                 Ref<EntityStore> r = other.getReference();
                 if (r == null || !r.isValid()) continue;
                 Store<EntityStore> s = r.getStore();

@@ -9,7 +9,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.MovementSettings;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
@@ -17,18 +16,12 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.modifier.Modifier;
 import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifier;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import java.lang.reflect.Method;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class StatCalculator {
 
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
-    private static final AtomicBoolean regenMethodsLogged = new AtomicBoolean(false);
-
     public static void updatePlayerStats(Ref<EntityStore> playerRef, Store<EntityStore> store, PlayerLevelData data) {
         if (data == null) return;
 
@@ -82,7 +75,6 @@ public class StatCalculator {
             }
 
             return true;
-
         } else if (config.getType() == StatConfig.StatType.MOVEMENT_SPEED
                 || config.getType() == StatConfig.StatType.MOVEMENT_JUMP) {
 
@@ -119,60 +111,22 @@ public class StatCalculator {
         return false;
     }
 
+    /** Envoie la table de stats au client (EntityStatMap.update, appel direct : plus de recherche par reflexion). */
     private static void syncStatMap(Store<EntityStore> store, Ref<EntityStore> entityRef, EntityStatMap statMap) {
         try {
-            UUID playerUuid = getUUID(store, entityRef);
-            if (playerUuid == null) return;
-
-            PlayerRef playerRef = Universe.get().getPlayer(playerUuid);
-            if (playerRef == null) return;
-
-            for (Method m : statMap.getClass().getMethods()) {
-                if ((m.getName().equals("sync") || m.getName().equals("sendUpdate")
-                        || m.getName().equals("update") || m.getName().equals("markDirty"))
-                        && m.getParameterCount() == 0) {
-                    m.invoke(statMap);
-                    return;
-                }
-            }
-
-            store.putComponent(entityRef, EntityStatsModule.get().getEntityStatMapComponentType(), statMap);
-
+            if (store.getComponent(entityRef, PlayerRef.getComponentType()) == null) return;     // joueurs seulement
+            statMap.update();
         } catch (Exception e) {
             LOGGER.atWarning().log("[StatCalculator] syncStatMap échoué : " + e.getMessage());
         }
     }
 
+    /** Envoie les reglages de deplacement au client du joueur. */
     private static void syncMovement(Store<EntityStore> store, Ref<EntityStore> entityRef, MovementManager manager) {
         try {
-            UUID playerUuid = getUUID(store, entityRef);
-            if (playerUuid == null) return;
-
-            PlayerRef playerRef = Universe.get().getPlayer(playerUuid);
+            PlayerRef playerRef = store.getComponent(entityRef, PlayerRef.getComponentType());
             if (playerRef == null) return;
-
-            Method getPacketHandlerMethod = playerRef.getClass().getMethod("getPacketHandler");
-            Object packetHandler = getPacketHandlerMethod.invoke(playerRef);
-            for (Method updateMethod : manager.getClass().getMethods()) {
-                if (updateMethod.getName().equals("update") && updateMethod.getParameterCount() == 1) {
-                    updateMethod.invoke(manager, packetHandler);
-                    break;
-                }
-            }
+            manager.update(playerRef.getPacketHandler());
         } catch (Exception e) { EldaniorLogger.error("StatCalculator", e); }
-    }
-
-    private static UUID getUUID(Store<EntityStore> store, Ref<EntityStore> entityRef) {
-        try {
-            Object playerComp = store.getComponent(entityRef, Player.getComponentType());
-            if (playerComp == null) return null;
-            for (Method m : playerComp.getClass().getMethods()) {
-                if (m.getReturnType().equals(UUID.class) && m.getParameterCount() == 0) {
-                    UUID uuid = (UUID) m.invoke(playerComp);
-                    if (uuid != null) return uuid;
-                }
-            }
-        } catch (Exception e) { EldaniorLogger.error("StatCalculator", e); }
-        return null;
     }
 }

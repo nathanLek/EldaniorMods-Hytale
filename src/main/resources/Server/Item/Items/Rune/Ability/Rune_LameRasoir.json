@@ -1,0 +1,44 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de Lame Rasoir",
+    "Description": "Sort peu commun de combat (Assassin, Dragon), d'après la signature des dagues. Trois coups en avançant : une taillade (30 dégâts), un large balayage (30 dégâts) puis une fente (70 dégâts). Chaque coup porté dans le dos inflige 50 % de dégâts en plus. Épargne votre groupe, votre guilde et votre famille. Coût : 60 mana. Recharge : 30 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_LameRasoir.png",
+  "Quality": "Uncommon",
+  "ItemLevel": 25,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_LameRasoir.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 30,
+    "Cost": 60,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage"
+    ],
+    "Cast": "Root_Ability_LameRasoir"
+  }
+}

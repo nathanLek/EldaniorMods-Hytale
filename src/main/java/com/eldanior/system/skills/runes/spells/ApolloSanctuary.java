@@ -326,7 +326,7 @@ public final class ApolloSanctuary {
             SpellFx.damage(caster, enemy, "Fire", APOTHEOSIS_DAMAGE, out, "Impact_Strong", cb);
             SpellFx.effect(enemy, BLIND_EFFECT, cb);
         }
-        for (Ref<EntityStore> m : new Ref[]{s.temple, s.sun, s.beam, s.floor, s.statue}) SpellFx.remove(m, cb);
+        for (Ref<EntityStore> m : java.util.Arrays.asList(s.temple, s.sun, s.beam, s.floor, s.statue)) SpellFx.remove(m, cb);
         for (Ref<EntityStore> crown : s.crowns.values()) SpellFx.remove(crown, cb);
         for (SolarArrow a : s.arrows) SpellFx.remove(a.model(), cb);
         s.crowns.clear();

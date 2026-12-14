@@ -1,7 +1,6 @@
 package com.eldanior.system.dojo;
 
 import com.eldanior.system.config.EldaniorLogger;
-import com.eldanior.system.config.Player.PlayerPositionTracker;
 import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
@@ -17,13 +16,12 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.modules.physics.util.PhysicsMath;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.BsonUtil;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.bson.BsonArray;
 import org.bson.BsonDocument;
 import org.bson.BsonDouble;
@@ -44,6 +42,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Players;
 
 /**
  * Mannequins d'entrainement du Dojo (2026-11-14, demande de l'utilisateur : « les disciples s'entrainent dessus, les joueurs
@@ -121,7 +120,7 @@ public final class Mannequins {
     /** Ce PNJ est-il un mannequin d'entrainement ? */
     public static boolean isDummy(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (ref == null || !ref.isValid()) return false;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         return npc != null && ID.equals(npc.getRoleName());
     }
 
@@ -174,7 +173,7 @@ public final class Mannequins {
         Store<EntityStore> store = world.getEntityStore().getStore();
         Ref<EntityStore> ref = refOf(world, d);
         if (ref == null) {
-            if (playerNear(d.world, d.feet())) spawn(world, d, store);
+            if (Players.playerNear(d.world, d.feet(), SHOW_RANGE)) spawn(world, d, store);
             return;
         }
         TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
@@ -286,16 +285,6 @@ public final class Mannequins {
         float yaw = PhysicsMath.headingFromDirection(dx, dz);
         if (PhysicsMath.headingX(yaw) * dx + PhysicsMath.headingZ(yaw) * dz < 0) yaw += (float) Math.PI;
         return yaw;
-    }
-
-    private static boolean playerNear(String world, Vector3d at) {
-        for (PlayerRef pr : Universe.get().getPlayers()) {
-            Ref<EntityStore> ref = pr.getReference();
-            World w = ref != null && ref.isValid() ? ref.getStore().getExternalData().getWorld() : null;
-            Vector3d pos = w != null && w.getName().equals(world) ? PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid()) : null;
-            if (pos != null && pos.distanceSquared(at) <= SHOW_RANGE * SHOW_RANGE) return true;
-        }
-        return false;
     }
 
     // ===== Sauvegarde =====

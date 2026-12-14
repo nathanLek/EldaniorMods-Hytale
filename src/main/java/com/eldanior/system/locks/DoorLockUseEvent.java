@@ -21,6 +21,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
+import com.eldanior.system.util.WorldBlockUtil;
 
 /**
  * Touche d'interaction sur une porte verrouillee. Annuler ici laisse la porte fermee ; sinon l'interaction vanilla l'ouvre.
@@ -45,7 +46,7 @@ public class DoorLockUseEvent extends EntityEventSystem<EntityStore, UseBlockEve
             return;
         }
         if (player.getGameMode() == GameMode.Creative) return;
-        Vector3i door = DoorLockManager.anchor(world, event.getTargetBlock());
+        Vector3i door = WorldBlockUtil.baseBlock(world, event.getTargetBlock());
         boolean open = DoorLockManager.isOpen(event.getBlockType());
         boolean allowed = lock.family()
                 ? openFamilyDoor(lock, world, door, open, player, pr, store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType()))
@@ -89,7 +90,7 @@ public class DoorLockUseEvent extends EntityEventSystem<EntityStore, UseBlockEve
         NotificationHelper.sendSuccess(pr, "La Clé de Boss se brise dans la serrure.");
         if (!gate.isEmpty()) {                                       // le boss du donjon apparait, fige jusqu'a la fermeture (15 s)
             java.util.UUID opener;
-            try { opener = com.eldanior.system.config.UUIDExtractor.getUUID(pr); } catch (Exception e) { opener = null; }
+            try { opener = pr.getUuid(); } catch (Exception e) { opener = null; }
             com.eldanior.system.boards.DungeonBosses.doorOpened(world, gate, opener, pr.getUsername());
         }
         return true;

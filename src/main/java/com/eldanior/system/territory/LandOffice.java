@@ -2,7 +2,6 @@ package com.eldanior.system.territory;
 
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.FamilyRegistry;
@@ -194,7 +193,7 @@ public final class LandOffice {
         PlayerLevelData d = store.getComponent(ref, type);
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
         UUID me;
-        try { me = pr != null ? UUIDExtractor.getUUID(pr) : null; } catch (Exception e) { me = null; }
+        try { me = pr != null ? pr.getUuid() : null; } catch (Exception e) { me = null; }
         if (me == null) return "Joueur introuvable.";
         String refused = refusal(p, d, me);
         if (refused != null) return refused;

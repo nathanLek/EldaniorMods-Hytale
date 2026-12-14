@@ -38,7 +38,7 @@ public final class ClassCards {
     private static final java.util.Map<String, Boolean> ART_EXISTS = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
-     * Illustration propre de la classe (2026-11-26) : « Accueil/Classes/Art_<id> » si ses documents existent dans le jar,
+     * Illustration propre de la classe (2026-11-26) : « Accueil/Classes/Art_&lt;id> » si ses documents existent dans le jar,
      * sinon celle de l'ancetre le plus proche qui en a une, sinon null (l'illustration de sa famille, {@link #art}).
      */
     public static String ownArt(ClassModel m) {

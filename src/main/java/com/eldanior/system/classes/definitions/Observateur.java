@@ -16,7 +16,7 @@ import java.util.List;
  * (ObservateurManager.isObservateur : MasterySystem, RuneManager.canUseRune, parchemins, manuels Luo). Espion du continent : il voit
  * le marche noir (SystemScreen) et entre sur le territoire Luo sans plaque (LuoPlaques.admitted).
  */
-public class Observateur extends ClassModel {
+public final class Observateur extends ClassModel {
 
     public static final String ID = "observateur";
 

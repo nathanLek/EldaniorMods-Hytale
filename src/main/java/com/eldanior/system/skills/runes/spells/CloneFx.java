@@ -11,7 +11,6 @@ import com.hypixel.hytale.server.core.asset.type.attitude.Attitude;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
-import com.hypixel.hytale.server.core.inventory.Inventory;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
@@ -27,12 +26,13 @@ import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifie
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import org.joml.Vector3d;
+import com.eldanior.system.util.Inv;
 
 /**
  * Copies du lanceur (clones, doppelganger) : de vrais PNJ (role Server/NPC/Roles/Eldanior/Summons/*) habilles du modele, du
@@ -66,7 +66,7 @@ public final class CloneFx {
 
     /**
      * Cree une copie PNJ du lanceur a pos (au prochain passage du monde) : modele, skin, arme en main, vie maximale
-     * (maxHealth <= 0 : celle du role), effet de teinte. Elle est inscrite comme invocation du lanceur (pas de tir ami).
+     * (maxHealth &lt;= 0 : celle du role), effet de teinte. Elle est inscrite comme invocation du lanceur (pas de tir ami).
      */
     static Npc spawn(World world, String roleId, Ref<EntityStore> owner, Vector3d pos, Rotation3f rot, Look look,
                      ItemStack weapon, float maxHealth, String effectId, boolean invulnerable, long now) {
@@ -107,24 +107,17 @@ public final class CloneFx {
 
     /** Met l'objet (copie d'un seul exemplaire, ou main nue si null) dans la main du PNJ. */
     static void setWeapon(Ref<EntityStore> ref, ItemStack item, ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
-        Inventory inv = npc != null ? npc.getInventory() : null;
+        NPCComponent npc = accessor.getComponent(ref, NPCComponent.getComponentType());
+        com.eldanior.system.npc.NpcInventory inv = npc != null ? com.eldanior.system.npc.NpcInventory.of(ref, accessor) : null;
         if (inv == null) return;
         inv.getHotbar().setItemStackForSlot((short) 0, item == null || item.isEmpty() ? ItemStack.EMPTY : new ItemStack(item.getItemId(), 1));
         inv.setActiveHotbarSlot(ref, (byte) 0, accessor);
     }
 
-    /** Identifiant de l'objet en main du PNJ (null : main nue). */
-    static String weaponId(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
-        ItemStack it = npc != null && npc.getInventory() != null ? npc.getInventory().getItemInHand() : null;
-        return it == null || it.isEmpty() ? null : it.getItemId();
-    }
-
     /** Objet en main du lanceur (null : main nue). */
     static ItemStack heldItem(Ref<EntityStore> caster, ComponentAccessor<EntityStore> accessor) {
         Player p = accessor.getComponent(caster, Player.getComponentType());
-        ItemStack it = p != null && p.getInventory() != null ? p.getInventory().getItemInHand() : null;
+        ItemStack it = p != null && Inv.of(p) != null ? Inv.of(p).getItemInHand() : null;
         return it == null || it.isEmpty() ? null : it;
     }
 
@@ -133,7 +126,7 @@ public final class CloneFx {
         ItemStack held = heldItem(caster, accessor);
         if (isWeapon(held)) return held;
         Player p = accessor.getComponent(caster, Player.getComponentType());
-        ItemContainer bar = p != null && p.getInventory() != null ? p.getInventory().getHotbar() : null;
+        ItemContainer bar = p != null && Inv.of(p) != null ? Inv.of(p).getHotbar() : null;
         if (bar == null) return null;
         for (short i = 0; i < bar.getCapacity(); i++) {
             ItemStack it = bar.getItemStack(i);
@@ -190,7 +183,7 @@ public final class CloneFx {
 
     /** Monstre : PNJ hostile par defaut aux joueurs (les animaux paisibles ne sont pas des cibles). */
     static boolean isMonster(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        if (ref == null || !ref.isValid() || accessor.getComponent(ref, NPCEntity.getComponentType()) == null) return false;
+        if (ref == null || !ref.isValid() || accessor.getComponent(ref, NPCComponent.getComponentType()) == null) return false;
         WorldSupport ws = WorldSupport.get(ref, accessor);
         return ws != null && ws.getDefaultPlayerAttitude() == Attitude.HOSTILE;
     }
@@ -200,7 +193,7 @@ public final class CloneFx {
      * du moteur. C'est ainsi que les copies suivent le lanceur sans glisser.
      */
     static void leash(Ref<EntityStore> ref, Vector3d pos, ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = ref != null && ref.isValid() ? accessor.getComponent(ref, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = ref != null && ref.isValid() ? accessor.getComponent(ref, NPCComponent.getComponentType()) : null;
         if (npc != null && pos != null) npc.setLeashPoint(new Vector3d(pos));
     }
 
@@ -234,11 +227,5 @@ public final class CloneFx {
             MovementStatesComponent ms = store.getComponent(ref, MovementStatesComponent.getComponentType());
             if (ms != null && !states.equals(ms.getMovementStates())) ms.setMovementStates(new MovementStates(states));
         }
-    }
-
-    /** Etat de mouvement actuel du lanceur (copie). */
-    static MovementStates statesOf(Ref<EntityStore> caster, Store<EntityStore> store) {
-        MovementStatesComponent ms = store.getComponent(caster, MovementStatesComponent.getComponentType());
-        return ms != null && ms.getMovementStates() != null ? new MovementStates(ms.getMovementStates()) : null;
     }
 }

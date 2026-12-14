@@ -21,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
  * - save    : force une sauvegarde immediate de toutes les donnees
  * - restore : recharge les donnees depuis les fichiers (sans redemarrer)
  */
-public class BackupCommand extends AbstractAsyncCommand {
+public final class BackupCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
 
@@ -39,7 +39,7 @@ public class BackupCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);

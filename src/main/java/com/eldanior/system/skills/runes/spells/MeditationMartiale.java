@@ -31,7 +31,7 @@ import java.util.UUID;
  *   vie, mana et endurance : 2, 3, 4, 5, 6,5, 8, 10, 12 % du maximum toutes les 10 s (au moins 2, 3, 4, 5, 6, 8, 10, 12 points) ;
  *   experience : 0,3, 0,4, 0,5, 0,6, 0,7, 0,8, 1, 1,2 % du niveau toutes les 15 s (au moins 1 a 5 points) ; ecriture differee de
  *   PlayerLevelData, relue au vidage.
- * Signes de Ki (effet Meditation_Martiale_T<palier>, couleur du Ki du palier) : aucun pour l'Apprenti, puis de plus en plus
+ * Signes de Ki (effet Meditation_Martiale_T&lt;palier>, couleur du Ki du palier) : aucun pour l'Apprenti, puis de plus en plus
  * fort ; Saint Martial et au-dela levitent a LEVITATE blocs en tailleur (vol force a vitesse nulle), dans une aura puissante
  * (Dieu Martial : or blanc) ; Maitre Supreme et au-dela soulevent des blocs du sol qui flottent autour d'eux. Yeux fermes.
  * Mediter coupe le Ki de l'Epee.

@@ -30,6 +30,14 @@ ASSETS = os.path.expanduser("~/Library/Application Support/Hytale/install/releas
 
 EGG_HITBOX = "Eldanior_Oeuf_Familier"
 TEMPLATE = "Template_Eldanior_Familier"
+# 2026-12-06 (demande de l'utilisateur : « les familiers volants peuvent voler ») : ces especes volent en suivant leur maitre
+# (gabarit TEMPLATE_VOLANT : deplacement Fly au lieu de Walk) ; montees, leur cavalier vole (FamilierManager.mount).
+# Meme liste que Espece.flies().
+VOLANTS = {"Corbeau", "Faucon", "Chouette", "Pterodactyle", "DragonGivre", "DragonFeu"}
+TEMPLATE_VOLANT = "Template_Eldanior_Familier_Volant"
+# 2026-12-07 (« le dragon ne vole pas ») : un volant pose au sol repasse en Walk et le suivi (Seek avec chemin au sol) le
+# garde a terre. Son suivi a lui : decoller s'il marche (TakeOff, comme Test_Bird_TakeOff du jeu), puis Seek sans chemin.
+FOLLOW_VOLANT = "Component_Instruction_Eldanior_Leash_Follow_Volant"
 SHOP_ID = "Eldanior_Dresseur_Betes"
 NPC_DIR = "NPC/Eldanior/Familiers/Fenrir"
 MYSTERY_ID = "Eldanior_Oeuf_Mystere"          # objet d'affichage : recompense de la quete du Dresseur (oeuf tire au hasard)
@@ -765,7 +773,7 @@ def model_asset(sp, age, scale):
 # ---------------------------------------------------------------------------------------------------------------------
 # Gabarit et roles
 # ---------------------------------------------------------------------------------------------------------------------
-def template():
+def template(volant=False):
     t = json.loads(vanilla("Server/NPC/Roles/_Core/Templates/Template_Intelligent.json"))
     assert "InteractionInstruction" not in t, "Template_Intelligent a maintenant sa propre InteractionInstruction : fusionner"
     p = t["Parameters"]
@@ -776,16 +784,49 @@ def template():
     p["MountMovementConfig"] = {"Value": "Mount", "Description": "Deplacement du cavalier (MovementConfig vanilla des montures)."}
     t["$Comment"] = ("Eldanior : copie de Template_Intelligent (scripts/familiers/gen_familiers.py) + monture de Template_Livestock. "
                      "Familiers lies a un joueur : laisse, combat et stats pilotes par FamilierManager.")
-    # 2026-11-13 : F sur le familier ouvre le choix Chevaucher / Gestion (familiers.FamilierInteractEvent, UseEntityEvent) ;
-    # la monte passe par FamilierManager.mount (selle Espece.saddle). Interactif pour son maitre seulement (attitude Friendly).
+    # F sur le familier = le chevaucher, rien d'autre (2026-12-06 : il se gere depuis le menu Systeme ; avant, choix
+    # Chevaucher / Gestion). familiers.FamilierInteractEvent (UseEntityEvent) -> FamilierManager.mount (selle Espece.saddle).
+    # Interactif pour son maitre seulement (attitude Friendly), et seulement si ce role se monte (IsMountable, par age,
+    # meme garde « Enabled » que IsPettable dans Template_Livestock).
     t["InteractionInstruction"] = {"Instructions": [
         {"Sensor": {"Type": "Not", "Sensor": {"Type": "CanInteract", "ViewSector": 360, "Attitudes": ["Revered", "Friendly"]}},
          "Actions": [{"Type": "SetInteractable", "Interactable": False}]},
-        {"Continue": True, "Sensor": {"Type": "Any"},
+        {"Enabled": {"Compute": "IsMountable"}, "Continue": True, "Sensor": {"Type": "Any"},
          "Actions": [{"Type": "SetInteractable", "Interactable": True, "Hint": "server.interactionHints.eldanior_familier"}]},
         {"Sensor": {"Type": "HasInteracted"}, "Actions": [{"Type": "Nothing"}]}
     ]}
+    if volant:
+        # vol a basse altitude derriere son maitre (reglages de Test_Fly : presque immobile en l'air, 1 a 5 blocs du sol).
+        # Les instructions de Template_Intelligent exigent un Walk (serveur isole : « Missing required motion controller :
+        # MotionControllerWalk ») : il reste dans la liste, et l'animal demarre en vol (InitialMotionController).
+        t["$Comment"] += " Variante volante (2026-12-06) : demarre en Fly (Walk garde, exige par les instructions)."
+        t["MotionControllerList"] = t["MotionControllerList"] + [
+            {"Type": "Fly", "MaxHorizontalSpeed": {"Compute": "MaxSpeed"}, "MaxSinkSpeed": 6, "MaxClimbSpeed": 8,
+             "MinAirSpeed": 0.1, "Acceleration": 8, "MinHeightOverGround": 1, "MaxHeightOverGround": 5, "MaxRollAngle": 60,
+             "MaxTurnSpeed": 360}]
+        t["InitialMotionController"] = "Fly"
     return t
+
+
+def follow_volant():
+    """Suivi d'un familier volant : il decolle s'il est au sol, rejoint son point de laisse (derriere son maitre, pose par
+    FamilierManager) en volant, et tourne doucement sur place une fois arrive."""
+    return {
+        "Type": "Component",
+        "Class": "Instruction",
+        "Interface": "Hytale.Instruction.Idle",
+        "Parameters": {"WanderRadius": {"Value": 2, "Description": "Non utilise : exige par l'interface du gabarit."}},
+        "Content": {"Weight": 100, "Instructions": [
+            {"$Comment": "Au sol (Walk) : il decolle.",
+             "Sensor": {"Type": "MotionController", "MotionController": "Walk"},
+             "BodyMotion": {"Type": "TakeOff", "JumpSpeed": 5}},
+            {"$Comment": "Loin de son point de laisse : il le rejoint en volant.",
+             "Sensor": {"Type": "Leash", "Range": 2.5},
+             "BodyMotion": {"Type": "Seek", "SlowDownDistance": 4, "StopDistance": 1.5, "RelativeSpeed": 1.0,
+                            "HeightDifference": [-8, 8]}},
+            {"BodyMotion": {"Type": "WanderInCircle", "Radius": 2, "RelativeSpeed": 0.35}}
+        ]}
+    }
 
 
 ROLE_PATHS = None
@@ -844,7 +885,7 @@ def role(sp, age, hp, speed, reach, mountable, anchor):
         "OffHand": [],
         "DefaultOffHandSlot": -1,
         "NighttimeOffhandSlot": -1,
-        "WakingIdleBehaviorComponent": "Component_Instruction_Eldanior_Leash_Follow",
+        "WakingIdleBehaviorComponent": FOLLOW_VOLANT if sp["key"] in VOLANTS else "Component_Instruction_Eldanior_Leash_Follow",
         "WanderRadius": 1,                                                    # assis pres du maitre : il ne s'eloigne pas
         "LeashDistance": 40,
         "HardLeashDistance": 80,
@@ -868,7 +909,7 @@ def role(sp, age, hp, speed, reach, mountable, anchor):
         "$Comment": "%s %s : familier lie a un joueur (FamilierManager : niveau, PV, degats, laisse, monture). Genere par "
                     "scripts/familiers/gen_familiers.py." % (sp["label"], age.lower()),
         "Type": "Variant",
-        "Reference": TEMPLATE,
+        "Reference": TEMPLATE_VOLANT if sp["key"] in VOLANTS else TEMPLATE,
         "Modify": modify,
         "Parameters": {"NameTranslationKey": {"Value": "server.npcRoles.Eldanior_Familier_%s.name" % sp["key"],
                                               "Description": "Translation key for NPC name display"}}
@@ -1118,7 +1159,7 @@ Group {{
         Group {{
           Anchor: (Top: 8, Height: 44);
           LayoutMode: Left;
-          $C.@TextButton #FamFollow {{ Text: "Me suivre"; FlexWeight: 1; }}
+          $C.@TextButton #FamFollow {{ Text: "Invoquer"; FlexWeight: 1; }}
           Group {{ Anchor: (Width: 8); }}
           $C.@TextButton #FamFeed {{ Text: "Nourrir"; FlexWeight: 1; }}
           Group {{ Anchor: (Width: 8); }}
@@ -1169,13 +1210,14 @@ def write_lang():
     have = {l.split("=", 1)[0] for l in lines if "=" in l}
     add = ["npcRoles.Eldanior_Familier_%s.name=%s" % (sp["key"], sp["label"]) for sp in ESPECES
            if "npcRoles.Eldanior_Familier_%s.name" % sp["key"] not in have]
+    hint = "interactionHints.eldanior_familier=Appuyez sur [{key}] pour le chevaucher"     # 2026-12-06 : monte seulement
+    lines = [hint if l.startswith("interactionHints.eldanior_familier=") else l for l in lines]
     if "interactionHints.eldanior_familier" not in have:
-        add.append("interactionHints.eldanior_familier=Appuyez sur [{key}] pour interagir")
-    if add:
-        while lines and lines[-1] == "":
-            lines.pop()
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write("\n".join(lines + add) + "\n")
+        add.append(hint)
+    while lines and lines[-1] == "":
+        lines.pop()
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines + add) + "\n")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1234,6 +1276,8 @@ for sp in ESPECES:
         write_json(os.path.join(SERVER, "NPC", "Roles", "Eldanior", "Familiers", role_id(sp, age) + ".json"),
                    role(sp, age, hp, speed, reach, mountable, anchor))
 write_json(os.path.join(SERVER, "NPC", "Roles", "Eldanior", "Familiers", TEMPLATE + ".json"), template())
+write_json(os.path.join(SERVER, "NPC", "Roles", "Eldanior", "Familiers", TEMPLATE_VOLANT + ".json"), template(volant=True))
+write_json(os.path.join(SERVER, "NPC", "Roles", "Eldanior", "Components", FOLLOW_VOLANT + ".json"), follow_volant())
 write_json(os.path.join(SERVER, "BarterShops", SHOP_ID + ".json"), shop())
 write_lang()
 

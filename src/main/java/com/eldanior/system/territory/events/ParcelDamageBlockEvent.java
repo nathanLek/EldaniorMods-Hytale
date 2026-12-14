@@ -4,7 +4,6 @@ import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelPermission;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
@@ -19,6 +18,7 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 /**
  * Bloque le minage de blocs dans les zones protegees.
@@ -39,13 +39,13 @@ public class ParcelDamageBlockEvent extends EntityEventSystem<EntityStore, Damag
         Player player = chunk.getComponent(index, Player.getComponentType());
         if (player == null || player.getWorld() == null) return;
 
-        if (player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)) return;
+        if (Players.can(player, EldaniorLogger.ADMIN_PERMISSION)) return;
 
         Vector3i target = event.getTargetBlock();
         String world = player.getWorld().getName();
 
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
-        UUID playerUUID = getUUID(store, ref);
+        UUID playerUUID = Players.uuid(ref, store);
         if (playerUUID == null) return;
 
         ParcelData parcel = ParcelManager.getParcelAt(world, target.x(), target.y(), target.z());
@@ -68,14 +68,6 @@ public class ParcelDamageBlockEvent extends EntityEventSystem<EntityStore, Damag
                 } catch (Exception e) { EldaniorLogger.error("ParcelDamageBlockEvent", e); }
             }
         }
-    }
-
-    private UUID getUUID(Store<EntityStore> store, Ref<EntityStore> ref) {
-        try {
-            PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-            if (pRef == null) return null;
-            return UUIDExtractor.getUUID(pRef);
-        } catch (Exception e) { return null; }
     }
 
     @Override

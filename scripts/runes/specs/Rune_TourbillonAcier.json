@@ -1,0 +1,211 @@
+{
+  "$Comment": "Fiche de conception (modele : .claude/skills/rune-skills-system/templates/spec.json). Rune tiree d'une signature native d'arme (2026-12-13) : etapes et effets vanilla recopies dans cast.steps / cast.hold.levels.",
+  "id": "Rune_TourbillonAcier",
+  "spell": "TourbillonAcier",
+  "javaClass": "TourbillonAcier",
+  "page": "rune_page_tourbillon_acier",
+  "name": "Rune de Tourbillon d'Acier",
+  "type": "Combat",
+  "rarity": "Uncommon",
+  "emblem": "TourbillonAcier",
+  "classes": "warrior, dragon",
+  "persistent": false,
+  "summary": "signature native de la hache de bataille (Whirlwind) : dix tours sur soi en avancant, puis un coup final.",
+  "description": "Sort peu commun de combat (Guerrier, Dragon), d'après la signature de la hache de bataille. Vous tournoyez dix fois en avançant : chaque tour inflige 7 dégâts aux ennemis à 3 blocs, puis un dernier revers frappe à 3,5 blocs pour 30 dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un parchemin enroulé sur lui-même, impossible à aplatir. Enseigne le Tourbillon d'Acier des haches de guerre. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "animationSet": "Battleaxe",
+    "charging": "WhirlwindCharging",
+    "release": "WhirlwindCharged",
+    "costMoment": "start",
+    "steps": [
+      {
+        "Type": "ApplyEffect",
+        "EffectId": "Battleaxe_Whirlwind"
+      },
+      {
+        "Type": "Simple",
+        "RunTime": 0.145,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Battleaxe",
+          "ItemAnimationId": "WhirlwindCharging"
+        },
+        "HorizontalSpeedMultiplier": 0.8
+      },
+      {
+        "Type": "Repeat",
+        "Repeat": 10,
+        "HorizontalSpeedMultiplier": 0.6,
+        "ForkInteractions": {
+          "Interactions": [
+            {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.087,
+                      "Effects": {
+                        "Trails": [
+                          {
+                            "PositionOffset": {
+                              "X": 0.8,
+                              "Y": 0,
+                              "Z": 0
+                            },
+                            "RotationOffset": {
+                              "Pitch": 0,
+                              "Roll": 90,
+                              "Yaw": 0
+                            },
+                            "TargetNodeName": "Handle",
+                            "TrailId": "Medium_Signature"
+                          }
+                        ],
+                        "WorldSoundEventId": "SFX_Battleaxe_T2_Signature_Swing",
+                        "LocalSoundEventId": "SFX_Battleaxe_T2_Signature_Swing_Local",
+                        "ItemAnimationId": "WhirlwindChargedSpin",
+                        "WaitForAnimationToFinish": false,
+                        "Particles": [
+                          {
+                            "SystemId": "Battleaxe_Signature_Whirlwind",
+                            "Scale": 1,
+                            "TargetNodeName": "Hip",
+                            "TargetEntityPart": "Entity",
+                            "PositionOffset": {
+                              "Y": 1.0
+                            }
+                          }
+                        ],
+                        "CameraEffect": "Battleaxe_Whirlwind",
+                        "ItemPlayerAnimationsId": "Battleaxe"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    "$spell"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.087,
+                "Effects": {
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Medium_Signature"
+                    }
+                  ],
+                  "WorldSoundEventId": "SFX_Battleaxe_T2_Signature_Swing",
+                  "LocalSoundEventId": "SFX_Battleaxe_T2_Signature_Swing_Local",
+                  "ItemAnimationId": "WhirlwindChargedSpin",
+                  "WaitForAnimationToFinish": false,
+                  "Particles": [
+                    {
+                      "SystemId": "Battleaxe_Signature_Whirlwind",
+                      "Scale": 1,
+                      "TargetNodeName": "Hip",
+                      "TargetEntityPart": "Entity",
+                      "PositionOffset": {
+                        "Y": 1.0
+                      }
+                    }
+                  ],
+                  "CameraEffect": "Battleaxe_Whirlwind",
+                  "ItemPlayerAnimationsId": "Battleaxe"
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "$spell": "TourbillonAcierFin"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Type": "Simple",
+        "RunTime": 0.145,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Battleaxe",
+          "ItemAnimationId": "WhirlwindCharged",
+          "ClearAnimationOnFinish": true
+        }
+      },
+      {
+        "Type": "ClearEntityEffect",
+        "EntityEffectId": "Battleaxe_Whirlwind"
+      }
+    ]
+  },
+  "design": {
+    "castTimeS": 0.145,
+    "animationTimeS": 1.2,
+    "range": 3.5,
+    "radius": "3 (tours), 3,5 (revers final)",
+    "targets": "ennemis autour",
+    "triggers": "clic de la rune equipee",
+    "characterAnimation": "Battleaxe : WhirlwindCharging, WhirlwindChargedSpin (x10), WhirlwindCharged",
+    "castFx": "Battleaxe_Whirlwind (sensibilite de la souris reduite, vanilla)",
+    "executionFx": "Battleaxe_Signature_Whirlwind, trail Medium_Signature, camera Battleaxe_Whirlwind",
+    "impactFx": "Impact_Sword_Basic (tours), Impact_Sword_Strong (revers)",
+    "sounds": "SFX_Battleaxe_T2_Signature_Swing, SFX_Battleaxe_T2_Signature_End",
+    "effects": "10 x 7 + 30 Physical (100 par cible au plus), recul radial leger",
+    "terrain": "aucun (la signature vanilla casse des blocs : pas ici)",
+    "persistentDurationS": 0,
+    "interruptions": "chaine interrompue : les tours restants ne partent pas",
+    "restrictions": "warrior, dragon",
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 1,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "synergies": "Fracas (regrouper puis tourner)",
+    "edgeCases": "aucun ennemi : animations seules",
+    "limitations": "Repeat vanilla : chaque tour lance un RuneSpell (un coup par tour)"
+  }
+}

@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 /**
@@ -31,5 +31,5 @@ public class FailleNpcSystem extends RefSystem<EntityStore> {
                                @NonNullDecl CommandBuffer<EntityStore> cb) { }
 
     @Override
-    public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+    public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
 }

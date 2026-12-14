@@ -21,12 +21,12 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * Contrats de monstres (OP) :
- * /es contrat zone <nom> [--niveau N] : zone de contrat a votre position (nom : les _ deviennent des espaces ; niveau 50 par defaut).
+ * /es contrat zone &lt;nom> [--niveau N] : zone de contrat a votre position (nom : les _ deviennent des espaces ; niveau 50 par defaut).
  * /es contrat retirer : retire la zone la plus proche (10 blocs) et son contrat du jour.
  * /es contrat liste : zones et contrats du jour.
  * /es contrat relancer : tire de nouveaux contrats pour aujourd'hui.
  */
-public class ContractCommand extends AbstractCommandCollection {
+public final class ContractCommand extends AbstractCommandCollection {
 
     public ContractCommand() {
         super("contrat", "Contrats de monstres (OP) : zone|retirer|liste|relancer");

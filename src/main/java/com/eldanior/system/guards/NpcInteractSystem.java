@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 
@@ -30,7 +30,7 @@ public class NpcInteractSystem extends EntityTickingSystem<EntityStore> {
                      @Nonnull CommandBuffer<EntityStore> cb) {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (ref == null || !ref.isValid()) return;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         GuardType type = npc != null ? GuardType.fromRole(npc.getRoleName()) : null;
         if (type == null || !NpcServices.talks(type) || GuardType.isCompanionRole(npc.getRoleName())) return;
         StateSupport st = StateSupport.get(ref, store);
@@ -51,5 +51,5 @@ public class NpcInteractSystem extends EntityTickingSystem<EntityStore> {
 
     @Nonnull
     @Override
-    public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+    public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
 }

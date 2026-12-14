@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
+import com.eldanior.system.util.WorldBlockUtil;
 
 /** Un Cercle d'Ancrage ne s'efface que par son proprietaire ou un admin ; l'ancre est alors liberee. */
 public class AnchorBreakEvent extends EntityEventSystem<EntityStore, BreakBlockEvent> {
@@ -29,7 +30,7 @@ public class AnchorBreakEvent extends EntityEventSystem<EntityStore, BreakBlockE
         PlayerRef pr = chunk.getComponent(index, PlayerRef.getComponentType());
         World world = player != null ? player.getWorld() : null;
         if (pr == null || world == null) return;
-        Vector3i base = AnchorManager.base(world, event.getTargetBlock());
+        Vector3i base = WorldBlockUtil.baseBlock(world, event.getTargetBlock());
         AnchorManager.Anchor anchor = AnchorManager.at(world.getName(), base);
         if (anchor == null) return;                                                     // cercle sans ancre : libre
         boolean mine = anchor.owner.equals(pr.getUuid());

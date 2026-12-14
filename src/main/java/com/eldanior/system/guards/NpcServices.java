@@ -18,6 +18,7 @@ import org.joml.Vector3d;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import com.eldanior.system.util.Players;
 
 /**
  * Systeme central des PNJ de poste : un PNJ = un type (comportement, combat, tenue) + des services, reglables dans la fenetre du
@@ -41,6 +42,8 @@ public final class NpcServices {
         COMMERCER("Commercer", "Voir ses marchandises, ou lui vendre les vôtres"),
         QUETES("Quêtes", "Ce qu'il attend de vous, et ce qu'il offre en échange"),
         DUEL("Duel", "Le défier en duel d'entraînement, sans mort"),
+        TUTORIEL("Apprendre", "Le royaume, les gestes, la progression et les premiers pas"),
+        ATELIER("Atelier", "Fabriquer chez lui et monter son métier"),
         DISCUTER("Discuter", "Écouter ce qu'il a à raconter");
 
         final String label, description;
@@ -53,7 +56,9 @@ public final class NpcServices {
     public static boolean talks(GuardType t) {
         return t == GuardType.VILLAGEOIS || t == GuardType.COMMERCANT || t == GuardType.MARCHAND || t == GuardType.AMBULANT
                 || t == GuardType.AVENTURIER || t == GuardType.MAITRE_GUILDE || t == GuardType.LEGENDAIRE || t == GuardType.SENSEI
-                || t == GuardType.DISCIPLE;                                                         // 2026-11-13 : duel
+                || t == GuardType.DISCIPLE                                                          // 2026-11-13 : duel
+                || t == GuardType.TUTORIEL                                                          // 2026-12-03 : Guide
+                || t == GuardType.ARTISAN;                                                          // 2026-12-06 : ateliers
     }
 
     /** Quetes des PNJ desactivees pour l'instant (bugs a revoir) : ni service « Quetes », ni reglage dans le poste.
@@ -64,6 +69,8 @@ public final class NpcServices {
         List<Service> out = new ArrayList<>();
         if (p.type == GuardType.AVENTURIER && p.owner == null) out.add(Service.RECRUTER);
         if (p.type == GuardType.MAITRE_GUILDE) out.add(Service.GUILDE);
+        if (p.type == GuardType.TUTORIEL) out.add(Service.TUTORIEL);
+        if (ArtisanShops.atelierOf(p) != null) out.add(Service.ATELIER);          // artisans, forgeron legendaire (2026-12-08)
         if (LuoMerchants.sells(p)) out.add(Service.COMMERCER);
         // quetes en chapitres (quest.chapitres) : Sensei, et tout PNJ dont un admin a active les quetes dans le poste (2026-11-13)
         if (chapterGiver(p) != null) out.add(Service.QUETES);
@@ -81,7 +88,7 @@ public final class NpcServices {
         String giver = chapterGiver(p);
         PlayerRef admin = store.getComponent(playerRef, PlayerRef.getComponentType());
         // disciple : duel seulement s'il est l'adversaire designe d'une quete en cours du joueur (2026-11-13)
-        if (p.type == GuardType.DISCIPLE && !com.eldanior.system.quest.chapitres.ChapterQuests.canDuel(uuidOf(admin), p.id))
+        if (p.type == GuardType.DISCIPLE && !com.eldanior.system.quest.chapitres.ChapterQuests.canDuel(Players.uuid(admin), p.id))
             out.remove(Service.DUEL);
         boolean isAdmin = admin != null && admin.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
         if (giver != null && out.contains(Service.QUETES) && !isAdmin) {     // un admin voit toujours l'onglet (carte « + »)
@@ -89,15 +96,11 @@ public final class NpcServices {
             Player player = store.getComponent(playerRef, Player.getComponentType());
             PlayerRef pr = store.getComponent(playerRef, PlayerRef.getComponentType());
             java.util.UUID me = null;
-            try { me = pr != null ? com.eldanior.system.config.UUIDExtractor.getUUID(pr) : null; } catch (Exception ignored) { }
+            try { me = pr != null ? pr.getUuid() : null; } catch (Exception ignored) { }
             if (com.eldanior.system.quest.chapitres.ChapterQuests.visibleActs(giver, p.id, me, data, player).isEmpty())
                 out.remove(Service.QUETES);
         }
         return out;
-    }
-
-    private static java.util.UUID uuidOf(PlayerRef pr) {
-        try { return pr != null ? com.eldanior.system.config.UUIDExtractor.getUUID(pr) : null; } catch (Exception e) { return null; }
     }
 
     public static List<String> lines(GuardManager.Post p) {
@@ -118,12 +121,16 @@ public final class NpcServices {
         return switch (p.type) {
             case MARCHAND -> "Bienvenue au Comptoir ! Jetez un œil à mes marchandises.";
             case AMBULANT -> "Approchez, approchez ! J'ai un peu de tout, venu des quatre coins du monde.";
-            case COMMERCANT -> NpcTrades.metier(p) != null ? NpcTrades.metier(p).pitch : "Bienvenue !";
+            case COMMERCANT -> com.eldanior.system.quest.chapitres.TutorielHub.isKeeper(p)     // Gardien du portail du Hub (2026-12-09)
+                    ? "Ce portail mène au royaume d'Eldanior. Je ne l'ouvre qu'à ceux qui ont écouté le Guide jusqu'au bout."
+                    : NpcTrades.metier(p) != null ? NpcTrades.metier(p).pitch : "Bienvenue !";
             case LEGENDAIRE -> LegendarySmiths.of(p).pitch;
             case SENSEI -> Sensei.greeting(p);
             case DISCIPLE -> Sensei.discipleGreeting(p, false);
             case AVENTURIER -> "Ma lame est à louer, voyageur.";
             case MAITRE_GUILDE -> "Une guilde est une famille qu'on se choisit.";
+            case TUTORIEL -> "Bienvenue à Eldanior, voyageur ! Je réponds à toutes les questions des nouveaux venus.";
+            case ARTISAN -> com.eldanior.system.ateliers.Atelier.of(p.shop) != null ? com.eldanior.system.ateliers.Atelier.of(p.shop).pitch() : "Bonjour, voyageur.";
             default -> "Bonjour, voyageur.";
         };
     }
@@ -133,16 +140,16 @@ public final class NpcServices {
         Player player = store.getComponent(playerRef, Player.getComponentType());
         PlayerRef pr = store.getComponent(playerRef, PlayerRef.getComponentType());
         if (player == null || pr == null) return;
-        List<Service> list = services(p, playerRef, store);
-        if (list.size() == 1 && list.get(0) != Service.DISCUTER) {
-            run(list.get(0), p, npc, playerRef, store);
-            return;
-        }
+        com.eldanior.system.quest.chapitres.TalkQuests.onTalk(playerRef, store, p);   // quetes « parler a » (Tutoriel, 2026-12-03 ; Hub 2026-12-09)
+        // 2026-12-06 : toujours le dialogue cinematique d'abord (HUD masque, camera sur le PNJ qui salue), meme pour un PNJ a
+        // un seul service (avant : sa boutique s'ouvrait directement).
         try {
+            NpcDialogue.begin(playerRef, npc, store);
             player.getPageManager().openCustomPage(playerRef, store, new NpcTalkPage(pr, p.id,
-                    greeting(p, p.type == GuardType.DISCIPLE && com.eldanior.system.quest.chapitres.ChapterQuests.canDuel(uuidOf(pr), p.id))));
+                    greeting(p, p.type == GuardType.DISCIPLE && com.eldanior.system.quest.chapitres.ChapterQuests.canDuel(Players.uuid(pr), p.id))));
         } catch (Exception e) {
             EldaniorLogger.error("[PNJ] discussion " + p.id, e);
+            NpcDialogue.end(playerRef, store);
         }
     }
 
@@ -159,7 +166,14 @@ public final class NpcServices {
                             GuardManager.priceOf(p), data != null ? data.getMoney() : 0, GuardManager.nameplate(p)));
                 }
                 case GUILDE -> player.getPageManager().openCustomPage(playerRef, store, new GuildMasterScreen(pr, place(npc, store)));
+                case TUTORIEL -> player.getPageManager().openCustomPage(playerRef, store,
+                        new com.eldanior.system.accueil.TutorialPage(pr, GuardManager.nameplate(p)));
                 case COMMERCER -> LuoMerchants.open(p, playerRef, store);
+                case ATELIER -> {
+                    com.eldanior.system.ateliers.Atelier a = ArtisanShops.atelierOf(p);
+                    if (a != null) player.getPageManager().openCustomPage(playerRef, store,
+                            new com.eldanior.system.ateliers.AtelierPage(pr, a, GuardManager.nameplate(p)));
+                }
                 case QUETES -> {
                     String giver = chapterGiver(p);
                     if (giver != null) com.eldanior.system.quest.chapitres.QuestChaptersPage.open(playerRef, store, giver,
@@ -167,7 +181,7 @@ public final class NpcServices {
                     else NpcQuestInteraction.interact(pr, store, playerRef, p.quest);
                 }
                 case DUEL -> {                                                              // Sensei et disciples
-                    if (p.type == GuardType.DISCIPLE && !com.eldanior.system.quest.chapitres.ChapterQuests.canDuel(uuidOf(pr), p.id))
+                    if (p.type == GuardType.DISCIPLE && !com.eldanior.system.quest.chapitres.ChapterQuests.canDuel(Players.uuid(pr), p.id))
                         pr.sendMessage(com.hypixel.hytale.server.core.Message.raw(GuardManager.nameplate(p)
                                 + " : « Je ne me bats qu'avec ceux que le Sensei m'envoie. »"));
                     else Sensei.duel(p, npc, playerRef, store);
@@ -184,7 +198,7 @@ public final class NpcServices {
 
     /**
      * Donneur des quetes en chapitres de ce PNJ (ChapterQuests), null si ses quetes ne sont pas actives : le Sensei a toujours les
-     * siennes (« sensei ») ; un autre PNJ parlant les a si un admin les a activees dans le poste (donneur « poste:<id> », sans
+     * siennes (« sensei ») ; un autre PNJ parlant les a si un admin les a activees dans le poste (donneur « poste:&lt;id> », sans
      * quete au depart : l'admin voit la carte « + »).
      */
     public static String chapterGiver(GuardManager.Post p) {
@@ -192,7 +206,10 @@ public final class NpcServices {
         if (p.type == GuardType.SENSEI) return "sensei";
         if (p.type == GuardType.COMMERCANT && NpcTrades.metier(p) == NpcTrades.Metier.DRESSEUR)   // 2026-11-13 : quete de l'oeuf
             return com.eldanior.system.quest.chapitres.ChapterQuests.DRESSEUR;
-        // 2026-11-14 : quetes des PNJ de metier (QuetesMetiers) ; donneur seulement s'il a des quetes
+        // 2026-12-08 (demande de l'utilisateur) : seuls le Sensei et le Dresseur ont des quetes d'office ; tous les autres PNJ
+        // n'en ont que si un admin les a activees au bloc de poste (sinon impossible de les retirer)
+        if (p.quest == null || !p.quest.startsWith(CHAPTERS)) return null;
+        // 2026-11-14 : quetes des PNJ de metier (QuetesMetiers), une fois les quetes activees ; donneur seulement s'il a des quetes
         String own = switch (p.type) {
             case COMMERCANT -> NpcTrades.metier(p) != null ? NpcTrades.metier(p).name().toLowerCase() : null;
             case MARCHAND -> "marchand_luo";
@@ -202,10 +219,16 @@ public final class NpcServices {
             default -> null;
         };
         if (own != null && com.eldanior.system.quest.chapitres.ChapterQuests.hasGiver(own)) return own;
-        return p.quest != null && p.quest.startsWith(CHAPTERS) ? "poste:" + p.id : null;
+        return "poste:" + p.id;
     }
 
-    /**
+    /** PNJ aux quetes d'office (Sensei, Dresseur) : le reglage du poste les montre toujours activees. */
+    static boolean fixedQuests(GuardManager.Post p) {
+        return p != null && (p.type == GuardType.SENSEI
+                || p.type == GuardType.COMMERCANT && NpcTrades.metier(p) == NpcTrades.Metier.DRESSEUR);
+    }
+
+    /*
      * Quetes de la bibliotheque ajoutees a ce PNJ par un admin (carte « + ») : Post.quest = « chapitres:id1,id2 » (sauvegarde du
      * poste). Liste vide si aucune.
      */

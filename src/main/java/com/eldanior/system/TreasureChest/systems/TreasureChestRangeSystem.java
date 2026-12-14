@@ -7,7 +7,6 @@ import com.eldanior.system.titles.models.TitleModel;
 import com.eldanior.system.TreasureChest.components.PlayerChestData;
 import com.eldanior.system.TreasureChest.resources.TreasureChestConfig;
 import com.eldanior.system.TreasureChest.resources.TreasureChestTemplate;
-import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Store;
@@ -121,7 +120,7 @@ public class TreasureChestRangeSystem extends EntityTickingSystem<EntityStore> {
                             EventTitleUtil.showEventTitleToPlayer(playerRef,
                                     Message.raw("Coffre au trésor découvert !"),
                                     Message.raw("Zone : " + template.getDropList(x, y, z)),
-                                    true);
+                                    com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle.Major);
 
                             // Utilisation de la bonne annotation pour une méthode "marked for removal"
                             @SuppressWarnings("removal")

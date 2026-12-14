@@ -48,10 +48,9 @@ old = {}  # id -> (nom, description, classe java)
 for m in re.finditer(r'^\s+([A-Z0-9_]+)\("[^"]*",\s*"([^"]*)",\s*"((?:[^"\\]|\\.)*)"(.*?)new\s+([\w\.é́]+)\(\)\)', OLD_ENUM, re.M):
     old[m.group(1)] = (m.group(2), m.group(3), m.group(5).split(".")[-1])
 
-cls_tier = {}
-for f in git_ls("src/main/java/com/eldanior/system/skills/skills/passives"):
-    rel = f.split("/passives/")[1]
-    cls_tier[os.path.basename(f)[:-5]] = rel.split("/")[0]
+# classe d'un ancien passif -> dossier de rarete (copie figee le 2026-11-29 : les classes ont ete supprimees de git
+# dans le commit « update V1.2 », lu avant dans HEAD)
+cls_tier = json.load(open(os.path.join(ANCIEN, "tiers.json")))
 
 
 def old_rank(oid):
@@ -83,7 +82,16 @@ assert not unknown, f"anciens passifs sans destination : {unknown}"
 
 
 def ranks_of(s):
+    if s.nouvelle:
+        return list(range(1, 7))
     return sorted({r for (sid, r) in canon if sid == s.id})
+
+
+def rank_name(s, r):
+    """Nom d'un rang : ancien nom du passif de ce rang, ou nom donne dans la conception (series nouvelles)."""
+    if s.nouvelle:
+        return s.noms[r - 1]
+    return old[canon[(s.id, r)]][0] if (s.id, r) in canon else s.nom
 
 
 def jstr(t):
@@ -117,7 +125,7 @@ for s in SERIES:
     descs = ["null"] * 7
     for r in range(1, 7):
         if r in rs:
-            names[r] = jstr(old[canon[(s.id, r)]][0])
+            names[r] = jstr(rank_name(s, r))
             descs[r] = jstr(s.effet.phrase(r))
     desc_rows[s.id] = {r: s.effet.phrase(r) for r in rs}
     lines.append(f"    {s.id}(Theme.{s.theme}, {jstr(s.nom)}, {rs[0]}, {rs[-1]},\n"
@@ -311,6 +319,31 @@ for item, oid, classes in pages:
             visible.add(item)
     else:
         page_map[item] = ("PERDU", None, classes)
+# Series nouvelles (2026-11-29) : les pages effacees reutilisees, puis une page neuve pour chaque rang qui n'en a pas.
+new_items = {}     # page neuve -> rang (objet a creer)
+reused = {}        # page effacee reutilisee -> rang
+for s in SERIES:
+    if not s.nouvelle:
+        continue
+    for item, r in s.pages.items():
+        assert item in page_map and page_map[item][0] == "PERDU", f"{item} : pas une page effacee"
+        page_map[item] = (s.id, r, "all")
+        reused[item] = r
+        if (s.id, r) not in seen_canon:
+            seen_canon.add((s.id, r))
+            visible.add(item)
+    for r in ranks_of(s):
+        if (s.id, r) in seen_canon:
+            continue
+        item = f"skill_page_{s.id.lower()}_{r}"
+        page_map[item] = (s.id, r, "all")
+        new_items[item] = r
+        seen_canon.add((s.id, r))
+        visible.add(item)
+still_lost = [i for i, v in page_map.items() if v[0] == "PERDU"]
+if still_lost:
+    print("pages effacees non reutilisees :", still_lost)
+
 missing_canon = [(s.id, r) for s in SERIES for r in ranks_of(s) if (s.id, r) not in seen_canon]
 assert not missing_canon, f"rangs sans page : {missing_canon}"
 
@@ -499,6 +532,38 @@ print("classes converties :", n_cls)
 
 # ------------------------------------------------------------------------------------------------ objets des pages
 ITEM_DIR = os.path.join(RES, "Server/Item/Items/PassiveSkill")
+
+
+def page_json(item, r):
+    return {
+        "Id": item,
+        "TranslationProperties": {"Name": f"server.items.{item}.name", "Description": f"server.items.{item}.description"},
+        "Icon": "Icons/ItemsGenerated/Recipe_Page.png",
+        "Quality": QUALITE[r],
+        "Categories": ["Eldanior_System.Parchemin"],
+        "Tags": {"Type": ["Item", "Consumable"]},
+        "MaxStack": 1,
+        "PlayerAnimationsId": "Item",
+        "Model": "Items/Consumables/Recipes/Recipe.blockymodel",
+        "Texture": "Items/Consumables/Recipes/Recipe_Texture.png",
+        "IconProperties": {"Scale": 0.76, "Rotation": [135, 135, 0], "Translation": [-1, 5]},
+        "Interactions": {"Use": "Root_ConsumableItemSkillInteraction"},
+    }
+
+
+for item, r in new_items.items():
+    p = os.path.join(ITEM_DIR, item + ".json")
+    txt = json.dumps(page_json(item, r), ensure_ascii=False, indent=2)
+    if not CHECK and (not os.path.exists(p) or open(p).read() != txt):
+        open(p, "w").write(txt)
+for item, r in reused.items():                 # page effacee : qualite de son nouveau rang (meme en double, cachee)
+    p = os.path.join(ITEM_DIR, item + ".json")
+    data = json.load(open(p))
+    if data.get("Quality") != QUALITE[r]:
+        data["Quality"] = QUALITE[r]
+        if not CHECK:
+            open(p, "w").write(json.dumps(data, ensure_ascii=False, indent=2))
+print("pages neuves :", len(new_items), "| pages effacees reutilisees :", len(reused))
 n_hidden = 0
 for item, (a, b, classes) in page_map.items():
     p = os.path.join(ITEM_DIR, item + ".json")
@@ -567,7 +632,7 @@ for item, (a, b, classes) in page_map.items():
         new_lang.append(f"items.{item}.description=<b>Rareté : Divin</b>\\n<i>{txt}</i>\\n{cond} Un seul pouvoir divin à la fois.{FOOT}")
     else:
         s = by_id[a]
-        rang_nom = old[canon[(a, b)]][0] if (a, b) in canon else s.nom
+        rang_nom = rank_name(s, b)
         titre = s.nom if rang_nom == s.nom else f"{s.nom} : {rang_nom}"
         new_lang.append(f"items.{item}.name={titre} ({RANGS[b]})")
         new_lang.append(f"items.{item}.description=<b>Passif · Rang {b} ({RANGS[b]})</b>\\n<i>{s.effet.phrase(b)}</i>\\n"
@@ -604,6 +669,28 @@ def loot_line(m):
 
 
 loot2 = re.sub(r'(\n[ \t]*new LootEntry\("(skill_page_[a-z0-9_]+)"[^\n]*)', loot_line, loot)
+
+# Pages des series nouvelles : meme place et memes chances que la page de reference de leur rang (Frappe Instinctive),
+# dans chaque table ou elle figure. Lignes marquees « // passif-nouveau » (retirees puis remises a chaque passage).
+MARK = "// passif-nouveau"
+loot2 = "".join(l for l in loot2.splitlines(keepends=True) if MARK not in l)
+ref_page = {r: item for item, (a, r, _c) in page_map.items() if a == "INSTINCTIVE_STRIKE" and item in visible}
+new_main = {}
+for item, (a, r, _c) in page_map.items():
+    if a in by_id and by_id[a].nouvelle and item in visible:
+        new_main.setdefault(r, []).append(item)
+out_lines = []
+n_new_loot = 0
+for line in loot2.splitlines(keepends=True):
+    m = re.match(r'([ \t]*)new LootEntry\("(skill_page_[a-z0-9_]+)"(.*?),?\s*$', line)
+    if m:
+        r = next((rr for rr, it in ref_page.items() if it == m.group(2)), None)
+        for item in sorted(new_main.get(r, [])) if r else []:
+            out_lines.append(f'{m.group(1)}new LootEntry("{item}"{m.group(3)}, {MARK}\n')
+            n_new_loot += 1
+    out_lines.append(line)
+loot2 = "".join(out_lines)
+print("lignes de butin des nouvelles series :", n_new_loot)
 if loot2 != loot and not CHECK:
     open(LOOT, "w").write(loot2)
 print("lignes de butin retirees :", removed_loot)
@@ -630,6 +717,10 @@ for item, (a, b, c) in page_map.items():
         n_prix += 1
 for mid, nom, e, q, obj in METIERS:
     fam.setdefault(obj, 800)
+ref_prix = {r: fam.get(item) for item, (a, r, _c) in page_map.items() if a == "INSTINCTIVE_STRIKE" and item in visible}
+for item, (a, r, _c) in page_map.items():
+    if a in by_id and by_id[a].nouvelle and item in visible and ref_prix.get(r):
+        fam.setdefault(item, ref_prix[r])
 if not CHECK:
     open(PRIX, "w").write(json.dumps(prix, ensure_ascii=False, indent=1) + "\n")
 print("prix retires :", n_prix)

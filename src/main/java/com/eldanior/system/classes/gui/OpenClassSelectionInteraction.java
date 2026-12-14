@@ -22,6 +22,7 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import com.eldanior.system.util.Players;
 
 public class OpenClassSelectionInteraction extends SimpleInteraction {
 
@@ -74,7 +75,7 @@ public class OpenClassSelectionInteraction extends SimpleInteraction {
             // 2026-11-25 : meme fenetre a cartes que l'accueil (ClassChoicePage)
             player.getPageManager().openCustomPage(entityRef, store,
                     new ClassChoicePage(playerRef, baseClassIds, false, false, 0,
-                            player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)));
+                            Players.can(player, EldaniorLogger.ADMIN_PERMISSION)));
             return;
         }
 
@@ -120,7 +121,7 @@ public class OpenClassSelectionInteraction extends SimpleInteraction {
 
         // Sauvegarde du tirage et de la pitie (modifiee par roll) : ClassChoicePage.build(), pas ici (jamais de
         // putComponent pendant le traitement du store)
-        boolean isAdmin = player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION);
+        boolean isAdmin = Players.can(player, EldaniorLogger.ADMIN_PERMISSION);
         player.getPageManager().openCustomPage(entityRef, store,
                 new ClassChoicePage(playerRef, proposedIds, true, free, playerData.getEvolutionRerolls(), isAdmin));
     }

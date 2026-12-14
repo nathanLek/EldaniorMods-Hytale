@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import javax.annotation.Nonnull;
 
@@ -55,13 +55,13 @@ public class EmblemOrphanSystem extends EntityTickingSystem<EntityStore> {
         EntityStatMap stats = store.getComponent(ref, EntityStatsModule.get().getEntityStatMapComponentType());
         var hp = stats != null ? stats.get(DefaultEntityStatTypes.getHealth()) : null;
         if (hp != null && hp.get() <= 0) return;                                          // mort : butin laisse au moteur
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         EldaniorLogger.info("[Boards] monstre a embleme orphelin retire : " + (npc != null ? npc.getNPCTypeId() : "?") + " " + u.getUuid());
         cb.removeEntity(ref, RemoveReason.REMOVE);
     }
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 }

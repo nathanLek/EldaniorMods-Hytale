@@ -1,0 +1,17 @@
+{
+  "$Comment": "Sang Maudit : Régénération de vie et soins des passifs -50 %. Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 1200,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#300008",
+    "EntityTopTint": "#8a1030",
+    "Particles": [
+      {
+        "SystemId": "Corrupted_Bubbles"
+      }
+    ]
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_SangMaudit.png"
+}

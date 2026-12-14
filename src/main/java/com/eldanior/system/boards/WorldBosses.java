@@ -118,6 +118,10 @@ public final class WorldBosses {
         public int getCrowns() { return crowns; }
         public String coords() { return "X " + (int) Math.floor(x) + ", Z " + (int) Math.floor(z) + (Double.isNaN(y) ? "" : ", Y " + (int) y); }
         public String getPlace() { return place; }
+        /** Position et monde du Boss Mondial (carte du monde du menu, 2026-12-13). */
+        public double getX() { return x; }
+        public double getZ() { return z; }
+        public String getWorld() { return world; }
         public boolean isAlive() { return mob != null; }
 
         String title() {
@@ -277,6 +281,7 @@ public final class WorldBosses {
             double z = realm.getMinZ() + margin + RNG.nextDouble() * Math.max(1, realm.getMaxZ() - realm.getMinZ() - 2 * margin);
             if (!realm.contains(x, (realm.getMinY() + realm.getMaxY()) / 2.0, z)) continue;
             if (nearCity(realm.getWorld(), x, z)) continue;
+            if (com.eldanior.system.territory.hub.Hub.near(realm.getWorld(), x, z, 64)) continue;   // jamais pres du Hub (2026-12-09)
             return new double[]{Math.floor(x) + 0.5, Math.floor(z) + 0.5};
         }
         return null;

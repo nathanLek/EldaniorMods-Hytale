@@ -1,0 +1,185 @@
+// Notifications en haut a droite, au-dessus du suivi des quetes (hud/NotifHud.java, 2026-12-06).
+// Genere par scripts/system/gen_notif_hud.py : modifier le script, pas ce fichier.
+// Hauteurs fixes : #NtSlot<i> (titre + detail) ou #NtMini<i> (titre seul), un seul des deux visible par rang.
+Group {
+  Anchor: (Right: 14, Top: 52, Width: 400, Height: 236);
+  LayoutMode: Top;
+
+  Group #NtSlot0 {
+    Anchor: (Height: 78);
+    LayoutMode: Top;
+    Visible: false;
+    Group {
+      Anchor: (Height: 72);
+      LayoutMode: Top;
+      Background: (TexturePath: "NtFrame.png", Border: 8);
+      Padding: (Left: 14, Right: 16, Top: 8, Bottom: 6);
+      Group {
+        Anchor: (Height: 24);
+        LayoutMode: Left;
+        Group {
+          Anchor: (Width: 24, Height: 24);
+            Group #NtIcon0Info { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtInfo.png"; Visible: false; }
+            Group #NtIcon0Success { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtSuccess.png"; Visible: false; }
+            Group #NtIcon0Warning { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtWarning.png"; Visible: false; }
+            Group #NtIcon0Danger { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtDanger.png"; Visible: false; }
+        }
+        Label #NtTitle0 {
+          FlexWeight: 1;
+          Anchor: (Left: 10);
+          Style: (FontSize: 17, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+        }
+      }
+      Group {
+        Anchor: (Top: 2, Height: 34);
+        LayoutMode: Left;
+        Group { Anchor: (Width: 34); }
+        Label #NtBody0 {
+          FlexWeight: 1;
+          Style: (FontSize: 14, TextColor: #ff8585, Wrap: true);
+        }
+      }
+    }
+  }
+  Group #NtMini0 {
+    Anchor: (Height: 46);
+    LayoutMode: Top;
+    Visible: false;
+    Group {
+      Anchor: (Height: 40);
+      LayoutMode: Left;
+      Background: (TexturePath: "NtFrame.png", Border: 8);
+      Padding: (Left: 14, Right: 16, Top: 8, Bottom: 8);
+      Group {
+        Anchor: (Width: 24, Height: 24);
+            Group #NtMiniIcon0Info { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtInfo.png"; Visible: false; }
+            Group #NtMiniIcon0Success { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtSuccess.png"; Visible: false; }
+            Group #NtMiniIcon0Warning { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtWarning.png"; Visible: false; }
+            Group #NtMiniIcon0Danger { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtDanger.png"; Visible: false; }
+      }
+      Label #NtMiniTitle0 {
+        FlexWeight: 1;
+        Anchor: (Left: 10);
+        Style: (FontSize: 17, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+      }
+    }
+  }
+  Group #NtSlot1 {
+    Anchor: (Height: 78);
+    LayoutMode: Top;
+    Visible: false;
+    Group {
+      Anchor: (Height: 72);
+      LayoutMode: Top;
+      Background: (TexturePath: "NtFrame.png", Border: 8);
+      Padding: (Left: 14, Right: 16, Top: 8, Bottom: 6);
+      Group {
+        Anchor: (Height: 24);
+        LayoutMode: Left;
+        Group {
+          Anchor: (Width: 24, Height: 24);
+            Group #NtIcon1Info { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtInfo.png"; Visible: false; }
+            Group #NtIcon1Success { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtSuccess.png"; Visible: false; }
+            Group #NtIcon1Warning { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtWarning.png"; Visible: false; }
+            Group #NtIcon1Danger { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtDanger.png"; Visible: false; }
+        }
+        Label #NtTitle1 {
+          FlexWeight: 1;
+          Anchor: (Left: 10);
+          Style: (FontSize: 17, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+        }
+      }
+      Group {
+        Anchor: (Top: 2, Height: 34);
+        LayoutMode: Left;
+        Group { Anchor: (Width: 34); }
+        Label #NtBody1 {
+          FlexWeight: 1;
+          Style: (FontSize: 14, TextColor: #ff8585, Wrap: true);
+        }
+      }
+    }
+  }
+  Group #NtMini1 {
+    Anchor: (Height: 46);
+    LayoutMode: Top;
+    Visible: false;
+    Group {
+      Anchor: (Height: 40);
+      LayoutMode: Left;
+      Background: (TexturePath: "NtFrame.png", Border: 8);
+      Padding: (Left: 14, Right: 16, Top: 8, Bottom: 8);
+      Group {
+        Anchor: (Width: 24, Height: 24);
+            Group #NtMiniIcon1Info { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtInfo.png"; Visible: false; }
+            Group #NtMiniIcon1Success { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtSuccess.png"; Visible: false; }
+            Group #NtMiniIcon1Warning { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtWarning.png"; Visible: false; }
+            Group #NtMiniIcon1Danger { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtDanger.png"; Visible: false; }
+      }
+      Label #NtMiniTitle1 {
+        FlexWeight: 1;
+        Anchor: (Left: 10);
+        Style: (FontSize: 17, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+      }
+    }
+  }
+  Group #NtSlot2 {
+    Anchor: (Height: 78);
+    LayoutMode: Top;
+    Visible: false;
+    Group {
+      Anchor: (Height: 72);
+      LayoutMode: Top;
+      Background: (TexturePath: "NtFrame.png", Border: 8);
+      Padding: (Left: 14, Right: 16, Top: 8, Bottom: 6);
+      Group {
+        Anchor: (Height: 24);
+        LayoutMode: Left;
+        Group {
+          Anchor: (Width: 24, Height: 24);
+            Group #NtIcon2Info { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtInfo.png"; Visible: false; }
+            Group #NtIcon2Success { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtSuccess.png"; Visible: false; }
+            Group #NtIcon2Warning { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtWarning.png"; Visible: false; }
+            Group #NtIcon2Danger { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtDanger.png"; Visible: false; }
+        }
+        Label #NtTitle2 {
+          FlexWeight: 1;
+          Anchor: (Left: 10);
+          Style: (FontSize: 17, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+        }
+      }
+      Group {
+        Anchor: (Top: 2, Height: 34);
+        LayoutMode: Left;
+        Group { Anchor: (Width: 34); }
+        Label #NtBody2 {
+          FlexWeight: 1;
+          Style: (FontSize: 14, TextColor: #ff8585, Wrap: true);
+        }
+      }
+    }
+  }
+  Group #NtMini2 {
+    Anchor: (Height: 46);
+    LayoutMode: Top;
+    Visible: false;
+    Group {
+      Anchor: (Height: 40);
+      LayoutMode: Left;
+      Background: (TexturePath: "NtFrame.png", Border: 8);
+      Padding: (Left: 14, Right: 16, Top: 8, Bottom: 8);
+      Group {
+        Anchor: (Width: 24, Height: 24);
+            Group #NtMiniIcon2Info { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtInfo.png"; Visible: false; }
+            Group #NtMiniIcon2Success { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtSuccess.png"; Visible: false; }
+            Group #NtMiniIcon2Warning { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtWarning.png"; Visible: false; }
+            Group #NtMiniIcon2Danger { Anchor: (Left: 0, Top: 0, Width: 24, Height: 24); Background: "NtDanger.png"; Visible: false; }
+      }
+      Label #NtMiniTitle2 {
+        FlexWeight: 1;
+        Anchor: (Left: 10);
+        Style: (FontSize: 17, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+      }
+    }
+  }
+}

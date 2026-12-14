@@ -95,4 +95,35 @@ public final class WorldBlockUtil {
         BlockOperations.setBlock(chunkStore, sectionRef, x, y, z,
                 BlockType.getAssetMap().getIndex(blockType.getId()), blockType, rotation, 0, 0);
     }
+
+    /** Premiere case libre au-dessus d'un sol solide, cherchee de y0 + 3 a y0 - 4 (y0 si rien trouve). */
+    public static int surfaceY(World world, int x, int y0, int z) {
+        for (int y = y0 + 3; y >= y0 - 4; y--) {
+            BlockType t = getBlockType(world, x, y, z), above = getBlockType(world, x, y + 1, z);
+            if (t != null && t.getMaterial() == com.hypixel.hytale.protocol.BlockMaterial.Solid
+                    && above != null && above.getMaterial() != com.hypixel.hytale.protocol.BlockMaterial.Solid) return y + 1;
+        }
+        return y0;
+    }
+
+    /** Bloc charge et non solide (air, herbe, fluide...). */
+    public static boolean isPassable(World world, int x, int y, int z) {
+        BlockType t = getBlockType(world, x, y, z);
+        return t != null && t.getMaterial() != com.hypixel.hytale.protocol.BlockMaterial.Solid;
+    }
+
+    /** Bloc charge et solide. */
+    public static boolean isSolid(World world, int x, int y, int z) {
+        BlockType t = getBlockType(world, x, y, z);
+        return t != null && t.getMaterial() == com.hypixel.hytale.protocol.BlockMaterial.Solid;
+    }
+
+    /** Bloc de base d'un bloc a plusieurs cases (le bloc lui-meme s'il n'est pas une case de remplissage). */
+    public static org.joml.Vector3i baseBlock(World world, org.joml.Vector3i at) {
+        int filler = getFiller(world, at.x(), at.y(), at.z());
+        if (filler <= 0) return new org.joml.Vector3i(at.x(), at.y(), at.z());
+        return new org.joml.Vector3i(at.x() - com.hypixel.hytale.server.core.util.FillerBlockUtil.unpackX(filler),
+                at.y() - com.hypixel.hytale.server.core.util.FillerBlockUtil.unpackY(filler),
+                at.z() - com.hypixel.hytale.server.core.util.FillerBlockUtil.unpackZ(filler));
+    }
 }

@@ -4,7 +4,6 @@ import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelPermission;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
@@ -18,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 public class ParcelPlaceBlockEvent extends EntityEventSystem<EntityStore, PlaceBlockEvent> {
 
@@ -31,13 +31,13 @@ public class ParcelPlaceBlockEvent extends EntityEventSystem<EntityStore, PlaceB
         Player player = chunk.getComponent(index, Player.getComponentType());
         if (player == null || player.getWorld() == null) return;
 
-        if (player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)) return;
+        if (Players.can(player, EldaniorLogger.ADMIN_PERMISSION)) return;
 
         Vector3i target = event.getTargetBlock();
         String world = player.getWorld().getName();
 
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
-        UUID playerUUID = getUUID(store, ref);
+        UUID playerUUID = Players.uuid(ref, store);
         if (playerUUID == null) return;
 
         ParcelData parcel = ParcelManager.getParcelAt(world, target.x(), target.y(), target.z());
@@ -54,14 +54,6 @@ public class ParcelPlaceBlockEvent extends EntityEventSystem<EntityStore, PlaceB
                 }
             } catch (Exception e) { EldaniorLogger.error("ParcelPlaceBlockEvent", e); }
         }
-    }
-
-    private UUID getUUID(Store<EntityStore> store, Ref<EntityStore> ref) {
-        try {
-            PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-            if (pRef == null) return null;
-            return UUIDExtractor.getUUID(pRef);
-        } catch (Exception e) { return null; }
     }
 
     @Override

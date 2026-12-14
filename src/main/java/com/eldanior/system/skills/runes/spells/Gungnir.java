@@ -20,6 +20,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Inv;
 
 /**
  * Gungnir, la Lance d'Odin (artefact divin, Artefact_Gungnir) : elle ne manque jamais sa cible et revient toujours dans
@@ -362,7 +363,7 @@ public final class Gungnir {
         private void hideInHand(Store<EntityStore> store) {
             try {
                 Player p = store.getComponent(caster, Player.getComponentType());
-                var inv = p != null ? p.getInventory() : null;
+                var inv = p != null ? Inv.of(p) : null;
                 if (inv == null || inv.getHotbar() == null) return;
                 ItemStack held = inv.getActiveHotbarItem();
                 if (held == null || held.isEmpty() || !ITEM_ID.equals(held.getItemId())) return;
@@ -387,7 +388,7 @@ public final class Gungnir {
             hiddenSlot = -1;
             try {
                 Player p = caster.isValid() ? store.getComponent(caster, Player.getComponentType()) : null;
-                var inv = p != null ? p.getInventory() : null;
+                var inv = p != null ? Inv.of(p) : null;
                 if (inv == null || inv.getHotbar() == null) return;
                 ItemStack it = inv.getHotbar().getItemStack((short) slot);
                 if (it != null && !it.isEmpty() && ITEM_ID.equals(it.getItemId())) inv.setActiveHotbarSlot(caster, (byte) slot, store);

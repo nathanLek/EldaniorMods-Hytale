@@ -1,26 +1,968 @@
 # Suivi : ce qui reste à faire
 
-Mis à jour le 2026-11-26. Détail des travaux : `docs/plan-classes.md`, `docs/plan-clan-luo.md`, `docs/plan-bornes-territoire.md`,
+Mis à jour le 2026-12-13. Détail des travaux : `docs/plan-classes.md`, `docs/plan-clan-luo.md`, `docs/plan-bornes-territoire.md`,
 `docs/plan-intendant.md`.
 Légende : **[test]** fait, à vérifier en jeu · **[réponse]** j'attends une précision · **[à faire]** pas commencé ·
 **[plus tard]** décidé, mis de côté.
 
-## Prochaines étapes (décidées le 2026-11-24)
+## Session du 2026-12-13
 
-1. ~~Point sur toutes les compétences passives~~ : fait le 2026-11-24/25 (refonte, voir la liste de contrôle ci-dessous).
-2. ~~Butin des coffres au trésor~~ : refait le 2026-11-25 (liste de contrôle ci-dessous).
-3. **[test]** Équilibrage des stats et refonte de l'esquive (`docs/plan-equilibrage-stats.md`) : esquive refaite
-   (AutoDodge, dash à l'opposé de l'ennemi, 30 % max), vitesse d'attaque retirée, simulateur fait (2026-11-25) ;
-   2e version après essai (dash court, attente 5 s, effets lisibles, `/es combat log`), Force et Défense passées en % ;
-   **[test]** jar à reconstruire hors partie ; ensuite courbe de vie (armure au simulateur) puis bonus des classes.
+- **[test] Plantage du menu (client 0.8.1, « Incomplete framebuffer Preview »)** : corrigé, confirmé par l'utilisateur.
+  Les aperçus 3D (personnage, Boutique, Familier) sont créés à la demande (`gui/Previews`).
+- **[test] Menu plus rapide** :
+  - le menu s'ouvre sans le délai de 150 ms ;
+  - seuls les onglets visibles sont remplis à l'ouverture ;
+  - Classes (et son arbre de talents), Titres et Guilde sont coupés de `SystemPage.ui` dans le jar (`build.gradle.kts`,
+    `lazyMenuGroups` ; 1,96 Mo → 816 Ko) et chargés à leur première ouverture.
 
-4. **[test]** Refonte des classes (2026-11-25/26, `docs/plan-classes.md`) : catalogue `scripts/classes/classes.json`,
-   barème (jackpot ×30), choix libre au palier 3, pitié, Éveil au niveau 650, voies Clerc et Barde (Mage) et Dompteur (Marchand),
-   155 illustrations de classe ; **[réponse]** Transcendance (une par lignée ?), famille à commencer pour l'identité,
-   quête d'Éveil.
+  À vérifier en jeu :
+  - les boutons et survols de Classes, de l'arbre de talents, de Titres et de Guilde marchent dès la première
+    ouverture ;
+  - aucune croix rouge ni « failed customUI » dans le *_client.log.
+- **[test] Zéro avertissement au build** : `-Xlint:all` à 0. Les API dépréciées sont remplacées par `util/Players`,
+  `util/Inv`, `util/ItemMeta`, `util/Spawns` et `util/DamageCauses`.
 
-## Classes : reste à faire (2026-11-26, détail dans `docs/plan-classes.md`)
+  À vérifier en jeu (code d'inventaire réécrit) :
+  - le don d'objets ;
+  - les armes transformées (Tenryūmaru, Gungnir, armes divines) ;
+  - les quêtes de collecte ;
+  - la Poche et les coffres au trésor.
+- **[à faire] Expulsion automatique des locations expirées** (demandée, après le plantage).
+- **[test] Onglet « Carte » du menu Système** (inspiré d'un autre serveur) : compilé, jar non reconstruit (partie en cours).
+  - Décidé : une région = un Marquisat ; un seul serveur ; une carte peinte calculée depuis notre vrai monde.
+  - Export : panneau admin › Tableau › Carte du royaume › « Exporter le terrain » (`WorldMapExport`, ~7 min, aucun chunk
+    créé) → `eldanior_data/carte_monde/`. Testé sur un serveur isolé avec la graine d'Eldanior-World.
+  - Peinture v2 « comme le screen » : `scripts/carte_monde/gen_carte_monde.py --installer` (~30 s) → `CarteMonde.png`
+    (1344×1081) + `eldanior/carte_monde.json` (cadre bloc → pixel).
+  - Onglet : `scripts/carte_monde/gen_carte_ui.py` (bloc >>> CarteMonde, chargé à la demande comme Classes/Titres/Guilde)
+    + `gui/tabs/CarteTab` : noms et joueurs des Marquisats sur la carte, « vous êtes ici », Boss Mondial / invasions /
+    failles ; à droite Marquisats (recommandé, liste, survol = halo, clic = fiche : Marquis, portail, distance),
+    Événements, Légende.
+  - À vérifier en jeu : l'onglet « Carte » s'ouvre sans « failed customUI », les repères tombent au bon endroit, le
+    survol allume le Marquisat, la fiche, la position « vous êtes ici ».
+  - Si un Marquisat change : refaire l'export, `gen_carte_monde.py --installer`, `gen_carte_ui.py`, puis le jar.
+  - v3 (2026-12-14, « zoom sur un Marquisat, capitale, Duchés, HUD sur la carte, rendu plus net ») : peinture en 2× puis
+    réduite et rendue plus nette, côtes lissées ; une image de zoom 720 px par Marquisat (`Zoom<Nom>.png`, Duchés en
+    pointillés, villes dessinées) ; château de la capitale au centre du royaume. Clic sur un Marquisat (carte, liste ou
+    « Zoomer ») = zoom, bouton « ‹ Royaume » pour revenir ; étiquettes des Duchés, des villes et de la capitale ; encart
+    de position façon HUD (lieu, X / Y / Z) en bas à gauche. PAS de carte dans le HUD du jeu (refusé par l'utilisateur).
+  - Atlas : `CharacterBackground@2x.png` et `SubMenuBackground@2x.png` (System, référencés nulle part) supprimés pour
+    faire de la place aux zooms. En cas de croix rouges : `gen_carte_monde.py --installer --zoom=640`.
+  - À vérifier en jeu (v3) : zoom et retour, étiquettes des Duchés / villes / capitale au bon endroit, encart de position.
+  - v4 (2026-12-14, « zoomer sur la capitale, afficher les villes, le hub pas clair, améliore encore le rendu ») : zoom de
+    la capitale (`ZoomCapitale.png`, clic sur l'étiquette de la capitale ou sur la ligne « Eldanior » en tête de liste),
+    routes de terre de la capitale vers chaque ville et le Hub (pointillés = bacs sur l'eau), Hub dessiné à part (place
+    ronde, portail au voile violet, halo bleu, étiquette « Hub · Arrivée » en bleu), villes nommées dans toutes les vues,
+    canopée sombre sous les forêts, côtes cernées d'un trait d'encre. Zooms passés à 640 px (5 images, atlas 65,8 Mpx).
+    Jar NON reconstruit (partie en cours) : quitter le jeu puis `./gradlew jar`.
+- **[test] Monture Kitsune** (captures d'une boutique de MMO : « Kitsune », renard à neuf queues, 8 coloris, l'Or
+  légendaire). `scripts/montures/gen_kitsune.py` repart du renard du jeu (squelette et animations), repeint en blanc à
+  marques de couleur, avec 9 queues en éventail sur l'os `Tail`, une selle laquée et un collier à grelot. Coloris :
+  Vermillon, Or (pelage doré), Ambre, Sakura, Améthyste, Azur, Jade, Émeraude. Il existe un rôle montable par coloris
+  (`Eldanior_Kitsune_<Coloris>`, rôle du cheval apprivoisé, F = monter, cavalier sur le nœud `Mount-Attachment`).
+  L'article est dans la Boutique (Montures, en tête de « En vedette »), à 1 000 Éclats le coloris ou 2 500 les 8.
+  Le serveur isolé charge les 8 rôles (première version).
 
+  **v2 (même soir, « c'est trop simple, ça ne correspond pas au screen »)** : pattes allongées, museau et oreilles plus
+  longs, texture entièrement peinte par le script (une zone par face, rayures en zigzag continues sur tout le corps,
+  pattes qui foncent jusqu'aux griffes, flamme au front et traits rouges autour des yeux), 9 queues épaisses à 8
+  segments avec franges de fourrure découpées et pointe en flamme, couverture laquée à volutes d'or qui pend sur les
+  flancs, haute corne dorée recourbée, sangle, glands, gros grelot, pendentif de jade à la joue. 210 nœuds, échelle
+  1,9. **Pas encore dans le jar** (une partie tournait) ; pas rechargée sur le serveur isolé.
+
+  À vérifier en jeu :
+  - la vitrine et ses 8 pastilles ;
+  - `/npc spawn Eldanior_Kitsune_Vermillon`, puis F : hauteur de la selle et place du cavalier ;
+  - le feu follet `Fire_Blue` teinté au bout des queues.
+  - **[réponse]** comment le joueur l'obtient (achat qui donne le rôle ? objet d'invocation ? familier ?).
+
+## Session du 2026-12-09
+
+- **[test] Barrière de corde** (capture d'un autre serveur : « une barrière qui se relie par des cordes ») :
+  `scripts/construction/gen_barriere_corde.py`, 11 bois, rubrique Eldanior System › Construction, recette à l'établi de
+  construction (Mur). Deux pièces : **Barrière de corde** (en ligne droite = deux cordes qui pendent ; au bout d'une ligne,
+  dans un angle, un T, un croisement ou seule = un poteau tout seul) et **Poteau de barrière de corde** (toujours un
+  poteau, pour en mettre au milieu d'une longue ligne). Les cordes pendent plus au milieu des longues travées. Elles
+  s'orientent seules vers leurs voisines (motifs `IsCardinallyRotatable`, comme les angles de clôture du jeu). Règles
+  vérifiées par le script sur toutes les configurations, fichiers vérifiés ; **pas chargé sur serveur isolé ni jar
+  reconstruit** (partie en cours). À vérifier : les cordes prennent le bon sens, la jointure corde-poteau, le contour de
+  sélection et la collision, le changement d'une ligne quand on pose une pièce au milieu.
+- **[test] Vol en selle du dragon, refait** (retour : « je ne peux pas voler avec le dragon lorsque je suis dessus ») : en
+  monture du moteur, c'est le **client** qui simule la bête (paquet MountMovement) avec un contrôleur au sol, donc aucun
+  réglage de vol (Allowed ou Forced) ne la fait voler. Les bêtes volantes ne passent plus par la monture du moteur :
+  **vol porté** (`FamilierManager.startCarry` / `endCarry`, système `VolPorte`). F sur le dragon = le cavalier est hissé
+  sur son dos et vole lui-même en vol forcé (comme le Vol sur épée de Ki : saut = monter, accroupi = descendre, vitesse
+  9/11/14 selon l'âge) ; à chaque tick, le dragon est replacé sous ses pieds (hauteur de selle), tourné comme lui, en état
+  « en vol », en rôle vide et sans repoussement. **Atterrir** : accroupi une fois au sol, F sur le dragon, ou menu
+  Système › Familier › « Descendre » (garde de chute de 12 s). Les montures au sol ne changent pas. Compilé, **jar non
+  reconstruit**. À vérifier : le dragon suit sans à-coups, il ne pousse pas le cavalier, son animation de vol, le cavalier
+  apparaît debout sur son dos (pas assis : impossible sans la monture du moteur), l'atterrissage accroupi.
+- **[test] Clan Luo : un seul Mouvement** (« supprime-les tous, garde seulement le premier ») : il ne reste que le
+  1er Mouvement (Exécution Céleste). Supprimés : manuels `Eldanior_Mouvement_Luo_02` à `_12` (objets, textures, icônes),
+  boutique du Sensei régénérée (`gen_sensei.py`), prix (`prix.json`, `economie.json`). `FamilyMovements` et
+  `gen_voie_martiale_objets.py` ne connaissent plus que le 1er. Un joueur qui avait un de ces manuels le perd (objet inconnu).
+- **[test] Forgeron légendaire : seul Tetsugen Luo** : Durgrim et Elarion retirés (`LegendarySmiths`, commande
+  `--type humain`, bloc de poste). Un poste déjà enregistré sous Durgrim ou Elarion devient Tetsugen Luo.
+- **[test] Tutoriel du Hub** (idée de l'utilisateur : « à la première connexion le joueur doit parler au Guide ; ensuite le
+  Guide lui donne une quête : visiter le Hub, parler aux PNJ, voir les tableaux, visiter une mine et une forêt (minerai,
+  bois), une arène ; à la fin, le PNJ près du portail termine la quête et active le portail ») : la quête Tutoriel passe à
+  **7 étapes**, enchaînées d'office sans revenir au Guide (`quest/chapitres/TutorielHub`) :
+  1. Parler au Guide (inchangé, donnée après le choix de classe) ; 2. parler à **3 habitants différents du Hub** ;
+  3. **consulter un tableau** (quêtes, prime ou guilde) ; 4. **la mine** (y aller + 5 minerais de cuivre : le bronze n'existe
+  pas en minerai dans Hytale, c'est du cuivre allié) ; 5. **la forêt** (y aller + 10 bûches) ; 6. **l'arène** (y aller) ;
+  7. **parler au Gardien du portail** → tutoriel fini, **portail du Hub ouvert**. Avant, traverser le portail renvoie au
+  spawn du Hub avec un message. 60 XP par étape, 300 XP + 200 cuivres à la fin. Les objets restent dans le sac.
+  - **À poser en jeu (admin)** : `/es hub lieu mine`, `/es hub lieu foret`, `/es hub lieu arene` (rayon 12, `mine:20` pour
+    changer) ; le Gardien = `/es garde poser commercant --type passeur` **dans le Hub**, près du portail ; `/es hub info`
+    liste ce qui manque. Jamais bloquant : un lieu non posé compte comme visité ; sans Gardien dans le Hub, le portail
+    reste ouvert à tous ; un admin passe toujours.
+  - Flèche sous la boussole : le Guide, l'habitant le plus proche pas encore salué, le lieu, le Gardien (rien pour le
+    tableau). Un joueur qui avait déjà fini l'étape 1 reçoit la suite en reparlant au Guide.
+  - 6 illustrations (Habitants, Tableaux, Galerie, Bosquet, Cirque, Portail). **Atlas** : la carte grisée réutilise
+    désormais la texture couleur teintée (`Color`), 19 images grisées supprimées (4 gardées pour l'accueil) : 65,4 → 63,0 Mpx.
+  - Compilé, **jar non reconstruit**. À vérifier : le « parler à » (jamais vu en jeu), la teinte des cartes non choisies,
+    le renvoi au spawn devant le portail fermé, les étapes mine/forêt qui se valident dès que le minerai/bois est en poche.
+
+## Session du 2026-12-08
+
+- **[test] Hub sans monstres ni failles** (2026-12-09, « dans le hub je ne veux pas de spawn de monstre ou même de faille de
+  goblin ou donjon ») : (1) **marqueur anti-apparitions du jeu** (`SpawnSuppressionComponent`, comme le camp de départ) posé
+  tout seul au centre du Hub dès qu'un joueur y entre, règle `Eldanior_Hub_R<rayon>` qui couvre tout le Hub (monstres,
+  animaux et points d'apparition, dont ceux de la faille gobeline du jeu) — `HubWard`, `gen_hub_protection.py` ; (2) tout
+  monstre hostile dans le Hub est **retiré chaque seconde** (jamais les PNJ de poste, mannequins, familiers, invocations) —
+  `HubMobSweep` ; (3) **failles-donjons du mod** (naturelles, admin, scellées), **invasions** et **Boss Mondiaux** : jamais
+  dans le Hub ni à moins de 48/64 blocs, pas de faille naturelle tirée près d'un joueur du Hub. Limite : la **faille gobeline
+  du jeu** choisit son lieu elle-même (64 à 200 blocs d'un joueur) ; ses gobelins n'apparaissent pas dans le Hub, mais son
+  arche de roche pourrait y être posée si le Hub est grand. À vérifier : `/es hub info` (« Apparitions : actif »), plus aucun
+  animal/monstre dans le Hub.
+- **[test] Hub de la première connexion** (« un nouveau territoire HUB avec un spawn pour la première connexion, impossible
+  d'en sortir, mêmes barrières que le royaume, le seul moyen est un portail vers le spawn du monde ») : type de zone **Hub**
+  à la borne de territoire (un seul) ; **spawn du Hub = point d'arrivée de l'accueil** (`/es hub spawn`, remplace
+  `/es accueil --point`) ; mur du royaume autour (`/es hub barriere on`) ; un joueur encore lié au Hub (fiche neuve ou
+  « Première connexion », `HubDone = false`) est ramené au spawn s'il se retrouve dehors (chute, mort, glitch) ; **portail
+  posé à la main** : refait le 2026-12-09 (« juste 1 bloc qui fasse apparaître un portail, particules de portail de donjon
+  ×3 ») : UN bloc « Portail du Hub » (Eldanior › Autres, qualité Rare : l'ancienne qualité Developer le cachait sans doute de
+  l'inventaire créatif) = plateforme du portail de donjon + `MagicPortal_VoidKeyArt` ×3 au-dessus ; y entrer (hors
+  Créatif, 2,5 blocs autour, 10 de haut) = **toujours le point d'apparition du monde** (`/es hub sortie` supprimée) et
+  `HubDone = true`. **Pas de retour au Hub** pour les joueurs ; admin : `/es hub renvoyer|liberer <joueur>`.
+  Anciennes fiches : libres d'office. `territory/hub/`, `scripts/portail/gen_portail_hub.py`. Compilé, **jar non
+  reconstruit** (partie en cours). À vérifier : bloc visible dans Eldanior › Autres, hauteur et taille du portail
+  (`FX_Y`, `FX_SCALE` de gen_portail_hub.py), zone d'entrée, mur autour d'un Hub en hauteur ou dans un royaume, mort dans le Hub, monstres dans la zone.
+- **[test] Quêtes des PNJ et « ! » par joueur** (retour en jeu sur la plaque) : seuls le **Sensei** et le **Dresseur** ont
+  des quêtes d'office ; tous les autres seulement si elles sont **activées au bloc de poste** (avant : les PNJ de métier,
+  marchands, ambulant, maître de guilde, forgeron légendaire les avaient d'office, impossible de les retirer). Un joueur
+  qui avait commencé une de ces quêtes doit attendre qu'on réactive les quêtes du PNJ pour la rendre. **« ! » propre à
+  chaque joueur** : deux plaques par donneur (avec / sans « ! »), chacun ne reçoit que la sienne (`PlaqueNom.visibleTo`,
+  `PlaqueHideOwn`) ; « ! » = une quête à prendre ou à rendre, recalculé toutes les quelques secondes pour les joueurs à
+  64 blocs ; quête seulement en cours = pas de « ! ».
+- **[test] Le Sensei ne vend plus rien** : l'équipement du dojo (Parchemin de la Voie Martiale, Bokken, kimono de ronin)
+  passe chez le **marchand ambulant de l'Empire Luo** (boutiques `Eldanior_Ambulant_Luo_B*`, `gen_marchand_luo.py`) ;
+  Bokken et ronin restent aussi à l'Armurerie et chez le Tailleur Luo. Le kimono de ronin (niv. 100) reste masqué aux joueurs
+  trop bas, comme tout article de l'ambulant. Assortiments B1 de l'ambulant re-tirés (objets ajoutés depuis).
+- **[test] Forgeron légendaire = métier Forge divine** (« c'est un métier Forge divine, donc un atelier et une boutique, à
+  mettre dans les métiers ») : `Atelier.FORGE_DIVINE` + `Profession.FORGE_DIVINE` (12e métier à niveaux), tenus par le
+  forgeron légendaire (type inchangé : nom, tenue, marteau, enclume) ; services **Atelier** + **Commercer** (boutique
+  d'avant gardée) ; bloc de poste : passé d'« Exclusifs » à « Métiers ». Recettes (`gen_recettes.py`, 50) : Armes divines
+  (26 artefacts sauf trésors de famille, 3 mousquets), Armures divines (16 pièces de classe), Forge (munitions, Metal_Divin,
+  Bench_Forge_Divine, retiré de l'Armurier). Clé = parchemin CRAFT_FORGE_DIVINE. Niveaux proposés : munitions 1, Uniques 5,
+  Légendaires et mousquets 12, armures 15-22, Divins 20 ; XP 30 + 20 × niveau. Pas de rareté tirée sur les objets divins.
+  Anciens procs de la Forge Divine convertis en XP une fois (`_MIGRE_FD`). Compilé, **jar non reconstruit**.
+- **[test] Plaque de nom 3D des PNJ** (« un nameplate un peu comme les joueurs : icônes, nom, métier ») : tous les PNJ de
+  poste sauf aventuriers (leur plaque de test), criminels et joueurs fictifs (`guards/NpcNameplate`, même entité que les
+  joueurs, `PlaqueNom`). De haut en bas : 0 à 3 icônes de service SANS médaillon (`scripts/social/gen_icones_pnj.py`),
+  « Prénom Famille » en blanc, « <Métier> » en beige (couleur `Metier`). Icônes : **bourse d'or** dès qu'il a une boutique,
+  **« ! »** s'il donne des quêtes (demandes) ; **propositions** faites : coffre (banquier), parchemin scellé (intendant,
+  bailli), enclume (atelier, forgeron légendaire), bannière (maître de guilde), épées croisées (duel), livre (Guide), bulle
+  (seulement des répliques). Couper : `NpcNameplate.ENABLED = false`. Nom du jeu vidé → `GuardManager.postName` pour la
+  Détection et Arkies Domini. Compilé, **jar non reconstruit**. À vérifier : lisibilité de loin, nombre de PNJ en ville (une
+  entité de plus chacun), « ! » qui reste affiché même quand le joueur n'a plus de quête à prendre chez ce PNJ.
+- **[test] Arbre de talents v5** (maquette « 1a » de l'utilisateur : « rendre la progression lisible », même croix
+  Guerrier au centre, 4 branches, 7 paliers) : scène 1920 x 1080 (repère de la maquette, mise à l'échelle par le client),
+  écarts des paliers en éventail (dH = 135 + 104 t, dV = 112 + 64 t), états max / en cours (arc de progression) /
+  disponible / fermé, badges de rang, pastille verte seulement sur « en cours » (plus de « + »), anneau par palier (or plein /
+  vert en pointillés pour le prochain / gris) avec étiquette, épines et barres transversales, médaillon avec arc des points,
+  en-tête avec barre 0-60 (hachures vertes = points à placer) et phrase d'aide, légende, info-bulle 300 px, éclair doré quand
+  un palier s'ouvre. Règles inchangées (seuils 0/4/10/18/28/42/60, chemins). Générateurs : `gen_pages_ui.py` (bloc
+  ArbreTalents, arcs `System/TlArcs/`), `gen_talents_textures.py`, `gen_ui_fx.py` (TlFlash) ; `TalentsView` réécrit.
+  Compilé, **jar non reconstruit**. À vérifier en jeu : sens de départ des arcs (CircularProgressBar), teinte des anneaux,
+  police « Secondary » des titres, l'info-bulle ne prend pas la souris, atlas (~65 Mpx sur 67 avec le jeu de base).
+- **[test] Colombages : les 11 bois** (« c'est bien comme résultat, fais-moi les autres couleurs ») : en plus du bois
+  sombre, bois tendre, clair, rouge, dur, noir, sec, mort, doré, vert et tropical (noms et ressources de recette des poutres
+  du jeu), 110 objets dans **Eldanior System > Construction**. Modèles et règles communs (une texture par bois) : les bois
+  différents se raccordent entre eux. Pack seul chargé sans erreur (13 887 types de blocs, démarrage 12 s). **Jar non
+  reconstruit** (partie en cours). Reste : prix dans `prix.json` ; la refonte « la poutre s'oriente seule sur le mur le plus
+  proche » (motifs `IsCardinallyRotatable` + liste de blocs « vide ou colombage ») est étudiée mais mise de côté : le
+  résultat actuel convient à l'utilisateur (2026-12-08).
+- **[test] Colombages v7, poteau debout** (retour en jeu : « si je veux en faire un poteau les blocs ne s'assemblent pas
+  bien » : poutres empilées loin des murs, poutre d'étage et corbeau en haut ; les deux étages du poteau étaient décalés) :
+  - seul un **vrai bloc** derrière (ni air, ni pièce de colombage) fait un mur : une poutre qui a un corbeau ou une poutre
+    d'étage derrière elle ne se monte plus dessus ;
+  - des poutres **libres empilées** forment un poteau **au centre exact** de la case, aligné d'un étage à l'autre quelle que
+    soit la face visée en posant chaque bloc (étiquette `ColombagePoteauCentre`) ; une poutre libre seule se colle encore
+    au bloc voisin ;
+  - la poutre d'étage à côté d'un poteau debout va jusqu'à sa face ; posée dessus, son bout de poteau se centre ; le
+    corbeau posé contre le poteau vient toucher sa face.
+  Pack seul chargé sans erreur (703 modèles, règles 1,65 Mo). **Jar non reconstruit** (partie en cours). À vérifier en
+  jeu : les blocs déjà posés se recalculent quand on pose/casse une voisine ; poteau avec poutre d'étage et corbeau.
+- **[test] Colombages v6** (retour en jeu sur la v5 : « pas mal, mais quand j'ajoute une autre poutre à côté il y a un
+  décalage ») : deux causes corrigées, **une poutre déjà posée ne change plus de place quand on pose une voisine** :
+  - une poutre posée **dans le vide à côté** d'un bout de mur (rien derrière) prenait la place du poteau d'angle à cet
+    étage (la poutre du mur tirait sa traverse jusqu'à elle) : maintenant elle compte comme de l'air pour ses voisines
+    (étiquette `ColombageLibre`), le poteau d'angle du mur reste continu, la poutre libre se met à côté, alignée sur les
+    poteaux du mur (contre le fond de sa case, plus 8 unités en avant) ;
+  - une poutre posée **sur l'autre face** du bout de mur poussait le poteau d'angle dans le carré du coin : chaque face
+    garde désormais son propre poteau affleurant.
+  Pack seul chargé sans erreur (676 modèles, règles 1,5 Mo). **Jar non reconstruit** (partie en cours). À vérifier en jeu :
+  poser des poutres à côté et sur l'autre face d'un bout de mur, à un seul étage.
+- **[test] Colombages v5** (retour en jeu, deux captures : « les angles pour les poutres sont trop gros et pas
+  assez réalistes ; la poutre n'est pas collée au mur, il y a un espace ») : `scripts/construction/gen_colombages.py`, mêmes
+  10 objets (rubrique **Eldanior System > Construction**, **bois sombre** seul, `ACTIVE`).
+  - **Angles** : le poteau d'angle a la **même section que les autres poutres (16 × 16)**, pleine hauteur, dans sa case,
+    affleurant le bout du mur (fini le L de 24/40 unités). Deux poutres en angle sortant partagent **un seul poteau** au carré
+    du coin (dessiné par une seule des deux). **Angle rentrant** : un seul poteau collé aux deux murs, les traverses de
+    l'autre mur viennent buter dessus.
+  - **Espace avec le mur** : une poutre posée sans mur derrière (en visant le sol devant le mur) ne flotte plus au milieu de
+    sa case : elle se colle au bloc le plus proche (à côté, bout de mur en biais derrière, ou devant). La bonne pose reste
+    de viser **la face du mur**.
+  - Gardé de la v4 : sablière basse au sol, fusion des diagonales (elles finissent exactement contre le poteau voisin :
+    la position des poteaux est portée par les étiquettes de forme), croix en treillis, encadrement de fenêtre, poutre
+    d'étage qui fait le tour des angles.
+  - Corrigé au passage : deux modèles ne différaient que par la casse (`Libre_eN` / `Libre_EN`), le Mac les confondait ;
+    le script refuse désormais ce cas. Règles vérifiées (une forme et une seule), pack seul chargé **sans erreur** sur un
+    serveur isolé (692 modèles). **Jar non reconstruit** (partie en cours le 2026-12-08).
+  - À vérifier en jeu : angle sortant seul, angle sortant à deux murs, angle rentrant, poteau collé au mur ; une poutre à
+    côté d'une **ouverture sans vitre** la prend pour un bout de mur ; deux poteaux côte à côte en milieu de mur se lient par
+    une courte traverse (voulu) ; prix absents de `prix.json`.
+  - Ensuite : chêne et bois clair (ajouter à `ACTIVE`).
+
+## Session du 2026-12-07
+
+- **[test] Quêtes journalières perdues** (retour : « nous perdons les quêtes journalières ») : en solo, on se déconnecte AVANT
+  l'arrêt du serveur ; l'arrêt réécrivait `quest_shutdown.properties` avec 0 joueur et effaçait la sauvegarde faite à la
+  déconnexion. La copie dans le profil n'est écrite que toutes les ~30 s : une quête prise juste avant de quitter (journalière
+  du tableau, par exemple) disparaissait au redémarrage. Corrigé dans `QuestManager` : l'arrêt ne touche plus qu'aux joueurs
+  encore connectés, une liste vide est enregistrée aussi (quêtes abandonnées), et la connexion consomme l'entrée (après un
+  plantage, c'est le profil, plus récent, qui compte). Compilé, **jar à redéployer** (partie en cours). Les journalières déjà
+  perdues ne reviennent pas (la sauvegarde de 21:18 n'en contenait plus).
+  - À vérifier : prendre une journalière, quitter tout de suite, relancer → elle est toujours là.
+
+- **[test] Plaque de nom 3D au-dessus des joueurs** (demande d'après la capture d'un autre serveur ; remplace « juste son
+  nom » du 2026-12-01). Essai du 2026-12-07 au soir : le `\n` du nom du jeu s'affiche « ? » et l'emblème en particule
+  restait invisible → **v3 du 2026-12-08** : une **plaque 3D** (entité décor qui suit sa cible, `social/plaque/PlaqueNom`,
+  `PlaqueSystem`), faite d'attachements comme les affiches des tableaux sur pieds : lettres en pixel art (police NotoMono du
+  client tramée, contour sombre), emblèmes en haut (médaillon de classe de base ; écu à la couronne pour les nobles),
+  **« [Guilde] » orange devant + « Pseudo » blanc**, **« <Titre> » dessous dans la couleur de sa rareté** (ordre et chevrons
+  demandés le 2026-12-08, `PlaqueNom.nameLine/titleLine`). **On ne voit pas sa propre plaque** (`PlaqueHideOwn`, comme le nom
+  du jeu : elle passait dans le champ de vision en marchant). Lisible des deux côtés (chaque
+  lettre a un carré avant et un carré arrière à la place symétrique). Le nom du jeu est vidé. Observateur / Sans Visage : pas
+  de plaque. `scripts/social/gen_plaque_nom.py` (+ `trame_police.swift`, emblèmes de `gen_emblemes_joueur.py`).
+  Réglages en jeu : **`/es plaque on|off|hauteur <blocs>|taille <x>`** (admin).
+  - **Test sur les aventuriers** : même plaque (`guards/AdventurerNameplate`, `TEST = true`), fausse guilde (60 %), noble
+    (35 %), toujours les mêmes pour un poste ; **titre = « <Aventurier [rang]> »** (F à S, couleur du rang : F-E commun,
+    D rare, C épique, B unique, A légendaire, S divin ; 2026-12-08). **Repasser `TEST` à false** après le test.
+  - **Emblèmes v2 (2026-12-08, « retravaille les icônes »)** : rendu lissé (4×4 points par pixel), métal biseauté, épée
+    longue, bâton à orbe lumineux, arc bandé + flèche, dagues croisées détourées, bourse d'or + piles de pièces, écu à
+    couronne fleuronnée (`gen_emblemes_joueur.py`).
+  - À vérifier en jeu : la plaque **s'affiche** (attachements sur une entité décor) ; **hauteur et taille** (régler avec
+    `/es plaque`, puis reporter dans `ROW_Y`/`UPX` du script) ; elle **suit** sans trop de retard (position recopiée à chaque
+    tick par le serveur) ; texte **à l'endroit de dos** ; la visée et F sur un joueur ne sont pas gênés ; **sa propre plaque
+    n'apparaît plus** (ni en marchant ni en vue à la 3e personne). Jar pas encore refait (partie en cours le 2026-12-08).
+  - Effets d'emblème du 1er essai gardés **vides** (`Server/Entity/Effects/Eldanior/Emblemes/`) et retirés au passage : à
+    supprimer plus tard.
+
+- **[test] Tableaux de quêtes sur pieds** (idée de l'utilisateur d'après une capture d'un autre serveur : un tableau debout
+  couvert d'affiches à pictos) : **Tableau des quêtes, de prime et de guilde** deviennent un meuble 3×3 **sur pieds** (deux
+  poteaux, panneau de planches, rebord, petit toit en bardeaux, enseigne peinte : sceau / viseur / blason) ;
+  `scripts/boards/gen_tableau_pied.py`. Classements et duels restent au mur (`gen_boards.py` ne réécrit plus les trois autres).
+  **Affiches vivantes** (`boards/BoardNotices`, `quest/chapitres/Affiches`) : une affiche clouée par quête réellement proposée
+  (8 au plus, 2 rangées de 4), picto du type (patte = chasse, dague = massacre, pioche, blé, carte au trésor, pièces, épées =
+  duel, crâne = exécution, caisse = livraison, étoile = niveau, bulle = parler, avis de recherche, griffures = contrat, blason
+  = guilde) et cachet de la couleur de la carte (vert journalière, bleu secondaire, or principale, rouge prime…). Elles changent
+  toutes seules (minuit, prime réclamée, quête ajoutée), vérifié toutes les 5 s. Entité décor comme le présentoir.
+  Assets chargés sans erreur sur serveur isolé, jar reconstruit (avec les colombages).
+  - **Tableaux déjà posés** : ils passent sur pieds tout seuls, mais leurs affiches n'apparaissent qu'après **un premier F**
+    dessus (registre `eldanior_data/tableaux_pied.properties`) ; un tableau posé maintenant est connu dès la pose.
+  - À vérifier en jeu : les **affiches s'affichent** (attachements accrochés aux os Slot0..7 par leur nom, comme une arme à
+    R-Attachment) ; elles sont **du bon côté** et dans le bon sens pour les 4 orientations (`RotationTuple.applyRotationTo`) ;
+    F vise bien le tableau et pas l'entité ; affiches encore visibles de loin (tri LOD) ; un tableau posé contre un mur se
+    trouve maintenant à 0,4 bloc du mur (il n'est plus accroché au mur).
+  - **Retour du soir : aucune affiche visible** → elles étaient tournées vers l'arrière, dans l'épaisseur du panneau (il faut le
+    lacet du bloc + un demi-tour, comme le bloc qui tombe du moteur). Corrigé et compilé, **jar à redéployer** (partie en cours).
+    Le journal du serveur dit maintenant « [Tableaux] n affiche(s) clouee(s) sur … » quand elles apparaissent.
+  - **2e retour : affiches dans le sol** → elles apparaissent (journal : 3 prime, 5 quêtes, 8 guilde) mais le jeu ne les place
+    pas sur les « os » du tableau : toutes à l'origine, au pied. Chaque affiche porte maintenant sa propre position. Compilé,
+    assets régénérés, **jar à redéployer** (partie en cours).
+  - Corrigé au passage : les quêtes ajoutées à un tableau étaient rangées sous la **case visée** du 3×3 (deux joueurs visant
+    deux cases différentes voyaient deux listes) ; maintenant sous le bloc de base, reprises au premier F.
+
+- **[test] Onglet Familier du menu Système, façon Boutique** (demande : « la fenêtre de familier je la veux dans le système
+  avec un design un peu comme la boutique ») : la fenêtre `FamilierPage` est remplacée, pour son propre familier, par
+  l'onglet **Familier** (`familiers/FamilierTab`, mise en page `scripts/system/gen_familier_ui.py`, ids `#Fm*`, textures de
+  la Boutique). Pleine largeur. Barre du haut (rareté, élément, où il est, bouton Invoquer / Renvoyer au nid / Descendre),
+  vitrine avec le **modèle 3D** de la bête (`Espece.portrait` = objet `Eldanior_Visage_*`, plus petit jeune et adolescent ;
+  l'œuf tant qu'il n'a pas éclos), barres vie / XP / croissance, 4 caractéristiques, Nourrir / Faire évoluer / Relâcher
+  (deux clics), fiche en 4 cartes (compétence, prochaine évolution, monture et vol, nourriture), outils admin. Rafraîchi en
+  direct pendant que l'onglet est ouvert. On y arrive par la case Familier de l'Aperçu et par F sur son œuf ; pas de bouton
+  dans la barre du haut. `FamilierPage` ne sert plus qu'à un admin sur l'œuf d'un autre joueur.
+  - À vérifier en jeu : taille et cadrage du modèle 3D de chaque espèce (dragons surtout) ; l'œuf en vitrine.
+  - Le bouton rapide sous la case Familier de l'Aperçu est retiré (demande du 2026-12-07) : invoquer, renvoyer au nid
+    et descendre se font dans l'onglet Familier.
+- **[test] Arbre de talents v4, plein écran en croix** (demande : « ne pas l'afficher directement sur la fenêtre de classes ;
+  une icône d'arbre, et quand j'appuie l'arbre apparaît, prend tout l'espace, la case Guerrier au milieu et 4 directions ») :
+  - Onglet Classes : la carte de droite montre une grande **icône d'arbre** (`#TlOpen`), le titre de l'arbre, les points
+    disponibles et une ligne par branche. La fiche d'une compétence survolée flotte toujours par-dessus cette carte.
+  - Clic sur l'icône : fenêtre **plein écran** `#TlModal` (au-dessus de tout le menu, barre du haut comprise) avec la case de
+    la classe au centre (emblème + nom) et **4 branches** : haut, droite, bas, gauche. Coins : titre et points, Réinitialiser
+    et **Fermer**, paliers, légende. La fiche d'un talent s'ouvre à côté de sa branche.
+  - Pour tenir en hauteur, chaque branche passe à **7 paliers / 14 talents** (deux losanges). Paliers à 0 / 4 / 10 / 18 / 28 /
+    42 / 60 points. Les places g et m de la v3 sont retirées (leurs points sont rendus automatiquement). Une **4e branche**
+    par classe : Gladiateur (Guerrier), Sanctuaire (Mage), Chasse (Archer), Ruse (Assassin), Mercenaire (Marchand). Les
+    talents gardés conservent leur id, donc leurs rangs. Valeurs choisies sans validation.
+  - Fichiers : `scripts/classes/talents.py` (TOPO, FOURTH, EMBLEM), `scripts/system/gen_pages_ui.py` (talents_card,
+    tree_modal, bloc `>>> ArbreTalents`), `gen_talents_textures.py` (TlTreeIcon, TlCenter, TlRadial ; +0,33 Mpx d'atlas),
+    `TalentsView`, `ClassesView`, `SystemScreen` (`talent_open` / `talent_close`). Compilé, jar non reconstruit.
+  - À vérifier en jeu : la fenêtre couvre bien tout l'écran et se ferme avec « Fermer » ; le survol d'un talent n'y clignote
+    pas ; les liaisons courtes des branches haut/bas (14 px entre deux paliers) restent lisibles.
+  - **Design refait le même jour** (« ça fait trop 4 rectangles trop moches ») : plus de fonds ni de bandes rectangulaires.
+    Fond étoilé avec une **orbite par palier** autour de la classe (`TlOrbits.png`, dessinée par gen_pages_ui.py ; les branches
+    horizontales sont à 1,4 × les verticales pour que chaque palier tombe sur son orbite), **faisceau lumineux doux** le long de
+    chaque branche (bleu, or dès qu'elle a des points), **talents ronds** (l'ultime reste octogonal), liaisons plus fines,
+    pastille de rang seulement sur les talents appris, numéros des paliers sur les orbites, en-têtes et coins sans boîte.
+- **[test] Onglet Classes réorganisé** (demande : « votre build et compétences : augmente la width ; la zone talent juste un
+  espace à la même hauteur que votre build ») : en haut, « Votre build » (1008 de large) et une **petite carte Talents** de la
+  même hauteur (440 × 156 : icône d'arbre à cliquer, titre, points, une ligne par branche). Dessous, sur toute la largeur :
+  emplacements (400) et **liste des compétences (1048) en deux colonnes** (`#SkPair<j>`), indication « Clic : associer »
+  en bas de la liste. Fiche d'une compétence survolée : sur les emplacements quand on survole la liste, sur le début de la
+  liste quand on survole un emplacement. Vue Passifs (P) : 9 filtres sur une ligne, fiches pleine largeur.
+  - À vérifier en jeu : la 2e colonne de la liste n'est pas rognée par la barre de défilement ; les fiches de passifs
+    étirées restent lisibles.
+
+## Session du 2026-12-06
+
+- **[test]** **Zone du familier dans le menu Système** (demande du 2026-12-06 : « à la place du talisman, la zone du
+  familier », « le gérer depuis le système », « ne plus interagir avec mon familier, juste monter dessus », « les familiers
+  volants peuvent voler », « invoquer le familier ou le renvoyer au nid ») :
+  - Aperçu : la colonne Bijoux passe à **3 cases** (collier, 2 bagues ; `Bijoux.CAPACITY = 3`) ; dessous, zone **Familier** :
+    sa case montre l'œuf de son espèce (silhouette de patte si aucun), infobulle (nom, rareté, élément, âge, niveau, où il
+    est), **clic = fenêtre de gestion** ; bouton **Invoquer / Au nid** (caché tant qu'il n'a pas éclos ou que l'œuf est dans
+    le sac). `gen_menu_ui.py`, `gen_silhouettes.py` (`ApSilFamilier`), `ApercuTab.familier`.
+  - **Invoquer** : il apparaît près du maître (éclat), où qu'il soit, et le suit. **Renvoyer au nid** : il disparaît et
+    attend à son œuf ; il ne ressort plus tout seul en voyant son maître (seule l'invocation le fait sortir) ; refusé tant
+    qu'on est sur son dos. Même bouton dans la fenêtre de gestion (à la place de « Me suivre / Rester ici »).
+  - **F sur l'animal = le chevaucher**, rien d'autre (`FamilierChoicePage` supprimée) ; un rôle qui ne se monte pas n'est
+    plus interactif (`Enabled: IsMountable`), invite « Appuyez sur [F] pour le chevaucher ». F sur l'œuf : inchangé.
+  - **Volants** (Corbeau, Faucon, Chouette, Ptérodactyle, Dragons de givre et de feu ; `Espece.flies`) : gabarit
+    `Template_Eldanior_Familier_Volant` (démarre en vol, 1 à 5 blocs du sol ; la marche reste dans le rôle, le moteur l'exige), ils ne s'assoient plus ; **montés** (les
+    dragons, dès l'adolescence) : vol du moteur autorisé pour le cavalier (double saut pour décoller, 9/11/14 blocs/s selon
+    l'âge), pas de dégâts de chute tant qu'il est en selle (+4 s).
+  - Serveur isolé démarré jusqu'au bout (« Universe ready! », rôles validés) ; **jar non déployé** (client ouvert).
+  - À vérifier en jeu : la case et le bouton (taille du texte), l'ouverture de la fenêtre depuis le menu, l'invocation loin
+    du nid et dans un autre monde, le renvoi au nid, **le vol en suivant** (altitude, combat en l'air), **le vol monté** (le
+    dragon suit-il le cavalier en l'air ?), la descente en vol.
+  - **[réponse]** Le Corbeau, le Faucon, la Chouette et le Ptérodactyle ne se montent pas : faut-il rendre le Ptérodactyle
+    montable (adulte) ?
+  - **Retour du 2026-12-07 : « le dragon ne vole pas »** — corrigé, jar reconstruit le 2026-12-07 à 9 h 32 :
+    - **cause 1, en selle** : vol « autorisé » (double saut) que le client monté ne déclenche pas → **vol forcé** dès qu'on monte
+      (comme le Vol sur épée de Ki), réaffirmé chaque seconde : saut = monter, accroupi = descendre ; pour quitter son dos, le
+      bouton du menu Système devient **« Descendre »** pendant le vol.
+    - **cause 2, en le suivant** : posé au sol, il repasse en marche et son suivi (chemin au sol) le garde à terre → suivi des
+      volants à part (`Component_Instruction_Eldanior_Leash_Follow_Volant`) : il **décolle** (TakeOff) puis vole jusqu'à toi.
+    - **cause 3, la sauvegarde** : `familiers.json` ne se relisait pas (« INT64 attendu, INT32 trouvé ») → 0 familier au
+      démarrage et fichier vidé à la fermeture : **chaque redémarrage effaçait ton familier**. Lecture tolérante (testée sur
+      serveur isolé : 1 familier chargé), un familier illisible est sauté seul, un fichier illisible est gardé à côté.
+      Ton dragon d'hier est perdu (le fichier était déjà vide) : repose un œuf.
+    - À vérifier en jeu : décollage et vol en suivant, vol en selle (le dragon suit-il en l'air ?), accroupi en vol (descend-il
+      ou fait-il descendre de selle ?), bouton « Descendre ».
+
+- **[test]** **PNJ Artisans, phase 1** (9 captures d'ateliers d'un autre serveur ; analyse et décisions dans
+  `docs/plan-metiers-artisans.md`) : type `ARTISAN` (rôle `Eldanior_Npc_Artisan`), catégorie **« Métiers »** du bloc de poste,
+  un atelier par PNJ : Scierie (Scieur), Fonderie (Fondeur), Forge (Armurier), Cuisine (Cuisinier), Tannerie (Tanneur),
+  Sellerie (Sellier), Métier à tisser (Tisserand), Couture (Tailleur). F → fenêtre `Npc/Atelier.ui`
+  (`scripts/ateliers/gen_atelier_ui.py`, `ateliers/AtelierPage`) : bandeau du métier (niveau 1-50, XP, prochain déblocage,
+  Maîtrise = les 5 métiers), onglets, recherche, catégories repliables, recette (matériaux x / y, quantité, XP, premier craft
+  +50 %), vos matériaux, file de 3 emplacements (2e au niveau 8, 3e au niveau 20) qui continue pendant l'absence pour les
+  ateliers à temps (Scierie, Fonderie, Cuisine, Tannerie, Métier à tisser). Recettes **du jeu** lues à l'exécution
+  (`AtelierRecipes`) ; le parchemin du métier reste la clé (admins dispensés) ; **nouveau métier Couture** (parchemin
+  `Eldanior_Parchemin_Metier_Couture`, il verrouille aussi le métier à tisser du jeu).
+  - À vérifier en jeu : la fenêtre (5 958 lignes, 240 tuiles), les tuiles dans leurs rangées, la recherche, la file (pas de
+    rafraîchissement automatique : le temps restant se met à jour au prochain clic).
+  - **[test] Phases 3 à 5 faites le 2026-12-06** : chaînes d'intermédiaires (Manche, Bâton et Corde d'arc, Bobine de fil,
+    lanières, chutes, charbon), **rareté + 1 à 6 bonus** sur l'équipement fabriqué (`CraftBonuses`, actifs quand il est
+    porté, `CraftBonusSystem`), rareté par lot en cuisine/alchimie (exemplaires en plus), double fabrication selon le niveau,
+    anciens procs convertis en XP de métier (une fois, × 1,1), établis du jeu → XP de métier, titres de maîtrise sur les
+    niveaux 10/20/30/40, Aperçu en niveaux, bouton Maîtrise = les 10 métiers et leurs avantages.
+  - **[test] Extension du 2026-12-06** (demande : alchimiste, meubles et vitres, pêcheur, un métier pour chaque bloc, coût
+    de production) : **15 ateliers** et **10 métiers** (+ Charpente, Taille de pierre, Ferronnerie, Ébénisterie,
+    Laboratoire, Serre, Pêcherie ; parchemins Maçonnerie, Ébénisterie, Pêche), **catalogue unique**
+    `scripts/ateliers/gen_recettes.py` → `eldanior/ateliers.json` : **2 951 recettes**, dont une recette inventée pour chaque
+    bloc constructible sans recette (`docs/ateliers-recettes.md`) ; **8 pilules** ; **coût de l'artisan** = 8 % de la valeur
+    de l'objet (pièces puis banque). Fenêtre : 6 onglets sur 2 rangées, 10 catégories de 40 tuiles (9 572 lignes).
+  - À vérifier en jeu : la fenêtre plus grande (400 tuiles), les icônes des nouveaux objets, les pilules (modèle d'essence
+    teinté, effets), les vitres (noms français posés sur les blocs « Test Glass » du jeu), les bonus d'un équipement porté
+    (stats), la conversion des anciens procs, le paiement (pièces puis banque).
+  - **[plus tard]** établis dédiés à chaque métier (demande de l'utilisateur).
+  - **Demandes du 2026-12-06 (soir)** : fenêtre « Fabrication terminée » (modale des captures « Craft complete ») au clic sur
+    Fabriquer et à la récupération d'un lot ; **Arcaniste** (atelier Arcanes : bâtons, baguettes, grimoires, totems, clés de
+    portail, essences ; métier et parchemin Arcanes ; bonus « Puissance des sorts ») ; zone de fabrication du bas pour TOUS
+    les ateliers ; argent de l'artisan affiché dans « Matériaux requis » ; affichage des bonus possibles amélioré ; barre de
+    progression en temps réel ; performance d'affichage (n'envoyer que ce qui change).
+  - **[test] Fait le 2026-12-06 (détail : `docs/plan-metiers-artisans.md` § 6 ter)** : tout ce qui précède, plus l'Arcaniste,
+    la fenêtre « Fabrication terminée », l'envoi différentiel (`gui/DiffUi`) et la fusion ci-dessous. À vérifier en jeu : la
+    modale (piste de rareté, tableau), la zone du bas, les barres en direct, la carte d'argent, les boutiques des artisans,
+    la conversion des commerçants déjà placés (journal « commercant … -> artisan »), le nouveau rôle des PNJ convertis.
+  - **[test] Fait le 2026-12-06 (nuit, § 6 quater)** : chaque objet d'artisan a le fond de case et la couleur de sa rareté
+    (qualité de la pile) et une infobulle avec rareté et bonus ; anciens objets mis à jour à l'ouverture d'un atelier ; une
+    fenêtre de résultat **par objet** (« Suivant ») ; **durée et barre de progression pour tous les ateliers** (équipement
+    4 à 15 s). À vérifier en jeu : fond de case Rare/Épique…, infobulle (sauts de ligne, couleur), mise à jour des vieux
+    casques, enchaînement des fenêtres, livraison automatique à la fin de la barre.
+  - **[test] 2026-12-07** : rareté visible aussi dans l'inventaire du menu (propriété `Quality` des cases), fiche de l'objet
+    d'artisan au survol (colonne Métiers remplacée), **6 protections** (feu, givre, foudre, poison, projectiles, chutes ;
+    60 % max, chutes 80 %). À vérifier en jeu : fond de case Unique dans le menu, la fiche au survol, une chute avec des
+    jambières à protection.
+  - **[test] 2026-12-07 — transitions et effets visuels** (« fondus etc. ») : les .ui n'ont ni opacité ni animation, seul
+    `Sprite` bouge ; effets = petites feuilles jouées une fois (`scripts/system/gen_ui_fx.py` → `Common/UI/Custom/Fx/`,
+    0,16 Mpx), rejouées par `gui/UiFx` (`ui.clear` + `ui.append` dans un hôte). Atelier : fondu d'ouverture, fondu de la
+    fiche à chaque recette, fond qui s'assombrit + fondu du panneau + reflet (Rare et plus) à chaque fenêtre de résultat.
+    Menu Système : fondu à l'ouverture et à chaque onglet (`#FxTab`). Dialogue PNJ : réplique écrite lettre par lettre
+    (« Continuer » la termine d'abord). À vérifier en jeu : que les voiles ne bloquent jamais un clic (retirés après
+    0,7-0,9 s), la vitesse des fondus.
+  - **[test] Décisions du 2026-12-06 : l'artisan devient aussi commerçant** (« éviter d'avoir plein de PNJ ») : les 10
+    commerçants « métier » de `NpcTrades` (boutiques à 3 rangs + rachat) passent chez l'artisan le plus proche (Forgeron →
+    Armurier, Alchimiste → Alchimiste, Meubles → Ébéniste, Tavernier → Cuisinier, Fermier → Jardinier, Mineur → Fondeur,
+    Bûcheron → Scieur, Éleveur → Tanneur, Poissonnier → Pêcheur, Menuisier → Charpentier) ; **nouvelle boutique à 3 rangs +
+    rachat** pour Sellier, Tisserand, Tailleur, Tailleur de pierre, Ferronnier, Arcaniste ; les postes déjà placés sont
+    **convertis** au chargement (même rang) ; Banquier, Intendant, Immobilier, Dresseur, Maroquinier, Bailli, Gardien du
+    portail restent des commerçants (services).
+  - **[réponse]** bug visuel signalé dans le **dialogue / caméra** des PNJ (`guards/NpcDialogue`) : première correction (plus
+    de téléportation en fin de dialogue si le joueur n'a pas bougé) ; décrire précisément le bug s'il reste.
+  - **[test]** **Tenues des 16 artisans** (2026-12-07, « commence à faire les tenues de chaque PNJ métier ») : une tenue de
+    travail en 4 pièces par atelier, `scripts/armures/gen_tenues_artisans.py` → `Armor_Artisan_<Atelier>_*`, portée par le
+    PNJ via `Atelier.armor()` ; réservées aux PNJ, hors économie. Détail : `docs/plan-metiers-artisans.md` § 6 quinquies.
+    À vérifier : chapeaux et cheveux, outils à la ceinture, robes en marchant. **Jar non reconstruit** (une partie était
+    ouverte).
+    - v2 du design (2026-12-07, « améliore le design des tenues ») : cols, poches, coutures, revers, bouts de chaussure,
+      nœud de tablier, accessoires par métier.
+  - **[test]** **Établis dédiés** (2026-12-07, v2 le 2026-12-09) : 16 blocs `Eldanior_Etabli_<Atelier>`
+    (`scripts/ateliers/gen_etablis.py`), refaits d'après les captures : 2 blocs de large, 1 à 3 de haut, garnis d'objets,
+    hitbox en plusieurs boîtes. **Bloc posable seulement** : vendu par l'artisan, jamais posé automatiquement à côté du
+    PNJ (2026-12-09 ; les établis posés par l'essai précédent sont retirés à la ronde lente). **F seulement avec la
+    compétence du métier** (sinon : parler à l'artisan) ; **établis du jeu bloqués** (sauf Forge Divine et Statue des
+    Classes). Détail : `docs/plan-metiers-artisans.md` § 6 sexies. À vérifier : pose et côté de la 2e case, F et casse sur
+    une case annexe, lumière, messages de refus. **Couture v3** (2026-12-09, essai) : bâti sur l'établi d'armure du jeu
+    avec des objets du jeu, sur 3 blocs (casier à étoffes à gauche) (`gen_etabli_couture.py` + `blocky_kit.py`) : validée ; **les 15 autres refaits de même en v3** (2026-12-09,
+    `gen_etablis_v3.py`, 3 blocs, à vérifier en jeu : pose sur 3 blocs, hitbox automatique, lumières). Jar à reconstruire hors partie. Artisanat
+    n'ouvre plus la Forge divine (2026-12-09).
+- **[test]** **Bannières de métier** (2026-12-09) : 12 bannières **sur pied, à poser au sol** `Eldanior_Banniere_Metier_<Id>`
+    (`scripts/ateliers/gen_bannieres_metiers.py`), couleur du métier + médaillon à l'outil ; blocs posables à part (jamais
+    sur les établis), vendus 500 dans la boutique de l'artisan. À vérifier : pose, orientation, balancement, hitbox.
+    Détail : `docs/plan-metiers-artisans.md` § 6 septies.
+- **[test]** **Établi de couture : pièces étirées en jeu** (2026-12-09) : le modèle avait 292 nœuds, le client n'en gère
+    que 256 (`#define MAX_NODES_COUNT 256`). `blocky_kit.flatten` retire les nœuds vides (222 nœuds) et `write_bench`
+    refuse tout modèle de plus de 255 nœuds. À revoir en jeu. Autres modèles du mod au-delà de 256 nœuds (entités/projectiles) :
+    Apollo/Temple 983, RyuCeleste 733, Fujin/Cyclone 626, Dragon_Avatar 305, RyuHybride 267 : probablement déformés aussi.
+- **[test]** **Dialogue cinématique avec les PNJ** (captures « Wynn the Weaver » / « Brom Copperhand » : « désactiver le HUD,
+  zoomer sur le PNJ et le faire parler ») : F sur un PNJ civil → HUD masqué (jeu + mod, remis à la fin), caméra accrochée
+  au PNJ devant son visage (`guards/NpcDialogue`, paquet `SetServerCamera` comme le mode spectateur du jeu), et en bas de
+  l'écran : fondu noir, nom en capitales or, filet à losange, réplique en blanc, services en lignes cerclées (bulle + souris),
+  « [Échap] Partir » et « Continuer » (réplique suivante, remplace « Discuter »). `Npc/NpcDialogue.ui` généré par
+  `scripts/npcs/gen_dialogue_pnj.py` ; `Npc/Talk.ui` gardé pour le choix du familier. **Changement** : un PNJ à un seul
+  service (marchand) salue d'abord au lieu d'ouvrir sa boutique directement. Le menu F sur un **joueur** (4e capture) est
+  celui du 2026-12-01, inchangé. Les anciens écrans de quête PNJ (DialogueScreen, NpcMessageScreen) ne sont pas touchés.
+  - À régler en jeu : cadrage (`NpcDialogue.DIST` 1,05 bloc, `POS_DROP` 0,18, `PITCH`), glissement (`LERP` 0,15), caméra
+    décalée de côté si le joueur est à moins de 1,7 bloc. Vérifier que la caméra revient bien après Échap, Partir et
+    l'ouverture d'un service.
+  - Vu en jeu le 2026-12-06 : le PNJ se détournait pendant le dialogue (son IA « Watch » et les promenades reprenaient son
+    regard). Corrigé : regard tenu vers la caméra (`NpcFacing.hold`, prioritaire sur les promenades), relâché à la fin.
+  - Vu en jeu le 2026-12-06 : en quittant, le joueur se retrouvait dans le PNJ (le client déplace le personnage avec une
+    caméra accrochée à une entité). Corrigé comme le mode spectateur du jeu : position et regard notés au début, joueur
+    téléporté à sa place à la fin.
+- **Corrigé** : déconnexion « #ApMetLock12 not found » à l'ouverture du menu (le 13e métier Couture, ajouté dans
+  `Metier.java`, manquait dans `SystemPage.ui`) : `gen_apercu_ui.py` relancé (13 métiers), icône `Bench_Loom`.
+- **[test]** **Notifications en haut à droite** (capture « This land is protected. ») : tout ce qui passe par
+  `NotificationHelper` s'affiche au-dessus du suivi des quêtes (`hud/NotifHud`, `Hud/NotifHud.ui` par
+  `scripts/system/gen_notif_hud.py`) : cadre bleu nuit, icône de couleur (« ! » rouge, triangle ambre, coche verte, « i »
+  or), titre blanc, détail coloré ; 3 au plus, 6 s chacune, en attente pendant l'accueil ou un dialogue. Les **passifs et
+  l'esquive restent en bas à droite** (`NotificationHelper.sendNative`).
+  - v2 (même jour, « 2 à 3 selon l'espace, pas une par une ») : hauteurs fixes, cadre complet (titre + détail sur 2
+    lignes, coupé par « … ») ou court (titre seul) ; autant que la place au-dessus des quêtes en contient (3 au plus), la
+    plus récente en haut ; une nouvelle pousse la plus ancienne quand il n'y a plus de place.
+- Compilé, **jar non reconstruit**.
+- **[test]** **Tête de l'entité visée dans le cadre de la cible** (HUD en haut, à côté du profil) : le client n'a pas
+  d'élément « portrait de créature » (seulement PlayerPortrait pour les joueurs) ; la tête passe donc par un objet caché
+  `Eldanior_MobHead_<modèle>` (icône d'objet, hors atlas d'interface) affiché par `#TgHead`. Têtes découpées dans le portrait
+  officiel de chaque modèle (`Icons/ModelsGenerated`) par `scripts/system/gen_tetes_monstres.py` : caméra des portraits
+  retrouvée (rotation −43°), nœud `Head` projeté, carré + marge en 64 px. **255 portraits, 367 modèles** (familiers et boss
+  du mod via `Parent`). Pas de portrait (modèle Player des PNJ humains, modèles du mod sans Icon) : emblème de monstre comme
+  avant. Planche de contrôle : `--apercu`.
+- **[test]** **Plus de « Lv.X » au-dessus des monstres** (le niveau est dans le cadre de la cible) : `MobNameplateColorSystem`
+  et `MobNameplateUpdateOnDamageSystem` retirent le nom s'il commence par « Lv. » ; PNJ à titre (MobXP) : nom seul, sans
+  niveau. Noms des boss, contrats, failles, familiers, gardes : inchangés (ils contiennent encore « Lv.X »).
+  - À vérifier : la barre de vie du jeu reste-t-elle au-dessus des monstres sans nom (normalement oui : elle dépend du
+    réglage client `DisplayEntityStatBars`).
+- **[test]** **Indicateur « En combat »** au-dessus de la barre d'endurance : pastille rouge sombre à filet d'or + épées
+  croisées (`Hud/CombatTag.ui`, `scripts/system/gen_combat_tag.py`, `#SkCombat` dans `SkillBarHud`). En combat = coup porté
+  à une créature ou reçu d'une créature, pendant 8 s (`hud/CombatState`) ; chute, feu, poison ne comptent pas.
+  - À régler en jeu : hauteur (`BOTTOM` 194 dans le générateur) si la pastille touche l'endurance ; durée (`COMBAT_MS`).
+
+## Session du 2026-12-03
+
+- **[test]** **Intro de la première connexion refaite + PNJ Tutoriel (Guide)** (« un HUD vide avec seulement un bouton
+  texte « Rejoindre le Serveur », puis un fond noir avec des centaines de runes de couleur qui volent partout jusqu'à
+  s'arrêter près de la statue de classes ; et un PNJ Tutoriel ») :
+  - **HUD vide** dès l'arrivée : composants du jeu masqués (remis tels quels après le choix de classe) et HUD du mod
+    suspendus (`Intro.suppressHud` dans Profil, Barre de compétences, Cible, Flèche de suivi, Quêtes). Écran **noir** avec un
+    seul bouton texte doré **« Rejoindre le Serveur »** (`Accueil/Intro.ui`, `IntroPage`).
+  - Au clic, **mini-film d'environ 12 s** : **200 runes** (12 glyphes × 12 couleurs, trois profondeurs) jaillissent du
+    centre ou s'allument partout, volent en tous sens (trajectoires courbes, tourbillon qui grandit), puis **spiralent vers
+    un halo autour du centre de l'écran et s'arrêtent** ; le noir s'éclaircit en 8 paliers et la **statue des classes
+    apparaît au milieu du halo** (étincelles `MemoryUnlock` + son), les runes s'éteignent une à une, puis la fenêtre de
+    classe s'ouvre. Sons : `SFX_Portal_Neutral_Open`, `SFX_Avatar_Powers_Enable_Local`, `SFX_MemoryRestored`.
+    Runes déplacées par le serveur 20 fois/s au plus (proches à chaque image, moyennes 1 sur 2, lointaines 1 sur 3).
+  - **Point d'arrivée** : `/es accueil --point` (admin, debout là où le joueur doit se tenir, **en visant la statue** : elle
+    sera au centre du halo) ; `/es accueil --oublier` pour le retirer. Le nouveau joueur y est téléporté pendant l'écran
+    noir et **y reste** après son choix ; sans point, comme avant (point d'apparition du monde).
+  - **Fenêtre de classe réduite à 2 étapes** (Classe, Arrivée ; bouton « Commencer l'aventure ») : les étapes Bienvenue et
+    Les gestes sont passées au Guide.
+  - **PNJ Tutoriel « Guide »** (`GuardType.TUTORIEL`, rôle `Eldanior_Npc_Tutoriel`, invincible, tenue de lin, catégorie
+    Exclusif du bloc de poste ; `/es garde poser tutoriel`) : F → `TutorialPage`, 4 étapes libres : **Le royaume** (6 cartes),
+    **Les gestes** (3), **Progresser** (niveaux, compétences A/E/R/T, passifs et talents, la mort), **Premiers pas**
+    (habitants, quêtes, l'or, les failles). Message après le choix de classe : « Le Guide vous attend près de la statue ».
+  - Générateur `scripts/accueil/gen_intro_ui.py` (12 glyphes, 0,11 Mpx d'atlas). Compilé, **jar non reconstruit**.
+  - À vérifier en jeu : la statue bien au centre du halo (selon le regard enregistré par `--point`), la fluidité des runes
+    (si saccadé ou trop lourd : moins de runes ou 15 images/s), la rotation du regard à la téléportation, le fondu.
+- **[test]** **Onglet Guilde : liste des membres refaite** (« améliore l'affichage de guilde et la liste des membres, enlève
+  le bouton inviter ») : plus d'accordéon ni de pages ; compteurs En ligne / Membres (x / max) / Officiers, puis les membres en
+  **cartes qui défilent** (avatar à initiale + pastille verte/grise, pseudo, niveau, rôle en couleur — Chef or, Officier bleu,
+  Membre gris —, « En ligne · classe » ou « Hors ligne · vu il y a … ») triés Chef → Officiers → Membres, connectés d'abord.
+  Un clic choisit un membre : sa fiche s'affiche dessous avec les actions du Chef (Promouvoir / Rétrograder / Exclure →
+  « Confirmer l'exclusion » / Annuler). **Plus de bouton « Inviter »** : carte « Recruter un joueur : F sur lui, puis
+  Recruter dans la guilde » (Chef et Officiers). Recrutement en une ligne (Ouvrir / Fermer), trésorerie avec séparateurs.
+  Les absents gardent leur pseudo, rôle, niveau, classe et dernière présence (fiche `.roster` de `guilds.properties`,
+  notée chaque seconde quand le membre est connecté) ; un membre exclu pendant son absence perd sa guilde à la connexion.
+  Générateur `gen_pages_ui.py` (guilde), `GuildeTab`. Promouvoir / Rétrograder demandent toujours que le membre soit connecté.
+- **[test]** **Passifs de l'onglet Classes (vue P) refaits, v2** : en-tête fixe (compteurs Passifs / Appris x/10 /
+  Maîtrisés, 9 filtres en puces dorées quand actives, nombre de fiches ; **plus de métiers** : ils sont dans l'Aperçu), seules les fiches défilent. Fiche épurée
+  (demande : « enlever on/off, pas de rang suivant juste un compteur, pas de bouton actif ; garder description, maîtrise,
+  rareté ») : liseré à la couleur de la rareté, icône du thème (icônes de caractéristiques), nom, compteur « Rang 3 / 6 »,
+  rareté · thème en couleur, description, barre de maîtrise ; « Oublier » gardé pour les passifs appris (seul moyen de
+  libérer une place). **Plus d'interrupteur ON/OFF** : tous les passifs sont actifs, l'ancienne liste des passifs
+  désactivés (`DisabledSkills`) est ignorée au chargement. Plus d'affichage de recharge ni d'origine CLASSE / APPRIS.
+  `gen_competences_ui.py` + `passive_header()` de `gen_pages_ui.py`, `CompetencesTab`.
+- **[test]** **Éclats, monnaie de la Boutique** (d'après les captures « Rune Coins ») : solde dans la bourse de la Boutique
+  et prix des articles en Éclats ; bouton **Recharger** → fenêtre « Obtenir des Éclats » (5 packs : 500 / 1 000 / 2 500 /
+  5 000 / 10 000, 4,99 € à 99,99 €) → fenêtre du lien de paiement (lien à copier, aussi envoyé dans le chat, bouton
+  Terminé). **Fenêtre améliorée** : cartes entièrement cliquables (cadre doré au survol), fond coloré, badge sur le bord,
+  pack le plus avantageux encadré d'or, **Éclats offerts** (+50 / +250 / +750 / +2 000 par défaut, 5e champ des packs), ligne
+  « De quoi s'offrir : … » (plus bel article de la Boutique avec solde + pack), bandeau des 3 étapes, solde mis en avant ;
+  fenêtre du lien : bouton Retour, « En attente du paiement… » qui devient « Paiement reçu : +N Éclats ! » tout seul (boucle en
+  direct du menu, 2×/s), bouton Terminé vert. Soldes et packs : `shop/Eclats` (`eldanior_data/eclats.properties`, journal `eclats_journal.log`, réglages
+  `boutique.properties` créé au démarrage). Crédit par `/es eclats donner <joueur> <nombre>` (admin ou **console**) ; un
+  joueur hors ligne inconnu est crédité « en attente » sous son pseudo. **[réponse]** Il manque l'adresse de la boutique en
+  ligne (`lien=` dans `boutique.properties`, vide = « lien pas encore configuré »), et la décision de brancher les achats en
+  Éclats (que donne chaque article ? les montures n'ont pas d'objet).
+- **[test]** **Barre du haut du menu refaite (v2, d'après la capture « OVERVIEW »)** : bande pleine bleu nuit à filet
+  ardoise et ombre dessous, emblème Eldanior (losange) à la place du mot « Eldanior », onglets séparés par de fins traits et
+  à largeur calculée sur le texte, onglet actif = bloc qui s'éclaire en or vers le bas + double filet crème + pointe, libellé
+  crème (inactifs gris-bleu) ; pièces, icônes Amis / Titres / Cloche (+ sac admin) **sans cadre** (halo + trait d'or au
+  survol), boîte « Banque » collée au bouton **Boutique bleu** (étincelle + échoppe), petite croix. Générateur
+  `scripts/system/gen_barre_ui.py` (bloc >>> Barre de SystemPage.ui, textures Tb*). À vérifier en jeu : la pointe sous
+  l'onglet actif (dépasse de la barre : coupée ?), la largeur des libellés (« Marché noir », « Échanges ») et que tout
+  tient quand Famille + Échanges + Marché noir sont affichés en même temps.
+  **Bourse v2.1** (2026-12-03) : capsule Banque (icône de temple + solde) | **Éclats** (compteur de la monnaie de la
+  Boutique) + bouton « + » qui ouvre la Boutique sur « Obtenir des Éclats » ; bouton Boutique bleu à reflet et filet d'or.
+- **[test]** **Boutique du menu refaite (v2, d'après la capture « STORE »)** : pleine fenêtre ; barre de catégories à
+  icônes (En vedette, Lots, Cosmétiques, Familiers, Montures, Objets), bourse (pièces d'or portées) et recherche ; vitrine
+  avec le **modèle 3D** de l'article (portraits `Eldanior_Visage_*`) et ses déclinaisons voisines, pastilles de couleur
+  cliquables, prix « les N » / « l'unité » + économie, Acheter une / Acheter toutes / Voir les détails, avis « il vous manque »,
+  carrousel ; cartes « Également en vedette » 3D sur fond de rareté (4 par rangée, 3 rangées, défilement). Catalogue et prix
+  (en pièces d'or) dans `gui/tabs/BoutiqueTab`, mise en page `scripts/system/gen_boutique_ui.py`. **Rien ne s'achète** :
+  Acheter affiche « la boutique ouvre bientôt ». À vérifier en jeu : les apercus 3D (taille, cadrage, et qu'ils ne débordent
+  pas quand le contenu défile), la recherche (frappe), le carrousel. **[réponse]** Le catalogue (articles, déclinaisons,
+  prix) est un exemple : à valider ou corriger, et dire si on branche de vrais achats.
+- **[test]** **Onglet Classes, listes sans pages** : la liste des compétences défile (52 lignes = 50 places du sac de runes +
+  E et R, compteur « n compétences · n associées ») ; la vue des passifs (P) aussi (80 fiches, plus de « Page 1 / 1 »).
+- **[test]** **`/es system` supprimée** ; `/es party`, `/es duel`, `/es trade`, `/es guild`, `/es guilddisband` et
+  `/es inventaire` réservées aux admins (touche F sur un joueur, cloche du menu, onglets Groupe / Guilde à la place). Messages
+  nettoyés (invitations → « Répondez dans la cloche du menu (touche d'inventaire) », manuels de magie → « le menu, onglet
+  Classes », bienvenue, choix de maison, hologrammes), étape « Les gestes » de l'accueil (ex-« Commandes »), Wiki du menu
+  réécrit (pages L'essentiel, Groupe, Duel, Échange, Guilde, Famille, Noblesse). Un joueur qui avait choisi l'inventaire du
+  jeu par `/es inventaire` retrouve le menu (choix ignoré s'il n'est pas admin). Reste : page Wiki « Territoires & parcelles »
+  liste encore des commandes `/es parcel…` réservées aux admins.
+- **[test]** **Groupe** : la tête du joueur (PlayerPortrait, comme le HUD) remplace le niveau dans le médaillon de chaque
+  siège (initiale si le joueur n'est pas en ligne ou si `eldanior/hud_sans_portrait.txt` existe) ; niveau sous le rôle ;
+  rangée des 4 pièces d'armure portées (casque, plastron, gants, jambières, silhouette si vide ; lues seulement pour un membre
+  du même monde).
+- **[test]** **Cour de l'Observateur refaite** (style des onglets v4) : bandeau (rune, cour, rôle, choix du trône admin),
+  tuiles Trône du Roi / Trône de l'Empereur / Votre rôle, carte d'action (Votre Observateur avec sa tête, fiche, Révoquer /
+  Exécuter ; Nommer = liste qui défile ; Votre serment = nom d'emprunt, rendre son titre), carte « La charge ». « Cour de
+  l'Empereur Luo » (et non plus « du Empereur »).
+- **[test]** **Page Titres refaite** (`gen_pages_ui.py`, >>> Titres) : titre affiché (couleur de rareté, catégorie,
+  « Ne rien afficher »), bonus cumulés en 6 tuiles, collection par rareté (obtenus / total), liste en cartes sur 2 colonnes qui
+  défile (60 cartes), vues Obtenus / À découvrir, filtre de rareté.
+- **[test]** **Onglet Classes, fenêtre des compétences (2e passe)** : l'**arbre de talents ne disparaît plus jamais** (même
+  en vue Passifs, qui passe dans la colonne du milieu) ; au survol d'une compétence, sa fiche (icône, type, touche, recharge,
+  coût, rareté, description, soutiens) s'affiche dans une **case au-dessus de l'arbre** (`#SkHover`), qui sert aussi aux
+  talents ; elle reste affichée après le survol pour pouvoir la faire défiler. **Descriptions longues** (jusqu'à 1 500
+  caractères) : texte à hauteur libre dans une zone qui défile, plus de texte coupé ou qui déborde. Arbre plus serré (pas de
+  58 px). Filtres des compétences sur 2 rangées de 5.
+- **[test]** **Arbre de talents v3 (fenêtre de survol)** : plus de case au-dessus de l'arbre ; la fiche est une **petite
+  fenêtre flottante par-dessus l'arbre** (`#SkHover` dans `#TlStage`, cadre d'or) : à côté du talent survolé (à droite, sinon
+  à gauche, jamais sur le talent), en haut à gauche de l'arbre pour une compétence de la liste ; sa hauteur suit la longueur
+  du texte (estimée par `ClassesView.lines`), elle se ferme quand la souris s'en va. Arbre agrandi (paliers espacés de 78 px,
+  filets entre les paliers), légende (À prendre / Appris / Rang max / Palier fermé) et résumé des points sous l'arbre. Si le
+  client refusait le placement par Anchor (« failed customUI »), créer `eldanior/classes_survol_fixe.txt` : la fenêtre reste
+  alors en haut à gauche, hauteur fixe.
+- **[test]** **Plus de fond noir translucide autour du contenu des onglets** (quêtes, groupe, etc.) : `#FrameBody` du panneau
+  de contenu sans texture (`PanelBody`), dans le .ui et dans `scripts/system/gen_menu_ui.py` (frame_layers translucent) ;
+  le fond global de la fenêtre et celui des cartes restent.
+- **[test]** **Wiki = icône d'information** (« i », `IconInfo.png`, gen_barre_ui.py) à droite de la cloche des
+  notifications ; l'onglet Wiki n'est plus dans la barre (bouton caché, même onglet ouvert par `#NavWiki`, allumé quand il
+  est ouvert).
+- **[test]** **Arbre de talents, design (3e passe)** : talents redessinés à 54 px (plus de flou d'agrandissement), halo d'or
+  derrière les talents appris (`TlGlow`), fonds de branche en dégradé avec filet (`TlColBg` / `TlColBgOn` quand la branche a
+  des points), numéros de palier dans des pastilles or (ouvert) / acier (fermé), ombre sous les liaisons, icône de la
+  branche (son talent ultime) dans l'en-tête. Textures : `scripts/system/gen_talents_textures.py` (+0,08 Mpx).
+- **[test]** **Zone de l'arbre agrandie et redessinée** : la carte Talents fait toute la hauteur de l'onglet (860 au lieu de
+  692 ; « Votre build » ne couvre plus que les deux colonnes de gauche) et 666 de large (liste des compétences 480 → 430).
+  Talents plus gros (54 px, icônes 36), paliers espacés de 80 px, bande de chaque palier (or pâle = ouvert, sombre = fermé),
+  en-têtes de branche avec filet d'or et barre de progression (rangs pris / rangs de la branche). Géométrie écrite pour le
+  Java dans `gui/tabs/TalentLayout.java` (généré par gen_pages_ui.py). À vérifier : la description de la classe dans
+  « Votre build » (zone plus étroite, police réduite d'un cran), la liste des compétences à 430 de large.
+- **[test]** **Arbre de talents : 9 paliers, 16 talents par branche** (avant 7 et 10) : trois voies aux paliers III et VI,
+  jonctions IV et VII, deux voies au VIII, ultime au IX (l'un des deux parents au rang maximal). 90 nouveaux talents (6 par
+  branche, `NEW` dans `scripts/classes/talents.py`, passifs inutilisés jusqu'ici : Frappe opportuniste, Posture solide,
+  Corps robuste, Rempart, Corps endurci, Défi des géants, Résilience, Sang vital, Persévérance, Second souffle, Vision
+  nocturne, Instinct de survie, Échine droite, Garde inébranlable…). Points pour ouvrir les paliers 0/3/8/14/22/32/45/60/75 ;
+  196 rangs par arbre pour 99 points au niveau 999. Les talents déjà pris sont conservés. **[réponse]** noms et effets des
+  nouveaux talents choisis sans validation. Lisibilité : liaisons plus épaisses (6 px) et plus claires, voile des talents
+  fermés moins sombre, en-têtes de branche sur fond, filets entre paliers.
+- **[test]** **Fenêtre de survol corrigée** : statistiques en 3 cases égales (Recharge / Coût / Rareté ne débordent plus à
+  droite), Soutiens et condition coupés aux mots, hauteur estimée plus large (le bas des longues descriptions sortait) ;
+  fermeture retardée de 180 ms et annulée par le survol suivant (elle clignotait en passant la souris), fiche non renvoyée si
+  c'est le même élément ; clic sur un talent = onglet et fiche dans le même envoi.
+- **[test]** **Évolutions : seulement le prochain palier** (« Palier N » / « Éveil » / « Transcendance », « prêt » ou
+  « niv. X ») ; pour une classe de base aux ~30 voies : « N voies possibles, 3 tirées au sort à l'évolution » au lieu de
+  3 cartes au hasard.
+- **[test]** **Journal de quêtes trié par catégorie** : en-têtes de catégorie (nom, couleur, nombre), ordre de
+  QuestCategory, liste qui défile (30 lignes).
+- **[test]** **Groupe : barre de mana** sous la barre de vie de chaque membre.
+- Compilé, jar NON reconstruit (partie en cours). À vérifier en jeu : la tête dans les sièges du groupe et chez
+  l'Observateur, la largeur des 2 colonnes de titres, les filtres de rareté (7 boutons) qui tiennent sur une ligne,
+  la fenêtre de survol (place à côté du talent, hauteur suffisante pour les longues descriptions).
+
+## Session du 2026-12-02
+
+- **[test]** **Touche T** : la touche arrivait mais le moteur refusait la rune (chaîne de la touche encore en cours) ; le mod
+  attend la fin de cette chaîne et retente 0,6 s. Compilé, jar NON reconstruit (partie en cours).
+- **[test]** **Onglet Classes** : survol d'une compétence = sa fiche dans la carte de droite ; clic = associer à la touche
+  ouverte (E/R/T) ; clic droit = retirer. Si le menu ne s'ouvre plus : créer `eldanior/classes_sans_survol.txt`.
+- **[test]** **Arbres de talents v2** (`scripts/classes/talents.py`) : v1 vue en jeu (« tout rempli, 141 points en
+  trop »). v2 : par branche 10 talents reliés sur 7 paliers (bifurcations et jonctions, l'ultime exige son parent au
+  max), talents de stats ET rangs de vrais passifs (vol de vie, exécution, épines, tourbillon, dernier rempart, or, XP…),
+  124 rangs par arbre pour 1 point / 10 niveaux. Nouveau dessin (liaisons dorées, cadres or/acier/verrouillé, octogone
+  pour l'ultime, « + » vert, paliers I–VII). Compilé, jar NON reconstruit (partie en cours). Les talents de la v1 sont
+  remis à zéro (anciens identifiants).
+- **[réponse]** Arbres : valeurs, rythme des points, réinitialisation gratuite ou payante, arbres pour Dragon / Observateur ?
+- **[test]** **Flèche de suivi sous la boussole** (package `tracking`, compilé, jar NON reconstruit : partie en cours) :
+  flèche d'or en 24 directions (une image par cran de 15°, une interface de mod ne tourne pas une image), distance
+  (« 40 m · 3 m plus bas »), nom de la cible ; losange « Vous y êtes » à l'arrivée ; « Dans un autre monde » sinon. La
+  cible apparaît aussi sur la carte et dans la boussole du jeu (icône par type, fluide). Le guide de quête descend dessous.
+  Cibles, dans l'ordre : son corps (tant qu'il a des objets), puis la quête suivie / principale / autres (une seule flèche,
+  les autres en icônes de boussole) : abattre = zone de chasse connue la plus proche (contrat, monstre étoilé, boss, poste
+  du rôle) ou monstre vivant à moins de 64 blocs s'il est plus près ; Sensei ; adversaire désigné ; prime d'un joueur =
+  SEULEMENT la dernière ville qui l'a vu ; criminel = son repaire ; contrat = sa zone ; attendus remplis = le PNJ à qui
+  rendre la quête. À vérifier : sens de la flèche (si elle est inversée gauche/droite : un signe à changer dans
+  `TrackHud.direction`), retard en tournant vite, icônes dans la boussole, place du guide sous la flèche.
+- **[à faire]** Suivi : objectifs « aller à un lieu » et « parler à un PNJ » dans les quêtes en chapitres (avec le skill
+  quest-creation) ; bouton « Suivre » sur les cartes Boss Mondial / failles / membres du groupe.
+- **[test]** **Marché et Marché noir refaits en cartes** (`scripts/system/gen_marche_ui.py`, `gui/tabs/MarketView`,
+  `shop/MarketTrade`) : tuiles Annonces / Mes ventes (n / 3) / Votre bourse + carte « Vendre un objet » (commande, taxe
+  12 % ou « aucune taxe »), filtres Tout / Abordables / Mes annonces, tri qui tourne (récentes, prix ↑, prix ↓, rareté),
+  12 cartes sur 2 colonnes (trait de rareté, quantité, vendeur, « il y a 3 h », prix grisé + « Trop cher » si la bourse ne
+  suffit pas). Acheter → Confirmer / Annuler sur la carte ; Retirer pour le vendeur, « Admin » pour un admin. Marché noir :
+  cartes charbon à filet rouge, masque, filtre actif rouge. Corrigé au passage : une carte vise son annonce (plus l'index :
+  une vente entre-temps ne fait plus acheter l'objet suivant), l'objet acheté va dans tout l'inventaire (plus seulement la
+  barre), un admin ne retire plus l'annonce d'un vendeur hors ligne (l'objet était perdu), date de mise en vente
+  sauvegardée. Compilé, jar NON reconstruit. À vérifier : les 2 colonnes tiennent dans la largeur, la piste du prix
+  (pièce d'or) et le bouton Annuler (✕) à côté de Confirmer.
+
+## Session du 2026-12-01
+
+- **[test]** **Icônes de compétence, touche T, Classes en pleine fenêtre** (jar reconstruit le 2026-12-02 à 10 h 39) :
+  - le mod ne chargeait plus : les 159 objets-icônes `Eldanior_SkIcon_*` pointaient vers `Icons/Abilities/` (refusé pour un
+    objet). Images copiées dans `Icons/ItemsGenerated/` et **réduites à 64 px** (elles faisaient 128 : vues zoomées).
+  - **T = compétence 3** (« capacité 4 » des réglages) : marche maintenant avec n'importe quel objet en main et à mains nues
+    (avant : seulement avec une arme à capacité). Exception : l'arbalète garde T pour recharger.
+  - **onglet Classes** : la carte du personnage se cache, l'onglet prend toute la fenêtre (colonnes 340 / 480 / 616).
+  - À vérifier : icônes entières dans les cases, T avec une pioche / un bloc / main vide, rien ne déborde dans Classes,
+    la carte du personnage revient sur les autres onglets.
+
+- **[test]** **Compétences par touche : liste + « Associer », touche T, icônes de compétence** (compilé, jar NON reconstruit) :
+  - HUD : les cases E, R et la nouvelle **T** montrent l'icône de la COMPÉTENCE (`Icons/Abilities/<rune>.png`) au lieu de la
+    pierre de rune : objets cachés `Eldanior_SkIcon_<rune>` (`scripts/runes/gen_icones_competences.py`, 159 objets ; à
+    relancer après une nouvelle rune). Rangée du HUD élargie à 900 (A E R T à gauche, l'endurance du jeu au milieu).
+  - Onglet Classes : plus de grilles de runes. Colonne du milieu = liste des compétences (icône, nom, rareté, recharge,
+    coût, touche occupée), 8 par page ; clic = fiche à droite ; bouton **Associer à E/R/T** et **Retirer**. Emplacement T ajouté.
+  - **Touche T** : le moteur n'a que 2 cases de compétence (E = case 0, R = case 3). T utilise la 4e touche de capacité du
+    jeu (« Utiliser la capacité 4 » : **à lier sur T dans Réglages > Contrôles**) ; au chargement, chaque arme à capacité
+    reçoit Ability4 = `Root_Eldanior_CompetenceT`, qui lance la rune choisie (gardée dans le sac, id dans
+    `PlayerLevelData.SkillT`). Marche seulement avec une arme en main, pas avec l'arbalète (sa touche 4 = recharger).
+  - À vérifier : log « touche T posee sur N arme(s) » au démarrage ; T lance la compétence (animation, mana, recharge sur
+    le HUD) ; Associer / Retirer / échange E↔R ; icônes de compétence visibles (HUD, liste, fiche).
+- **[test]** **Amis = icône** dans la barre du haut, à gauche du trophée et de la cloche, avec pastille rouge du nombre de
+  demandes d'ami (l'onglet texte Amis est caché, comme Titres).
+- **[test]** **Menu contextuel sur F et cadre de la cible** (d'après la capture « kiodrag » ; compilé, jar NON reconstruit) :
+  - menu d'interaction refait en **petit menu contextuel à droite du viseur** (`Social/PlayerMenu.ui`, `gen_social_ui.py`) :
+    pas de fond assombri, pseudo en capitales entre deux traits, ligne discrète (niveau, classe, PK/noblesse/maison/guilde),
+    lignes « icône blanche + libellé » dans l'ordre Échanger, Ami, Duel, Groupe (puis Guilde, Famille s'ils sont possibles).
+    Un clic **ferme le menu** et le résultat s'affiche en **notification** (vert / rouge). Échap ferme. Chuchoter : plus tard.
+  - **nameplate inchangé** (décision : le pseudo seul ; l'emblème de classe au-dessus de la tête n'est pas fait).
+  - **cadre de la cible** en haut (`hud/TargetHud`, `Hud/TargetHud.ui`, `scripts/system/gen_target_hud.py`) : miroir du
+    profil, tête du joueur visé (PlayerPortrait), emblème de crâne pour un monstre, niveau, nom (or, rouge si PK ; monstres
+    colorés selon l'écart de niveau), emblème de classe, vie et mana. Cible = ce que croise le regard à 24 blocs, gardée 6 s.
+    Guide de quête resserré à 320 de large pour lui laisser la place.
+  - À vérifier : position du menu à droite du viseur, icônes nettes, notification après un clic ; cadre visible sur un
+    joueur et sur un monstre, tête du joueur visé, nom traduit des monstres, rien ne chevauche la boussole ni le guide.
+
+- **[test]** **Menu : textes plus grands, fond noir, stats de combat** (compilé, jar NON reconstruit) :
+  - toutes les polices du menu +2 (+3 pour les toutes petites) par `scripts/system/ui_textes.py`, appelé à la fin de chaque
+    générateur (repère `// @textes-grossis` par bloc : jamais grossi deux fois). La fenêtre ne peut pas grandir en hauteur
+    (déjà 1036 / 1080 unités).
+  - fond noir translucide sur tout l'écran (racine de SystemPage.ui, 0,6 en plus du voile du jeu à 0,45).
+  - « Afficher les stats de combat » : 8 offensives (dégâts physiques, critique, dégâts critiques, vitesse, saut, butin,
+    événements rares, bonus d'XP) et 10 défensives (défense, esquive, vie, régén. de vie /min, mana, régén. de mana /min,
+    endurance, chutes, malus réduits, vigilance), avec une icône par ligne ; bonus en vert, zéro en gris.
+  - À vérifier : rien ne déborde (barre d'onglets, colonnes de la carte du personnage, fiches des onglets), fond assez sombre.
+- **[test]** **Onglet « Classes » du menu** (ex-Compétences, d'après la capture « Classes » ; compilé, jar NON reconstruit) :
+  carte « Votre build » (icône et nom de la classe, niveau, progression, description, évolutions) ; à gauche les
+  emplacements **A** (arme tenue), **E**, **R** (runes), **P** (passifs), cliquables, et « Recommandé » (caractéristiques
+  tirées des bonus de la classe, armes, runes de classe) ; au milieu les runes (équipées + sac) ; à droite « Talents » : fiche
+  de la capacité choisie (recharge, coût, touche, rareté, soutiens, classe) puis « Arbres de talents · Bientôt ». P = les
+  fiches de passifs. Gabarit : `scripts/system/gen_pages_ui.py` ; Java : `gui/tabs/ClassesView` + `CompetencesTab`.
+  À vérifier : l'onglet s'ouvre (pas de « failed customUI »), clic sur A/E/R/P, glisser-déposer des runes, textes qui tiennent.
+- **[test]** **F sur un joueur : menu d'interaction ; onglet Amis** (package `social`, compilé, mod démarré sur serveur
+  isolé, jar NON reconstruit) :
+  - v1 refusée par l'utilisateur : curseur façon SAO retiré (« juste son nom ») ; et F ne marchait plus sur rien (portes,
+    coffres, PNJ) : le composant `Interactions` posé sur un joueur remplace aussi SA propre touche F. v2 : rien n'est posé
+    sur les joueurs ; F est repérée par le paquet du client et les chaînes « Use » (`InteractionJoueurSystem`), avec la cible
+    visée ou un rayon du regard (4,5 blocs, aucun bloc devant). Les composants de la v1 sont retirés à la connexion.
+  - au-dessus du joueur : son pseudo seul (nom d'emprunt pour l'Observateur) ; rang, maison et PK sont dans le menu.
+  - menu : nom en vert / rouge PK / or noble, niveau, classe, guilde, maison, rang ; Ajouter en ami / Retirer, Inviter dans
+    le groupe (le crée au besoin), Recruter dans la guilde, Recruter dans la famille, Défier en duel, Proposer un échange.
+  - demandes d'ami et invitations de famille dans la cloche (l'entrée dans une famille se fait par invitation acceptée).
+  - onglet **Amis** après Groupe : demandes, amis en ligne puis hors ligne, Groupe, Retirer avec confirmation. `eldanior/amis.txt`.
+  - À vérifier : F rouvre portes, coffres et PNJ ; F sur le joueur fictif ouvre le menu ; F sur un vrai joueur aussi.
+- **[test]** **Joueur fictif figé** : il ne suit plus personne ; il reste à sa place (2,5 blocs devant vous à la création,
+  tourné vers vous), figé et invulnérable, avec son pseudo, et rejoint quand même votre groupe (plus de recrutement à F).
+  F sur lui : le menu d'interaction (il accepte tout de suite l'amitié et le groupe ; le reste répond « joueur fictif »).
+  Les anciens joueurs fictifs recrutés retournent à leur poste et s'y figent. 4 au plus par créateur.
+- **[test]** **Aperçu refait (v3, façon « Overview »)** : raccourcis en haut (Poche dimensionnelle, Runes, Titres,
+  Notifications) ; cartes à en-tête sombre, filet d'or et ornement (`ApCard`, `ApOrnament`) ; Équipement avec les
+  silhouettes du jeu dans les cases vides (casque, plastron, gants, jambières, utilitaire ; `gen_silhouettes.py`) ;
+  Inventaire avec les vues Sac / Sac à dos, les 4 niveaux du sac à dos, le tri, la barre d'action numérotée 1-9 ; barre des
+  gestes en bas ; carte Métiers avec « Palier total ». Cases de 60 (`ApSlot`), généré par `gen_apercu_ui.py`.
+  À vérifier : silhouettes visibles seulement sur les cases vides, numéros de la barre au bon endroit, raccourcis.
+- **[test]** **Joueurs fictifs** (`/es fictif creer [--nom] [--type] [--niveau]`, `inviter --quoi groupe|duel|echange|guilde`,
+  `retirer`, admin) : un aventurier au pseudo de joueur (dans le groupe), figé à sa place depuis la passe ci-dessus, qui
+  rejoint votre groupe (créé s'il le faut). Ses demandes arrivent dans la cloche ;
+  Accepter / Refuser les efface seulement. Registre `eldanior/joueurs_fictifs.txt` (`guards/FakePlayers`).
+  À vérifier : apparition, pseudo, ligne dans le groupe du HUD, notifications.
+- Jar reconstruit le 2026-12-01 à 11 h 44 (seuls des serveurs orphelins tournaient).
+- **[test]** **Profil du HUD (v4, d'après la capture)** : tête du joueur dans le médaillon (élément `PlayerPortrait` du
+  client, jamais utilisé par le jeu dans un .ui), cercle d'acier sur losange, losange de niveau, cartouche translucide à
+  grecques d'or ; bandeau d'infos collé en haut à droite, en dégradé vers la gauche. Compilé, jar NON reconstruit.
+  Si « failed customUI » à la connexion : créer `eldanior/hud_sans_portrait.txt` (icône de classe à la place, sans
+  recompiler) et me donner la ligne du `*_client.log`.
+- **[test]** **Menu système v4 (d'après les 8 captures de la référence)** : en-tête de page (losange + titre doré + sous-titre),
+  cartes plates bleu nuit à la place du cadre doré du jeu (rouges pour un criminel), carte du personnage refaite (statut à
+  gauche, liens à droite, personnage 3D sur un emblème, vitaux, caractéristiques avec l'avis « point à répartir », bouton
+  « Afficher les stats de combat » → colonnes offensives / défensives). `scripts/system/gen_menu_ui.py`. Compilé, jar NON
+  reconstruit.
+- **[test]** **Aperçu v4** : armure (colonne gauche) et utilitaires (sous le personnage) dans la carte du personnage,
+  raccourcis à droite ; cadre « Statut » (6 tuiles) au-dessus de l'inventaire, remplacé par le sac à dos au clic sur une
+  icône de sac (bouton « Retour ») ; l'inventaire reste l'inventaire. **Groupe** (5 sièges, inviter, règles), **Guilde**
+  (fiche, tuiles, contrats, membres et gestion ; sans guilde : guildes qui recrutent ; noble : carte « indisponible »),
+  **Quêtes** (journal cliquable + fiche, bouton « Suivre cette quête »). `gen_apercu_ui.py`, `gen_pages_ui.py`.
+  À vérifier : ouverture du menu, glisser-déposer armure/utilitaires depuis la carte, clic sur un sac à dos, guilde
+  avec la liste d'invitations dépliée (peut dépasser la carte).
+
+## Session du 2026-11-30
+
+- **[test]** **HUD et menu agrandis, v3 « pixel perfect »** : mesures prises sur les captures du serveur MMO (l'interface
+  du jeu fait 1080 unités de haut ; nos textes de 10-13 faisaient 8-10 points à l'écran). Nom 22, titres de quête 18,
+  objectifs 15, compteurs 14-17 ; portrait 104 avec l'icône du type de classe et le blason du rang à côté du nom ;
+  compétences Q 80 / E-R 64, touches 24 ; barres de vie et mana 22 ; bandeau d'infos 40 ; suivi des quêtes 380 de large.
+  Textures refaites à 2 px par unité pour leur taille exacte (`gen_hud_mmo.py`), documents du HUD générés par
+  `scripts/system/gen_hud_ui.py`. Menu : panneaux 880 de haut, contenu 980 de large, barre du haut 52, onglets en 14,
+  cases de l'Aperçu 64, cartes de métier 94×118. Vérificateur des .ui : `scripts/system/check_ui.py` (à lancer après
+  chaque changement d'interface). À vérifier en jeu : lisibilité, rien ne déborde à droite de la barre du haut.
+- **[test]** **Menu et HUD, 3e passe** (demande : netteté, détails, notifications, trophée, sac à dos) :
+  - barre du haut du menu : pièces portées (impériales, or, argent, cuivre) + banque, **trophée** = Titres (l'onglet texte
+    Titres est caché), **cloche** = panneau Notifications avec pastille rouge ; la même cloche apparaît dans le bandeau du HUD ;
+  - **Notifications** (`gui/tabs/NotificationsTab`) : invitations de groupe / guilde / échange et défis en duel avec
+    Accepter / Refuser (mêmes actions que `/es party|guild|trade|duel accept|decline`), points de caractéristique (Voir →
+    Aperçu), prêt de la banque (reste à rendre, échéance) ;
+  - **sac à dos** dans l'Aperçu : boutons Sac / Sac à dos pour la grille, 4 niveaux (9 → 36 cases) allumés ou cadenassés,
+    tri du jeu (Type, Rareté, Nom) ;
+  - netteté : icônes dessinées à leur taille (trophée, cloche, cadenas, pastille), blasons de rang du suivi des quêtes
+    rendus à 26 px au lieu d'être réduits de 116 px, petits textes grossis.
+  À vérifier : Accepter depuis la cloche (groupe, guilde, duel ; l'échange ouvre sa fenêtre), la vue Sac à dos et le tri,
+  la largeur de la barre du haut quand beaucoup d'onglets sont visibles.
+- **[test]** **Onglet « Aperçu » du menu système** (façon « Overview », ouvert par défaut et par la touche d'inventaire) :
+  au centre l'armure, les utilitaires, le sac et la barre d'action (clic = équiper / ranger / passer du sac à la barre,
+  glisser = poser à la case, échange si les deux cases l'acceptent) ; à droite les 12 métiers (appris ou non, palier
+  Novice → Maître et avancement). `gui/tabs/ApercuTab`, panneau généré par `scripts/system/gen_apercu_ui.py`.
+  À vérifier : les 4 grilles se remplissent, un clic sur un casque l'équipe, glisser entre sac et barre, les icônes d'établi.
+- **[test]** **HUD complété** (éléments manquants par rapport au serveur MMO) : bandeau en haut à droite (pièces portées
+  impériales/or/argent/cuivre, banque, joueurs en ligne, heure du monde, nom du monde, `Hud/InfoBar.ui`) ; guide de quête
+  sous la boussole (`Quest/QuestGuide.ui`) ; barres de vie et de mana avec les nombres (celles du jeu masquées) ; avis
+  « point de caractéristique disponible » ; compétences décalées à gauche pour laisser l'endurance au centre.
+  À vérifier : rien ne chevauche la barre d'objets ni l'endurance, l'heure suit le jour, les barres suivent les dégâts.
+- **[test]** **Touche d'inventaire → menu système** (demande de l'utilisateur, d'après un serveur MMO) : le client demande la
+  fenêtre de fabrication rapide à chaque ouverture de l'inventaire ; `config.NoPocketCrafting` la fournit et `gui.InventoryKey`
+  ouvre alors le menu système par-dessus (pas avec un coffre ou un établi ouvert). Bouton **Inventaire** dans la barre du haut
+  du menu = inventaire du jeu ; `/es inventaire` = la touche ouvre toujours celui du jeu (choix retenu,
+  `eldanior/inventaire_natif.txt`). À vérifier : le menu s'ouvre bien à la touche, le bouton Inventaire ouvre celui du jeu
+  sans revenir au menu, les coffres et établis restent normaux.
+- **[test]** **Menu système : barre d'onglets en haut de l'écran** (`SystemPage.ui #TopBar`) à la place de la colonne
+  d'icônes : onglets en texte (actif en or avec une pointe), niveau et or, Inventaire, fermer. Textures :
+  `scripts/system/gen_hud_mmo.py`. À vérifier : tout tient en largeur, le panneau ne passe pas sous la barre.
+- **[test]** **HUD façon MMO** : profil en haut à gauche (`hud/ProfileHud`, médaillon au rang d'aventurier, niveau, nom,
+  classe, XP ; remplace la barre d'XP du bas) avec les autres membres du groupe dessous ; suivi des quêtes compact à droite
+  (`gen_quest_hud.py` refait) ; **barre de compétences** au centre au-dessus des barres de vie/mana (`hud/SkillBarHud`) :
+  Q = capacité de l'arme (jauge d'énergie), E = rune de la compétence 1, R = rune de la compétence 2, avec les soutiens et
+  la recharge (notée au lancement d'une rune du mod). La barre de capacités du jeu (bas droite) est masquée.
+  À vérifier : touches A/E/R (A affiché à la place de Q, demande du 2026-12-01 ; une touche changée dans les réglages n'est pas reflétée), recharge
+  juste, jauge de l'arme, carte de l'Observateur (Arkies Domini, à droite) qui peut chevaucher le suivi des quêtes.
+- **[test]** **Corps debout corrigé** (retour en jeu : « debout et les yeux qui clignent ») : une emote ne s'applique pas à
+  un PNJ. Le corps reçoit maintenant une copie du modèle du mort dont **toutes les animations** (repos, marche, chute…) sont
+  la pose couchée, avec les yeux fermés (animation `CorpsYeux` dans l'emplacement Face) et une hitbox basse et large.
+  Modèle porteur des animations : `Server/Models/Eldanior/Eldanior_Soumission.json` (généré par
+  `scripts/statuts/gen_soumission_anims.py`), code `statuts/PoseModels`. L'emote `Eldanior_Corps` est supprimée.
+  À vérifier : couché, yeux fermés, F toujours possible sur la hitbox basse.
+- **[test]** **Aura de dignité sur les PNJ** (`AuraNpcSystem`, demande de l'utilisateur pour tester) : tout PNJ au modèle du
+  joueur (villageois, gardes, aventuriers, criminels…) plie devant un porteur d'aura. Un PNJ est au palier -1 : Chevalier =
+  1 degré, Baron 2, Comte 3, Duc 4, Marquis 5, Roi 6, Dragon 7 (moins au bord de l'aura, atténué si son niveau est plus
+  haut). Il se tourne vers le porteur, reste figé pendant le geste ou la posture (emplacement Status, animations du modèle),
+  ne peut plus le frapper à partir du 4e degré, et le porteur gagne son bonus de domination. Pas de malus de stats (les PNJ
+  n'en ont pas). Commandes d'essai : `/es aura dignite <n>` (5, 15, 30, 50, 75, 100, 1000) et `/es aura basculer`.
+  À vérifier : les postures des PNJ, qu'ils reprennent leur activité après, et les postures du JOUEUR (toujours par emote :
+  si elles ne marchent pas non plus, passer les joueurs sur la même méthode).
+- Assets validés sur serveur isolé, **jar reconstruit le 2026-11-30 à 16 h 21**.
+
+## Session du 2026-11-29
+
+- **[test]** **Effets de statut** (package `statuts`, catalogue `scripts/statuts/conception.py` → `gen_statuts.py`, liste dans
+  `docs/statuts.md`) : 11 malédictions (Faiblesse, Fragilité, Sang Maudit, Mana Fêlé, Silence, Oubli, Malchance, Fardeau,
+  Sceau de Mort, Peste contagieuse, Pillard) et 14 effets de combat (Affaibli, Ralenti, Épuisé, Esprit Embrumé, Armure Brisée,
+  Saignement, Gel progressif, Peur, Désarmé, Aveuglé, Exposé, vulnérabilités feu/froid/foudre), chacun avec son icône (128 px).
+  Malédictions sauvegardées (clé `Statuts`), elles s'écoulent hors ligne et restent après la mort ; Sang Pur retire les effets
+  de combat, jamais les malédictions. Essai : `/es statut donner <id> [--secondes N] [--cumuls N] [--joueur nom]`,
+  `/es statut retirer <id|tout>`, `/es statut liste`. Sur un monstre : visuel seul. À vérifier en jeu : icône et minuterie
+  dans le HUD, baisse des stats (Faiblesse x3), Peste qui passe à un autre joueur, Sceau de Mort à la fin, gel au 5e cumul de
+  Gel, Silence (la rune se dissipe), visuel remis après la mort.
+- **[plus tard]** **Sources des statuts** (décision de l'utilisateur) : objets, runes, monstres, boss et autres. Rien ne les
+  pose encore, sauf la commande admin. Il faudra aussi un moyen de lever une malédiction (prêtre, objet…).
+- **[test]** **7 passifs contre les statuts** (série DEFENSE, `conception.py`) : Esprit d'Acier (durée des malédictions),
+  Âme Inflexible (ignorer une malédiction), Corps Endurci (malus de stats réduits), Résilience (immunité après un effet de
+  combat), Regard du Défi (Peur, immunité au rang 6), Renvoi du Mal (renvoie la malédiction au lanceur), Échine Droite
+  (moins de degrés devant une aura). 97 séries ; `gen_passifs` → `gen_economie` → `gen_coffres` relancés.
+- **[test]** **Aura de dignité refaite** (`RuneAuraSystem`) : les joueurs de dignité plus faible dans le rayon plient selon
+  l'**écart de palier** : 1 tête baissée, 2 inclinaison, 3 inclinaison profonde (ralenti), 4 un genou, 5 deux genoux,
+  6 prosterné (plus aucune compétence), 7 écrasé face contre terre (Dragon devant un joueur sans dignité). Un degré de moins
+  au-delà du tiers du rayon, deux au-delà des deux tiers ; atténué si la victime a un niveau plus haut ; Échine Droite en
+  retire. Degrés 1-3 : geste rejoué toutes les 6 s ; 4-7 : posture tenue 2 à 5 s (immobile) puis 3 s de répit. Celui qui
+  plie perd **5 % de stats par degré**, le porteur en gagne 5 % par degré (le plus fort qu'il impose) ; à partir du 4e degré
+  on ne peut plus frapper le porteur. Artistes martiaux toujours insensibles. Poses : `scripts/statuts/gen_soumission_anims.py`
+  (emotes `Eldanior_Soumission_1..7`). Remplace l'ancien ralentissement ; la zone draconique (chaleur) reste.
+  À vérifier en jeu : les postures sur le joueur (emplacement Emote), sa caméra pendant la posture, le sens des poses
+  (genou, prosternation), et que le joueur reprend la main après la posture.
+- **[à regarder]** Les emotes `Eldanior_Soumission_*` apparaissent peut-être dans la roue des emotes des joueurs.
+- **[test]** **Corps laissé à la mort** (package `corps`) : les objets que le jeu aurait lâchés (50 % de chaque pile qui
+  tombe à la mort, ×2 avec la Malédiction du Pillard) vont dans un corps couché à l'endroit de la mort (PNJ `Eldanior_Corps`
+  habillé du skin du mort, « Corps de X »). Tout le monde le fouille avec F (fenêtre de coffre du jeu, on ne peut que
+  reprendre) ; vide, il disparaît ; au bout de 30 min, il disparaît avec ce qu'il contient. Jamais dans les failles.
+  Contenu sauvegardé (`eldanior_data/corps.bson`) : après un redémarrage, le corps revient, mais avec l'apparence par défaut
+  si le mort n'est pas connecté. À vérifier en jeu : la pose couchée (emote sur un PNJ), la touche F, la fenêtre, la
+  disparition à vide, l'écran de mort (liste des objets perdus), une mort en duel (le corps apparaît aussi).
+- Assets validés sur serveur isolé (seuls échecs : `Launch_Projectile_Spell` et une page de passif au nom malformé, déjà
+  présents avant). **Jar reconstruit à 22 h 40** (aucune partie ouverte).
+
+- **[test]** **Moins de compétences dans les coffres** : poids des familles « page » (passifs) et « manuel » (runes) divisés
+  par 2 dans `scripts/coffres/conception.py` (puis `gen_coffres.py`). Chance par objet tiré, avant → après : donjon commun
+  10 → 5,5 % / 8 → 4,4 % ; donjon 12 → 6,7 % / 10 → 5,6 % ; boss 15 → 9,3 % / 15 → 9,3 % ; légendaire 24 → 15,8 % /
+  24 → 15,8 % ; failles F 8 → 4,3 % / 5 → 3,2 %, E 10 → 5,5 % / 8 → 4,4 %, D 13 → 7,9 % / 11 → 6,7 %, C 14 → 8 % / 12 → 6,9 %.
+  Les coffres sont les seules sources de pages et de manuels (les monstres n'en lâchent pas). Pas de Java : jar à reconstruire
+  pour embarquer `eldanior/coffres.json`.
+- **[test]** **Instinct de Survie corrigé et refait** (`DetectionSystem`) : le radar s'allumait dès le premier point de Chance,
+  **même sans la compétence** (il ne regardait que la « portée des menaces »). Maintenant : seulement avec le passif ; menaces =
+  monstres hostiles, hors-la-loi et joueurs hors du groupe, de la guilde et de la famille (plus les villageois, gardes, animaux,
+  familiers, invocations, morts) ; balayage 1 fois par seconde dans le monde du joueur (avant : toutes les entités du serveur à
+  chaque tick, mondes mélangés) ; alerte en bas à droite quand une **nouvelle** menace arrive (une toutes les 4 s au plus) avec
+  les 3 plus proches, leur distance et leur direction (devant/derrière/gauche/droite), joueurs invisibles signalés. À vérifier :
+  le sens gauche/droite, les noms des monstres (plaque de nom).
+- **[test]** **25 passifs de plus (2e lot)** dans `conception.py` : esquive (Réflexes Aiguisés, Contre-Attaque, Pas de l'Ombre,
+  Second Élan), résistances (Pare-Flèches, Peau du Tonnerre, Chute Féline, Sang Pur, Défi des Géants, Garde du Duelliste),
+  combat (Tueur de Géants, Critique Dévastateur, Duelliste, Lame Venimeuse, Tourbillon, Frappe Étourdissante), protection
+  (Armure Lourde, Garde Préparée, Protecteur, Inébranlable), XP et gains (Mentor, Apprenti Prodige, Fortune, Main Verte,
+  Bûcheron). 150 pages neuves. Effets sans particules : `Eldanior_Passif_Venin_R1..6`, `Eldanior_Passif_Etourdi`. Récoltes :
+  `GatherPassiveEvents`. À vérifier en jeu : recul réduit (Inébranlable), poison et étourdissement, récolte avec F (Main
+  Verte : l'événement d'utilisation du bloc n'est peut-être pas émis par les cultures ; casser la culture mûre marche),
+  causes de dégâts « Projectile », « Lightning », « Fall ». **Butin** : les coffres tirent une famille (page, manuel…) puis un
+  objet de cette famille : ajouter des pages ne change pas la chance d'avoir une page (les lignes de `LootTableConfig` ne
+  servent pas à l'ouverture des coffres à profil).
+  Compilé, **jar à reconstruire hors partie**.
+- **[test]** **Statue des Classes** (`Bench_Class_System`) : elle a son propre modèle et ne reprend plus le Banc des
+  Souvenirs. Une Gardienne des Voies en marbre, sans visage, tient un orbe de cristal qui flotte et tourne. Derrière elle, une
+  auréole d'or porte les 5 médaillons des classes de base (épée, bâton, arc, dagues, pièce). Elle a aussi son nom, son icône
+  et sa hitbox. Généré par `scripts/classes/gen_statue_classes.py src/main/resources [aperçu]`. Rien n'a changé dans le code.
+  À vérifier en jeu : l'animation de l'orbe, la lueur `Lore_Note_Glow` au pied et la hitbox (l'auréole fait 2 blocs de large).
+  **Jar à reconstruire hors partie.**
+- **[test]** **Notifications en bas à droite** (fil de notifications du jeu, `PassiveNotifier`) : « Esquive ! » à chaque esquive
+  automatique réussie, et « Passif : Frappe Instinctive · Parade » quand des passifs se déclenchent (attaque, défense, ennemi
+  tué, Prospecteur, Économie Arcanique). Un même passif n'est annoncé qu'une fois toutes les 5 s ; les passifs permanents
+  (dégâts fixes, réductions, stats, maîtrises d'arme, Brise-Armure, Soif de Sang…) ne sont jamais annoncés
+  (`IPassiveCombatSkill.notifies()`). Toujours aucune particule. Compilé, **jar à reconstruire hors partie**.
+- **[test]** **20 nouveaux passifs à 6 rangs** (`scripts/passifs/conception.py`, section « NOUVELLES SERIES ») : Exécuteur,
+  Coup dans le Dos, Brise-Armure, Sang du Berserker, Étendard de Guerre, Épines, Peau Élémentaire, Garde Inébranlable, Pas Léger,
+  Soif de Sang, Festin du Vainqueur, Esprit Calme, Dernier Rempart, Élan du Chasseur, Affinité Runique, Flux Runique, Économie
+  Arcanique, Prospecteur, Érudit, Langue d'Argent. Les **« Pages effacées »** reprennent du service : 32 d'entre elles apprennent
+  un rang d'une nouvelle série (91 pages neuves pour le reste) ; pages dans le butin (mêmes chances que Frappe Instinctive au
+  même rang), les coffres et `prix.json`. Effets hors combat dans `PassiveHooks`, `PassiveTickSystem` (Pas Léger, Esprit Calme)
+  et `ProspectorBreakEvent`. **Flux Runique changé** : réduire la recharge des runes est impossible côté serveur (le client
+  garde sa propre recharge), il donne +X % de dégâts 5 s après une rune. **Dernier Rempart** a un délai propre (10 → 4 min).
+  L'**Érudit** compte toute l'XP gagnée sauf l'admin et le duel (`addExperienceRaw`). À vérifier en jeu : renvoi des Épines,
+  endurance de la garde (multiplicateur du moteur), vitesse de l'Élan, remboursement de mana, prix chez un marchand, minerai
+  du Prospecteur. Compilé, **jar à reconstruire hors partie**. `gen_passifs.py` lit maintenant les rangs des anciennes classes
+  dans `scripts/passifs/ancien/tiers.json` (elles ont quitté git dans « update V1.2 »).
+- `skill_page_baton_magique` reste une page effacée (aucun objet n'existe pour elle).
+
+- **[test]** Nom des gardes, patrouilleurs, chevaliers, gardes royaux, chevaliers errants et assassins : le rang martial
+  (« Disciple Martial », « Expert Martial »…) n'est affiché que pour les PNJ de l'Empire Luo ; ailleurs le rôle (« Garde »,
+  « Patrouilleur », « Chevalier »…). Disciples et Sensei gardent leur rang partout. Le combat (aura de Ki, techniques) ne
+  change pas. Compilé, **jar à reconstruire hors partie**.
+- **[test]** **Arts martiaux réservés à l'Empire Luo** : hors de l'Empire, gardes, patrouilleurs, chevaliers, gardes royaux,
+  chevaliers errants et assassins se battent **sans** aura de Ki, techniques, lames ni réduction des dégâts
+  (`MartialRanks.practices`). Disciples et Sensei du dojo gardent leurs arts partout.
+- **[test]** **Domaine Divin au Maître Suprême, Incarnation de l'Âme au Dieu Martial** (inversés) : fiches et objets des runes,
+  manuels (« la classe Maître Suprême ou plus haut »), classes de la voie, PNJ martiaux. L'Incarnation donne toujours 2 doubles
+  pendant 30 s. Les joueurs Maître Suprême qui avaient déjà appris l'Incarnation la gardent (rien n'est retiré).
+- **[test]** **`/es family` retirée** : tout était déjà dans les fenêtres (onglet Famille pour choisir sa maison, Terres de
+  l'intendant pour un duché, « Accueillir » chez l'intendant, Comptoir dans la catégorie Empire). Le message de promotion
+  Marquis / Duc renvoie maintenant vers ces fenêtres.
+- **[test]** **Esquive automatique : hologramme + dash de 8 blocs** (`EsquiveDash`) : à l'esquive, une copie bleutée du
+  joueur (skin, pose) reste là où il a été visé pendant 1,5 s puis se dissipe en éclats ; le joueur file sur 8 blocs (environ
+  3 avant, +5) à vitesse constante pendant 0,3 s, puis s'arrête en douceur, en laissant une traînée bleu-blanc. Protégé des
+  chutes 2 s. À vérifier : distance réelle (`EsquiveDash.DISTANCE`), rendu de l'hologramme, sens gauche/droite. Compilé,
+  **jar à reconstruire hors partie**. Validé par l'utilisateur en jeu (« c'est ce que je voulais »).
+- **[test]** **Esquive : coups dans le dos et direction du dash** : la règle « moitié de chance dans le dos » est retirée (de dos,
+  l'esquive ne se déclenchait presque jamais). Le dash essaie plusieurs directions à l'opposé de l'ennemi (jusqu'à 90°),
+  écarte murs et rebords de plus de 4 blocs (le dash s'arrête avant, même vitesse ; pas de test de rebord en l'air) et
+  préfère le sens où le joueur se déplaçait. À vérifier : esquive de dos, dos au mur, au bord d'une falaise, en courant
+  (si la vitesse du joueur n'est pas connue du serveur, la préférence de mouvement ne joue pas). Compilé, **jar à
+  reconstruire hors partie**.
+- **[test]** **Exécution Céleste, rendu réaliste** (même jour) : plus aucun anneau qui grandit, colonne ni éclat doré autour du joueur ; traînée de lame = vrai ruban accroché à la poignée (`Root_Execution_Trainee_*`, trails `Execution_Lame*`, particules fines seulement si le ruban ne démarre pas) ; impacts d'épée vanilla (`Impact_Sword_Basic_New`, `Impact_Critical` à la décapitation), poussière aux appuis, aux freinages, pendant les ruées et sous les épées qui tombent ; croissant d'air vanilla devant l'Apprenti ; particules d'aura affinées. À vérifier : le ruban apparaît-il bien quand le serveur lance l'interaction sur un joueur ?
+- **[test]** **Exécution Céleste v2, « Voie du Iaijutsu »** (ta description détaillée phase par phase) : 16 animations propres (`scripts/artefacts/execution_anims.py` : posture, concentration, dégainage, coupes, fin, rengainage lent, corps et jambes par cinématique inverse), trajectoire réelle de la lame exportée (`eldanior/execution_trajectoires.json`) pour que les traînées suivent la lame, sort réécrit en chronologie à l'image près (`ExecutionCeleste.java`). Apprenti : 1 coupe horizontale ; Disciple : croix dorée ; Expert : ruée + 3 coupes, images de départ ; Maître : 2 épées aux épaules, main gauche qui désigne, épées à 3 hauteurs qui convergent ; Grand Maître : arsenal de 4 rangées (52 épées max) qui tombe ; Saint : projections katana en main (debout/accroupies/suspendues), réseau d'éclairs, coupes simultanées, zone quadrillée ; Maître Suprême : lame divine qui grandit, domaine, temps suspendu (ennemis figés et ternes), jugement instantané, dissipation. Lanceur immobilisé pendant les phases immobiles (`Execution_Ancrage`), geste interrompu à la mort. L'interaction de lancement ne joue plus IaiCharging (elle effaçait la posture). À vérifier : sens réel des coupes, yeux fermés (`Exec_Yeux_Fermes`, essai), katana tenu par les images rémanentes, charge réseau de l'arsenal, durées. Compilé, **jar à reconstruire hors partie**.
 - **[à faire]** Classes cachées : obtenues par un exploit comme l'Observateur (ex. Chevalier de la Mort après le Roi de la
   Mort, Champion de l'Arène après N duels gagnés), Légendaire au plus.
 - **[à faire]** Quête d'Éveil (niveau 650) : aujourd'hui seul le niveau est demandé.
@@ -194,19 +1136,10 @@ traductions). Index des effets : `python3 scripts/passifs/gen_effets_index.py`. 
 
 ## Liste de contrôle — carte du continent (2026-11-22, le soir)
 
-Sauvegarde solo **« Eldanior - carte »** (`Saves/Eldanior_Carte`, Créatif), tirée de l'image `~/Documents/Maps`. Détail :
-section 9 de `docs/plan-carte-eldanior.md`. Le mod doit être activé dans ce monde : son générateur fabrique le monde normal
-de Hytale au-delà de la carte.
-
-- [ ] Ouvrir le monde : apparition dans les plaines du centre (6, 160, 6).
-- [ ] **Arbres sur les pentes** : entiers, pas coupés en escalier ni flottants.
-- [ ] **Fleuves et rivières** : continus, eau calme, sans trous ni cascades bizarres ; **plages de sable** au bord de la mer
-      et des rivières.
-- [ ] **Montagnes** : pics, roche sur les pentes raides, neige au-dessus d'environ Y 212, pas d'arbres sur la neige.
-- [ ] Biomes : taïga et prairies au nord, plaines et collines au centre, forêts d'automne au sud, bambouseraies avec glycines
-      au sud-est (à garder ou non ?).
-- [ ] **Bord de la carte** (au-delà d'environ 6 100 blocs du centre) : la mer puis le monde normal de Hytale, sans mur.
-- [ ] Carte du jeu (M) : elle montre les couleurs des zones, pas le relief. Est-ce gênant ?
+Supprimée le 2026-12-13 à la demande de l'utilisateur : le générateur `EldaniorWorldGen`, ses fichiers
+(`Server/World/Eldanior`, zones `Eldanior_*`) et les scripts du continent n'existent plus. La sauvegarde
+`Saves/Eldanior_Carte` ne s'ouvre plus. Les scripts de conversion Minecraft (`scripts/carte/mc_*.py`, `DownstonGen.java`)
+sont gardés.
 
 ## Liste de contrôle — session du 2026-11-19 / 20 (territoires, boss, événements)
 
@@ -462,7 +1395,7 @@ place de Couronne, hiérarchie à 7 rangs dans les ordres, livre de comptes en c
 (partie en cours) : quitter le jeu, `./gradlew jar`, relancer.
 
 À faire (décidé) :
-- **[à faire] Famille Luo : 7 Mouvements au lieu de 12**, un par rang martial (Apprenti 1, Disciple 2, Expert 3, Maître 4,
+- ~~**Famille Luo : 7 Mouvements au lieu de 12**~~ (remplacé le 2026-12-09 : un seul Mouvement), un par rang martial (Apprenti 1, Disciple 2, Expert 3, Maître 4,
   Grand Maître 5, Saint 6, Maître Suprême 7). Supprimer les manuels `Eldanior_Mouvement_Luo_08` à `_12` (objets, modèles,
   icônes, `FamilyMovements`, filtre du Sensei, catégorie créative).
 - **[à faire] Rang martial plafonné à Maître Suprême** pour les joueurs ET les PNJ : plus personne ne devient Dieu Martial
@@ -474,7 +1407,7 @@ place de Couronne, hiérarchie à 7 rangs dans les ordres, livre de comptes en c
 - **[à faire] Observateur exécuté : les reliques de famille sont exclues de l'effacement** (rendues à la famille).
 - **[à faire] PNJ Exclusifs = PNJ non personnalisables** (Dresseur, Commerçant immobilier, Maître de guilde, Sensei,
   Forgeron légendaire…) : refaire la catégorie du poste en conséquence (pas de statut ni de spécialité à régler pour eux).
-- **[à faire] Forgeron légendaire : retirer Durgrim et Elarion**, seul Tetsugen Luo reste.
+- ~~Forgeron légendaire : retirer Durgrim et Elarion~~ : fait le 2026-12-09.
 - **[à faire] Tomes Impériaux** : les rendre trouvables par les quêtes, les butins et les PNJ.
 - **[à faire] Infobulle d'une rune qui reste à l'écran** : souris au-dessus d'une rune du menu Système + Échap → la fenêtre
   se ferme mais la description de la rune reste affichée.
@@ -1068,11 +2001,9 @@ d'interaction des gardes ; création des nouvelles quêtes.
 
 ## 2. J'attends une réponse
 
-- **[réponse] Exécution Céleste (1er Mouvement)** : le geste actuel n'est pas le bon (attaque verticale à l'Apprenti). Tu as
-  choisi de le décrire toi-même : décris le geste attendu (corps, lame, déplacement, ce qui arrive à la cible) et je refais
-  la technique. Rien n'a été changé dans le sort en attendant.
 
-- **[réponse] Incarnation de l'Âme et Domaine Divin du Clan Luo** : proposition à valider (`plan-clan-luo.md`, fin du fichier :
+- **[réponse] Incarnation de l'Âme et Domaine Divin du Clan Luo** (paliers tranchés le 2026-11-29 : Domaine au Maître
+  Suprême, Incarnation au Dieu Martial ; reste à valider leur forme) : proposition à valider (`plan-clan-luo.md`, fin du fichier :
   « Âme du Dragon d'Or », « Éclipse du Soleil Noir »). Les autres clans ensuite. Attention (2026-11-18) : le Domaine Divin
   était prévu au Dieu Martial, rang supprimé ; à replacer (Maître Suprême ?) ou abandonner.
 - **[réponse] Proposition B du plan Clan Luo** (9 compétences évolutives de la voie martiale) : pas encore tranchée.
@@ -1159,7 +2090,7 @@ Reste :
 - **[à faire] Paiement par la trésorerie** de la famille (aujourd'hui : pièces de l'acheteur).
 - **[à faire] Contenu de la réserve** à valider (bannière, présentoir, tenues des membres) ; parchemins de rune plus tard.
 - **[à faire] Tenues de chef** (Doyen, Patriarche) : remises par le rang, pas vendues ; à confirmer.
-- **[à faire] Agréer / révoquer les marchands du Comptoir** (`/es family`) : à déplacer dans l'intendant Luo.
+- ~~Agréer / révoquer les marchands du Comptoir~~ : chez l'intendant Luo (catégorie Empire), `/es family` retirée le 2026-11-29.
 - **[à faire] Décrets royaux** : ne sont plus accessibles depuis la suppression de l'onglet Territoires ; à remettre chez
   l'intendant de la maison royale (Eldanior).
 
@@ -1192,8 +2123,7 @@ Reste :
 - **[à faire] Rune de famille Runkandel** : Lame d'Aura Céleste (`Rune_AuraBlade` existe avec l'icône vanilla empruntée
   `Rune_WindStrike` : il lui faut son propre emblème ; je n'y ai pas touché).
 - **[à faire] Runes des classes mages** : feuille de route du 2026-10-26 (`references/mage-roadmap.md` du skill).
-- **[à faire] Commande `/es family`** (agréer / révoquer les marchands du Comptoir) : à déplacer dans l'intendant, voir
-  `docs/plan-intendant.md`.
+- ~~Commande `/es family`~~ : retirée le 2026-11-29 (tout est dans l'intendant et l'onglet Famille).
 - **[à faire] Forgerons légendaires** : à voir en jeu, contenu à ajuster.
 - ~~Quêtes des PNJ : système désactivé~~ : remplacé par les quêtes façon Chapitres (bloc de poste « Quêtes : Activées »,
   carte « + ») ; il reste à vérifier en jeu qu'un PNJ valide une étape « va parler à… » (§ 1).

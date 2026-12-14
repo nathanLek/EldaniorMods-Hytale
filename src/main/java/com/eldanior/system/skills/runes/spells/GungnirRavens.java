@@ -17,11 +17,13 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Inv;
 
 /**
  * Hugin et Munin, les corbeaux d'Odin : tant qu'un joueur tient Gungnir, deux corbeaux tournent au-dessus de lui
@@ -38,10 +40,10 @@ public class GungnirRavens extends EntityTickingSystem<EntityStore> {
     private static final double SWEEP_RADIUS = 16;
 
     private static final class Pair {
-        final Ref<EntityStore>[] ravens;
+        final List<Ref<EntityStore>> ravens;
         final long spawnedAt;
         @SuppressWarnings("unchecked")
-        Pair(Ref<EntityStore> a, Ref<EntityStore> b, long at) { ravens = new Ref[]{a, b}; spawnedAt = at; }
+        Pair(Ref<EntityStore> a, Ref<EntityStore> b, long at) { ravens = Arrays.asList(a, b); spawnedAt = at; }
     }
 
     private static final Map<UUID, Pair> ravens = new ConcurrentHashMap<>();
@@ -50,7 +52,7 @@ public class GungnirRavens extends EntityTickingSystem<EntityStore> {
     /** Le joueur tient Gungnir en main. */
     public static boolean holds(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        var inv = player != null ? player.getInventory() : null;
+        var inv = player != null ? Inv.of(player) : null;
         ItemStack held = inv != null ? inv.getActiveHotbarItem() : null;
         return held != null && !held.isEmpty() && Gungnir.ITEM_ID.equals(held.getItemId());
     }
@@ -75,7 +77,7 @@ public class GungnirRavens extends EntityTickingSystem<EntityStore> {
         Vector3d at = SpellFx.position(me, store);
         if (at == null) return;
         long now = System.currentTimeMillis();
-        if (pair == null || (now - pair.spawnedAt > RESPAWN_MS && (!pair.ravens[0].isValid() || !pair.ravens[1].isValid()))) {
+        if (pair == null || (now - pair.spawnedAt > RESPAWN_MS && (!pair.ravens.get(0).isValid() || !pair.ravens.get(1).isValid()))) {
             if (pair != null) for (Ref<EntityStore> r : pair.ravens) SpellFx.remove(r, cb);
             Vector3d above = new Vector3d(at).add(0, ORBIT_HEIGHT, 0);
             ravens.put(uuid, new Pair(spawn(me, above, new Vector3d(1, 0, 0), store, cb), spawn(me, above, new Vector3d(-1, 0, 0), store, cb), now));
@@ -83,7 +85,7 @@ public class GungnirRavens extends EntityTickingSystem<EntityStore> {
         }
         double base = now / 1000.0 * ORBIT_SPEED;
         for (int i = 0; i < 2; i++) {
-            Ref<EntityStore> r = pair.ravens[i];
+            Ref<EntityStore> r = pair.ravens.get(i);
             if (r == null || !r.isValid()) continue;
             double a = base + i * Math.PI;
             Vector3d p = new Vector3d(at).add(Math.cos(a) * ORBIT_RADIUS, ORBIT_HEIGHT + 0.2 * Math.sin(2 * a + i), Math.sin(a) * ORBIT_RADIUS);
@@ -107,7 +109,7 @@ public class GungnirRavens extends EntityTickingSystem<EntityStore> {
         Vector3d at = SpellFx.position(me, store);
         if (at == null) return;
         Set<Ref<EntityStore>> owned = new HashSet<>();
-        for (Pair p : ravens.values()) owned.addAll(Arrays.asList(p.ravens));
+        for (Pair p : ravens.values()) owned.addAll(p.ravens);
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(at, SWEEP_RADIUS, store))) {
             if (e == null || !e.isValid() || owned.contains(e)) continue;
             ModelComponent model = store.getComponent(e, ModelComponent.getComponentType());

@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import com.eldanior.system.util.Inv;
 
 /**
  * Bourse en pieces du sac (sac, reserve, barre d'action) : valeur totale en cuivres, paiement avec monnaie rendue (les pieces
@@ -37,7 +38,7 @@ public final class CoinWallet {
     }
 
     private static ItemContainer bag(Player player) {
-        return player.getInventory().getCombinedBackpackStorageHotbar();
+        return Inv.of(player).getCombinedBackpackStorageHotbar();
     }
 
     /** Valeur des pieces portees, en cuivres. */
@@ -173,5 +174,32 @@ public final class CoinWallet {
     public static String coinFor(long value) {
         for (Map.Entry<String, Long> c : COINS.entrySet()) if (value >= c.getValue()) return c.getKey();
         return "Elda_Copper_Coins";
+    }
+
+    /** Decompose une somme en pieces, de la plus grosse a la plus petite : [(id de piece, nombre)]. */
+    public static java.util.List<java.util.Map.Entry<String, Long>> coinBreakdown(long value) {
+        java.util.List<java.util.Map.Entry<String, Long>> out = new java.util.ArrayList<>();
+        for (java.util.Map.Entry<String, Long> c : COINS.entrySet()) {
+            long n = value / c.getValue();
+            if (n > 0) {
+                out.add(java.util.Map.entry(c.getKey(), n));
+                value -= n * c.getValue();
+            }
+        }
+        return out;
+    }
+
+    /** Affiche une decomposition en pieces dans les cases #&lt;prefix>Icon&lt;j> / #&lt;prefix>N&lt;j> d'une page .ui. */
+    public static void showCoins(com.hypixel.hytale.server.core.ui.builder.UICommandBuilder ui, String prefix, int slots,
+                                 java.util.List<java.util.Map.Entry<String, Long>> coins, String color) {
+        for (int j = 0; j < slots; j++) {
+            boolean on = j < coins.size();
+            ui.set("#" + prefix + "Icon" + j + ".Visible", on);
+            ui.set("#" + prefix + "N" + j + ".Visible", on);
+            if (!on) continue;
+            ui.set("#" + prefix + "Icon" + j + ".ItemId", coins.get(j).getKey());
+            ui.set("#" + prefix + "N" + j + ".Text", String.valueOf(coins.get(j).getValue()));
+            if (color != null) ui.set("#" + prefix + "N" + j + ".Style.TextColor", color);
+        }
     }
 }

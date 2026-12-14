@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
  * /incliner [--profond true] : le joueur s'incline (salut du Clan Luo, ouvert a tous). Geste Inclinaison ou InclinaisonProfonde
  * du jeu d'animations Luo_Gestes.
  */
-public class InclinerCommand extends AbstractAsyncCommand {
+public final class InclinerCommand extends AbstractAsyncCommand {
 
     private final OptionalArg<Boolean> deepArg;
 

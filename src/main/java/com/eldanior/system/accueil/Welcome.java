@@ -25,10 +25,11 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Accueil des nouveaux joueurs (2026-11-25) : a la premiere connexion (fiche neuve, ou remise a zero par le bouton admin
- * « Premiere connexion »), la fenetre WelcomePage s'ouvre et ne se ferme pas avant la fin : presentation du serveur, commandes,
- * choix d'une des 5 classes de base (pas de race : tout le monde est humain), et « Se connecter » qui envoie le joueur au point
- * d'apparition du monde.
+ * Accueil des nouveaux joueurs (2026-11-25, intro refaite le 2026-12-03) : a la premiere connexion (fiche neuve, ou remise a
+ * zero par le bouton admin « Premiere connexion »), HUD vide et ecran noir « Rejoindre le Serveur » (Intro, IntroPage), film des
+ * runes jusqu'a la statue des classes, puis la fenetre WelcomePage (choix d'une des 5 classes de base, pas de race : tout le
+ * monde est humain) ; « Se connecter » laisse le joueur devant la statue (point d'arrivee pose par un admin) ou, sans point,
+ * l'envoie au point d'apparition du monde. La presentation du serveur est passee au Guide (PNJ Tutoriel, TutorialPage).
  * Pendant ce temps il reste sur place, invisible (effet Elda_InvisTotal) et invulnerable (composant Invulnerable).
  *
  * Toutes les methodes tournent sur le thread du monde du joueur, hors du traitement d'un tick.
@@ -55,7 +56,9 @@ public final class Welcome {
                 if (!ref.isValid()) return;
                 Store<EntityStore> store = ref.getStore();
                 PlayerLevelData d = store.getComponent(ref, type());
-                if (d == null || d.isOnboardingDone()) return;
+                if (d == null) return;
+                PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
+                if (d.isOnboardingDone()) { if (pr != null) Intro.forget(pr.getUuid()); return; }
                 open(ref, store);
             } catch (Exception e) {
                 EldaniorLogger.error("[Accueil] ouverture a la connexion", e);
@@ -63,21 +66,17 @@ public final class Welcome {
         }), OPEN_DELAY_S, TimeUnit.SECONDS);
     }
 
-    /** Apercu pour un admin (/es accueil) : fenetre refermable, rien n'est applique, le joueur n'est pas cache. */
+    /** Apercu pour un admin (/es accueil) : intro puis fenetre de classe refermable, rien n'est applique, le joueur n'est pas cache. */
     public static void openPreview(Ref<EntityStore> ref, Store<EntityStore> store) {
-        Player player = store.getComponent(ref, Player.getComponentType());
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        if (player == null || pr == null) return;
-        player.getPageManager().openCustomPage(ref, store, new WelcomePage(pr, true));
+        Intro.start(ref, store, true);
     }
 
-    /** Cache le joueur et ouvre la fenetre d'accueil (thread du monde du joueur). */
+    /**
+     * Cache le joueur, l'amene devant la statue des classes et ouvre l'ecran « Rejoindre le Serveur » (Intro, 2026-12-03) ;
+     * la fenetre de classe (WelcomePage) suit le film. Thread du monde du joueur.
+     */
     public static void open(Ref<EntityStore> ref, Store<EntityStore> store) {
-        Player player = store.getComponent(ref, Player.getComponentType());
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        if (player == null || pr == null) return;
-        hide(ref, store, true);
-        player.getPageManager().openCustomPage(ref, store, new WelcomePage(pr, false));
+        Intro.start(ref, store, false);
     }
 
     /** Invisible et invulnerable pendant l'accueil (on), ou de nouveau visible et vulnerable (off). */
@@ -122,12 +121,18 @@ public final class Welcome {
 
         hide(ref, store, false);
         StarterKits.give(ref, store, model.getId());                          // kit de la classe : seulement ici (1re connexion)
-        toWorldSpawn(ref, store);
+        boolean tutorial = com.eldanior.system.quest.chapitres.TalkQuests.startTutorial(ref, store);   // quete « Tutoriel » (2026-12-03)
+        if (!Intro.hasPoint()) toWorldSpawn(ref, store);                      // avec un point d'arrivee : reste devant la statue
 
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
+        Intro.restoreHud(store.getComponent(ref, Player.getComponentType()), pr);
         if (pr != null) {
             NotificationHelper.showEventTitle(pr, "BIENVENUE À ELDANIOR", model.getDisplayName(), true);
-            pr.sendMessage(Message.raw("Bienvenue, " + model.getDisplayName().toLowerCase() + " ! Tapez /es system pour ouvrir le menu d'Eldanior.").color("#f2c45e"));
+            pr.sendMessage(Message.raw("Bienvenue, " + model.getDisplayName().toLowerCase() + " ! La touche d'inventaire ouvre le menu d'Eldanior.").color("#f2c45e"));
+            if (!tutorial)
+                pr.sendMessage(Message.raw("Le Guide vous attend près de la statue des classes : parlez-lui (touche F) pour découvrir le royaume.").color("#b9a2d8"));
+            if (com.eldanior.system.territory.hub.Hub.confines(d))
+                pr.sendMessage(Message.raw("Vous êtes dans le Hub : quand vous serez prêt, traversez son portail pour rejoindre le royaume.").color("#7fd4ff"));
         }
         EldaniorLogger.info("[Accueil] " + (pr != null ? pr.getUsername() : "?") + " : " + model.getId());
         return null;
@@ -135,16 +140,22 @@ public final class Welcome {
 
     /** Point d'apparition du monde par defaut (autre monde : teleportation d'un monde a l'autre). */
     static void toWorldSpawn(Ref<EntityStore> ref, Store<EntityStore> store) {
+        Teleport tp = worldSpawnTeleport(store.getExternalData().getWorld());
+        if (tp != null) store.putComponent(ref, Teleport.getComponentType(), tp);
+    }
+
+    /** Teleportation vers le point d'apparition du monde par defaut, ou null (aussi la sortie du Hub, territory/hub). */
+    public static Teleport worldSpawnTeleport(World here) {
         try {
-            World here = store.getExternalData().getWorld();
             World main = Universe.get().getDefaultWorld();
             World target = main != null ? main : here;
-            Transform[] spawns = target.getWorldConfig().getSpawnProvider().getSpawnPoints();
-            if (spawns == null || spawns.length == 0 || spawns[0] == null) return;
-            Teleport tp = target == here ? Teleport.createForPlayer(spawns[0]) : Teleport.createForPlayer(target, spawns[0]);
-            store.putComponent(ref, Teleport.getComponentType(), tp);
+            if (target == null) return null;
+            Transform spawn = com.eldanior.system.util.Spawns.point(target, null);
+            if (spawn == null) return null;
+            return target == here ? Teleport.createForPlayer(spawn) : Teleport.createForPlayer(target, spawn);
         } catch (Exception e) {
             EldaniorLogger.error("[Accueil] retour au point d'apparition", e);
+            return null;
         }
     }
 
@@ -164,6 +175,7 @@ public final class Welcome {
         if (d == null) return false;
         d.setMoney(1000);                                                    // or de depart d'un nouveau joueur
         d.setOnboardingDone(false);
+        d.setHubDone(false);                                                 // de retour dans le Hub (territory/hub)
         StatCalculator.updatePlayerStats(ref, store, d);
         store.putComponent(ref, type(), d);
         pr.sendMessage(Message.raw("Un administrateur a remis votre personnage à zéro : vous recommencez comme à votre première connexion."));

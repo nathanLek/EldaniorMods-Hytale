@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.TitleManager;
 import com.eldanior.system.titles.models.TitleModel;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -23,8 +22,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class TitleTwoArgCommand extends AbstractAsyncCommand {
+public final class TitleTwoArgCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final RequiredArg<String> playerArg;
@@ -46,7 +46,7 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -70,8 +70,8 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
     }
 
     private void handleGrant(Player sender, CommandContext ctx) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.title.grant")) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Pas de permission."));
+        if (!Players.can(sender, "eldanior.command.title.grant")) {
+            Players.send(sender, Message.raw("Erreur : Pas de permission."));
             return;
         }
 
@@ -80,23 +80,23 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
 
         TitleModel title = TitleManager.get(titleId.toLowerCase());
         if (title == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Titre '" + titleId + "' inconnu."));
-            sender.getPlayerRef().sendMessage(Message.raw("Titres disponibles : " + TitleManager.getAvailableIds()));
+            Players.send(sender, Message.raw("Erreur : Titre '" + titleId + "' inconnu."));
+            Players.send(sender, Message.raw("Titres disponibles : " + TitleManager.getAvailableIds()));
             return;
         }
 
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
         if (targetRef == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
+            Players.send(sender, Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
             return;
         }
 
         try {
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
 
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
             if (targetPlayer == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le joueur doit etre connecte."));
+                Players.send(sender, Message.raw("Erreur : Le joueur doit etre connecte."));
                 return;
             }
 
@@ -112,7 +112,7 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
             data.addTitle(title.getId());
             store.putComponent(ref, type, data);
 
-            sender.getPlayerRef().sendMessage(Message.raw("Succes : Titre " + title.getFormattedName() + " accorde a " + targetName));
+            Players.send(sender, Message.raw("Succes : Titre " + title.getFormattedName() + " accorde a " + targetName));
             targetPlayer.sendMessage(Message.raw("Nouveau titre debloque : " + title.getFormattedName()));
 
         } catch (Exception e) {
@@ -121,8 +121,8 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
     }
 
     private void handleRemove(Player sender, CommandContext ctx) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.title.remove")) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Pas de permission."));
+        if (!Players.can(sender, "eldanior.command.title.remove")) {
+            Players.send(sender, Message.raw("Erreur : Pas de permission."));
             return;
         }
 
@@ -130,22 +130,22 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
         String titleId = this.titleIdArg.get(ctx).toLowerCase();
 
         if (titleId.equals("novice")) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le titre 'novice' ne peut pas etre retire."));
+            Players.send(sender, Message.raw("Erreur : Le titre 'novice' ne peut pas etre retire."));
             return;
         }
 
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
         if (targetRef == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
+            Players.send(sender, Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
             return;
         }
 
         try {
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
 
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
             if (targetPlayer == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le joueur doit etre connecte."));
+                Players.send(sender, Message.raw("Erreur : Le joueur doit etre connecte."));
                 return;
             }
 
@@ -159,14 +159,14 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
             if (data == null) data = new PlayerLevelData();
 
             if (!data.getUnlockedTitles().contains(titleId)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Erreur : " + targetName + " ne possede pas le titre '" + titleId + "'."));
+                Players.send(sender, Message.raw("Erreur : " + targetName + " ne possede pas le titre '" + titleId + "'."));
                 return;
             }
 
             data.removeTitle(titleId);
             store.putComponent(ref, type, data);
 
-            sender.getPlayerRef().sendMessage(Message.raw("Succes : Titre '" + titleId + "' retire a " + targetName));
+            Players.send(sender, Message.raw("Succes : Titre '" + titleId + "' retire a " + targetName));
             targetPlayer.sendMessage(Message.raw("Titre retire : " + titleId));
 
         } catch (Exception e) {
@@ -175,8 +175,8 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
     }
 
     private void handleReset(Player sender, CommandContext ctx) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.title.reset")) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Pas de permission."));
+        if (!Players.can(sender, "eldanior.command.title.reset")) {
+            Players.send(sender, Message.raw("Erreur : Pas de permission."));
             return;
         }
 
@@ -184,16 +184,16 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
 
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
         if (targetRef == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
+            Players.send(sender, Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
             return;
         }
 
         try {
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
 
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
             if (targetPlayer == null) {
-                sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le joueur doit etre connecte."));
+                Players.send(sender, Message.raw("Erreur : Le joueur doit etre connecte."));
                 return;
             }
 
@@ -209,7 +209,7 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
             data.resetTitles();
             store.putComponent(ref, type, data);
 
-            sender.getPlayerRef().sendMessage(Message.raw("Succes : Titres et kills de " + targetName + " reinitialises."));
+            Players.send(sender, Message.raw("Succes : Titres et kills de " + targetName + " reinitialises."));
             targetPlayer.sendMessage(Message.raw("Vos titres et statistiques de kills ont ete reinitialises."));
 
         } catch (Exception e) {
@@ -217,7 +217,4 @@ public class TitleTwoArgCommand extends AbstractAsyncCommand {
         }
     }
 
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
 }

@@ -14,7 +14,7 @@ import java.util.List;
  * Reglages des katanas ordinaires (Tenryumaru a ses propres sorts : Flash Celeste, Dix Serments ; Kinryu-O aussi : Souffle du
  * Dragon d'Or, Eclipse du Dieu-Dragon) :
  *   - iai (attaque maintenue, sort LuoIai) : coupe devant le porteur, iaiDamage, et lame d'air de la couleur du katana
- *     (iaiBlade, cle de Tenryumaru_Lame_<cle>) a partir de Rare ;
+ *     (iaiBlade, cle de Tenryumaru_Lame_&lt;cle>) a partir de Rare ;
  *   - iaigiri (signature, sort LuoIaigiri) : eclair sur iaigiriTargets ennemis a iaigiriRadius blocs (arrive degats a chaque
  *     passage), retour, rengainage, puis burstHits slashs de burstDamage sur chaque ennemi touche (effet burstEffect).
  */

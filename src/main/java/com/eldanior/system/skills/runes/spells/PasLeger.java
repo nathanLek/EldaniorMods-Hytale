@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Recharge reelle (l'objet a 0,25 s) : 3 / 2,5 / 2 / 1 s puis aucune ; 10 mana. Sensation de legerete : la gravite est annulee
  * pendant le pas, traces de pas (anneau de Ki) ; petit rebond a l'arrivee ; vitesse x1,15-1,35 pendant 4 s.
  * Retours du 2026-11-10 (soir) :
- *  - sillage : effet Pas_Leger_Sillage_<n> (traits de lumiere, voile et fumee de Ki laisses dans l'air, corps lumineux) au
+ *  - sillage : effet Pas_Leger_Sillage_&lt;n> (traits de lumiere, voile et fumee de Ki laisses dans l'air, corps lumineux) au
  *    lieu des orbes poses par le code ;
  *  - ruee guidee (Maitre Martial et au-dela) : si un ennemi se trouve dans un cone de GUIDE_ANGLE devant le regard, a moins
  *    de RANGE x GUIDE_REACH, la ruee le suit et s'arrete devant lui (GUIDE_STOP blocs), tournee vers lui.

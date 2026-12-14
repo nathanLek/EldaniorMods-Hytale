@@ -138,8 +138,8 @@ public class PriceEditorPage extends InteractiveCustomUIPage<PriceEditorPage.Dat
             ui.set("#PxRowName" + k + ".Style.TextColor", qualityColor(id));
             ui.set("#PxRowId" + k + ".Text", id);
             ui.set("#PxRowQ" + k + ".Background", id.equals(selected) ? GOLD : SLOT);
-            List<Map.Entry<String, Long>> pc = p.value() != null ? split(p.value()) : List.of();
-            showCoins(ui, "PxRow" + k + "C", ROW_COINS, pc.size() > ROW_COINS ? pc.subList(0, ROW_COINS) : pc, null);
+            List<Map.Entry<String, Long>> pc = p.value() != null ? CoinWallet.coinBreakdown(p.value()) : List.of();
+            CoinWallet.showCoins(ui, "PxRow" + k + "C", ROW_COINS, pc.size() > ROW_COINS ? pc.subList(0, ROW_COINS) : pc, null);
             ui.set("#PxRowText" + k + ".Text", p.value() == null ? "—" : p.value() == 0 ? "gratuit" : pc.size() > ROW_COINS ? "+" : "");
             ui.set("#PxRowSrc" + k + ".Text", p.game() ? "jeu" : p.source().label);
             ui.set("#PxRowSrc" + k + ".Style.TextColor", sourceColor(p));
@@ -158,7 +158,7 @@ public class PriceEditorPage extends InteractiveCustomUIPage<PriceEditorPage.Dat
             ui.set("#PxId.Text", "");
             ui.set("#PxKind.Text", "");
             ui.set("#PxBig.Visible", false);
-            showCoins(ui, "PxPriceC", PRICE, List.of(), null);
+            CoinWallet.showCoins(ui, "PxPriceC", PRICE, List.of(), null);
             ui.set("#PxPriceText.Text", "");
             ui.set("#PxPriceCap.Text", "");
             ui.set("#PxRecipe.Visible", false);
@@ -176,8 +176,8 @@ public class PriceEditorPage extends InteractiveCustomUIPage<PriceEditorPage.Dat
         String fam = e.family() >= 0 && e.family() < fams.size() ? fams.get(e.family()) : "";
         ui.set("#PxKind.Text", fam + (qualityName(selected).isEmpty() ? "" : "  ·  " + qualityName(selected))
                 + (e.excluded() != null ? "  ·  hors économie (" + e.excluded() + ")" : ""));
-        List<Map.Entry<String, Long>> pc = p.value() != null ? split(p.value()) : List.of();
-        showCoins(ui, "PxPriceC", PRICE, pc, p.game() ? OK : GOLD);
+        List<Map.Entry<String, Long>> pc = p.value() != null ? CoinWallet.coinBreakdown(p.value()) : List.of();
+        CoinWallet.showCoins(ui, "PxPriceC", PRICE, pc, p.game() ? OK : GOLD);
         ui.set("#PxPriceText.Text", p.value() == null ? "Pas de prix" : p.value() == 0 ? "Gratuit" : "");
         ui.set("#PxPriceCap.Text", (p.value() != null ? num(p.value()) + " cuivres  ·  " : "") + sourceText(p, e));
         if (updateValue) ui.set("#PxValue.Value", (int) Math.min(Integer.MAX_VALUE, p.value() != null ? p.value() : 0));
@@ -345,30 +345,6 @@ public class PriceEditorPage extends InteractiveCustomUIPage<PriceEditorPage.Dat
             case A_FIXER, INCONNU -> KO;
             default -> "#96a9be";
         };
-    }
-
-    private static List<Map.Entry<String, Long>> split(long value) {
-        List<Map.Entry<String, Long>> out = new ArrayList<>();
-        for (Map.Entry<String, Long> c : CoinWallet.COINS.entrySet()) {
-            long n = value / c.getValue();
-            if (n > 0) {
-                out.add(Map.entry(c.getKey(), n));
-                value -= n * c.getValue();
-            }
-        }
-        return out;
-    }
-
-    private static void showCoins(UICommandBuilder ui, String prefix, int slots, List<Map.Entry<String, Long>> coins, String color) {
-        for (int j = 0; j < slots; j++) {
-            boolean on = j < coins.size();
-            ui.set("#" + prefix + "Icon" + j + ".Visible", on);
-            ui.set("#" + prefix + "N" + j + ".Visible", on);
-            if (!on) continue;
-            ui.set("#" + prefix + "Icon" + j + ".ItemId", coins.get(j).getKey());
-            ui.set("#" + prefix + "N" + j + ".Text", String.valueOf(coins.get(j).getValue()));
-            if (color != null) ui.set("#" + prefix + "N" + j + ".Style.TextColor", color);
-        }
     }
 
     private static String num(long v) {

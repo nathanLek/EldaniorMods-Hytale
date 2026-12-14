@@ -3,7 +3,6 @@ package com.eldanior.system.guards;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
-import com.eldanior.system.territory.ParcelType;
 import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.Archetype;
 import com.hypixel.hytale.component.ArchetypeChunk;
@@ -27,6 +26,7 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
 
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
 
 /**
  * Borne de ville (2026-11-19, demande de l'utilisateur : « la borne de ville doit etre un bloc posable a part, car le bloc de
@@ -66,12 +66,12 @@ public final class CityBornes {
 
     /** Donne une borne de ville (sac) ; false si le sac est plein. */
     public static boolean give(Player player) {
-        return player != null && player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(ITEM, 1)).succeeded();
+        return player != null && Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(ITEM, 1)).succeeded();
     }
 
     public static boolean carries(Player player) {
         if (player == null) return false;
-        var bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        var bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short s = 0; s < bag.getCapacity(); s++) {
             ItemStack st = bag.getItemStack(s);
             if (st != null && !st.isEmpty() && ITEM.equals(st.getItemId())) return true;
@@ -177,6 +177,4 @@ public final class CityBornes {
         @Override
         public Query<EntityStore> getQuery() { return Archetype.empty(); }
     }
-
-    static boolean isCity(ParcelData p) { return p != null && p.getType() == ParcelType.CITY; }
 }

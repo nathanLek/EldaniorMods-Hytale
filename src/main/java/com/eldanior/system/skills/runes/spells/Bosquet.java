@@ -5,7 +5,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -54,7 +53,7 @@ public final class Bosquet implements RuneSpell {
         for (int i = 0; i < 3; i++) {                                          // trois chenes en triangle
             double a = Math.PI / 2 + i * 2 * Math.PI / 3;
             int x = cx + (int) Math.round(Math.cos(a) * TREE_RING), z = cz + (int) Math.round(Math.sin(a) * TREE_RING);
-            int base = floor(world, x, cy, z);
+            int base = WorldBlockUtil.surfaceY(world, x, cy, z);
             for (int k = 0; k < 5; k++) layers.get(k).add(new Cell(x, base + k, z, TRUNK));
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                 if (dx != 0 || dz != 0) layers.get(4).add(new Cell(x + dx, base + 4, z + dz, LEAVES));
@@ -68,7 +67,7 @@ public final class Bosquet implements RuneSpell {
         for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {   // haie de ronces sur le pourtour
             double d = Math.hypot(dx, dz);
             if (d < BRAMBLE_MIN || d > RADIUS || rng.nextDouble() > BRAMBLE_CHANCE) continue;
-            int x = cx + dx, z = cz + dz, y = floor(world, x, cy, z);
+            int x = cx + dx, z = cz + dz, y = WorldBlockUtil.surfaceY(world, x, cy, z);
             BlockType below = WorldBlockUtil.getBlockType(world, x, y - 1, z);
             if (below != null && below.getId().startsWith("Soil_")) layers.get(0).add(new Cell(x, y, z, BRAMBLE_BLOCK));
         }
@@ -76,15 +75,6 @@ public final class Bosquet implements RuneSpell {
         SpellFx.fx(FX_DUST, center, 2.0f, store, cb);
         SpellFx.sound(SFX_GROW, center, cb);
         return new Grove(world, new Vector3d(cx + 0.5, cy, cz + 0.5), layers, crowns, TerrainRestore.open(world, now + DURATION_MS), now);
-    }
-
-    /** Premiere case libre au-dessus du sol local (de 3 au-dessus a 4 en dessous), sinon la hauteur visee. */
-    private static int floor(World world, int x, int y0, int z) {
-        for (int y = y0 + 3; y >= y0 - 4; y--) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z), above = WorldBlockUtil.getBlockType(world, x, y + 1, z);
-            if (t != null && t.getMaterial() == BlockMaterial.Solid && above != null && above.getMaterial() != BlockMaterial.Solid) return y + 1;
-        }
-        return y0;
     }
 
     private static final class Grove implements Instance {

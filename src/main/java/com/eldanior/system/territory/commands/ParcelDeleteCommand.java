@@ -1,7 +1,6 @@
 package com.eldanior.system.territory.commands;
 
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -18,11 +17,12 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
 /**
- * /es pdelete <id_ou_nom> — Supprimer une parcelle
+ * /es pdelete &lt;id_ou_nom> — Supprimer une parcelle
  */
-public class ParcelDeleteCommand extends AbstractAsyncCommand {
+public final class ParcelDeleteCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> idOrNameArg;
 
@@ -40,7 +40,7 @@ public class ParcelDeleteCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String capturedIdOrName = this.idOrNameArg.get(ctx);
@@ -51,24 +51,24 @@ public class ParcelDeleteCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
                 ParcelData parcel = findParcel(capturedIdOrName);
                 if (parcel == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Parcelle introuvable: " + capturedIdOrName));
+                    Players.send(sender, Message.raw("Parcelle introuvable: " + capturedIdOrName));
                     return;
                 }
 
                 if (!isAdmin && !parcel.isOwner(senderUUID)) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes pas proprietaire de cette parcelle."));
+                    Players.send(sender, Message.raw("Vous n'etes pas proprietaire de cette parcelle."));
                     return;
                 }
 
                 String name = parcel.getName();
                 ParcelManager.deleteParcel(parcel.getId());
-                sender.getPlayerRef().sendMessage(Message.raw("Parcelle supprimee : " + name));
+                Players.send(sender, Message.raw("Parcelle supprimee : " + name));
             } catch (Exception e) {
                 e.printStackTrace();
             }

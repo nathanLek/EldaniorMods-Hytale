@@ -1,6 +1,5 @@
 package com.eldanior.system.quest;
 
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.PersistenceUtils;
 import java.io.*;
@@ -8,6 +7,7 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import com.eldanior.system.util.Inv;
 
 public class QuestManager {
 
@@ -59,45 +59,6 @@ public class QuestManager {
         return QuestDifficulty.E;
     }
 
-    public static long calculateBountyBonus(QuestDifficulty diff) {
-        return switch (diff) {
-            case EX -> 20000;
-            case SS -> 15000;
-            case S -> 12000;
-            case A -> 5000;
-            case B -> 2000;
-            case C -> 500;
-            case D -> 200;
-            case E -> 100;
-            case F -> 50;
-        };
-    }
-
-    /** Retourne les quêtes filtrées par catégorie pour un joueur */
-    public static List<QuestModel> getQuestsByCategory(UUID playerUUID, QuestCategory category, boolean isPK) {
-        List<QuestModel> result = new ArrayList<>();
-        List<PlayerQuest> owned = getPlayerQuests(playerUUID);
-        Set<String> ownedIds = new HashSet<>();
-        for (PlayerQuest pq : owned) ownedIds.add(pq.getQuestId());
-
-        // Quêtes possédées de cette catégorie (en cours, pas complétées)
-        for (PlayerQuest pq : owned) {
-            if (pq.isCompleted()) continue;
-            QuestModel model = getQuest(pq.getQuestId());
-            if (model == null) continue;
-            if (model instanceof com.eldanior.system.quest.dialogue.NpcDialogueQuest nq && nq.isInfoOnly()) continue;
-            if (model.getCategory() == category) result.add(model);
-        }
-
-        // Quêtes disponibles de cette catégorie
-        List<QuestModel> available = getAvailableQuests(playerUUID, isPK);
-        for (QuestModel quest : available) {
-            if (quest.getCategory() == category) result.add(quest);
-        }
-
-        return result;
-    }
-
     /** Toutes les quêtes en cours (active ou accepted) toutes catégories */
     public static List<PlayerQuest> getInProgressQuests(UUID playerUUID) {
         List<PlayerQuest> result = new ArrayList<>();
@@ -125,24 +86,6 @@ public class QuestManager {
             }
         }
         return result;
-    }
-
-    /** Compte les quêtes disponibles + en cours par catégorie */
-    public static int countByCategory(UUID playerUUID, QuestCategory category, boolean isPK) {
-        if (category == QuestCategory.PRIME) return activeBounties.size();
-        int count = 0;
-        // Quêtes possédées par le joueur dans cette catégorie
-        for (PlayerQuest pq : getPlayerQuests(playerUUID)) {
-            QuestModel model = getQuest(pq.getQuestId());
-            if (model != null && model.getCategory() == category && !pq.isCompleted()) count++;
-        }
-        // Les principales et secondaires ne s'obtiennent que via NPC — ne pas compter les "disponibles"
-        if (category == QuestCategory.JOURNALIERE) {
-            for (QuestModel quest : getAvailableQuests(playerUUID, isPK)) {
-                if (quest.getCategory() == category) count++;
-            }
-        }
-        return count;
     }
 
     // Repertoire de donnees pour la sauvegarde fichier (shutdown safety)
@@ -201,7 +144,7 @@ public class QuestManager {
     public static QuestModel getNextDialogueForNpc(com.hypixel.hytale.server.core.universe.PlayerRef playerRef, String npcId) {
         UUID playerUUID = null;
         try {
-            playerUUID = UUIDExtractor.getUUID(playerRef);
+            playerUUID = playerRef.getUuid();
         } catch (Exception e) { EldaniorLogger.error("QuestManager", e); }
 
         List<PlayerQuest> owned = playerUUID != null ? getPlayerQuests(playerUUID) : List.of();
@@ -553,7 +496,7 @@ public class QuestManager {
         if (player == null || itemId == null) return 0;
         int count = 0;
         String lower = itemId.toLowerCase();
-        var inv = player.getInventory();
+        var inv = Inv.of(player);
         for (short i = 0; i < 9; i++) {
             var item = inv.getHotbar().getItemStack(i);
             if (item != null && !item.isEmpty() && matchesItemId(item.getItemId(), lower)) {
@@ -601,7 +544,7 @@ public class QuestManager {
         if (player == null || itemId == null || amount <= 0) return false;
         int remaining = amount;
         String lower = itemId.toLowerCase();
-        var inv = player.getInventory();
+        var inv = Inv.of(player);
 
         // Parcourir hotbar
         for (short i = 0; i < 9 && remaining > 0; i++) {
@@ -656,14 +599,6 @@ public class QuestManager {
     }
 
     /**
-     * Verifie si un joueur a assez d'items pour une quete MINAGE/RECOLTE.
-     */
-    public static boolean hasEnoughItemsForQuest(com.hypixel.hytale.server.core.entity.entities.Player player, QuestModel model) {
-        if (model == null || model.getTargetId() == null) return false;
-        return countItemInInventory(player, model.getTargetId()) >= model.getTargetAmount();
-    }
-
-    /**
      * Verifie si un item est present dans l'inventaire complet du joueur.
      * Delegue a countItemInInventory pour un match coherent (partiel, ignoreCase).
      */
@@ -709,67 +644,69 @@ public class QuestManager {
     }
 
     /**
-     * Sauvegarde toutes les quetes et cooldowns de tous les joueurs connectes
-     * dans un fichier .properties. Appele au shutdown pour eviter la perte de progression.
+     * Fichier de secours des quetes (quest_shutdown.properties), plus recent que la copie ECS (PlayerLevelData.questData,
+     * ecrite seulement toutes les ~30 s par QuestHudUpdateSystem) : ecrit a la deconnexion, lu puis CONSOMME a la connexion.
+     *
+     * 2026-12-07, « nous perdons les quetes journalieres » : en solo le joueur se deconnecte AVANT l'arret du serveur ;
+     * saveAllToFile reecrivait alors le fichier a partir de 0 joueur en memoire et effacait ce que la deconnexion venait d'y
+     * mettre. Une quete prise dans les 30 s avant de quitter (typiquement une journaliere prise au tableau) etait perdue.
+     * Maintenant : l'arret fusionne (ne touche qu'aux joueurs encore en memoire), une cle presente fait foi meme vide (toutes
+     * les quetes abandonnees), et la connexion retire la cle (apres un plantage, la copie ECS, plus recente, reprend la main).
      */
+    private static final Object FILE_LOCK = new Object();
+
+    private static Properties readFile(Path file) throws java.io.IOException {
+        Properties props = new Properties();
+        if (Files.exists(file)) try (InputStream in = Files.newInputStream(file)) { props.load(in); }
+        return props;
+    }
+
+    /** Arret du serveur : ecrit les joueurs encore en memoire, garde les autres (deja ecrits a leur deconnexion). */
     public static void saveAllToFile() {
         if (dataDir == null) return;
-        try {
-            Properties props = new Properties();
-            props.setProperty("_version", "1");
-            for (Map.Entry<UUID, List<PlayerQuest>> entry : playerQuests.entrySet()) {
-                UUID uuid = entry.getKey();
-                String questData = serializePlayerQuests(uuid);
-                String cooldownData = serializeCooldowns(uuid);
-                if (!questData.isEmpty()) {
-                    props.setProperty(uuid.toString() + ".quests", questData);
+        synchronized (FILE_LOCK) {
+            try {
+                Path file = dataDir.resolve("quest_shutdown.properties");
+                Properties props = readFile(file);
+                props.setProperty("_version", "1");
+                for (UUID uuid : playerQuests.keySet()) {
+                    props.setProperty(uuid + ".quests", serializePlayerQuests(uuid));
+                    props.setProperty(uuid + ".cooldowns", serializeCooldowns(uuid));
                 }
-                if (!cooldownData.isEmpty()) {
-                    props.setProperty(uuid.toString() + ".cooldowns", cooldownData);
-                }
+                PersistenceUtils.writeAtomicWithBackup(file, props, "Quest & cooldown data saved at shutdown");
+                System.out.println("[Quests] Donnees de " + playerQuests.size() + " joueur(s) connecte(s) sauvegardees au shutdown.");
+            } catch (Exception e) {
+                EldaniorLogger.error("QuestManager.saveAllToFile", e);
             }
-            PersistenceUtils.writeAtomicWithBackup(
-                    dataDir.resolve("quest_shutdown.properties"), props,
-                    "Quest & cooldown data saved at shutdown");
-            System.out.println("[Quests] Donnees de " + playerQuests.size() + " joueurs sauvegardees au shutdown.");
-        } catch (Exception e) {
-            EldaniorLogger.error("QuestManager.saveAllToFile", e);
         }
     }
 
     /**
-     * Charge les quetes et cooldowns depuis le fichier shutdown pour un joueur specifique.
-     * Retourne true si des donnees ont ete trouvees et chargees.
+     * Connexion : reprend les quetes et cooldowns ecrits a la derniere deconnexion (ils remplacent la copie ECS), puis retire
+     * la cle du fichier. Retourne true si des donnees ont ete trouvees.
      */
     public static boolean loadPlayerFromFile(UUID playerUUID) {
         if (dataDir == null) return false;
         Path file = dataDir.resolve("quest_shutdown.properties");
         if (!Files.exists(file)) return false;
-        try {
-            Properties props = new Properties();
-            try (InputStream in = Files.newInputStream(file)) {
-                props.load(in);
+        synchronized (FILE_LOCK) {
+            try {
+                Properties props = readFile(file);
+                String questData = (String) props.remove(playerUUID + ".quests");
+                String cooldownData = (String) props.remove(playerUUID + ".cooldowns");
+                if (questData == null && cooldownData == null) return false;
+                if (questData != null) {
+                    getPlayerQuests(playerUUID).clear();                         // cle vide = plus aucune quete
+                    deserializePlayerQuests(playerUUID, questData);
+                }
+                if (cooldownData != null && !cooldownData.isEmpty()) deserializeCooldowns(playerUUID, cooldownData);
+                props.setProperty("_version", "1");
+                PersistenceUtils.writeAtomicWithBackup(file, props, "Quest data restored at login");
+                return true;
+            } catch (Exception e) {
+                EldaniorLogger.error("QuestManager.loadPlayerFromFile", e);
+                return false;
             }
-            // Version check
-            String fileVersion = props.getProperty("_version");
-            if (fileVersion == null) {
-                System.out.println("[QuestManager] WARNING: quest_shutdown.properties n'a pas de _version — fichier ancien, migration future possible.");
-            }
-            String questData = props.getProperty(playerUUID.toString() + ".quests");
-            String cooldownData = props.getProperty(playerUUID.toString() + ".cooldowns");
-            boolean loaded = false;
-            if (questData != null && !questData.isEmpty()) {
-                deserializePlayerQuests(playerUUID, questData);
-                loaded = true;
-            }
-            if (cooldownData != null && !cooldownData.isEmpty()) {
-                deserializeCooldowns(playerUUID, cooldownData);
-                loaded = true;
-            }
-            return loaded;
-        } catch (Exception e) {
-            EldaniorLogger.error("QuestManager.loadPlayerFromFile", e);
-            return false;
         }
     }
 
@@ -802,15 +739,13 @@ public class QuestManager {
         if (dataDir != null) {
             try {
                 Path file = dataDir.resolve("quest_shutdown.properties");
-                Properties props = new Properties();
-                if (Files.exists(file)) {
-                    try (InputStream in = Files.newInputStream(file)) { props.load(in); }
+                synchronized (FILE_LOCK) {
+                    Properties props = readFile(file);
+                    props.setProperty("_version", "1");
+                    props.setProperty(playerUUID + ".quests", serializePlayerQuests(playerUUID));    // vide = aucune quete
+                    props.setProperty(playerUUID + ".cooldowns", serializeCooldowns(playerUUID));
+                    PersistenceUtils.writeAtomicWithBackup(file, props, "Quest data saved on disconnect");
                 }
-                String qd = serializePlayerQuests(playerUUID);
-                String cd = serializeCooldowns(playerUUID);
-                if (!qd.isEmpty()) props.setProperty(playerUUID + ".quests", qd);
-                if (!cd.isEmpty()) props.setProperty(playerUUID + ".cooldowns", cd);
-                PersistenceUtils.writeAtomicWithBackup(file, props, "Quest data saved on disconnect");
             } catch (Exception e) { EldaniorLogger.error("QuestManager.handleDisconnect save", e); }
         }
         playerQuests.remove(playerUUID);

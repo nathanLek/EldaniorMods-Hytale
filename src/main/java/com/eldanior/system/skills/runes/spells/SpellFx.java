@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Effects.EffectsManager;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -30,7 +29,7 @@ import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
@@ -202,6 +201,11 @@ public final class SpellFx {
         lockInPlace(target, durationMs, store);
     }
 
+    /** Etourdissement d'un passif (Frappe Etourdissante, 2026-11-29) : effet sans particules + creature figee. */
+    public static void passiveStun(Ref<EntityStore> target, long durationMs, Store<EntityStore> store) {
+        stun(target, "Eldanior_Passif_Etourdi", durationMs, store, store);
+    }
+
     /** Tremblement de camera (asset CameraEffect) pour les joueurs dans le rayon, plus fort pres du centre. */
     static void shake(Vector3d pos, double radius, String cameraEffectId, Store<EntityStore> store) {
         try {
@@ -225,7 +229,7 @@ public final class SpellFx {
         if (AdventurerMagic.isAdventurer(caster, store)) return AdventurerMagic.isFoe(caster, target, store);   // rune lancee par un aventurier
         if (MartialNpcs.isMartialCaster(caster)) return AdventurerMagic.isFoe(caster, target, store);         // PNJ martial (garde...)
         boolean isPlayer = store.getComponent(target, Player.getComponentType()) != null;
-        boolean isNpc = store.getComponent(target, NPCEntity.getComponentType()) != null;
+        boolean isNpc = store.getComponent(target, NPCComponent.getComponentType()) != null;
         if (!isPlayer && !isNpc) return false;
         return !(isPlayer && isAlly(caster, target, store));
     }
@@ -262,6 +266,8 @@ public final class SpellFx {
     static void damage(Ref<EntityStore> caster, Ref<EntityStore> target, String causeId, float amount,
                        Vector3d knockbackVelocity, String cameraEffect, CommandBuffer<EntityStore> cb) {
         try {
+            if (RuneSpellRuntime.inRune())                                                    // Affinite Runique (2026-11-29)
+                amount *= com.eldanior.system.skills.skillsInteraction.PassiveHooks.runeDamageMultiplier(caster);
             Damage damage = new Damage(new Damage.EntitySource(caster), DamageCause.getAssetMap().getIndex(causeId), amount);
             if (knockbackVelocity != null) {
                 KnockbackComponent knockback = new KnockbackComponent();
@@ -363,7 +369,7 @@ public final class SpellFx {
         List<Ref<EntityStore>> candidates = enemiesOnly ? enemiesAround(caster, mid, range / 2 + 2, store) : TargetUtil.getAllEntitiesInSphere(mid, range / 2 + 2, store);
         for (Ref<EntityStore> e : candidates) {
             if (e == null || !e.isValid() || e.equals(caster)) continue;
-            if (!enemiesOnly && store.getComponent(e, Player.getComponentType()) == null && store.getComponent(e, NPCEntity.getComponentType()) == null) continue;
+            if (!enemiesOnly && store.getComponent(e, Player.getComponentType()) == null && store.getComponent(e, NPCComponent.getComponentType()) == null) continue;
             Vector3d p = position(e, store);
             if (p == null) continue;
             Vector3d to = new Vector3d(p).add(0, 1.0, 0).sub(eye);
@@ -389,7 +395,7 @@ public final class SpellFx {
     private static final Map<Ref<EntityStore>, Lock> locks = new ConcurrentHashMap<>();
 
     /** Fige une creature (non joueur) sur place pendant durationMs. */
-    static void lockInPlace(Ref<EntityStore> target, long durationMs, Store<EntityStore> store) {
+    public static void lockInPlace(Ref<EntityStore> target, long durationMs, Store<EntityStore> store) {
         if (target == null || !target.isValid() || store.getComponent(target, Player.getComponentType()) != null) return;
         TransformComponent t = store.getComponent(target, TransformComponent.getComponentType());
         if (t == null) return;
@@ -397,7 +403,7 @@ public final class SpellFx {
     }
 
     /** Libere une creature figee (fin anticipee du gel). */
-    static void unlock(Ref<EntityStore> target) {
+    public static void unlock(Ref<EntityStore> target) {
         locks.remove(target);
     }
 
@@ -636,14 +642,49 @@ public final class SpellFx {
     }
 
     static World world(Store<EntityStore> store) {
-        return ((EntityStore) store.getExternalData()).getWorld();
+        return store.getExternalData().getWorld();
     }
 
     static UUID uuid(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         if (ref == null || !ref.isValid()) return null;
         PlayerRef netRef = store.getComponent(ref, PlayerRef.getComponentType());
         if (netRef == null) return null;
-        try { return UUIDExtractor.getUUID(netRef); }
+        try { return netRef.getUuid(); }
         catch (Exception e) { return null; }
+    }
+
+    /** Distance du point p au segment [a, b]. */
+    static double distanceToSegment(Vector3d p, Vector3d a, Vector3d b) {
+        Vector3d ab = new Vector3d(b).sub(a);
+        double len2 = ab.lengthSquared();
+        double t = len2 < 1e-9 ? 0 : Math.max(0, Math.min(1, new Vector3d(p).sub(a).dot(ab) / len2));
+        return p.distance(new Vector3d(a).add(ab.mul(t)));
+    }
+
+    private static final String[] UNDEAD = {"Skeleton", "Zombie", "Undead", "Ghoul", "Wraith", "Mummy", "Lich", "Ghost"};
+
+    /** Mort-vivant (squelette, zombie, liche...) d'apres le type de PNJ : cible des sorts de Lumiere. */
+    static boolean isUndead(Ref<EntityStore> e, Store<EntityStore> store) {
+        NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
+        String type = npc != null ? npc.getNPCTypeId() : null;
+        if (type == null) return false;
+        for (String k : UNDEAD) if (type.contains(k)) return true;
+        return false;
+    }
+
+    /** Ennemi le plus proche devant le lanceur (cone d'environ 60 degres), a moins de range blocs ; invocations exclues. */
+    static Ref<EntityStore> nearestAhead(Ref<EntityStore> caster, Vector3d pos, double range, Store<EntityStore> store) {
+        Vector3d fwd = forward(caster, store);
+        Ref<EntityStore> best = null;
+        double bestD = Double.MAX_VALUE;
+        for (Ref<EntityStore> e : enemiesAround(caster, new Vector3d(pos).add(new Vector3d(fwd).mul(range / 2)), range / 2 + 1, store)) {
+            Vector3d p = position(e, store);
+            if (p == null || RuneSpellRuntime.isSummon(e)) continue;
+            Vector3d to = new Vector3d(p).sub(pos);
+            double d = to.length();
+            if (d > range || to.setComponent(1, 0).normalize().dot(fwd) < 0.5) continue;
+            if (d < bestD) { bestD = d; best = e; }
+        }
+        return best;
     }
 }

@@ -26,11 +26,11 @@ public class PlayerPersonalChestData implements Component<EntityStore> {
 
     public static final BuilderCodec<PlayerPersonalChestData> CODEC =
             BuilderCodec.builder(PlayerPersonalChestData.class, PlayerPersonalChestData::new)
-                    .addField(
+                    .append(
                             new KeyedCodec<>("StoredItems", new ItemStackListCodec()),
                             (data, value) -> data.storedItems = normalize(value),
                             data -> data.storedItems
-                    )
+                    ).add()
                     .build();
 
     private static List<ItemStack> createEmptyChest() {
@@ -52,14 +52,6 @@ public class PlayerPersonalChestData implements Component<EntityStore> {
         return result;
     }
 
-    public List<ItemStack> getStoredItems() {
-        return storedItems;
-    }
-
-    public void setStoredItems(List<ItemStack> items) {
-        this.storedItems = normalize(items);
-    }
-
     public ItemStack getItem(int slot) {
         if (slot < 0 || slot >= CHEST_SIZE) return ItemStack.EMPTY;
         ItemStack item = storedItems.get(slot);
@@ -69,10 +61,6 @@ public class PlayerPersonalChestData implements Component<EntityStore> {
     public void setItem(int slot, ItemStack item) {
         if (slot < 0 || slot >= CHEST_SIZE) return;
         storedItems.set(slot, (item != null && !item.isEmpty()) ? item : ItemStack.EMPTY);
-    }
-
-    public void clearSlot(int slot) {
-        setItem(slot, ItemStack.EMPTY);
     }
 
     public int findFirstEmptySlot() {
@@ -85,14 +73,6 @@ public class PlayerPersonalChestData implements Component<EntityStore> {
 
     public boolean isFull() {
         return findFirstEmptySlot() == -1;
-    }
-
-    public int countItems() {
-        int count = 0;
-        for (ItemStack item : storedItems) {
-            if (item != null && !item.isEmpty()) count++;
-        }
-        return count;
     }
 
     @Nullable

@@ -6,8 +6,8 @@ import java.util.Random;
 /**
  * Professions of the Merchant (GuardType.COMMERCANT): each one opens a game shop (BarterShop) in the custom window
  * (ShopPage) and gives the NPC its outfit. Ranked professions (Rang: apprentice, journeyman, master) use the shops
- * Eldanior_Metier_<Metier>_<Rang> (scripts/guards/gen_metiers.py) ; the banker opens the bank (BankPage) ; the steward keeps
- * Guild_Npc for now. Value of Post.shop: "METIER:<NAME>"; any civil NPC can also
+ * Eldanior_Metier_&lt;Metier>_&lt;Rang> (scripts/guards/gen_metiers.py) ; the banker opens the bank (BankPage) ; the steward keeps
+ * Guild_Npc for now. Value of Post.shop: "METIER:&lt;NAME>"; any civil NPC can also
  * receive a profession as a trade (window of the post block).
  */
 public final class NpcTrades {
@@ -75,7 +75,7 @@ public final class NpcTrades {
             };
         }
 
-        /** Metier a trois rangs (boutiques Eldanior_Metier_<Metier>_<Rang>, scripts/guards/gen_metiers.py) ; banquier et intendant : non. */
+        /** Metier a trois rangs (boutiques Eldanior_Metier_&lt;Metier>_&lt;Rang>, scripts/guards/gen_metiers.py) ; banquier et intendant : non. */
         public boolean ranked() { return this != BANQUIER && this != INTENDANT && this != IMMOBILIER && this != DRESSEUR && this != MAROQUINIER
                 && this != BAILLI && this != PASSEUR; }
 
@@ -111,8 +111,6 @@ public final class NpcTrades {
         final String arg, asset, label;
         Rang(String arg, String asset, String label) { this.arg = arg; this.asset = asset; this.label = label; }
         public String getLabel() { return label; }
-        /** Valeur du menu du poste (distincte des rangs Luo « apprenti »...). */
-        public String menuValue() { return "rang_" + arg; }
     }
 
     static Rang rangArg(String s) {
@@ -183,7 +181,7 @@ public final class NpcTrades {
     }
 
     /** Profession of the post (Merchant: drawn at random if none). */
-    static Metier metier(GuardManager.Post p) {
+    public static Metier metier(GuardManager.Post p) {
         Metier m = of(p.shop);
         if (m == null && p.type == GuardType.COMMERCANT) m = Metier.values()[new Random(p.skinSeed).nextInt(Metier.RANDOM)];
         return m;

@@ -1,0 +1,293 @@
+{
+  "$Comment": "Fiche de conception (modele : .claude/skills/rune-skills-system/templates/spec.json). Rune tiree d'une signature native d'arme (2026-12-13) : etapes et effets vanilla recopies dans cast.steps / cast.hold.levels.",
+  "id": "Rune_Volee",
+  "spell": "Volee",
+  "javaClass": "Volee",
+  "page": "rune_page_volee",
+  "name": "Rune de Volée",
+  "type": "Combat",
+  "rarity": "Uncommon",
+  "emblem": "Volee",
+  "classes": "archer, dragon",
+  "persistent": false,
+  "summary": "signature native de l'arc court (Volley) : maintenir pour bander, trois fleches en eventail, trois paliers de puissance.",
+  "description": "Sort peu commun de combat (Archer, Dragon), d'après la signature de l'arc court. Maintenez pour bander l'arc, relâchez pour tirer trois flèches en éventail. Plus vous bandez, plus elles volent loin et frappent fort : 25 dégâts chacune tout de suite, 40 après 0,75 s, 60 après 1,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un parchemin percé de trois trous alignés. Enseigne la Volée, le tir des archers d'élite. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Physical",
+    "Charged"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "animationSet": "Shortbow",
+    "charging": "ShootCharging",
+    "release": "Shoot",
+    "moveSpeed": 0.667,
+    "sound": "SFX_Bow_T2_Draw",
+    "hold": {
+      "localSound": "SFX_Bow_T2_Draw_Local",
+      "earlyCooldown": 0.5,
+      "particles": [
+        {
+          "PositionOffset": {
+            "X": -0.125,
+            "Y": -0.4,
+            "Z": 0.075
+          },
+          "RotationOffset": {
+            "Pitch": 15,
+            "Roll": 0,
+            "Yaw": 90
+          },
+          "Scale": 0.5,
+          "TargetNodeName": "Handle",
+          "SystemId": "Bow_Charging"
+        },
+        {
+          "PositionOffset": {
+            "X": 0.075,
+            "Y": -0.4,
+            "Z": 0.075
+          },
+          "RotationOffset": {
+            "Pitch": 0,
+            "Roll": 0,
+            "Yaw": 90
+          },
+          "Scale": 0.5,
+          "TargetNodeName": "Handle",
+          "SystemId": "Bow_Charging"
+        },
+        {
+          "PositionOffset": {
+            "X": 0.275,
+            "Y": -0.4,
+            "Z": 0.075
+          },
+          "RotationOffset": {
+            "Pitch": -15,
+            "Roll": 0,
+            "Yaw": 90
+          },
+          "Scale": 0.5,
+          "TargetNodeName": "Handle",
+          "SystemId": "Bow_Charging"
+        }
+      ],
+      "start": [
+        {
+          "Type": "Simple",
+          "RunTime": 0.05,
+          "Effects": {
+            "WorldSoundEventId": "SFX_Bow_T2_Signature_Nock",
+            "LocalSoundEventId": "SFX_Bow_T2_Signature_Nock_Local"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "time": 0.0,
+          "steps": [
+            {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.05,
+                      "Effects": {
+                        "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local",
+                        "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                        "Particles": [
+                          {
+                            "PositionOffset": {
+                              "X": -0.075,
+                              "Y": 0.4,
+                              "Z": 0.075
+                            },
+                            "RotationOffset": {
+                              "Pitch": 0,
+                              "Roll": 0,
+                              "Yaw": 90
+                            },
+                            "TargetNodeName": "Handle",
+                            "SystemId": "Bow_Signature_Launch"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "$spell": "Volee"
+                    },
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.2,
+                      "Effects": {
+                        "ItemPlayerAnimationsId": "Shortbow",
+                        "ItemAnimationId": "Shoot",
+                        "ClearAnimationOnFinish": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 0.75,
+          "steps": [
+            {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.05,
+                      "Effects": {
+                        "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local",
+                        "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                        "Particles": [
+                          {
+                            "PositionOffset": {
+                              "X": -0.075,
+                              "Y": 0.4,
+                              "Z": 0.075
+                            },
+                            "RotationOffset": {
+                              "Pitch": 0,
+                              "Roll": 0,
+                              "Yaw": 90
+                            },
+                            "TargetNodeName": "Handle",
+                            "SystemId": "Bow_Signature_Launch"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "$spell": "VoleeBandee"
+                    },
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.2,
+                      "Effects": {
+                        "ItemPlayerAnimationsId": "Shortbow",
+                        "ItemAnimationId": "Shoot",
+                        "ClearAnimationOnFinish": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 1.5,
+          "steps": [
+            {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.05,
+                      "Effects": {
+                        "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local",
+                        "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                        "Particles": [
+                          {
+                            "PositionOffset": {
+                              "X": -0.075,
+                              "Y": 0.4,
+                              "Z": 0.075
+                            },
+                            "RotationOffset": {
+                              "Pitch": 0,
+                              "Roll": 0,
+                              "Yaw": 90
+                            },
+                            "TargetNodeName": "Handle",
+                            "SystemId": "Bow_Signature_Launch"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "$spell": "VoleeTendue"
+                    },
+                    {
+                      "Type": "Simple",
+                      "RunTime": 0.2,
+                      "Effects": {
+                        "ItemPlayerAnimationsId": "Shortbow",
+                        "ItemAnimationId": "Shoot",
+                        "ClearAnimationOnFinish": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "design": {
+    "castTimeS": 0,
+    "animationTimeS": 0.25,
+    "range": 45,
+    "radius": "3 fleches, ecart 7 / 5 / 3 deg selon le palier",
+    "targets": "premier ennemi sur la trajectoire de chaque fleche",
+    "triggers": "maintenir puis relacher la rune",
+    "characterAnimation": "Shortbow : ShootCharging puis Shoot",
+    "castFx": "Bow_Charging (x3 sur l'arc, vanilla)",
+    "executionFx": "Bow_Signature_Launch ; fleches Arrow_Shortbow_Signature deplacees par le code",
+    "impactFx": "Impact_Daggers_Signature",
+    "sounds": "SFX_Bow_T2_Signature_Nock, SFX_Bow_T2_Draw, SFX_Bow_T2_Signature_Shoot",
+    "effects": "3 fleches : 25 / 40 / 60 Projectile, recul 4 / 7 / 10, portee 25 / 35 / 45",
+    "terrain": "aucun",
+    "persistentDurationS": 2,
+    "interruptions": "relachee : tir au palier atteint ; un bloc arrete la fleche",
+    "restrictions": "archer, dragon",
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 0,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "synergies": "Pluie de Fleches (zone) : la Volee est un tir direct",
+    "edgeCases": "fleche dans un bloc : retiree ; 3 fleches sur une cible proche : 3 coups",
+    "limitations": "les paliers sont trois sorts Java (Volee, VoleeBandee, VoleeTendue), un par seuil du Charging"
+  }
+}

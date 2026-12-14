@@ -1,0 +1,77 @@
+{
+  "$Comment": "Corps laisse a la mort d'un joueur (CorpsManager, 2026-11-29) : immobile, invulnerable, habille du modele et du skin du mort, couche (emote Eldanior_Corps). F = fouiller (fenetre de coffre). Disparait vide ou au bout de 30 min.",
+  "Type": "Generic",
+  "Parameters": {
+    "Invulnerable": {
+      "Value": true,
+      "Description": "Le corps ne peut pas etre detruit"
+    }
+  },
+  "Appearance": "Player",
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "IsMemory": false,
+  "Invulnerable": {
+    "Compute": "Invulnerable"
+  },
+  "DropList": "Empty",
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "HotbarItems": [],
+  "HotbarSize": 3,
+  "OffHandItems": [],
+  "OffHandSlots": 1,
+  "DefaultOffHandSlot": 0,
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 1,
+      "Gravity": 10,
+      "MaxFallSpeed": 20,
+      "Acceleration": 10
+    }
+  ],
+  "MaxHealth": 1000,
+  "Instructions": [
+    {
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "Any"
+          },
+          "BodyMotion": {
+            "Type": "Nothing"
+          }
+        }
+      ]
+    }
+  ],
+  "InteractionInstruction": {
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": {
+          "Type": "Any"
+        },
+        "Actions": [
+          {
+            "Type": "SetInteractable",
+            "Interactable": true,
+            "Hint": "server.interactionHints.eldanior_fouiller"
+          }
+        ]
+      },
+      {
+        "Sensor": {
+          "Type": "HasInteracted"
+        },
+        "Actions": [
+          {
+            "Type": "Nothing"
+          }
+        ]
+      }
+    ]
+  },
+  "NameTranslationKey": "server.npcRoles.Eldanior_Corps.name"
+}

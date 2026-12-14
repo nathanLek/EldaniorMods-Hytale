@@ -3,7 +3,6 @@ package com.eldanior.system.gui;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.gui.tabs.AdminTab;
 import com.eldanior.system.gui.tabs.TerritoiresTab;
 import com.eldanior.system.guild.Guild;
@@ -38,7 +37,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Fenetre d'administration (/es admin, admins seulement), refaite le 2026-11-19 a la demande de l'utilisateur : « le meme
@@ -140,12 +139,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     private static boolean admin(Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
         return pr != null && pr.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
-    }
-
-    private static UUID adminUuid(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pr == null) return new UUID(0, 0);
-        try { return UUIDExtractor.getUUID(pr); } catch (Exception e) { return new UUID(0, 0); }
     }
 
     // ==================== AFFICHAGE ====================
@@ -329,7 +322,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         int[] nob = new int[NOBILITY.length], ch = new int[CHURCH.length];
         for (PlayerRef pr : Universe.get().getPlayers()) {
             online++;
-            try { if (com.eldanior.system.party.PartyManager.hasParty(UUIDExtractor.getUUID(pr))) parties++; } catch (Exception ignored) { }
+            try { if (com.eldanior.system.party.PartyManager.hasParty(pr.getUuid())) parties++; } catch (Exception ignored) { }
             PlayerLevelData d = data(pr);
             if (d == null) continue;
             money += d.getMoney();
@@ -609,6 +602,18 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 String[] labels = {"Activer (carte du jeu, 3 px/bloc)", "Activer (1 px par bloc, plus léger)", "Activer (0,5 px par bloc, très léger)"};
                 for (int i = 0; i < labels.length; i++) d.btn(labels[i] + (i == rec ? " — conseillé" : ""), "map:on:" + i);
                 if (on) d.danger("Couper la carte du royaume", "map:off");
+                // Carte du monde peinte (2026-12-13) : terrain des Marquisats exporte pour scripts/carte_monde/gen_carte_monde.py
+                long[] ep = com.eldanior.system.territory.systems.WorldMapExport.progress();
+                if (com.eldanior.system.territory.systems.WorldMapExport.running())
+                    d.fact("Export du terrain", (ep[1] > 0 ? ep[0] * 100 / ep[1] : 0) + " %", C_ORANGE);
+                else if (!com.eldanior.system.territory.systems.WorldMapExport.last().isEmpty())
+                    d.fact("Dernier export", com.eldanior.system.territory.systems.WorldMapExport.last(),
+                            com.eldanior.system.territory.systems.WorldMapExport.last().startsWith("Échec") ? C_RED : C_GREEN);
+                d.note("Carte du monde peinte : « Exporter le terrain » lit le relief, l'eau et les biomes autour des Marquisats "
+                        + "(sans créer de chunk) et les range dans le dossier du mod (eldanior_data/carte_monde). Le script "
+                        + "scripts/carte_monde/gen_carte_monde.py les peint ensuite en image. À refaire si un Marquisat change.");
+                if (!com.eldanior.system.territory.systems.WorldMapExport.running())
+                    d.btn("Exporter le terrain (carte du monde peinte)", "map:export");
             }
             default -> { return null; }
         }
@@ -1223,7 +1228,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     public void handleDataEvent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull Ev ev) {
         if (ev.action == null) return;
         if (!admin(ref, store)) { close(); return; }
-        AdminTab.setAdminContext(adminUuid(ref, store));
+        AdminTab.setAdminContext(Players.uuidOrNil(ref, store));
         boolean keep = false;
         try {
             switch (ev.action) {
@@ -1370,7 +1375,10 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 ok(on ? "Apparitions naturelles activées." : "Apparitions naturelles coupées.");
             }
             case "map" -> {
-                if ("off".equals(arg)) {
+                if ("export".equals(arg)) {
+                    if (admin == null || admin.getWorld() == null) { error("Monde introuvable."); return; }
+                    ok(com.eldanior.system.territory.systems.WorldMapExport.start(admin.getWorld()));
+                } else if ("off".equals(arg)) {
                     com.eldanior.system.territory.systems.KingdomMap.set(false, com.eldanior.system.territory.systems.KingdomMap.scale());
                     ok("Carte du royaume coupée : la carte suit de nouveau le joueur.");
                 } else {
@@ -1446,8 +1454,8 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             }
             case "cmds" -> {
                 if (admin == null || managed == null) return;
-                admin.getPlayerRef().sendMessage(Message.raw("Commandes pour " + managed + " :").color(C_GOLD));
-                for (String c : commands()) admin.getPlayerRef().sendMessage(Message.raw("/es " + c));
+                Players.send(admin, Message.raw("Commandes pour " + managed + " :").color(C_GOLD));
+                for (String c : commands()) Players.send(admin, Message.raw("/es " + c));
                 ok("Commandes écrites dans le chat.");
             }
             // ---- monde ----

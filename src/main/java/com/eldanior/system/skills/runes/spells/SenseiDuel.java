@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifie
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.List;
@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * 2026-11-10 (demande de l'utilisateur) : le Sensei est Grand Maitre Martial, Saint Martial ou Maitre Supreme
  * (MartialRanks.senseiLevel) et son combattant utilise toutes les techniques de son rang (MartialNpcs.enlist : aura de Ki,
- * pas leger, projection d'epee, lames de Ki, rafale, Incarnation de l'Ame) et de son clan. En duel il manie le Bokken du Dojo ;
+ * pas leger, projection d'epee, lames de Ki, rafale, Domaine Divin au Maitre Supreme) et de son clan. En duel il manie le Bokken du Dojo ;
  * si on l'attaque (riposte, Request.lethal), il tire un katana de fer et se bat pour de vrai : pas de filet a 1 PV, fin quand
  * l'agresseur meurt, s'enfuit (LEASH_RIPOSTE), ou quand le Sensei tombe sous LOSE_PCT (il rompt le combat).
  */
@@ -99,8 +99,8 @@ public final class SenseiDuel implements RuneSpell {
                 if (look.skin() != null) s.putComponent(ref, PlayerSkinComponent.getComponentType(), new PlayerSkinComponent(look.skin()));
                 s.putComponent(ref, Nameplate.getComponentType(), new Nameplate((look.nameplate() != null ? look.nameplate() : "Sensei")
                         + (r.lethal() ? "" : " — Duel")));
-                NPCEntity npc = s.getComponent(ref, NPCEntity.getComponentType());
-                var inv = npc != null ? npc.getInventory() : null;
+                NPCComponent npc = s.getComponent(ref, NPCComponent.getComponentType());
+                var inv = npc != null ? com.eldanior.system.npc.NpcInventory.of(ref, s) : null;
                 if (inv != null && inv.getArmor() != null)
                     for (String id : r.armor()) {
                         short slot = id.endsWith("_Head") ? 0 : id.endsWith("_Chest") ? (short) 1 : id.endsWith("_Hands") ? (short) 2 : (short) 3;
@@ -263,7 +263,7 @@ public final class SenseiDuel implements RuneSpell {
             try {
                 com.hypixel.hytale.server.core.universe.PlayerRef pr = store.getComponent(caster,
                         com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
-                UUID me = pr != null ? com.eldanior.system.config.UUIDExtractor.getUUID(pr) : null;
+                UUID me = pr != null ? pr.getUuid() : null;
                 if (com.eldanior.system.guards.MartialDuels.typeOf(req.postId()) == com.eldanior.system.guards.GuardType.SENSEI)
                     com.eldanior.system.quest.chapitres.ChapterQuests.onSenseiDuelWon(me);   // « Vaincre le Sensei »
                 // quetes en chapitres (2026-11-13) : un PNJ poste vaincu compte pour les Epreuves du Dojo

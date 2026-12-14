@@ -48,7 +48,7 @@ public enum Element {
         return null;
     }
 
-    /** Raretes des betes (ordre du mod : Commun < ... < Legendaire < Divin) et niveau maximal de chacune (2026-11-13). */
+    /** Raretes des betes (ordre du mod : Commun &lt; ... &lt; Legendaire &lt; Divin) et niveau maximal de chacune (2026-11-13). */
     public enum Rarete {
         COMMUN("Commun", "#c8c8c8", 150), INHABITUEL("Inhabituel", "#7fd36a", 150), RARE("Rare", "#5fa8ff", 350),
         EPIQUE("Épique", "#b07aff", 600), LEGENDAIRE("Légendaire", "#ffb030", 900), DIVIN("Divin", "#fff3a0", 999);

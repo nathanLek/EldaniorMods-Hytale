@@ -137,7 +137,7 @@ Principe : **l'esquive active (vanilla) devient la vraie esquive ; l'esquive aut
   - chance = `StatConfig.DODGE_CHANCE` = 30 × √(Agilité / 3 500) + passifs Esquive, **plafond dur 30 %** ;
     100 pts ≈ 5 %, 500 ≈ 11 %, 1 000 ≈ 16 %, 2 000 ≈ 23 %, 3 500 = 30 % ;
   - écart de niveau dans les deux sens (attaquant +6 niveaux et plus : −5 %/niveau, mini ×0,25 ; victime plus forte :
-    +2 %/niveau, maxi ×1,3), **moitié de chance contre un coup dans le dos** ;
+    +2 %/niveau, maxi ×1,3), ~~moitié de chance contre un coup dans le dos~~ (retiré le 2026-11-29 : de dos, l'esquive ne se déclenchait presque jamais) ;
   - seulement les coups `Physical`, `Bludgeoning`, `Slashing`, `Projectile` d'une entité (jamais chute, feu, poison,
     sorts élémentaires) ;
   - **jamais pendant sa propre attaque ou sa garde** (chaîne Primary/Secondary active), ni étourdi (`Stun`, `Root`,

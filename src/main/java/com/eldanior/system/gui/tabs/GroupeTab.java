@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -20,6 +19,8 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.*;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 public class GroupeTab {
 
@@ -30,7 +31,7 @@ public class GroupeTab {
     private static final java.util.concurrent.ConcurrentHashMap<UUID, List<String>> playerCachedInviteNames = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void populate(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID playerUUID = getPlayerUUID(ref, store);
+        UUID playerUUID = Players.uuid(ref, store);
         if (playerUUID == null) return;
 
         boolean hasParty = PartyManager.hasParty(playerUUID);
@@ -44,7 +45,7 @@ public class GroupeTab {
         if (!hasParty) return;
 
         // Header
-        ui.set("#GroupeTitle.Text", "GROUPE (" + party.getSize() + "/" + Party.MAX_MEMBERS + ")");
+        ui.set("#GroupeTitle.Text", "Groupe  " + party.getSize() + " / " + Party.MAX_MEMBERS);
 
         // Captain actions + invite section
         ui.set("#GroupeCaptainActions.Visible", isCaptain);
@@ -73,12 +74,17 @@ public class GroupeTab {
 
                 ui.set("#GrpMember" + i + ".Visible", true);
                 ui.set("#GrpName" + i + ".Text", name);
-                ui.set("#GrpBadge" + i + ".Text", memberIsCaptain ? "CAP" : "---");
-                ui.set("#GrpLevel" + i + ".Text", "Lv." + getMemberLevel(memberUUID));
+                ui.set("#GrpBadge" + i + ".Text", memberIsCaptain ? "Chef" : memberUUID.equals(playerUUID) ? "Vous" : "Membre");
+                // 2026-12-03 : la tete du joueur remplace le niveau dans le medaillon ; niveau sous le role
+                int lvl = getMemberLevel(memberUUID);
+                ui.set("#GrpLevel" + i + ".Text", lvl > 0 ? "Niveau " + lvl : "Hors ligne");
+                portrait(ui, i, memberUUID, name);
+                armor(ui, i, memberUUID, store);
 
                 // HP ratio
                 float hpRatio = getMemberHPRatio(memberUUID);
                 ui.set("#GrpBar" + i + ".Value", hpRatio);
+                ui.set("#GrpMana" + i + ".Value", getMemberManaRatio(memberUUID));      // barre de mana (2026-12-03)
 
                 // Kick + Promote buttons: visible only for captain, and not on himself
                 boolean showActions = isCaptain && !memberUUID.equals(playerUUID);
@@ -86,17 +92,55 @@ public class GroupeTab {
                 ui.set("#GrpBtnPromote" + i + ".Visible", showActions);
             } else {
                 ui.set("#GrpMember" + i + ".Visible", false);
+                ui.clear("#GrpPortraitSlot" + i);
             }
         }
     }
 
+    /**
+     * Tete du membre dans le medaillon (2026-12-03) : element PlayerPortrait du client, comme le profil du HUD
+     * (hud/ProfileHud), reinsere a chaque remplissage (ui.clear + appendInline, comme hud/TargetHud). Seulement pour un
+     * joueur en ligne (un joueur fictif n'a pas d'apparence) et si eldanior/hud_sans_portrait.txt n'existe pas ; sinon
+     * l'initiale du pseudo reste visible dessous.
+     */
+    private static void portrait(UICommandBuilder ui, int i, UUID member, String name) {
+        ui.set("#GrpInitial" + i + ".Text", name == null || name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase(Locale.ROOT));
+        ui.clear("#GrpPortraitSlot" + i);
+        if (!com.eldanior.system.hud.ProfileHud.portraitEnabled() || Universe.get().getPlayer(member) == null) return;
+        ui.appendInline("#GrpPortraitSlot" + i, "PlayerPortrait #GrpPortrait" + i
+                + " { Anchor: (Left: 0, Top: 0, Width: 68, Height: 68); PlayerUuid: \"" + member + "\"; }");
+    }
+
+    /**
+     * Les 4 pieces d'armure portees (casque, plastron, gants, jambieres = cases 0 a 3 de l'armure du jeu). Lues seulement si
+     * le membre est dans le meme monde que le joueur qui regarde (meme fil d'execution) ; sinon cases vides.
+     */
+    private static void armor(UICommandBuilder ui, int i, UUID member, Store<EntityStore> viewerStore) {
+        com.hypixel.hytale.server.core.inventory.container.ItemContainer c = null;
+        try {
+            PlayerRef pr = Universe.get().getPlayer(member);
+            Ref<EntityStore> r = pr != null ? pr.getReference() : null;
+            if (r != null && r.isValid() && r.getStore() == viewerStore) {
+                Player p = viewerStore.getComponent(r, Player.getComponentType());
+                if (p != null) c = Inv.of(p).getArmor();
+            }
+        } catch (Exception ignored) { }
+        for (int k = 0; k < 4; k++) {
+            com.hypixel.hytale.server.core.inventory.ItemStack st = c != null && k < c.getCapacity() ? c.getItemStack((short) k) : null;
+            boolean has = !com.hypixel.hytale.server.core.inventory.ItemStack.isEmpty(st);
+            ui.set("#GrpArm" + i + "S" + k + ".Visible", has);
+            ui.set("#GrpSil" + i + "S" + k + ".Visible", !has);
+            if (has) ui.set("#GrpArm" + i + "S" + k + ".ItemId", st.getItemId());
+        }
+    }
+
     public static boolean handleCreate(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         Player player = store.getComponent(ref, Player.getComponentType());
         if (uuid == null || player == null) return false;
         if (PartyManager.hasParty(uuid)) return false;
 
-        Party party = PartyManager.createParty(uuid, player.getPlayerRef().getUsername());
+        Party party = PartyManager.createParty(uuid, Players.name(player));
         if (party == null) return false;
 
         PartyManager.showHudForPlayer(player, uuid);
@@ -104,7 +148,7 @@ public class GroupeTab {
     }
 
     public static boolean handleLeave(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid == null || !PartyManager.hasParty(uuid)) return false;
 
         PartyManager.leaveParty(uuid);
@@ -112,7 +156,7 @@ public class GroupeTab {
     }
 
     public static boolean handleDisband(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid == null) return false;
 
         Party party = PartyManager.getParty(uuid);
@@ -134,7 +178,7 @@ public class GroupeTab {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid == null) return false;
 
         Party party = PartyManager.getParty(uuid);
@@ -171,7 +215,7 @@ public class GroupeTab {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid == null) return false;
 
         Party party = PartyManager.getParty(uuid);
@@ -193,7 +237,7 @@ public class GroupeTab {
         }
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null) {
-            player.getPlayerRef().sendMessage(Message.raw("Vous avez donne le role de Capitaine a " + members.get(idx).getValue()));
+            Players.send(player, Message.raw("Vous avez donne le role de Capitaine a " + members.get(idx).getValue()));
         }
         return true;
     }
@@ -201,7 +245,7 @@ public class GroupeTab {
     public static boolean handleInviteByIndex(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         List<String> cachedInviteNames = playerCachedInviteNames.getOrDefault(myUUID, new ArrayList<>());
         if (idx < 0 || idx >= cachedInviteNames.size()) return false;
 
@@ -210,7 +254,7 @@ public class GroupeTab {
     }
 
     private static boolean handleInviteByName(String targetName, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid == null || targetName == null || targetName.isEmpty()) return false;
 
         Party party = PartyManager.getParty(uuid);
@@ -220,17 +264,17 @@ public class GroupeTab {
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
         if (targetRef == null) return false;
 
-        UUID targetUUID = extractUUID(targetRef);
+        UUID targetUUID = Players.uuid(targetRef);
         if (targetUUID == null || PartyManager.hasParty(targetUUID)) return false;
 
         PartyManager.sendInvite(targetUUID, uuid);
 
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null) {
-            player.getPlayerRef().sendMessage(Message.raw("Invitation envoyee a " + targetName));
+            Players.send(player, Message.raw("Invitation envoyee a " + targetName));
         }
         targetRef.sendMessage(Message.raw("Vous avez ete invite a rejoindre un groupe !"));
-        targetRef.sendMessage(Message.raw("Tapez /es party accept _ pour accepter."));
+        targetRef.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire)."));
         return true;
     }
 
@@ -244,7 +288,7 @@ public class GroupeTab {
         for (PlayerRef pRef : allPlayers) {
             if (cachedInviteNames.size() >= MAX_INVITE_SLOTS) break;
 
-            UUID pUUID = extractUUID(pRef);
+            UUID pUUID = Players.uuid(pRef);
             if (pUUID == null || memberUUIDs.contains(pUUID)) continue;
             if (PartyManager.hasParty(pUUID)) continue; // deja dans un groupe
 
@@ -263,16 +307,6 @@ public class GroupeTab {
 
     // === UTILS ===
 
-    private static UUID getPlayerUUID(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        return extractUUID(pRef);
-    }
-
-    private static UUID extractUUID(PlayerRef playerRef) {
-        if (playerRef == null) return null;
-        try { return UUIDExtractor.getUUID(playerRef); } catch (Exception e) { return null; }
-    }
-
     private static int getMemberLevel(UUID memberUUID) {
         try {
             PlayerRef ref = Universe.get().getPlayer(memberUUID);
@@ -284,6 +318,20 @@ public class GroupeTab {
             PlayerLevelData data = store.getComponent(eRef, type);
             return data != null ? data.getLevel() : 0;
         } catch (Exception e) { return 0; }
+    }
+
+    private static float getMemberManaRatio(UUID memberUUID) {
+        try {
+            PlayerRef ref = Universe.get().getPlayer(memberUUID);
+            if (ref == null) return 0f;
+            var eRef = ref.getReference();
+            if (eRef == null) return 0f;
+            EntityStatMap statMap = eRef.getStore().getComponent(eRef, EntityStatsModule.get().getEntityStatMapComponentType());
+            if (statMap == null) return 0f;
+            var mana = statMap.get(DefaultEntityStatTypes.getMana());
+            if (mana == null) return 0f;
+            return mana.getMax() > 0 ? Math.max(0f, Math.min(1f, mana.get() / mana.getMax())) : 0f;
+        } catch (Exception e) { return 0f; }
     }
 
     private static float getMemberHPRatio(UUID memberUUID) {

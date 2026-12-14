@@ -1,0 +1,149 @@
+{
+  "DisplayNameKey": "Ferronnier — Maître",
+  "RefreshInterval": {
+    "Days": 3
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Etabli_Ferronnerie",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Diamond_Coins",
+            "Quantity": 4
+          }
+        ],
+        "Stock": 2
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Banniere_Metier_Forge",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 4
+      }
+    },
+    {
+      "Type": "Pool",
+      "SlotCount": 6,
+      "Trades": [
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Adamantite",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Mithril",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Onyxium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Zinc_Smooth",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Cobalt",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Gold",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            3
+          ],
+          "Weight": 40
+        }
+      ]
+    }
+  ]
+}

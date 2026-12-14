@@ -5,7 +5,6 @@ import com.eldanior.system.territory.ArenaManager;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelType;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
@@ -16,12 +15,12 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import javax.annotation.Nonnull;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
 
@@ -48,7 +47,7 @@ public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
         TransformComponent transform = store.getComponent(ref, TransformComponent.getComponentType());
         if (transform == null) return;
 
-        UUID playerUUID = getUUID(store, ref);
+        UUID playerUUID = Players.uuid(ref, store);
         if (playerUUID == null) return;
 
         Vector3d pos = transform.getPosition();
@@ -173,6 +172,15 @@ public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
     private void checkKingdomBarrier(Player player, TransformComponent transform,
                                      Vector3d pos, String world,
                                      Store<EntityStore> store, Ref<EntityStore> ref) {
+        // Hub de la premiere connexion (2026-12-08) : ni repousse vers un royaume quand il y est, ni quand il y est encore lie
+        // (territory/hub/HubSystem le ramene a son spawn)
+        ParcelData hub = com.eldanior.system.territory.hub.Hub.zone();
+        if (hub != null) {
+            if (com.eldanior.system.territory.hub.Hub.inside(hub, world, pos)) return;
+            var d = store.getComponent(ref, com.eldanior.system.EldaniorSystem.get().getPlayerLevelDataType());
+            if (com.eldanior.system.territory.hub.Hub.confines(d)) return;
+        }
+
         // Verifier si le joueur est dans un Royaume
         for (ParcelData p : ParcelManager.getAll()) {
             if (p.getType() == ParcelType.KINGDOM && world.equals(p.getWorld())
@@ -209,7 +217,7 @@ public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
             transform.teleportPosition(new Vector3d(newX, pos.y, newZ));
 
             // Avertissement
-            UUID playerUUID = getUUID(store, ref);
+            UUID playerUUID = Players.uuid(ref, store);
             if (playerUUID != null) {
                 PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
                 if (pRef != null) {
@@ -264,26 +272,11 @@ public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
                 NotificationStyle.Default);
     }
 
-    /**
-     * Retourne true si le joueur est actuellement dans une zone PvP.
-     */
-    public static boolean isInPvpZone(UUID playerUUID) {
-        return Boolean.TRUE.equals(playerInPvpZone.get(playerUUID));
-    }
-
     public static void handleDisconnect(UUID playerUUID) {
         playerCurrentParcel.remove(playerUUID);
         playerInDungeon.remove(playerUUID);
         playerInPvpZone.remove(playerUUID);
         ArenaManager.handleDisconnect(playerUUID);
-    }
-
-    private UUID getUUID(Store<EntityStore> store, Ref<EntityStore> ref) {
-        try {
-            PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-            if (pRef == null) return null;
-            return UUIDExtractor.getUUID(pRef);
-        } catch (Exception e) { return null; }
     }
 
     private void trackDiscovery(ParcelData parcel, Player player, UUID playerUUID,
@@ -309,7 +302,7 @@ public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
                         com.hypixel.hytale.protocol.packets.interface_.NotificationStyle.Success);
 
                 // Premier joueur à découvrir ?
-                boolean isFirstDiscoverer = parcel.setFirstDiscoverer(player.getPlayerRef().getUsername(), playerUUID.toString());
+                boolean isFirstDiscoverer = parcel.setFirstDiscoverer(Players.name(player), playerUUID.toString());
                 if (isFirstDiscoverer) {
                     ParcelManager.save();
                     NotificationHelper.showEventTitle(pRef,

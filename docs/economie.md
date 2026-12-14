@@ -1,8 +1,8 @@
 # Économie d'Eldanior — répertoire de tous les objets
 
-> Fichier **généré** par `scripts/economie/gen_economie.py` le 2026-11-25 — ne pas modifier à la main : changer les prix dans `scripts/economie/prix.json`, puis relancer le script.
+> Fichier **généré** par `scripts/economie/gen_economie.py` le 2026-12-13 — ne pas modifier à la main : changer les prix dans `scripts/economie/prix.json`, puis relancer le script.
 
-**5932 objets** (3950 vanilla, 1982 Eldanior) · **4807** ont un prix · **14** sans prix · **1111** hors économie.
+**6990 objets** (3950 vanilla, 3040 Eldanior) · **5285** ont un prix · **32** sans prix · **1673** hors économie.
 
 ## Règles
 
@@ -24,21 +24,21 @@
 | [Bois](#fam-bois) | 224 | 219 | 443 |
 | [Pierres & terres](#fam-pierres-terres) | 274 | 584 | 858 |
 | [Plantes & cultures](#fam-plantes-cultures) | 465 | 107 | 572 |
-| [Ingrédients](#fam-ingredients) | 57 | 38 | 95 |
+| [Ingrédients](#fam-ingredients) | 61 | 38 | 99 |
 | [Poissons](#fam-poissons) | 30 | 0 | 30 |
 | [Nourriture](#fam-nourriture) | 43 | 21 | 64 |
-| [Potions](#fam-potions) | 21 | 44 | 65 |
+| [Potions](#fam-potions) | 29 | 44 | 73 |
 | [Butins de monstres](#fam-butins-de-monstres) | 285 | 0 | 285 |
 | [Armes](#fam-armes) | 218 | 109 | 327 |
 | [Armures](#fam-armures) | 159 | 79 | 238 |
 | [Outils & utilitaires](#fam-outils-utilitaires) | 22 | 51 | 73 |
-| [Runes & compétences](#fam-runes-competences) | 674 | 8 | 682 |
-| [Construction](#fam-construction) | 191 | 98 | 289 |
-| [Meubles & décoration](#fam-meubles-decoration) | 292 | 280 | 572 |
+| [Runes & compétences](#fam-runes-competences) | 1009 | 8 | 1017 |
+| [Construction](#fam-construction) | 191 | 230 | 421 |
+| [Meubles & décoration](#fam-meubles-decoration) | 320 | 280 | 600 |
 | [Livres & histoires](#fam-livres-histoires) | 49 | 0 | 49 |
-| [Divers](#fam-divers) | 97 | 9 | 106 |
-| [Hors économie](#fam-hors-economie) | | | 1111 |
-| [À fixer](#fam-a-fixer) | | | 14 |
+| [Divers](#fam-divers) | 86 | 9 | 95 |
+| [Hors économie](#fam-hors-economie) | | | 1673 |
+| [À fixer](#fam-a-fixer) | | | 32 |
 
 <a id="fam-a-fixer"></a>
 ## À fixer
@@ -49,6 +49,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 |---|---|---|
 | `Artefact_Daggers_Observateur` | Mumei et Kagerō, Lames de l'Observateur | pas dans prix.json |
 | `Eldanior_Borne_Ville` | Borne de ville | pas dans prix.json |
+| `Eldanior_Manuel_Magie_Combat_CarreauColossal` | Manuel de Combat : Carreau Colossal | pas dans prix.json |
+| `Eldanior_Manuel_Magie_Combat_Fracas` | Manuel de Combat : Fracas | pas dans prix.json |
+| `Eldanior_Manuel_Magie_Combat_FrappeVortex` | Manuel de Combat : Frappe Vortex | pas dans prix.json |
+| `Eldanior_Manuel_Magie_Combat_LameRasoir` | Manuel de Combat : Lame Rasoir | pas dans prix.json |
+| `Eldanior_Manuel_Magie_Combat_TourbillonAcier` | Manuel de Combat : Tourbillon d'Acier | pas dans prix.json |
+| `Eldanior_Manuel_Magie_Combat_Volee` | Manuel de Combat : Volée | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Speciales_Aura` | Manuel Spécial : Aura | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Tenebres_ArkiesDomini` | Manuel des Ténèbres : Arkies Domini | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Tenebres_SansVisage` | Manuel des Ténèbres : Sans Visage | pas dans prix.json |
@@ -56,11 +62,23 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Portail_Continental` | Pierre de fondation du Portail Continental | pas dans prix.json |
 | `Rune_ArkiesDomini` | Rune Arkies Domini | pas dans prix.json |
 | `Rune_Aura` | Rune d'Aura | pas dans prix.json |
+| `Rune_CarreauColossal` | Rune de Carreau Colossal | pas dans prix.json |
+| `Rune_Fracas` | Rune de Fracas | pas dans prix.json |
+| `Rune_FrappeVortex` | Rune de Frappe Vortex | pas dans prix.json |
+| `Rune_LameRasoir` | Rune de Lame Rasoir | pas dans prix.json |
 | `rune_page_arkiesdomini` | Parchemin de Rune : Arkies Domini | pas dans prix.json |
+| `rune_page_carreau_colossal` | Parchemin de Rune : Carreau Colossal | pas dans prix.json |
+| `rune_page_fracas` | Parchemin de Rune : Fracas | pas dans prix.json |
+| `rune_page_frappe_vortex` | Parchemin de Rune : Frappe Vortex | pas dans prix.json |
+| `rune_page_lame_rasoir` | Parchemin de Rune : Lame Rasoir | pas dans prix.json |
 | `rune_page_sansvisage` | Parchemin de Rune : Sans Visage | pas dans prix.json |
 | `rune_page_sentencesilencieuse` | Parchemin de Rune : Sentence Silencieuse | pas dans prix.json |
+| `rune_page_tourbillon_acier` | Parchemin de Rune : Tourbillon d'Acier | pas dans prix.json |
+| `rune_page_volee` | Parchemin de Rune : Volée | pas dans prix.json |
 | `Rune_SansVisage` | Rune Sans Visage | pas dans prix.json |
 | `Rune_SentenceSilencieuse` | Rune Sentence Silencieuse | pas dans prix.json |
+| `Rune_TourbillonAcier` | Rune de Tourbillon d'Acier | pas dans prix.json |
+| `Rune_Volee` | Rune de Volée | pas dans prix.json |
 
 <a id="fam-monnaie"></a>
 ## Monnaie
@@ -2071,10 +2089,14 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-ingredients"></a>
 ## Ingrédients
 
-### Sans recette — prix fixés (57)
+### Sans recette — prix fixés (61)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
+| `Eldanior_Baton_Arc` | Bâton d'arc | Commun |  | 5 | 5 cuivres | fixé | E |
+| `Eldanior_Bobine_Fil` | Bobine de fil | Commun |  | 4 | 4 cuivres | fixé | E |
+| `Eldanior_Corde_Arc` | Corde d'arc | Commun |  | 6 | 6 cuivres | fixé | E |
+| `Eldanior_Manche` | Manche en bois | Commun |  | 3 | 3 cuivres | fixé | E |
 | `Ingredient_Bone_Fragment` | Fragments d’os | Commun | 10 | 11 | 1 argent 1 cuivre | fixé | V |
 | `Ingredient_Charcoal` | Charbon de bois |  |  | 10 | 1 argent | fixé | V |
 | `Ingredient_Chitin_Sturdy` | Chitine solide | Peu commun | 25 | 38 | 3 argent 8 cuivres | fixé | V |
@@ -2294,11 +2316,19 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-potions"></a>
 ## Potions
 
-### Sans recette — prix fixés (21)
+### Sans recette — prix fixés (29)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
 | `Decorative_Potion_Template` | Modèle de potion décorative |  |  | 20 | 2 argent | fixé | V |
+| `Eldanior_Pilule_Celerite` | Pilule de Célérité | Peu commun | 50 | 150 | 1 or 5 argent | fixé | E |
+| `Eldanior_Pilule_Force_Vitale` | Pilule de Force vitale | Légendaire | 50 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Pilule_Fortune` | Pilule de Fortune | Épique | 50 | 800 | 8 or | fixé | E |
+| `Eldanior_Pilule_Peau_Pierre` | Pilule de Peau de Pierre | Rare | 50 | 300 | 3 or | fixé | E |
+| `Eldanior_Pilule_Precision` | Pilule de Précision | Rare | 50 | 300 | 3 or | fixé | E |
+| `Eldanior_Pilule_Rage` | Pilule de Rage | Rare | 50 | 300 | 3 or | fixé | E |
+| `Eldanior_Pilule_Sagesse` | Pilule de Sagesse | Épique | 50 | 800 | 8 or | fixé | E |
+| `Eldanior_Pilule_Vitalite` | Pilule de Vitalité | Commun | 50 | 60 | 6 argent | fixé | E |
 | `Potion_Health_Large` | Grande potion de soin | Rare | 2 | 240 | 2 or 4 argent | fixé | V |
 | `Potion_Mana` | Potion décorative (bleue) |  |  | 20 | 2 argent | fixé | V |
 | `Potion_Mana_Large` | Grande potion décorative (bleue) |  |  | 20 | 2 argent | fixé | V |
@@ -3342,7 +3372,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-runes-competences"></a>
 ## Runes & compétences
 
-### Sans recette — prix fixés (674)
+### Sans recette — prix fixés (1009)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
@@ -3352,13 +3382,19 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Air_TempeteFeuilles` | Manuel d'Air : Tempête de Feuilles | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Air_WindStrike` | Manuel d'Air : Frappe de vent | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_AuraBlade` | Manuel de Combat : Aura Tranchante | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_CarreauColossal` | Manuel de Combat : Carreau Colossal | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Combat_ChainHook` | Manuel de Combat : Grappin à chaîne | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_Enrage` | Manuel de Combat : Rage | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Fracas` | Manuel de Combat : Fracas | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Eldanior_Manuel_Magie_Combat_FrappeVortex` | Manuel de Combat : Frappe Vortex | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Combat_GilgameshBabylon` | Manuel de Combat : Gilgamesh Babylon | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_LameRasoir` | Manuel de Combat : Lame Rasoir | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Combat_LancerDePieces` | Manuel de Combat : Lancer de Pièces | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_PluieDeFleches` | Manuel de Combat : Pluie de Flèches | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_Ruee` | Manuel de Combat : Ruée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_TourbillonAcier` | Manuel de Combat : Tourbillon d'Acier | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Combat_TransformationArme` | Manuel de Combat : Transformation d'Arme | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Volee` | Manuel de Combat : Volée | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Dragonic_AvatarDragon` | Manuel Draconique : Avatar du Dragon Divin | Légendaire | 100 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Dragonic_AvenementBahamut` | Manuel Draconique : Avènement de Bahamut | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_Bannissement` | Manuel de l'Espace : Bannissement | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
@@ -3490,13 +3526,18 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Terre_TremblementTectonique` | Manuel de Terre : Tremblement Tectonique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Parchemin_Metier_Agriculture` | Parchemin de Métier : Agriculture | Commun |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Alchimie` | Parchemin de Métier : Alchimie | Rare |  | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Parchemin_Metier_Arcanes` | Parchemin de Métier : Arcanes | Rare |  | 800 | 8 or | fixé | E |
 | `Eldanior_Parchemin_Metier_Armurerie` | Parchemin de Métier : Armurerie | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Artisan` | Parchemin de Métier : Artisan | Commun |  | 800 | 8 or | fixé | E |
 | `Eldanior_Parchemin_Metier_Artisanat` | Parchemin de Métier : Artisanat | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Parchemin_Metier_Couture` | Parchemin de Métier : Couture | Peu commun |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Cuisine` | Parchemin de Métier : Cuisine | Peu commun |  | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Parchemin_Metier_Ebenisterie` | Parchemin de Métier : Ébénisterie | Peu commun |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Fonderie` | Parchemin de Métier : Fonderie | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Forge_Armes` | Parchemin de Métier : Forge d'Armes | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Forge_Divine` | Parchemin de Métier : Forge Divine | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Parchemin_Metier_Maconnerie` | Parchemin de Métier : Maçonnerie | Peu commun |  | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Parchemin_Metier_Peche` | Parchemin de Métier : Pêche | Commun |  | 3 000 | 3 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Recyclage` | Parchemin de Métier : Recyclage | Peu commun |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Scierie` | Parchemin de Métier : Scierie | Peu commun |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Tannerie` | Parchemin de Métier : Tannerie | Peu commun |  | 8 000 | 8 diamants | fixé | E |
@@ -3518,6 +3559,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Rune_Bosquet` | Rune du Bosquet | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Bourrasque` | Rune de Bourrasque | Commun | 10 | 300 | 3 or | fixé | E |
 | `Rune_BulleTemporelle` | Rune de la Bulle Temporelle | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_CarreauColossal` | Rune de Carreau Colossal | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_CeintureAsteroides` | Rune de la Ceinture d'Astéroïdes | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_ChaineDEclairs` | Rune de la Chaîne d'Éclairs | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_ChainesNoires` | Rune des Chaînes Noires | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
@@ -3557,7 +3599,9 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Rune_FleurPrunier` | Rune de la Fleur de Prunier | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_FontaineDeVie` | Rune de la Fontaine de Vie | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_FormeSpectrale` | Rune de la Forme Spectrale | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_Fracas` | Rune de Fracas | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_FrappeMeridiens` | Rune de la Frappe des Méridiens | Peu commun | 25 | 800 | 8 or | fixé | E |
+| `Rune_FrappeVortex` | Rune de Frappe Vortex | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_GalerieDesGlaces` | Rune de la Galerie des Glaces | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_GardeFleuve` | Rune de la Garde du Fleuve | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_GilgameshBabylon` | Rune de Gilgamesh Babylon | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
@@ -3571,6 +3615,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Rune_Inversion` | Rune de l'Inversion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_KiEpee` | Rune du Ki de l'Épée | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_Labyrinthe` | Rune du Labyrinthe | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_LameRasoir` | Rune de Lame Rasoir | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_LanceDeCristal` | Rune de la Lance de Cristal | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_LanceDeLumiere` | Rune de la Lance de Lumière | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_LancerDePieces` | Rune du Lancer de Pièces | Commun | 10 | 300 | 3 or | fixé | E |
@@ -3614,6 +3659,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `rune_page_bosquet` | Parchemin de Rune : Bosquet | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_bourrasque` | Parchemin de Rune : Bourrasque | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_bulle_temporelle` | Parchemin de Rune : Bulle Temporelle | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_carreau_colossal` | Parchemin de Rune : Carreau Colossal | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_ceinture_asteroides` | Parchemin de Rune : Ceinture d'Astéroïdes | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_chain_hook` | Parchemin de Rune : Grappin | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_chaine_d_eclairs` | Parchemin de Rune : Chaîne d'Éclairs | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -3648,6 +3694,8 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `rune_page_flammeche` | Parchemin de Rune : Flammèche | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_fontaine_de_vie` | Parchemin de Rune : Fontaine de Vie | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_forme_spectrale` | Parchemin de Rune : Forme Spectrale | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_fracas` | Parchemin de Rune : Fracas | Peu commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_frappe_vortex` | Parchemin de Rune : Frappe Vortex | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_galerie_des_glaces` | Parchemin de Rune : Galerie des Glaces | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_gilgamesh_babylon` | Parchemin de Rune : Gilgamesh Babylon | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `rune_page_glyphes_foudroyants` | Parchemin de Rune : Glyphes Foudroyants | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -3658,6 +3706,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `rune_page_halo_protecteur` | Parchemin de Rune : Halo Protecteur | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_inversion` | Parchemin de Rune : Inversion | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_labyrinthe` | Parchemin de Rune : Labyrinthe | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_lame_rasoir` | Parchemin de Rune : Lame Rasoir | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_lance_de_cristal` | Parchemin de Rune : Lance de Cristal | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_lance_de_lumiere` | Parchemin de Rune : Lance de Lumière | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_lancer_de_pieces` | Parchemin de Rune : Lancer de Pièces | Commun |  | 300 | 3 or | fixé | E |
@@ -3733,10 +3782,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `rune_page_surregime` | Parchemin de Rune : Surrégime | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_telekinesie` | Parchemin de Rune : Télékinésie | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_tempete_feuilles` | Parchemin de Rune : Tempête de Feuilles | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_tourbillon_acier` | Parchemin de Rune : Tourbillon d'Acier | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_transformation_arme` | Parchemin de Rune : Transformation d'Arme | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `rune_page_tremblement_tectonique` | Parchemin de Rune : Tremblement Tectonique | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_voile_de_fumee` | Parchemin de Rune : Voile de Fumée | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_voile_nyx` | Parchemin de Rune : Trône du Néant Éternel | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_volee` | Parchemin de Rune : Volée | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_wind_strike` | Parchemin de Rune : Frappe du Vent | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_PasLeger` | Rune du Pas léger | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_PaumeKi` | Rune de la Paume de Ki | Commun | 10 | 300 | 3 or | fixé | E |
@@ -3793,12 +3844,14 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Rune_Surregime` | Rune du Surrégime | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_Telekinesie` | Rune de Télékinésie | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_TempeteFeuilles` | Rune de la Tempête de Feuilles | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_TourbillonAcier` | Rune de Tourbillon d'Acier | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_TransformationArme` | Rune de Transformation d'Arme | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_TransformationHwakyung` | Rune de la Transformation Hwakyung | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_TremblementTectonique` | Rune du Tremblement Tectonique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_UniteCielTerre` | Rune de l'Unité du Ciel et de la Terre | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_VoileDeFumee` | Rune du Voile de Fumée | Commun | 10 | 300 | 3 or | fixé | E |
 | `Rune_VoileNyx` | Rune du Trône du Néant Éternel | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_Volee` | Rune de Volée | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_VolEpeeKi` | Rune du Vol sur épée de Ki | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_WindStrike` | Frappe de vent | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_absolute_supremacy` | Puissance Débordante : Suprématie Absolue (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
@@ -3806,6 +3859,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_acrobatic_poise` | Souplesse : Souplesse Acrobatique (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_adamantine_bulwark` | Rempart : Rempart d'Adamantine (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_adaptive_shield` | Rempart : Bouclier Adaptatif (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_all_seeing_eye` | Prospecteur : Cœur de la Montagne (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_ancient_blood` | Sang Vital : Sang Ancestral (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_ange_bienveillance` | Bienveillance (Chamuel) | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `skill_page_ange_charite` | Charité (Gabriel) | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
@@ -3824,19 +3878,58 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_arcane_strike` | Frappe Arcanique (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_arcane_supremacy` | Puissance Débordante : Suprématie Arcanique (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_arcane_vampirism` | Siphon Spirituel : Vampirisme Arcanique (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_armor_breaker_1` | Brise-Armure : Entaille d'Armure (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_armor_breaker_2` | Brise-Armure : Fente (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_armor_breaker_3` | Brise-Armure : Brèche (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_armor_breaker_4` | Brise-Armure : Fracas (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_armor_breaker_6` | Brise-Armure : Ruine des Titans (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_arrow_ward_1` | Pare-Flèches : Cuir Épais (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_arrow_ward_2` | Pare-Flèches : Pare-Traits (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_arrow_ward_3` | Pare-Flèches : Bouclier de Bois (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_arrow_ward_4` | Pare-Flèches : Rempart contre les Traits (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_arrow_ward_5` | Pare-Flèches : Égide des Archers (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_arrow_ward_6` | Pare-Flèches : Intouchable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_artifact_hunter` | Chasseur de Trésors : Chasseur d'Artefacts (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_assassin_blade_mastery` | Maîtrise de la Dague : Maîtrise de la Lame d'Assassin (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_astral_cloak` | Voile Mystique : Cape Astrale (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_awakened_mind` | Esprit Éveillé (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_axe_mastery` | Maîtrise de la Hache (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_backstab_3` | Coup dans le Dos : Poignard Fantôme (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_backstab_5` | Coup dans le Dos : Assassinat (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_backstab_6` | Coup dans le Dos : Main de l'Ombre (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_battle_frenzy` | Vigueur Combative : Frénésie de Combat (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_beast_guard` | Garde du Chasseur : Garde Bestiale (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_berserker_blood_1` | Sang du Berserker : Rage Contenue (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_berserker_blood_2` | Sang du Berserker : Colère Montante (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_berserker_blood_3` | Sang du Berserker : Furie Sanglante (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_berserker_blood_4` | Sang du Berserker : Sang Bouillant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_berserker_blood_5` | Sang du Berserker : Transe du Berserker (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_berserker_blood_6` | Sang du Berserker : Furie Immortelle (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_berserker_swiftness` | Élan du Chasseur : Ruée Sauvage (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_blood_frenzy` | Vigueur Combative : Frénésie Sanguinaire (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_blood_hunt` | Traque : Traque Sanguinaire (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_bloodthirst_1` | Soif de Sang : Goût du Sang (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_bloodthirst_2` | Soif de Sang (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_bloodthirst_3` | Soif de Sang : Sangsue (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_bloodthirst_4` | Soif de Sang : Vampirisme (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_bloodthirst_5` | Soif de Sang : Seigneur du Sang (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_bloodthirst_6` | Soif de Sang : Soif Éternelle (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_bow_mastery` | Maîtrise de l'Arc (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_brilliant_mind` | Esprit Éveillé : Esprit Brillant (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_bronze_skin` | Peau de Pierre : Peau de Bronze (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_brutal_crit_1` | Critique Dévastateur : Coup Net (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_brutal_crit_2` | Critique Dévastateur : Coup Précis (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_brutal_crit_3` | Critique Dévastateur : Coup Brutal (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_brutal_crit_4` | Critique Dévastateur : Coup Dévastateur (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_brutal_crit_5` | Critique Dévastateur : Frappe Fatale (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_brutal_crit_6` | Critique Dévastateur : Anéantissement (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_bursting_life` | Force Vitale : Vie Explosive (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_calm_mind_1` | Esprit Calme : Respiration (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_calm_mind_2` | Esprit Calme : Repos (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_calm_mind_3` | Esprit Calme : Sérénité (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_calm_mind_4` | Esprit Calme : Quiétude (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_calm_mind_5` | Esprit Calme : Paix Intérieure (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_calm_mind_6` | Esprit Calme : Esprit Serein (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_catlike_poise` | Souplesse : Souplesse Féline (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_celestial_constitution` | Constitution : Constitution Céleste (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_celestial_fortress` | Posture Solide : Forteresse Céleste (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
@@ -3845,24 +3938,52 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_celestial_parry` | Parade : Parade Céleste (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_celestial_step` | Pas de Vent : Pas Céleste (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_cellular_regeneration` | Régénération Cellulaire (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_cleave_1` | Tourbillon : Large Coup (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_cleave_2` | Tourbillon : Fauchage (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_cleave_3` | Tourbillon : Moulinet (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_cleave_4` | Tourbillon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_cleave_5` | Tourbillon : Cyclone d'Acier (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_cleave_6` | Tourbillon : Tempête de Lames (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_combat_intuition` | Instinct de Survie : Intuition de Combat (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_combat_vigor` | Vigueur Combative (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_combatant_swiftness` | Élan du Chasseur : Course du Traqueur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_cosmic_body` | Corps Robuste : Corps Cosmique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_bulwark` | Rempart : Rempart Cosmique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_constitution` | Constitution : Constitution Cosmique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_lungs` | Souffle Inépuisable : Poumons Cosmiques (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_mind` | Esprit Éveillé : Esprit Cosmique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_omen` | Bon Présage : Présage Cosmique (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_cosmic_reflexes` | Garde Inébranlable : Garde du Colosse (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_strike` | Frappe Chanceuse : Frappe Cosmique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_cosmic_vampirism` | Siphon Spirituel : Vampirisme Cosmique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_counter_dodge_1` | Contre-Attaque : Riposte Vive (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_counter_dodge_2` | Contre-Attaque : Contre (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_counter_dodge_3` | Contre-Attaque : Retour de Lame (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_counter_dodge_4` | Contre-Attaque : Contre Fulgurant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_counter_dodge_5` | Contre-Attaque : Châtiment (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_counter_dodge_6` | Contre-Attaque : Contre Absolu (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_crimson_blade` | Entaille Profonde : Lame Pourpre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_critical_luck` | Frappe Chanceuse : Chance Critique (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_crushing_pressure` | Point de Pression : Pression Écrasante (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_curse_reflect_1` | Renvoi du Mal : Contre-Charme (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_curse_reflect_2` | Renvoi du Mal : Miroir Terni (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_curse_reflect_3` | Renvoi du Mal : Miroir Clair (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_curse_reflect_4` | Renvoi du Mal : Renvoi (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_curse_reflect_5` | Renvoi du Mal : Miroir Sacré (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_curse_reflect_6` | Renvoi du Mal : Retour à l'Envoyeur (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_dagger_mastery` | Maîtrise de la Dague (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_danger_sense` | Instinct de Survie : Sens du Danger (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_death_hunt` | Traque : Traque Mortelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_deep_slash` | Entaille Profonde (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_defiant_gaze_1` | Regard du Défi : Sang-Froid (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_defiant_gaze_2` | Regard du Défi : Nerfs Solides (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_defiant_gaze_3` | Regard du Défi : Regard Ferme (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_defiant_gaze_4` | Regard du Défi : Cœur de Lion (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_defiant_gaze_5` | Regard du Défi : Sans Peur (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_defiant_gaze_6` | Regard du Défi (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_demigod_swiftness` | Élan du Chasseur : Élan Foudroyant (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_destiny_strike` | Frappe Chanceuse : Frappe du Destin (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_detection_of_vital_points` | Coup dans le Dos : Ombre Mortelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_diamond_body` | Corps Robuste : Corps de Diamant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_diamond_skin` | Peau de Pierre : Peau de Diamant (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_dimensional_dodge` | Esquive : Esquive Dimensionnelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
@@ -3872,41 +3993,138 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_divine_bulwark` | Rempart : Rempart Divin (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_divine_fortress` | Posture Solide : Forteresse Divine (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_divine_parry` | Parade : Parade Divine (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_divine_reflexes` | Garde Inébranlable : Garde d'Acier (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_divine_strike` | Frappe Chanceuse : Frappe Divine (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_dodge_recovery_1` | Second Élan : Souffle Court (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_dodge_recovery_2` | Second Élan : Reprise (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_dodge_recovery_3` | Second Élan : Regain (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_dodge_recovery_4` | Second Élan (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_dodge_recovery_5` | Second Élan : Renouveau (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_dodge_recovery_6` | Second Élan : Élan Vital (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_dragon_blood` | Sang Vital : Sang de Dragon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_dragon_lungs` | Souffle Inépuisable : Poumons de Dragon (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_dragon_slayer_guard` | Garde du Chasseur : Garde du Tueur de Dragon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_dragon_spear_mastery` | Maîtrise de la Lance : Maîtrise de la Lance Dragon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_duelist_1` | Duelliste : Bretteur (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_duelist_2` | Duelliste : Escrimeur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_duelist_3` | Duelliste (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_duelist_4` | Duelliste : Champion (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_duelist_5` | Duelliste : Maître d'Armes (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_duelist_6` | Duelliste : Lame Invaincue (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_duelist_swiftness` | Élan du Chasseur : Élan (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_duelist_ward_1` | Garde du Duelliste : Garde Haute (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_duelist_ward_2` | Garde du Duelliste : Parade du Duelliste (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_duelist_ward_3` | Garde du Duelliste : Garde de Bretteur (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_duelist_ward_4` | Garde du Duelliste : Garde du Champion (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_duelist_ward_5` | Garde du Duelliste : Garde du Maître d'Armes (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_duelist_ward_6` | Garde du Duelliste : Garde Invaincue (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_dyna_aegis` | Épines : Égide Vengeresse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_eagle_eye` | Prospecteur : Œil du Mineur (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_eagle_vision` | Prospecteur : Veine Riche (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_elemental_skin_1` | Peau Élémentaire : Peau Tannée (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_elemental_skin_2` | Peau Élémentaire : Cuir des Steppes (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_elemental_skin_3` | Peau Élémentaire : Peau de Salamandre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_elemental_skin_4` | Peau Élémentaire : Écailles de Wyverne (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_elemental_skin_5` | Peau Élémentaire : Peau Primordiale (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_elemental_skin_6` | Peau Élémentaire : Corps des Éléments (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_enriched_blood` | Sang Vital : Sang Enrichi (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_eternal_blood` | Régénération Cellulaire : Sang Éternel (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_eternal_fortress` | Posture Solide : Forteresse Éternelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_eternal_life` | Force Vitale : Vie Éternelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_eternity_resolve` | Résolution de Fer : Résolution Éternelle (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_executioner_1` | Exécuteur : Coup de Grâce (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_executioner_2` | Exécuteur : Achèvement (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_executioner_3` | Exécuteur : Exécution (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_executioner_4` | Exécuteur : Bourreau (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_executioner_5` | Exécuteur : Faucheur (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_expanded_mind` | Esprit Éveillé : Esprit Élargi (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_expert_parry` | Parade : Parade Experte (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_fast_learner_1` | Apprenti Prodige : Élève Attentif (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_fast_learner_2` | Apprenti Prodige : Apprenti Doué (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_fast_learner_3` | Apprenti Prodige : Prodige (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_fast_learner_4` | Apprenti Prodige : Génie (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_fast_learner_5` | Apprenti Prodige : Virtuose (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_fast_learner_6` | Apprenti Prodige : Maître Inné (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_fate_vision` | Instinct de Survie : Vision du Destin (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_fated_omen` | Bon Présage : Présage du Destin (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_feather_fall_1` | Chute Féline : Réception (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_feather_fall_2` | Chute Féline : Roulade (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_feather_fall_3` | Chute Féline : Pattes de Chat (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_feather_fall_4` | Chute Féline : Chute Légère (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_feather_fall_5` | Chute Féline : Plume (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_feather_fall_6` | Chute Féline : Apesanteur (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_first_hit_ward_1` | Garde Préparée : Vigilance (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_first_hit_ward_2` | Garde Préparée : Aux Aguets (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_first_hit_ward_3` | Garde Préparée : Garde Prête (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_first_hit_ward_4` | Garde Préparée : Sentinelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_first_hit_ward_5` | Garde Préparée : Vétéran Averti (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_first_hit_ward_6` | Garde Préparée : Œil du Gardien (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_fly` | Vol (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_fortune_1` | Fortune : Petite Chance (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_fortune_2` | Fortune : Bourse Ronde (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_fortune_3` | Fortune : Bonne Fortune (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_fortune_4` | Fortune : Main d'Or (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_fortune_5` | Fortune : Fortune des Rois (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_fortune_6` | Fortune : Corne d'Abondance (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_fury_strike` | Frappe Instinctive : Frappe de Fureur (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_gale_step` | Pas de Vent : Pas de Bourrasque (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_genesis_blood` | Régénération Cellulaire : Sang de la Genèse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_genesis_bulwark` | Rempart : Rempart de la Genèse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_genesis_edge` | Entaille Profonde : Tranchant de la Genèse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_genesis_strike` | Frappe Chanceuse : Frappe de la Genèse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_genesis_vision` | Prospecteur : Œil des Profondeurs (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_genius_mind` | Esprit Éveillé : Esprit de Génie (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_giant_slayer_1` | Tueur de Géants : Chasseur de Grands (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_giant_slayer_2` | Tueur de Géants : Abatteur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_giant_slayer_3` | Tueur de Géants : Tueur de Trolls (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_giant_slayer_4` | Tueur de Géants (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_giant_slayer_5` | Tueur de Géants : Fléau des Titans (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_giant_slayer_6` | Tueur de Géants : Tueur de Colosses (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_giant_ward_1` | Défi des Géants : Tête Haute (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_giant_ward_2` | Défi des Géants : Défi (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_giant_ward_3` | Défi des Géants : Cœur Vaillant (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_giant_ward_4` | Défi des Géants : Rempart des Humbles (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_giant_ward_5` | Défi des Géants : Bravoure (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_giant_ward_6` | Défi des Géants (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_god_constitution` | Constitution : Constitution Divine (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_god_resolve` | Résolution de Fer : Résolution Divine (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_god_slayer_swiftness` | Élan du Chasseur : Tempête de Chasse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_good_omen` | Bon Présage (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_gravity_defiance` | Souplesse : Défi à la Gravité (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_great_axe_mastery` | Maîtrise de la Hache : Maîtrise de la Grande Hache (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_green_thumb_1` | Main Verte : Jardinier (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_green_thumb_2` | Main Verte : Cultivateur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_green_thumb_3` | Main Verte (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_green_thumb_4` | Main Verte : Fermier Émérite (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_green_thumb_5` | Main Verte : Maître des Récoltes (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_green_thumb_6` | Main Verte : Cœur de la Terre (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_guardian_1` | Protecteur : Compagnon (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_guardian_2` | Protecteur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_guardian_3` | Protecteur : Gardien (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_guardian_4` | Protecteur : Bouclier du Groupe (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_guardian_5` | Protecteur : Rempart Vivant (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_guardian_6` | Protecteur : Égide des Siens (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_halberd_mastery` | Maîtrise de la Lance : Maîtrise de la Hallebarde (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_hardened_body_1` | Corps Endurci : Peau Dure (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_hardened_body_2` | Corps Endurci : Corps Robuste (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_hardened_body_3` | Corps Endurci (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_hardened_body_4` | Corps Endurci : Corps de Fer (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_hardened_body_5` | Corps Endurci : Corps d'Airain (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_hardened_body_6` | Corps Endurci : Corps Immuable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_haunting_thrust` | Traque : Estocade Obsédante (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_hawk_eye` | Prospecteur : Flair du Prospecteur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_heart_of_diamond` | Cœur de Chêne : Coeur de Diamant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_heart_of_eternity` | Cœur de Chêne : Coeur d'Éternité (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_heart_of_genesis` | Cœur de Chêne : Coeur de la Genèse (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_heart_of_iron` | Cœur de Chêne : Coeur de Fer (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_heart_of_oak` | Cœur de Chêne : Coeur de Chêne (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_heart_of_steel` | Cœur de Chêne : Coeur d'Acier (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_heavy_armor_1` | Armure Lourde : Porteur de Mailles (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_heavy_armor_2` | Armure Lourde : Fantassin (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_heavy_armor_3` | Armure Lourde : Cuirassier (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_heavy_armor_4` | Armure Lourde : Chevalier Lourd (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_heavy_armor_5` | Armure Lourde : Forteresse Ambulante (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_heavy_armor_6` | Armure Lourde : Colosse d'Acier (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_hunter_guard` | Garde du Chasseur : Garde de Chasseur (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_hydra_blood` | Régénération Cellulaire : Sang d'Hydre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_immortal_absolute` | Ténacité : Immortel Absolu (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
@@ -3919,25 +4137,67 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_iron_body` | Corps Robuste : Corps de Fer (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_iron_resolve` | Résolution de Fer (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_iron_skin` | Peau de Pierre : Peau de Fer (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_iron_spirit_1` | Esprit d'Acier : Esprit Ferme (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_iron_spirit_2` | Esprit d'Acier : Esprit Tenace (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_iron_spirit_3` | Esprit d'Acier : Esprit Trempé (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_iron_spirit_4` | Esprit d'Acier (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_iron_spirit_5` | Esprit d'Acier : Esprit Indomptable (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_iron_spirit_6` | Esprit d'Acier : Esprit Inaltérable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_iron_will` | Nerfs d'Acier : Volonté de Fer (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_koda_judgment` | Exécuteur : Jugement Final (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_last_stand_1` | Dernier Rempart : Sursaut (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_last_stand_2` | Dernier Rempart : Volonté de Vivre (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_last_stand_3` | Dernier Rempart : Refus de Mourir (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_last_stand_4` | Dernier Rempart (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_last_stand_5` | Dernier Rempart : Cœur Indomptable (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_last_stand_6` | Dernier Rempart : Immortel d'un Instant (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_legend_hunter` | Chasseur de Trésors : Chasseur de Légendes (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_legendary_axe_mastery` | Maîtrise de la Hache : Maîtrise Légendaire de la Hache (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_legendary_dagger_mastery` | Maîtrise de la Dague : Maîtrise Légendaire de la Dague (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_legendary_sniper_mastery` | Maîtrise de l'Arc : Maîtrise Légendaire du Tir (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_life_force` | Force Vitale (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_light_reflexes` | Garde Inébranlable : Garde Ferme (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_light_step_1` | Pas Léger : Foulée Souple (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_light_step_2` | Pas Léger (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_light_step_3` | Pas Léger : Course du Renard (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_light_step_4` | Pas Léger : Foulée du Cerf (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_light_step_5` | Pas Léger : Course du Vent (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_light_step_6` | Pas Léger : Pas de Plume (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_lightning_reflexes` | Garde Inébranlable : Garde de Fer (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_living_fortress` | Posture Solide : Forteresse Vivante (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_lucky_strike` | Frappe Chanceuse (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_lumberjack_1` | Bûcheron : Coupeur (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_lumberjack_2` | Bûcheron (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_lumberjack_3` | Bûcheron : Hache Sûre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_lumberjack_4` | Bûcheron : Maître Bûcheron (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_lumberjack_5` | Bûcheron : Abatteur des Forêts (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_lumberjack_6` | Bûcheron : Seigneur des Bois (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_lungs_of_steel` | Souffle Inépuisable : Poumons d'Acier (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_mana_barrier` | Barrière de Mana (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_mana_citadel` | Barrière de Mana : Citadelle de Mana (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_mana_font` | Source de Mana (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_mana_fortress` | Barrière de Mana : Forteresse de Mana (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_mana_heart` | Économie Arcanique : Cœur de Mana (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_mana_infinity` | Source de Mana : Mana Infini (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_mana_ocean` | Source de Mana : Océan de Mana (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_mana_river` | Source de Mana : Rivière de Mana (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_mana_stream` | Source de Mana : Flux de Mana (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_mana_thrift_1` | Économie Arcanique : Prudence (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_mana_thrift_2` | Économie Arcanique : Parcimonie (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_mana_thrift_3` | Économie Arcanique : Économie (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_mana_thrift_4` | Économie Arcanique : Frugalité Arcanique (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_mana_thrift_5` | Économie Arcanique : Source Intarissable (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_marksman_mastery` | Maîtrise de l'Arc : Maîtrise du Tir (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_master_parry` | Parade : Parade de Maître (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_master_tracker` | Coup dans le Dos : Lame Traîtresse (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_mauvais_presage` | Brise-Armure : Briseur de Remparts (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_mentor_1` | Mentor : Conseiller (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_mentor_2` | Mentor : Instructeur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_mentor_3` | Mentor (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_mentor_4` | Mentor : Maître (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_mentor_5` | Mentor : Grand Maître (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_mentor_6` | Mentor : Légende Vivante (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_mind_reader` | Érudit : Lettré (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_minor_parry` | Parade : Parade Mineure (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_minor_sword_mastery` | Maîtrise de l'Épée : Initiation à l'Épée (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_miracle_dodge` | Esquive : Esquive Miraculeuse (Commun) | Commun |  | 300 | 3 or | fixé | E |
@@ -3947,6 +4207,8 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_natural_recovery` | Rétablissement Naturel (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_night_vision` | Vision Nocturne (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_obsidian_skin` | Peau de Pierre : Peau d'Obsidienne (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_omni_sight` | Érudit : Grand Sage (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_omniscient_vision` | Prospecteur : Filon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_opportunist_strike` | Frappe Opportuniste (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_overflowing_life` | Force Vitale : Vie Débordante (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_overflowing_power` | Puissance Débordante (Commun) | Commun |  | 300 | 3 or | fixé | E |
@@ -3965,33 +4227,97 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_predatory_strike` | Frappe Instinctive : Frappe de Prédateur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_pressure_point` | Point de Pression (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_prophecy_omen` | Bon Présage : Présage Prophétique (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_psychic_awareness` | Érudit : Studieux (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_pure_magic` | Puissance Débordante : Magie Pure (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_purification_1` | Sang Pur : Sang Clair (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_purification_2` | Sang Pur : Sang Sain (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_purification_3` | Sang Pur : Sang Purifié (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_purification_4` | Sang Pur : Antidote Vivant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_purification_5` | Sang Pur : Sang Sacré (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_purification_6` | Sang Pur : Pureté Absolue (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_quick_reflexes_1` | Réflexes Aiguisés : Vif (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_quick_reflexes_2` | Réflexes Aiguisés : Prompt (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_quick_reflexes_3` | Réflexes Aiguisés : Alerte (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_quick_reflexes_4` | Réflexes Aiguisés : Réflexes de Chat (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_quick_reflexes_5` | Réflexes Aiguisés : Réflexes de Faucon (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_quick_reflexes_6` | Réflexes Aiguisés : Instinct Parfait (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_rage_frenzy` | Vigueur Combative : Frénésie Enragée (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_reactive_bulwark` | Rempart : Rempart Réactif (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_reality_dodge` | Esquive : Esquive de la Réalité (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_relentless_hunt` | Traque : Traque Implacable (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_relic_hunter` | Chasseur de Trésors : Chasseur de Reliques (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_resilience_1` | Résilience : Endurant (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_resilience_2` | Résilience : Coriace (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_resilience_3` | Résilience : Résilient (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_resilience_4` | Résilience : Increvable (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_resilience_5` | Résilience : Indestructible (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_resilience_6` | Résilience : Inaltérable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_robust_constitution` | Constitution : Constitution Robuste (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_rune_attunement_1` | Affinité Runique : Initié des Runes (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_rune_attunement_2` | Affinité Runique : Graveur de Runes (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_rune_attunement_3` | Affinité Runique : Runiste (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_rune_attunement_4` | Affinité Runique : Maître des Runes (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_rune_attunement_5` | Affinité Runique : Seigneur Runique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_rune_attunement_6` | Affinité Runique : Runes Primordiales (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_rune_flow_1` | Flux Runique : Écho Runique (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_rune_flow_2` | Flux Runique : Résonance (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_rune_flow_3` | Flux Runique : Flux (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_rune_flow_4` | Flux Runique : Torrent Runique (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_rune_flow_5` | Flux Runique : Marée Runique (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_rune_flow_6` | Flux Runique : Flux Infini (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_scholar_1` | Érudit : Curieux (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_second_wind` | Second Souffle (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_seismic_strike` | Frappe Instinctive : Frappe Sismique (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_shadow_blade_mastery` | Maîtrise de la Dague : Maîtrise de la Lame d'Ombre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_shadow_dodge` | Esquive : Esquive de l'Ombre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_shadow_step_1` | Pas de l'Ombre : Silhouette (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_shadow_step_2` | Pas de l'Ombre : Pénombre (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_shadow_step_3` | Pas de l'Ombre : Voile d'Ombre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_shadow_step_4` | Pas de l'Ombre : Ombre Mouvante (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_shadow_step_5` | Pas de l'Ombre : Spectre (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_shadow_step_6` | Pas de l'Ombre : Insaisissable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_sharp_blade` | Entaille Profonde : Lame Aiguisée (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_silver_tongue_1` | Langue d'Argent : Marchandeur (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_silver_tongue_2` | Langue d'Argent : Beau Parleur (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_silver_tongue_3` | Langue d'Argent : Négociant (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_silver_tongue_4` | Langue d'Argent (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_silver_tongue_5` | Langue d'Argent : Langue d'Or (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_silver_tongue_6` | Langue d'Argent : Prince des Marchands (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_sniper_mastery` | Maîtrise de l'Arc : Maîtrise du Sniper (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_solid_stance` | Posture Solide (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_soul_crushing_pressure` | Point de Pression : Pression Brise-Âme (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_soul_reader` | Érudit (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_soul_stealer` | Siphon Spirituel : Voleur d'Âmes (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_spear_mastery` | Maîtrise de la Lance (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_spellblade` | Frappe Arcanique : Lame Ensorcelée (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_spirit_drain` | Siphon Spirituel : Drain Spirituel (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_spiritual_siphon` | Siphon Spirituel (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_steadfast_guard_6` | Garde Inébranlable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_steel_body` | Corps Robuste : Corps d'Acier (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_steel_constitution` | Constitution : Constitution d'Acier (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_steel_nerves` | Nerfs d'Acier (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_steel_resolve` | Résolution de Fer : Résolution d'Acier (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_steel_skin` | Peau de Pierre : Peau d'Acier (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_stone_skin` | Peau de Pierre (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_storm_skin_1` | Peau du Tonnerre : Peau Isolée (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_storm_skin_2` | Peau du Tonnerre : Cuir de Tempête (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_storm_skin_3` | Peau du Tonnerre : Paratonnerre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_storm_skin_4` | Peau du Tonnerre : Peau d'Orage (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_storm_skin_5` | Peau du Tonnerre : Cœur de Foudre (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_storm_skin_6` | Peau du Tonnerre : Enfant du Tonnerre (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_storm_step` | Pas de Vent : Pas de Tempête (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_straight_spine_1` | Échine Droite : Nuque Raide (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_straight_spine_2` | Échine Droite : Dos Droit (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_straight_spine_3` | Échine Droite : Tête Haute (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_straight_spine_4` | Échine Droite (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_straight_spine_5` | Échine Droite : Fierté Inébranlable (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_straight_spine_6` | Échine Droite : Genou Jamais Plié (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_stun_strike_1` | Frappe Étourdissante : Coup Sourd (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_stun_strike_2` | Frappe Étourdissante : Choc (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_stun_strike_3` | Frappe Étourdissante : Frappe Assommante (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_stun_strike_4` | Frappe Étourdissante : Coup de Massue (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_stun_strike_5` | Frappe Étourdissante : Fracas (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_stun_strike_6` | Frappe Étourdissante : Frappe du Titan (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_sturdy_body` | Corps Robuste (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_suppleness` | Souplesse : Souplesse d'Eldanior (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_survival_instinct` | Instinct de Survie (Commun) | Commun |  | 300 | 3 or | fixé | E |
@@ -3999,26 +4325,65 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_sword_mastery` | Maîtrise de l'Épée (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_tenacity` | Ténacité (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_tenacity adaptive_shield pain_tolerance hardening steel_nerves robust_constitution life_force vital_blood heart_of_oak perseverance` | server.items.skill_page_tenacity adaptive_shield pain_tolerance hardening steel_nerves robust_constitution life_force vital_blood heart_of_oak perseverance.name | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_thorns_1` | Épines : Ronces (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_thorns_2` | Épines (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_thorns_3` | Épines : Carapace Hérissée (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_thorns_4` | Épines : Peau d'Oursin (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_thorns_5` | Épines : Armure de Ronces (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_thunder_reflexes` | Garde Inébranlable : Garde Solide (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_time_dodge` | Esquive : Esquive Temporelle (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_tireless_breath` | Souffle Inépuisable (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_titan_constitution` | Constitution : Constitution de Titan (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_titan_lungs` | Souffle Inépuisable : Poumons de Titan (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_titan_resolve` | Résolution de Fer : Résolution de Titan (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_tracker` | Coup dans le Dos : Coup Sournois (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_treasure_hunter` | Chasseur de Trésors (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_troll_blood` | Régénération Cellulaire : Sang de Troll (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_true_sight` | Érudit : Sage (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_unbending_soul_1` | Âme Inflexible : Âme Têtue (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_unbending_soul_2` | Âme Inflexible : Âme Fière (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_unbending_soul_3` | Âme Inflexible (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_unbending_soul_4` | Âme Inflexible : Âme Bénie (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_unbending_soul_5` | Âme Inflexible : Âme Sacrée (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_unbending_soul_6` | Âme Inflexible : Âme Intouchable (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_unbreakable` | Ténacité : Incassable (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_undying` | Persévérance : Immortel (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_unleashed_magic` | Puissance Débordante : Magie Déchaînée (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_unmovable_mountain` | Posture Solide : Montagne Inébranlable (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_unshakable_1` | Inébranlable : Pieds Ancrés (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_unshakable_2` | Inébranlable : Roc (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_unshakable_3` | Inébranlable : Enraciné (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_unshakable_4` | Inébranlable : Montagne (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_unshakable_5` | Inébranlable (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_unshakable_6` | Inébranlable : Pilier du Monde (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_unyielding` | Ténacité : Inflexible (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_venom_blade_1` | Lame Venimeuse : Lame Souillée (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_venom_blade_2` | Lame Venimeuse : Lame Toxique (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_venom_blade_3` | Lame Venimeuse : Croc de Vipère (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_venom_blade_4` | Lame Venimeuse : Venin de Wyverne (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_venom_blade_5` | Lame Venimeuse : Lame Nécrosante (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_venom_blade_6` | Lame Venimeuse : Baiser de l'Hydre (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_victor_feast_1` | Festin du Vainqueur : Petit Trophée (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_victor_feast_2` | Festin du Vainqueur : Trophée (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_victor_feast_3` | Festin du Vainqueur : Festin (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_victor_feast_4` | Festin du Vainqueur : Grand Festin (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_victor_feast_5` | Festin du Vainqueur : Banquet du Vainqueur (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_victor_feast_6` | Festin du Vainqueur : Festin des Rois (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_vital_blood` | Sang Vital (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_vital_pressure` | Point de Pression : Pression Vitale (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_vital_recovery` | Rétablissement Naturel : Rétablissement Vital (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_void_blade` | Entaille Profonde : Lame du Néant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_void_step` | Pas de Vent : Pas du Néant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_war_axe_mastery` | Maîtrise de la Hache : Maîtrise de la Hache de Guerre (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_war_banner_1` | Étendard de Guerre : Cri de Ralliement (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_war_banner_2` | Étendard de Guerre : Fanion (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_war_banner_3` | Étendard de Guerre : Bannière (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_war_banner_4` | Étendard de Guerre : Étendard (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_war_banner_5` | Étendard de Guerre : Oriflamme (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_war_banner_6` | Étendard de Guerre : Étendard du Roi (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_war_frenzy` | Vigueur Combative : Frénésie Guerrière (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_war_prophecy` | Instinct de Survie : Prophétie de Guerre (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_warrior_swiftness` | Élan du Chasseur : Élan du Prédateur (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_wind_step` | Pas de Vent (Commun) | Commun |  | 300 | 3 or | fixé | E |
 
 ### Avec recette — prix calculés (8)
@@ -4233,7 +4598,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Metal_Zinc_Smooth_Half` | Dalle de zinc lisse - Cybercity |  | 15 | 57 | 5 argent 7 cuivres | fixé | V |
 | `Metal_Zinc_Stairs` | Escalier en zinc - Cybercity | Commun | 15 | 57 | 5 argent 7 cuivres | fixé | V |
 
-### Avec recette — prix calculés (98)
+### Avec recette — prix calculés (230)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O  Recette |
 |---|---|---|---:|---:|---|---|---|---|
@@ -4333,13 +4698,145 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Cloth_Roof_Yellow_Shallow` | Toit en tissu jaune : faible pente |  |  | 17 | 1 argent 7 cuivres | calculé | V | 1× Tissu jaune · Builders |
 | `Cloth_Roof_Yellow_Steep` | Toit en tissu jaune : forte pente |  |  | 17 | 1 argent 7 cuivres | calculé | V | 1× Tissu jaune · Builders |
 | `Cloth_Roof_Yellow_Vertical` | Toit vertical en tissu jaune |  |  | 17 | 1 argent 7 cuivres | calculé | V | 1× Tissu jaune · Builders |
+| `Eldanior_Barriere_Corde_Clair` | Barrière de corde (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Dore` | Barrière de corde (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Dur` | Barrière de corde (bois dur) |  | 15 | 8 | 8 cuivres | calculé | E | 1× [Bois dur] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Mort` | Barrière de corde (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Noir` | Barrière de corde (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Rouge` | Barrière de corde (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Sec` | Barrière de corde (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Sombre` | Barrière de corde (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Tendre` | Barrière de corde (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Tropical` | Barrière de corde (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Corde_Vert` | Barrière de corde (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] + 2× Fibre de plante → ×4 · Builders |
+| `Eldanior_Barriere_Poteau_Clair` | Poteau de barrière de corde (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Dore` | Poteau de barrière de corde (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Dur` | Poteau de barrière de corde (bois dur) |  | 15 | 3 | 3 cuivres | calculé | E | 1× [Bois dur] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Mort` | Poteau de barrière de corde (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Noir` | Poteau de barrière de corde (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Rouge` | Poteau de barrière de corde (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Sec` | Poteau de barrière de corde (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Sombre` | Poteau de barrière de corde (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Tendre` | Poteau de barrière de corde (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Tropical` | Poteau de barrière de corde (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] → ×2 · Builders |
+| `Eldanior_Barriere_Poteau_Vert` | Poteau de barrière de corde (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] → ×2 · Builders |
+| `Eldanior_Colombage_Corbeau_Clair` | Corbeau de colombage (bois clair) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois clair] · Builders |
+| `Eldanior_Colombage_Corbeau_Dore` | Corbeau de colombage (bois doré) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois doré] · Builders |
+| `Eldanior_Colombage_Corbeau_Dur` | Corbeau de colombage (bois dur) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois dur] · Builders |
+| `Eldanior_Colombage_Corbeau_Mort` | Corbeau de colombage (bois mort) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois mort] · Builders |
+| `Eldanior_Colombage_Corbeau_Noir` | Corbeau de colombage (bois noir) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois noir] · Builders |
+| `Eldanior_Colombage_Corbeau_Rouge` | Corbeau de colombage (bois rouge) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois rouge] · Builders |
+| `Eldanior_Colombage_Corbeau_Sec` | Corbeau de colombage (bois sec) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sec] · Builders |
+| `Eldanior_Colombage_Corbeau_Sombre` | Corbeau de colombage (bois sombre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sombre] · Builders |
+| `Eldanior_Colombage_Corbeau_Tendre` | Corbeau de colombage (bois tendre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tendre] · Builders |
+| `Eldanior_Colombage_Corbeau_Tropical` | Corbeau de colombage (bois tropical) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tropical] · Builders |
+| `Eldanior_Colombage_Corbeau_Vert` | Corbeau de colombage (bois vert) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois vert] · Builders |
+| `Eldanior_Colombage_Croix_Clair` | Croix de Saint-André (bois clair) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois clair] · Builders |
+| `Eldanior_Colombage_Croix_Dore` | Croix de Saint-André (bois doré) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois doré] · Builders |
+| `Eldanior_Colombage_Croix_Dur` | Croix de Saint-André (bois dur) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois dur] · Builders |
+| `Eldanior_Colombage_Croix_Mort` | Croix de Saint-André (bois mort) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois mort] · Builders |
+| `Eldanior_Colombage_Croix_Noir` | Croix de Saint-André (bois noir) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois noir] · Builders |
+| `Eldanior_Colombage_Croix_Rouge` | Croix de Saint-André (bois rouge) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois rouge] · Builders |
+| `Eldanior_Colombage_Croix_Sec` | Croix de Saint-André (bois sec) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sec] · Builders |
+| `Eldanior_Colombage_Croix_Sombre` | Croix de Saint-André (bois sombre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sombre] · Builders |
+| `Eldanior_Colombage_Croix_Tendre` | Croix de Saint-André (bois tendre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tendre] · Builders |
+| `Eldanior_Colombage_Croix_Tropical` | Croix de Saint-André (bois tropical) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tropical] · Builders |
+| `Eldanior_Colombage_Croix_Vert` | Croix de Saint-André (bois vert) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois vert] · Builders |
+| `Eldanior_Colombage_Echarpe_D_Clair` | Écharpe de colombage (vers la droite) (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Dore` | Écharpe de colombage (vers la droite) (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Dur` | Écharpe de colombage (vers la droite) (bois dur) |  | 15 | 3 | 3 cuivres | calculé | E | 1× [Bois dur] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Mort` | Écharpe de colombage (vers la droite) (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Noir` | Écharpe de colombage (vers la droite) (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Rouge` | Écharpe de colombage (vers la droite) (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Sec` | Écharpe de colombage (vers la droite) (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Sombre` | Écharpe de colombage (vers la droite) (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Tendre` | Écharpe de colombage (vers la droite) (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Tropical` | Écharpe de colombage (vers la droite) (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_D_Vert` | Écharpe de colombage (vers la droite) (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Clair` | Écharpe de colombage (vers la gauche) (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Dore` | Écharpe de colombage (vers la gauche) (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Dur` | Écharpe de colombage (vers la gauche) (bois dur) |  | 15 | 3 | 3 cuivres | calculé | E | 1× [Bois dur] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Mort` | Écharpe de colombage (vers la gauche) (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Noir` | Écharpe de colombage (vers la gauche) (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Rouge` | Écharpe de colombage (vers la gauche) (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Sec` | Écharpe de colombage (vers la gauche) (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Sombre` | Écharpe de colombage (vers la gauche) (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Tendre` | Écharpe de colombage (vers la gauche) (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Tropical` | Écharpe de colombage (vers la gauche) (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] → ×2 · Builders |
+| `Eldanior_Colombage_Echarpe_G_Vert` | Écharpe de colombage (vers la gauche) (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Clair` | Encadrement de fenêtre (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Dore` | Encadrement de fenêtre (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Dur` | Encadrement de fenêtre (bois dur) |  | 15 | 3 | 3 cuivres | calculé | E | 1× [Bois dur] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Mort` | Encadrement de fenêtre (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Noir` | Encadrement de fenêtre (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Rouge` | Encadrement de fenêtre (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Sec` | Encadrement de fenêtre (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Sombre` | Encadrement de fenêtre (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Tendre` | Encadrement de fenêtre (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Tropical` | Encadrement de fenêtre (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] → ×2 · Builders |
+| `Eldanior_Colombage_Fenetre_Vert` | Encadrement de fenêtre (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] → ×2 · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Clair` | Grande écharpe de colombage (vers la droite) (bois clair) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois clair] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Dore` | Grande écharpe de colombage (vers la droite) (bois doré) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois doré] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Dur` | Grande écharpe de colombage (vers la droite) (bois dur) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois dur] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Mort` | Grande écharpe de colombage (vers la droite) (bois mort) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois mort] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Noir` | Grande écharpe de colombage (vers la droite) (bois noir) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois noir] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Rouge` | Grande écharpe de colombage (vers la droite) (bois rouge) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois rouge] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Sec` | Grande écharpe de colombage (vers la droite) (bois sec) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sec] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Sombre` | Grande écharpe de colombage (vers la droite) (bois sombre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sombre] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Tendre` | Grande écharpe de colombage (vers la droite) (bois tendre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tendre] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Tropical` | Grande écharpe de colombage (vers la droite) (bois tropical) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tropical] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_D_Vert` | Grande écharpe de colombage (vers la droite) (bois vert) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois vert] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Clair` | Grande écharpe de colombage (vers la gauche) (bois clair) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois clair] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Dore` | Grande écharpe de colombage (vers la gauche) (bois doré) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois doré] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Dur` | Grande écharpe de colombage (vers la gauche) (bois dur) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois dur] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Mort` | Grande écharpe de colombage (vers la gauche) (bois mort) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois mort] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Noir` | Grande écharpe de colombage (vers la gauche) (bois noir) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois noir] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Rouge` | Grande écharpe de colombage (vers la gauche) (bois rouge) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois rouge] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Sec` | Grande écharpe de colombage (vers la gauche) (bois sec) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sec] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Sombre` | Grande écharpe de colombage (vers la gauche) (bois sombre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois sombre] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Tendre` | Grande écharpe de colombage (vers la gauche) (bois tendre) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tendre] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Tropical` | Grande écharpe de colombage (vers la gauche) (bois tropical) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois tropical] · Builders |
+| `Eldanior_Colombage_Grande_Echarpe_G_Vert` | Grande écharpe de colombage (vers la gauche) (bois vert) |  | 15 | 26 | 2 argent 6 cuivres | calculé | E | 1× [Bois vert] · Builders |
+| `Eldanior_Colombage_Poutre_Clair` | Poutre de colombage (bois clair) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois clair] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Dore` | Poutre de colombage (bois doré) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois doré] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Dur` | Poutre de colombage (bois dur) |  | 15 | 2 | 2 cuivres | calculé | E | 1× [Bois dur] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Mort` | Poutre de colombage (bois mort) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois mort] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Noir` | Poutre de colombage (bois noir) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois noir] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Rouge` | Poutre de colombage (bois rouge) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois rouge] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Sec` | Poutre de colombage (bois sec) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois sec] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Sombre` | Poutre de colombage (bois sombre) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois sombre] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Tendre` | Poutre de colombage (bois tendre) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois tendre] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Tropical` | Poutre de colombage (bois tropical) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois tropical] → ×4 · Builders |
+| `Eldanior_Colombage_Poutre_Vert` | Poutre de colombage (bois vert) |  | 15 | 6 | 6 cuivres | calculé | E | 1× [Bois vert] → ×4 · Builders |
+| `Eldanior_Colombage_Solive_Clair` | About de solive (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Dore` | About de solive (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Dur` | About de solive (bois dur) |  | 15 | 3 | 3 cuivres | calculé | E | 1× [Bois dur] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Mort` | About de solive (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Noir` | About de solive (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Rouge` | About de solive (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Sec` | About de solive (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Sombre` | About de solive (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Tendre` | About de solive (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Tropical` | About de solive (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] → ×2 · Builders |
+| `Eldanior_Colombage_Solive_Vert` | About de solive (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Clair` | Poutre d'étage (bois clair) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois clair] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Dore` | Poutre d'étage (bois doré) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois doré] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Dur` | Poutre d'étage (bois dur) |  | 15 | 3 | 3 cuivres | calculé | E | 1× [Bois dur] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Mort` | Poutre d'étage (bois mort) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois mort] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Noir` | Poutre d'étage (bois noir) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois noir] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Rouge` | Poutre d'étage (bois rouge) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois rouge] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Sec` | Poutre d'étage (bois sec) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sec] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Sombre` | Poutre d'étage (bois sombre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois sombre] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Tendre` | Poutre d'étage (bois tendre) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tendre] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Tropical` | Poutre d'étage (bois tropical) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois tropical] → ×2 · Builders |
+| `Eldanior_Colombage_Sommier_Vert` | Poutre d'étage (bois vert) |  | 15 | 13 | 1 argent 3 cuivres | calculé | E | 1× [Bois vert] → ×2 · Builders |
 | `Metal_Divin` | Bloc Divin | Divin | 800 | 5 200 000 | 5 impériales 2 astrales | calculé | E | 4× Lingot Divin · Forge_Divine |
 | `Metal_Orbis_Copper_Fence` | Barres de cuivre embrasé | Commun | 15 | 51 | 5 argent 1 cuivre | calculé | V | 1× Lingot de cuivre → ×2 · Builders |
 
 <a id="fam-meubles-decoration"></a>
 ## Meubles & décoration
 
-### Sans recette — prix fixés (292)
+### Sans recette — prix fixés (320)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
@@ -4411,9 +4908,37 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Banniere_Famille_Valmontis` | Bannière de famille - Valmontis | Rare |  | 500 | 5 or | fixé | E |
 | `Eldanior_Banniere_Famille_Warbane` | Bannière de famille - Warbane | Rare |  | 500 | 5 or | fixé | E |
 | `Eldanior_Banniere_Famille_Zippel` | Bannière de famille - Zippel | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Alchimie` | Bannière de métier - Alchimie | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Arcanes` | Bannière de métier - Arcanes | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Charpenterie` | Bannière de métier - Charpenterie | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Couture` | Bannière de métier - Couture | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Cuir` | Bannière de métier - Travail du cuir | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Cuisine` | Bannière de métier - Cuisine | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Ebenisterie` | Bannière de métier - Ébénisterie | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Forge` | Bannière de métier - Forge | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_ForgeDivine` | Bannière de métier - Forge divine | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Jardinage` | Bannière de métier - Jardinage | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Maconnerie` | Bannière de métier - Maçonnerie | Rare |  | 500 | 5 or | fixé | E |
+| `Eldanior_Banniere_Metier_Peche` | Bannière de métier - Pêche | Rare |  | 500 | 5 or | fixé | E |
 | `Eldanior_Bloc_Noir_Transparent` | Bloc Noir Transparent | Commun |  | 50 | 5 argent | fixé | E |
 | `Eldanior_Borne_Ville` | Borne de ville | Rare |  | **à fixer** |  | à fixer | E |
 | `Eldanior_Cercle_Ancrage` | Cercle d'Ancrage | Rare | 1 | 500 | 5 or | fixé | E |
+| `Eldanior_Etabli_Alchimie` | Table d'alchimie | Rare | 10 | 5 000 | 5 diamants | fixé | E |
+| `Eldanior_Etabli_Arcanes` | Table arcanique | Rare | 10 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Etabli_Charpente` | Établi de charpentier | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Couture` | Table de tailleur | Rare | 10 | 3 000 | 3 diamants | fixé | E |
+| `Eldanior_Etabli_Cuisine` | Fourneau de cuisine | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Ebenisterie` | Établi d'ébéniste | Rare | 10 | 3 000 | 3 diamants | fixé | E |
+| `Eldanior_Etabli_Ferronnerie` | Établi de ferronnier | Rare | 10 | 4 000 | 4 diamants | fixé | E |
+| `Eldanior_Etabli_Fonderie` | Four de fonderie | Rare | 10 | 4 000 | 4 diamants | fixé | E |
+| `Eldanior_Etabli_Forge` | Établi d'armurier | Rare | 10 | 4 000 | 4 diamants | fixé | E |
+| `Eldanior_Etabli_Jardin` | Charrette du jardinier | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Maconnerie` | Banc de tailleur de pierre | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Pecherie` | Étal du pêcheur | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Scierie` | Billot du scieur | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Sellerie` | Établi de sellier | Rare | 10 | 3 000 | 3 diamants | fixé | E |
+| `Eldanior_Etabli_Tannerie` | Cadre de tannage | Rare | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Etabli_Tissage` | Métier à tisser | Rare | 10 | 3 000 | 3 diamants | fixé | E |
 | `Eldanior_Portail_Continental` | Pierre de fondation du Portail Continental | Légendaire |  | **à fixer** |  | à fixer | E |
 | `Eldanior_Porte_Boss_A` | Porte de Boss - Rang A | Épique |  | 2 000 | 2 diamants | fixé | E |
 | `Eldanior_Porte_Boss_ED` | Porte de Boss - Rang E-D | Rare |  | 500 | 5 or | fixé | E |
@@ -4981,7 +5506,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-divers"></a>
 ## Divers
 
-### Sans recette — prix fixés (97)
+### Sans recette — prix fixés (86)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
@@ -5010,12 +5535,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Faille_Scellee_E` | Faille scellée (rang E) | Peu commun | 60 | 6 000 | 6 diamants | fixé | E |
 | `Eldanior_Faille_Scellee_F` | Faille scellée (rang F) | Commun | 10 | 2 000 | 2 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_CroissantKi` | Manuel secret du clan Setsuka — Croissant de Ki | Rare | 32 | 660 | 6 or 6 argent | fixé | E |
-| `Eldanior_Manuel_Luo_DomaineDivin` | Manuel secret de la voie martiale — Domaine Divin | Légendaire | 90 | 95 000 | 9 zéniths 5 diamants | fixé | E |
+| `Eldanior_Manuel_Luo_DomaineDivin` | Manuel secret de la voie martiale — Domaine Divin | Légendaire | 80 | 95 000 | 9 zéniths 5 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_DomaineEpee` | Manuel secret du clan Hanazakura — Domaine de l'Épée | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
 | `Eldanior_Manuel_Luo_FleurPrunier` | Manuel secret du clan Hanazakura — Fleur de Prunier | Unique | 50 | 15 000 | 1 zénith 5 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_FrappeMeridiens` | Manuel secret du clan Sama — Frappe des Méridiens | Peu commun | 20 | 180 | 1 or 8 argent | fixé | E |
 | `Eldanior_Manuel_Luo_GardeFleuve` | Manuel secret du clan Setsuka — Garde du Fleuve | Rare | 25 | 620 | 6 or 2 argent | fixé | E |
-| `Eldanior_Manuel_Luo_IncarnationAme` | Manuel secret de la voie martiale — Incarnation de l'Âme | Légendaire | 80 | 90 000 | 9 zéniths | fixé | E |
+| `Eldanior_Manuel_Luo_IncarnationAme` | Manuel secret de la voie martiale — Incarnation de l'Âme | Légendaire | 90 | 90 000 | 9 zéniths | fixé | E |
 | `Eldanior_Manuel_Luo_KiEpee` | Manuel secret de la voie martiale — Ki de l'Épée | Rare | 20 | 600 | 6 or | fixé | E |
 | `Eldanior_Manuel_Luo_MeditationMartiale` | Manuel secret de la voie martiale — Méditation martiale | Rare | 20 | 600 | 6 or | fixé | E |
 | `Eldanior_Manuel_Luo_PasLeger` | Manuel secret de la voie martiale — Pas léger | Rare | 40 | 700 | 7 or | fixé | E |
@@ -5027,17 +5552,6 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Luo_UniteCielTerre` | Manuel secret du clan Hanazakura — Unité du Ciel et de la Terre | Légendaire | 70 | 85 000 | 8 zéniths 5 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_VolEpeeKi` | Manuel secret de la voie martiale — Vol sur épée de Ki | Unique | 70 | 17 000 | 1 zénith 7 diamants | fixé | E |
 | `Eldanior_Mouvement_Luo_01` | Manuel de la famille Luo — 1er Mouvement : Exécution Céleste | Rare | 20 | 600 | 6 or | fixé | E |
-| `Eldanior_Mouvement_Luo_02` | Manuel de la famille Luo — 2e Mouvement | Rare | 30 | 650 | 6 or 5 argent | fixé | E |
-| `Eldanior_Mouvement_Luo_03` | Manuel de la famille Luo — 3e Mouvement | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
-| `Eldanior_Mouvement_Luo_04` | Manuel de la famille Luo — 4e Mouvement | Épique | 50 | 3 000 | 3 diamants | fixé | E |
-| `Eldanior_Mouvement_Luo_05` | Manuel de la famille Luo — 5e Mouvement | Unique | 60 | 16 000 | 1 zénith 6 diamants | fixé | E |
-| `Eldanior_Mouvement_Luo_06` | Manuel de la famille Luo — 6e Mouvement | Unique | 70 | 17 000 | 1 zénith 7 diamants | fixé | E |
-| `Eldanior_Mouvement_Luo_07` | Manuel de la famille Luo — 7e Mouvement | Unique | 70 | 17 000 | 1 zénith 7 diamants | fixé | E |
-| `Eldanior_Mouvement_Luo_08` | Manuel de la famille Luo — 8e Mouvement | Légendaire | 80 | 90 000 | 9 zéniths | fixé | E |
-| `Eldanior_Mouvement_Luo_09` | Manuel de la famille Luo — 9e Mouvement | Légendaire | 80 | 90 000 | 9 zéniths | fixé | E |
-| `Eldanior_Mouvement_Luo_10` | Manuel de la famille Luo — 10e Mouvement | Légendaire | 80 | 90 000 | 9 zéniths | fixé | E |
-| `Eldanior_Mouvement_Luo_11` | Manuel de la famille Luo — 11e Mouvement | Légendaire | 90 | 95 000 | 9 zéniths 5 diamants | fixé | E |
-| `Eldanior_Mouvement_Luo_12` | Manuel de la famille Luo — 12e Mouvement | Légendaire | 90 | 95 000 | 9 zéniths 5 diamants | fixé | E |
 | `Eldanior_Oeuf_Chat` | Œuf de Chat | Commun | 5 | 52 | 5 argent 2 cuivres | fixé | E |
 | `Eldanior_Oeuf_Cheval` | Œuf de Cheval | Peu commun | 10 | 160 | 1 or 6 argent | fixé | E |
 | `Eldanior_Oeuf_Chien` | Œuf de Chien | Commun | 5 | 52 | 5 argent 2 cuivres | fixé | E |
@@ -5105,7 +5619,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Bone` | Os | 43 | `Deco_Bone_Skulls_Feran` | 14 |
 | `Books` | Livres | 50 | `Recipe_Book_Magic_Air` | 2 |
 | `Bricks` | N’importe quelle brique | 2 | `Soil_Hive_Brick` | 27 |
-| `Charcoal` | Charbon de bois | 1 | `Furniture_Temple_Emerald_Window` | 410 |
+| `Charcoal` | Charbon de bois | 1 | `Furniture_Temple_Emerald_Window` | 520 |
 | `Clays` | Argiles | 2 | `Soil_Clay_Beige` | 32 |
 | `Copper_Iron_Bar` | Barres de cuivre ou de fer | 300 | `Ingredient_Bar_Bronze` | 1 |
 | `Crystal_Shards` | N’importe quel fragment de cristal | 11 | `Ingredient_Crystal_White` | 9 |
@@ -5118,7 +5632,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Flowers` | N’importe quelle fleur | 5 | `Plant_Flower_Common_Cyan2` | 66 |
 | `Foods` | Foods | 0 | `Food_Cheese` | 28 |
 | `Fruits` | N’importe quel type de fruit | 3 | `Plant_Fruit_Windwillow` | 9 |
-| `Fuel` | N’importe quel combustible | 1 | `Furniture_Temple_Emerald_Window` | 413 |
+| `Fuel` | N’importe quel combustible | 1 | `Furniture_Temple_Emerald_Window` | 545 |
 | `Ice` | Glace | 2 | `Rock_Ice_Icicles` | 7 |
 | `Meats` | N’importe quel type de viande crue | 11 | `Food_Chicken_Raw` | 4 |
 | `Metal_Bars` | N’importe quelles barres de métal | 78 | `Ingredient_Bar_Copper` | 11 |
@@ -5242,6 +5756,70 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 
 | ID | Nom | Raison | O |
 |---|---|---|---|
+| `Armor_Artisan_Alchimie_Chest` | Robe de l'Alchimiste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Alchimie_Hands` | Manches de l'Alchimiste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Alchimie_Head` | Capuche de l'Alchimiste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Alchimie_Legs` | Bas de robe de l'Alchimiste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Arcanes_Chest` | Robe de l'Arcaniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Arcanes_Hands` | Manches de l'Arcaniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Arcanes_Head` | Chapeau pointu de l'Arcaniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Arcanes_Legs` | Bas de robe de l'Arcaniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Charpente_Chest` | Gilet du Charpentier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Charpente_Hands` | Manchettes du Charpentier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Charpente_Head` | Chapeau du Charpentier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Charpente_Legs` | Pantalon du Charpentier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Couture_Chest` | Gilet du Tailleur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Couture_Hands` | Manchettes du Tailleur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Couture_Head` | Béret du Tailleur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Couture_Legs` | Pantalon du Tailleur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Cuisine_Chest` | Veste du Cuisinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Cuisine_Hands` | Manchettes du Cuisinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Cuisine_Head` | Toque du Cuisinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Cuisine_Legs` | Pantalon du Cuisinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ebenisterie_Chest` | Tablier de l'Ébéniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ebenisterie_Hands` | Manchettes de l'Ébéniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ebenisterie_Head` | Casquette de l'Ébéniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ebenisterie_Legs` | Pantalon de l'Ébéniste | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ferronnerie_Chest` | Tablier du Ferronnier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ferronnerie_Hands` | Gants du Ferronnier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ferronnerie_Head` | Calotte du Ferronnier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Ferronnerie_Legs` | Pantalon du Ferronnier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Fonderie_Chest` | Tablier du Fondeur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Fonderie_Hands` | Gantelets du Fondeur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Fonderie_Head` | Bandana du Fondeur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Fonderie_Legs` | Pantalon du Fondeur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Forge_Chest` | Tablier clouté de l'Armurier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Forge_Hands` | Gants de l'Armurier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Forge_Head` | Bandeau de l'Armurier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Forge_Legs` | Pantalon de l'Armurier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Jardin_Chest` | Chemise du Jardinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Jardin_Hands` | Gants du Jardinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Jardin_Head` | Chapeau de paille du Jardinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Jardin_Legs` | Salopette du Jardinier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Maconnerie_Chest` | Tablier du Tailleur de pierre | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Maconnerie_Hands` | Gants du Tailleur de pierre | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Maconnerie_Head` | Calot du Tailleur de pierre | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Maconnerie_Legs` | Pantalon du Tailleur de pierre | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Pecherie_Chest` | Ciré du Pêcheur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Pecherie_Hands` | Manchettes du Pêcheur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Pecherie_Head` | Suroît du Pêcheur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Pecherie_Legs` | Bottes du Pêcheur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Scierie_Chest` | Chemise à carreaux du Scieur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Scierie_Hands` | Gants du Scieur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Scierie_Head` | Bonnet du Scieur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Scierie_Legs` | Pantalon du Scieur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Sellerie_Chest` | Gilet du Sellier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Sellerie_Hands` | Manchettes du Sellier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Sellerie_Head` | Casquette du Sellier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Sellerie_Legs` | Bottes et pantalon du Sellier | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tannerie_Chest` | Tablier du Tanneur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tannerie_Hands` | Gants du Tanneur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tannerie_Head` | Chapeau du Tanneur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tannerie_Legs` | Pantalon du Tanneur | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tissage_Chest` | Tunique du Tisserand | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tissage_Hands` | Manchettes du Tisserand | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tissage_Head` | Fichu du Tisserand | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
+| `Armor_Artisan_Tissage_Legs` | Pantalon du Tisserand | tenue des PNJ Artisans (scripts/armures/gen_tenues_artisans.py), jamais vendue | E |
 | `Armor_QA_Chest` | Cuirasse QA - PV | qualité Debug | V |
 | `Armor_QA_Hands` | Gants QA - Énergie signature | qualité Debug | V |
 | `Armor_QA_Legs` | Jambières QA - Énergie endurance | qualité Debug | V |
@@ -5257,7 +5835,7 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 | `Bandage_Potion_Test` | Test : potion de bandage | qualité Developer | V |
 | `Barrier` | Bloc barrière | dossier Hypixel | V |
 | `Bench_Armory` | Forge | qualité Developer | V |
-| `Bench_Class_System` | Banc des Souvenirs | qualité Technical | E |
+| `Bench_Class_System` | Statue des Classes | qualité Technical | E |
 | `Bench_Loom` | Métier à tisser | qualité Developer | V |
 | `Bench_Memories` | Banc des Souvenirs | qualité Technical | V |
 | `Block_Spawner_Block` | Générateur de blocs | qualité Technical | V |
@@ -5442,8 +6020,535 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 | `Eldanior_Faille_Invasion` | Faille d'invasion | qualité Technical | E |
 | `Eldanior_Faille_Sortie` | Sortie de la faille | qualité Technical | E |
 | `Eldanior_Generateur_Monstres` | Générateur de monstres | qualité Technical | E |
+| `Eldanior_MobHead_Antelope` | Eldanior_MobHead_Antelope | qualité Developer | E |
+| `Eldanior_MobHead_Archaeopteryx` | Eldanior_MobHead_Archaeopteryx | qualité Developer | E |
+| `Eldanior_MobHead_Armadillo` | Eldanior_MobHead_Armadillo | qualité Developer | E |
+| `Eldanior_MobHead_Bat` | Eldanior_MobHead_Bat | qualité Developer | E |
+| `Eldanior_MobHead_Bat_Ice` | Bat Ice | qualité Developer | E |
+| `Eldanior_MobHead_Bear_Grizzly` | Bear Grizzly | qualité Developer | E |
+| `Eldanior_MobHead_Bear_Grizzly_Voidtaken` | Bear Grizzly Voidtaken | qualité Developer | E |
+| `Eldanior_MobHead_Bear_Grizzly_Voidtaken2` | Bear Grizzly Voidtaken2 | qualité Developer | E |
+| `Eldanior_MobHead_Bear_Polar` | Bear Polar | qualité Developer | E |
+| `Eldanior_MobHead_Bear_Voidtaken_Tentacle` | Bear Voidtaken Tentacle | qualité Developer | E |
+| `Eldanior_MobHead_Bear_Voidtaken_Tentacle_Model` | Bear Voidtaken Tentacle Model | qualité Developer | E |
+| `Eldanior_MobHead_Bison` | Eldanior_MobHead_Bison | qualité Developer | E |
+| `Eldanior_MobHead_Bison_Calf` | Bison Calf | qualité Developer | E |
+| `Eldanior_MobHead_Bluebird` | Eldanior_MobHead_Bluebird | qualité Developer | E |
+| `Eldanior_MobHead_Bluegill` | Eldanior_MobHead_Bluegill | qualité Developer | E |
+| `Eldanior_MobHead_Boar` | Eldanior_MobHead_Boar | qualité Developer | E |
+| `Eldanior_MobHead_Boar_Piglet` | Boar Piglet | qualité Developer | E |
+| `Eldanior_MobHead_Bunny` | Eldanior_MobHead_Bunny | qualité Developer | E |
+| `Eldanior_MobHead_Cactee` | Eldanior_MobHead_Cactee | qualité Developer | E |
+| `Eldanior_MobHead_Calf` | Eldanior_MobHead_Calf | qualité Developer | E |
+| `Eldanior_MobHead_Camel` | Eldanior_MobHead_Camel | qualité Developer | E |
+| `Eldanior_MobHead_Camel_Calf` | Camel Calf | qualité Developer | E |
+| `Eldanior_MobHead_Catfish` | Eldanior_MobHead_Catfish | qualité Developer | E |
+| `Eldanior_MobHead_Chick` | Eldanior_MobHead_Chick | qualité Developer | E |
+| `Eldanior_MobHead_Chick_Desert` | Chick Desert | qualité Developer | E |
+| `Eldanior_MobHead_Chicken` | Eldanior_MobHead_Chicken | qualité Developer | E |
+| `Eldanior_MobHead_Chicken_Desert` | Chicken Desert | qualité Developer | E |
+| `Eldanior_MobHead_Chicken_Undead` | Chicken Undead | qualité Developer | E |
+| `Eldanior_MobHead_Cinematic_Dragon_Void` | Cinematic Dragon Void | qualité Developer | E |
+| `Eldanior_MobHead_Cinematic_Shrouded_Figure` | Cinematic Shrouded Figure | qualité Developer | E |
+| `Eldanior_MobHead_Clownfish` | Eldanior_MobHead_Clownfish | qualité Developer | E |
+| `Eldanior_MobHead_Coffer_Goblin_Burner` | Coffer Goblin Burner | qualité Developer | E |
+| `Eldanior_MobHead_Coffer_Goblin_Glutton` | Coffer Goblin Glutton | qualité Developer | E |
+| `Eldanior_MobHead_Coffer_Goblin_Guardian` | Coffer Goblin Guardian | qualité Developer | E |
+| `Eldanior_MobHead_Coffer_Goblin_Lobber` | Coffer Goblin Lobber | qualité Developer | E |
+| `Eldanior_MobHead_Coffer_Goblin_Miner` | Coffer Goblin Miner | qualité Developer | E |
+| `Eldanior_MobHead_Coffer_Goblin_Scrapper` | Coffer Goblin Scrapper | qualité Developer | E |
+| `Eldanior_MobHead_Cow` | Eldanior_MobHead_Cow | qualité Developer | E |
+| `Eldanior_MobHead_Cow_Undead` | Cow Undead | qualité Developer | E |
+| `Eldanior_MobHead_Crab` | Eldanior_MobHead_Crab | qualité Developer | E |
+| `Eldanior_MobHead_Crawler_Void` | Crawler Void | qualité Developer | E |
+| `Eldanior_MobHead_Crocodile` | Eldanior_MobHead_Crocodile | qualité Developer | E |
+| `Eldanior_MobHead_Crow` | Eldanior_MobHead_Crow | qualité Developer | E |
+| `Eldanior_MobHead_Deer_Doe` | Deer Doe | qualité Developer | E |
+| `Eldanior_MobHead_Dragon_Frost` | Dragon Frost | qualité Developer | E |
+| `Eldanior_MobHead_Dragon_Void` | Dragon Void | qualité Developer | E |
+| `Eldanior_MobHead_Duck` | Eldanior_MobHead_Duck | qualité Developer | E |
+| `Eldanior_MobHead_Dungeon_Feastmaster_Boss` | Dungeon Feastmaster Boss | qualité Developer | E |
+| `Eldanior_MobHead_Dungeon_Goblin_Food_Carrier` | Dungeon Goblin Food Carrier | qualité Developer | E |
+| `Eldanior_MobHead_Dungeon_Goblin_Mace` | Dungeon Goblin Mace | qualité Developer | E |
+| `Eldanior_MobHead_Dungeon_Goblin_Scrapper_Enrage` | Dungeon Goblin Scrapper Enrage | qualité Developer | E |
+| `Eldanior_MobHead_Dungeon_Goblin_Shroom_Carrier` | Dungeon Goblin Shroom Carrier | qualité Developer | E |
+| `Eldanior_MobHead_Eel_Moray` | Eel Moray | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Esprit_Foret` | Eldanior Esprit Foret | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Cheval_Adolescent` | Eldanior Familier Cheval Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Cheval_Adulte` | Eldanior Familier Cheval Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Cheval_Jeune` | Eldanior Familier Cheval Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Chouette_Adolescent` | Eldanior Familier Chouette Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Chouette_Adulte` | Eldanior Familier Chouette Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Chouette_Jeune` | Eldanior Familier Chouette Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Corbeau_Adolescent` | Eldanior Familier Corbeau Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Corbeau_Adulte` | Eldanior Familier Corbeau Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Corbeau_Jeune` | Eldanior Familier Corbeau Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_DragonGivre_Adolescent` | Eldanior Familier DragonGivre Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_DragonGivre_Adulte` | Eldanior Familier DragonGivre Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_DragonGivre_Jeune` | Eldanior Familier DragonGivre Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Faucon_Adolescent` | Eldanior Familier Faucon Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Faucon_Adulte` | Eldanior Familier Faucon Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Faucon_Jeune` | Eldanior Familier Faucon Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Fenrir_Adolescent` | Eldanior Familier Fenrir Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Fenrir_Adulte` | Eldanior Familier Fenrir Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Fenrir_Jeune` | Eldanior Familier Fenrir Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Leopard_Adolescent` | Eldanior Familier Leopard Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Leopard_Adulte` | Eldanior Familier Leopard Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Leopard_Jeune` | Eldanior Familier Leopard Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Loup_Adolescent` | Eldanior Familier Loup Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Loup_Adulte` | Eldanior Familier Loup Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Loup_Jeune` | Eldanior Familier Loup Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_LoupBlanc_Adolescent` | Eldanior Familier LoupBlanc Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_LoupBlanc_Adulte` | Eldanior Familier LoupBlanc Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_LoupBlanc_Jeune` | Eldanior Familier LoupBlanc Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Ours_Adolescent` | Eldanior Familier Ours Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Ours_Adulte` | Eldanior Familier Ours Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Ours_Jeune` | Eldanior Familier Ours Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_OursPolaire_Adolescent` | Eldanior Familier OursPolaire Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_OursPolaire_Adulte` | Eldanior Familier OursPolaire Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_OursPolaire_Jeune` | Eldanior Familier OursPolaire Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Pterodactyle_Adolescent` | Eldanior Familier Pterodactyle Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Pterodactyle_Adulte` | Eldanior Familier Pterodactyle Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Pterodactyle_Jeune` | Eldanior Familier Pterodactyle Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Raptor_Adolescent` | Eldanior Familier Raptor Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Raptor_Adulte` | Eldanior Familier Raptor Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Raptor_Jeune` | Eldanior Familier Raptor Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Renard_Adolescent` | Eldanior Familier Renard Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Renard_Adulte` | Eldanior Familier Renard Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Renard_Jeune` | Eldanior Familier Renard Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Tigre_Adolescent` | Eldanior Familier Tigre Adolescent | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Tigre_Adulte` | Eldanior Familier Tigre Adulte | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Familier_Tigre_Jeune` | Eldanior Familier Tigre Jeune | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Gorgoth` | Eldanior Gorgoth | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Ignarok` | Eldanior Ignarok | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Roi_De_La_Mort` | Eldanior Roi De La Mort | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Ryu_Hybride` | Eldanior Ryu Hybride | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Ursaroth` | Eldanior Ursaroth | qualité Developer | E |
+| `Eldanior_MobHead_Eldanior_Vel_Kazhar` | Eldanior Vel Kazhar | qualité Developer | E |
+| `Eldanior_MobHead_Emberwulf` | Eldanior_MobHead_Emberwulf | qualité Developer | E |
+| `Eldanior_MobHead_Eye_Void` | Eye Void | qualité Developer | E |
+| `Eldanior_MobHead_Fen_Stalker` | Fen Stalker | qualité Developer | E |
+| `Eldanior_MobHead_Feran_Burrower` | Feran Burrower | qualité Developer | E |
+| `Eldanior_MobHead_Feran_Civilian` | Feran Civilian | qualité Developer | E |
+| `Eldanior_MobHead_Feran_Cub` | Feran Cub | qualité Developer | E |
+| `Eldanior_MobHead_Feran_Longtooth` | Feran Longtooth | qualité Developer | E |
+| `Eldanior_MobHead_Feran_Sharptooth` | Feran Sharptooth | qualité Developer | E |
+| `Eldanior_MobHead_Feran_Windwalker` | Feran Windwalker | qualité Developer | E |
+| `Eldanior_MobHead_Finch_Green` | Finch Green | qualité Developer | E |
+| `Eldanior_MobHead_Flamingo` | Eldanior_MobHead_Flamingo | qualité Developer | E |
+| `Eldanior_MobHead_Fox` | Eldanior_MobHead_Fox | qualité Developer | E |
+| `Eldanior_MobHead_Frog_Blue` | Frog Blue | qualité Developer | E |
+| `Eldanior_MobHead_Frog_Green` | Frog Green | qualité Developer | E |
+| `Eldanior_MobHead_Frog_Orange` | Frog Orange | qualité Developer | E |
+| `Eldanior_MobHead_Frostgill` | Eldanior_MobHead_Frostgill | qualité Developer | E |
+| `Eldanior_MobHead_Gecko` | Eldanior_MobHead_Gecko | qualité Developer | E |
+| `Eldanior_MobHead_Ghoul` | Eldanior_MobHead_Ghoul | qualité Developer | E |
+| `Eldanior_MobHead_Goat` | Eldanior_MobHead_Goat | qualité Developer | E |
+| `Eldanior_MobHead_Goat_Kid` | Goat Kid | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Burner` | Goblin Burner | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Duke` | Goblin Duke | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Duke_Large` | Goblin Duke Large | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Glutton` | Goblin Glutton | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Gobliterator_Bottom_Phase3` | Goblin Gobliterator Bottom Phase3 | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Gobliterator_Phase1` | Goblin Gobliterator Phase1 | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Gobliterator_Phase2` | Goblin Gobliterator Phase2 | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Gobliterator_Phase3` | Goblin Gobliterator Phase3 | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Gobliterator_SawTransition` | Goblin Gobliterator SawTransition | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Gobliterator_Transition_Phase3` | Goblin Gobliterator Transition Phase3 | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Guardian` | Goblin Guardian | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Lab_Scrapper` | Goblin Lab Scrapper | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Lobber` | Goblin Lobber | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Miner` | Goblin Miner | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Scientist` | Goblin Scientist | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Scrapper` | Goblin Scrapper | qualité Developer | E |
+| `Eldanior_MobHead_Goblin_Thief` | Goblin Thief | qualité Developer | E |
+| `Eldanior_MobHead_Golem_Crystal_Earth` | Golem Crystal Earth | qualité Developer | E |
+| `Eldanior_MobHead_Golem_Crystal_Flame` | Golem Crystal Flame | qualité Developer | E |
+| `Eldanior_MobHead_Golem_Crystal_Frost` | Golem Crystal Frost | qualité Developer | E |
+| `Eldanior_MobHead_Golem_Crystal_Sand` | Golem Crystal Sand | qualité Developer | E |
+| `Eldanior_MobHead_Golem_Crystal_Thunder` | Golem Crystal Thunder | qualité Developer | E |
+| `Eldanior_MobHead_Golem_Firesteel` | Golem Firesteel | qualité Developer | E |
+| `Eldanior_MobHead_Hatworm` | Eldanior_MobHead_Hatworm | qualité Developer | E |
+| `Eldanior_MobHead_Hawk` | Eldanior_MobHead_Hawk | qualité Developer | E |
+| `Eldanior_MobHead_Hedera` | Eldanior_MobHead_Hedera | qualité Developer | E |
+| `Eldanior_MobHead_Horse` | Eldanior_MobHead_Horse | qualité Developer | E |
+| `Eldanior_MobHead_Horse_Foal` | Horse Foal | qualité Developer | E |
+| `Eldanior_MobHead_Horse_Skeleton` | Horse Skeleton | qualité Developer | E |
+| `Eldanior_MobHead_Horse_Skeleton_Armored` | Horse Skeleton Armored | qualité Developer | E |
+| `Eldanior_MobHead_Hound_Bleached` | Hound Bleached | qualité Developer | E |
+| `Eldanior_MobHead_Hyena` | Eldanior_MobHead_Hyena | qualité Developer | E |
+| `Eldanior_MobHead_Jellyfish_Blue` | Jellyfish Blue | qualité Developer | E |
+| `Eldanior_MobHead_Jellyfish_Cyan` | Jellyfish Cyan | qualité Developer | E |
+| `Eldanior_MobHead_Jellyfish_Green` | Jellyfish Green | qualité Developer | E |
+| `Eldanior_MobHead_Jellyfish_Man_Of_War` | Jellyfish Man Of War | qualité Developer | E |
+| `Eldanior_MobHead_Jellyfish_Red` | Jellyfish Red | qualité Developer | E |
+| `Eldanior_MobHead_Jellyfish_Yellow` | Jellyfish Yellow | qualité Developer | E |
+| `Eldanior_MobHead_Kitten` | Eldanior_MobHead_Kitten | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Rootling` | Kweebec Rootling | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling` | Kweebec Sapling | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Brown` | Kweebec Sapling Brown | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Christmas_Blue` | Kweebec Sapling Christmas Blue | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Christmas_Green` | Kweebec Sapling Christmas Green | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Christmas_Pink` | Kweebec Sapling Christmas Pink | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Green` | Kweebec Sapling Green | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_HardHat` | Kweebec Sapling HardHat | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Orange` | Kweebec Sapling Orange | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Pink` | Kweebec Sapling Pink | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Razorleaf` | Kweebec Sapling Razorleaf | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Red` | Kweebec Sapling Red | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Treesinger` | Kweebec Sapling Treesinger | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sapling_Yellow` | Kweebec Sapling Yellow | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Seedling` | Kweebec Seedling | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sproutling` | Kweebec Sproutling | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sproutling_Blue` | Kweebec Sproutling Blue | qualité Developer | E |
+| `Eldanior_MobHead_Kweebec_Sproutling_Lime` | Kweebec Sproutling Lime | qualité Developer | E |
+| `Eldanior_MobHead_Lamb` | Eldanior_MobHead_Lamb | qualité Developer | E |
+| `Eldanior_MobHead_Larva_Silk` | Larva Silk | qualité Developer | E |
+| `Eldanior_MobHead_Larva_Void` | Larva Void | qualité Developer | E |
+| `Eldanior_MobHead_Leopard_Snow` | Leopard Snow | qualité Developer | E |
+| `Eldanior_MobHead_Lizard_Sand` | Lizard Sand | qualité Developer | E |
+| `Eldanior_MobHead_Lobster` | Eldanior_MobHead_Lobster | qualité Developer | E |
+| `Eldanior_MobHead_Meerkat` | Eldanior_MobHead_Meerkat | qualité Developer | E |
+| `Eldanior_MobHead_Minnow` | Eldanior_MobHead_Minnow | qualité Developer | E |
+| `Eldanior_MobHead_Model_Deer_Stag` | Model Deer Stag | qualité Developer | E |
+| `Eldanior_MobHead_Molerat` | Eldanior_MobHead_Molerat | qualité Developer | E |
+| `Eldanior_MobHead_Moose_Bull` | Moose Bull | qualité Developer | E |
+| `Eldanior_MobHead_Moose_Cow` | Moose Cow | qualité Developer | E |
+| `Eldanior_MobHead_Mosshorn` | Eldanior_MobHead_Mosshorn | qualité Developer | E |
+| `Eldanior_MobHead_Mosshorn_Plain` | Mosshorn Plain | qualité Developer | E |
+| `Eldanior_MobHead_Mouflon` | Eldanior_MobHead_Mouflon | qualité Developer | E |
+| `Eldanior_MobHead_Mouflon_Lamb` | Mouflon Lamb | qualité Developer | E |
+| `Eldanior_MobHead_Mouse` | Eldanior_MobHead_Mouse | qualité Developer | E |
+| `Eldanior_MobHead_Mushee` | Eldanior_MobHead_Mushee | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Berserker` | Outlander Berserker | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Brute` | Outlander Brute | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Cultist` | Outlander Cultist | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Hunter` | Outlander Hunter | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Marauder` | Outlander Marauder | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Peon` | Outlander Peon | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Priest` | Outlander Priest | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Sorcerer` | Outlander Sorcerer | qualité Developer | E |
+| `Eldanior_MobHead_Outlander_Stalker` | Outlander Stalker | qualité Developer | E |
+| `Eldanior_MobHead_Owl_Brown` | Owl Brown | qualité Developer | E |
+| `Eldanior_MobHead_Owl_Snow` | Owl Snow | qualité Developer | E |
+| `Eldanior_MobHead_Parrot` | Eldanior_MobHead_Parrot | qualité Developer | E |
+| `Eldanior_MobHead_Penguin` | Eldanior_MobHead_Penguin | qualité Developer | E |
+| `Eldanior_MobHead_Pig` | Eldanior_MobHead_Pig | qualité Developer | E |
+| `Eldanior_MobHead_Pig_Undead` | Pig Undead | qualité Developer | E |
+| `Eldanior_MobHead_Pig_Wild` | Pig Wild | qualité Developer | E |
+| `Eldanior_MobHead_Pigeon` | Eldanior_MobHead_Pigeon | qualité Developer | E |
+| `Eldanior_MobHead_Piglet` | Eldanior_MobHead_Piglet | qualité Developer | E |
+| `Eldanior_MobHead_Piglet_Wild` | Piglet Wild | qualité Developer | E |
+| `Eldanior_MobHead_Pike` | Eldanior_MobHead_Pike | qualité Developer | E |
+| `Eldanior_MobHead_Piranha` | Eldanior_MobHead_Piranha | qualité Developer | E |
+| `Eldanior_MobHead_Piranha_Black` | Piranha Black | qualité Developer | E |
+| `Eldanior_MobHead_Pterodactyl` | Eldanior_MobHead_Pterodactyl | qualité Developer | E |
+| `Eldanior_MobHead_Pufferfish` | Eldanior_MobHead_Pufferfish | qualité Developer | E |
+| `Eldanior_MobHead_Rabbit` | Eldanior_MobHead_Rabbit | qualité Developer | E |
+| `Eldanior_MobHead_Ram` | Eldanior_MobHead_Ram | qualité Developer | E |
+| `Eldanior_MobHead_Ram_Lamb` | Ram Lamb | qualité Developer | E |
+| `Eldanior_MobHead_Raptor_Cave` | Raptor Cave | qualité Developer | E |
+| `Eldanior_MobHead_Rat` | Eldanior_MobHead_Rat | qualité Developer | E |
+| `Eldanior_MobHead_Raven` | Eldanior_MobHead_Raven | qualité Developer | E |
+| `Eldanior_MobHead_Reindeer_Christmas` | Reindeer Christmas | qualité Developer | E |
+| `Eldanior_MobHead_Rex_Cave` | Rex Cave | qualité Developer | E |
+| `Eldanior_MobHead_Salmon` | Eldanior_MobHead_Salmon | qualité Developer | E |
+| `Eldanior_MobHead_Saurian` | Eldanior_MobHead_Saurian | qualité Developer | E |
+| `Eldanior_MobHead_Saurian_Hunter` | Saurian Hunter | qualité Developer | E |
+| `Eldanior_MobHead_Saurian_Rogue` | Saurian Rogue | qualité Developer | E |
+| `Eldanior_MobHead_Saurian_Warrior` | Saurian Warrior | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Broodmother` | Scarak Broodmother | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Broodmother_Young` | Scarak Broodmother Young | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Defender` | Scarak Defender | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Fighter` | Scarak Fighter | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Fighter_Royal_Guard` | Scarak Fighter Royal Guard | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Louse` | Scarak Louse | qualité Developer | E |
+| `Eldanior_MobHead_Scarak_Seeker` | Scarak Seeker | qualité Developer | E |
+| `Eldanior_MobHead_Scorpion` | Eldanior_MobHead_Scorpion | qualité Developer | E |
+| `Eldanior_MobHead_Shadow_Knight` | Shadow Knight | qualité Developer | E |
+| `Eldanior_MobHead_Shark_Hammerhead` | Shark Hammerhead | qualité Developer | E |
+| `Eldanior_MobHead_Sheep` | Eldanior_MobHead_Sheep | qualité Developer | E |
+| `Eldanior_MobHead_Shellfish_Lava` | Shellfish Lava | qualité Developer | E |
+| `Eldanior_MobHead_Shrouded_Figure` | Shrouded Figure | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Archer` | Skeleton Archer | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Archmage` | Skeleton Archmage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Alchemist` | Skeleton Burnt Alchemist | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Archer` | Skeleton Burnt Archer | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Gunner` | Skeleton Burnt Gunner | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Knight` | Skeleton Burnt Knight | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Lancer` | Skeleton Burnt Lancer | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Praetorian` | Skeleton Burnt Praetorian | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Soldier` | Skeleton Burnt Soldier | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Burnt_Wizard` | Skeleton Burnt Wizard | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Elite` | Skeleton Elite | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Fighter` | Skeleton Fighter | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Archer` | Skeleton Frost Archer | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Archmage` | Skeleton Frost Archmage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Fighter` | Skeleton Frost Fighter | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Knight` | Skeleton Frost Knight | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Mage` | Skeleton Frost Mage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Ranger` | Skeleton Frost Ranger | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Scout` | Skeleton Frost Scout | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Frost_Soldier` | Skeleton Frost Soldier | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Incandescent_Fighter` | Skeleton Incandescent Fighter | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Incandescent_Footman` | Skeleton Incandescent Footman | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Incandescent_Head` | Skeleton Incandescent Head | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Incandescent_Mage` | Skeleton Incandescent Mage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Knight` | Skeleton Knight | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Mage` | Skeleton Mage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Pirate_Captain` | Skeleton Pirate Captain | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Pirate_Gunner` | Skeleton Pirate Gunner | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Pirate_Striker` | Skeleton Pirate Striker | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Ranger` | Skeleton Ranger | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Archer` | Skeleton Sand Archer | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Archmage` | Skeleton Sand Archmage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Assassin` | Skeleton Sand Assassin | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Guard` | Skeleton Sand Guard | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Mage` | Skeleton Sand Mage | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Ranger` | Skeleton Sand Ranger | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Scout` | Skeleton Sand Scout | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Sand_Soldier` | Skeleton Sand Soldier | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Scout` | Skeleton Scout | qualité Developer | E |
+| `Eldanior_MobHead_Skeleton_Soldier` | Skeleton Soldier | qualité Developer | E |
+| `Eldanior_MobHead_Skrill` | Eldanior_MobHead_Skrill | qualité Developer | E |
+| `Eldanior_MobHead_Skrill_Chick` | Skrill Chick | qualité Developer | E |
+| `Eldanior_MobHead_Slug_Magma` | Slug Magma | qualité Developer | E |
+| `Eldanior_MobHead_Snail_Frost` | Snail Frost | qualité Developer | E |
+| `Eldanior_MobHead_Snail_Magma` | Snail Magma | qualité Developer | E |
+| `Eldanior_MobHead_Snake_Cobra` | Snake Cobra | qualité Developer | E |
+| `Eldanior_MobHead_Snake_Marsh` | Snake Marsh | qualité Developer | E |
+| `Eldanior_MobHead_Snake_Rattle` | Snake Rattle | qualité Developer | E |
+| `Eldanior_MobHead_Snapdragon` | Eldanior_MobHead_Snapdragon | qualité Developer | E |
+| `Eldanior_MobHead_Snapjaw` | Eldanior_MobHead_Snapjaw | qualité Developer | E |
+| `Eldanior_MobHead_Spark_Living` | Spark Living | qualité Developer | E |
+| `Eldanior_MobHead_Sparrow` | Eldanior_MobHead_Sparrow | qualité Developer | E |
+| `Eldanior_MobHead_Spawn_Void` | Spawn Void | qualité Developer | E |
+| `Eldanior_MobHead_Spider` | Eldanior_MobHead_Spider | qualité Developer | E |
+| `Eldanior_MobHead_Spider_Cave` | Spider Cave | qualité Developer | E |
+| `Eldanior_MobHead_Spider_Cave_Spiderling` | Spider Cave Spiderling | qualité Developer | E |
+| `Eldanior_MobHead_Spirit_Ember` | Spirit Ember | qualité Developer | E |
+| `Eldanior_MobHead_Spirit_Frost` | Spirit Frost | qualité Developer | E |
+| `Eldanior_MobHead_Spirit_Root` | Spirit Root | qualité Developer | E |
+| `Eldanior_MobHead_Spirit_Thunder` | Spirit Thunder | qualité Developer | E |
+| `Eldanior_MobHead_Squirrel` | Eldanior_MobHead_Squirrel | qualité Developer | E |
+| `Eldanior_MobHead_Tadpole_Rhino` | Tadpole Rhino | qualité Developer | E |
+| `Eldanior_MobHead_Tang_Blue` | Tang Blue | qualité Developer | E |
+| `Eldanior_MobHead_Tang_Chevron` | Tang Chevron | qualité Developer | E |
+| `Eldanior_MobHead_Tang_Lemon_Peel` | Tang Lemon Peel | qualité Developer | E |
+| `Eldanior_MobHead_Tang_Sailfin` | Tang Sailfin | qualité Developer | E |
+| `Eldanior_MobHead_Temple_Goblin_Scrapper` | Temple Goblin Scrapper | qualité Developer | E |
+| `Eldanior_MobHead_Tetrabird` | Eldanior_MobHead_Tetrabird | qualité Developer | E |
+| `Eldanior_MobHead_Tiger_Sabertooth` | Tiger Sabertooth | qualité Developer | E |
+| `Eldanior_MobHead_Toad_Rhino` | Toad Rhino | qualité Developer | E |
+| `Eldanior_MobHead_Toad_Rhino_Green` | Toad Rhino Green | qualité Developer | E |
+| `Eldanior_MobHead_Toad_Rhino_Magma` | Toad Rhino Magma | qualité Developer | E |
+| `Eldanior_MobHead_Tortoise` | Eldanior_MobHead_Tortoise | qualité Developer | E |
+| `Eldanior_MobHead_Trillodon` | Eldanior_MobHead_Trillodon | qualité Developer | E |
+| `Eldanior_MobHead_Trilobite` | Eldanior_MobHead_Trilobite | qualité Developer | E |
+| `Eldanior_MobHead_Trilobite_Black` | Trilobite Black | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Brawler` | Trork Brawler | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Chieftain` | Trork Chieftain | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Doctor_Witch` | Trork Doctor Witch | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Guard` | Trork Guard | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Hunter` | Trork Hunter | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Mauler` | Trork Mauler | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Sentry` | Trork Sentry | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Shaman` | Trork Shaman | qualité Developer | E |
+| `Eldanior_MobHead_Trork_Warrior` | Trork Warrior | qualité Developer | E |
+| `Eldanior_MobHead_Trout_Rainbow` | Trout Rainbow | qualité Developer | E |
+| `Eldanior_MobHead_Turkey` | Eldanior_MobHead_Turkey | qualité Developer | E |
+| `Eldanior_MobHead_Turkey_Chick` | Turkey Chick | qualité Developer | E |
+| `Eldanior_MobHead_Void_Anomaly_Crystal_Large` | Void Anomaly Crystal Large | qualité Developer | E |
+| `Eldanior_MobHead_Void_Anomaly_Crystal_Medium` | Void Anomaly Crystal Medium | qualité Developer | E |
+| `Eldanior_MobHead_Void_Anomaly_Crystal_Small` | Void Anomaly Crystal Small | qualité Developer | E |
+| `Eldanior_MobHead_Void_Anomaly_Stutter` | Void Anomaly Stutter | qualité Developer | E |
+| `Eldanior_MobHead_Void_Spectre` | Void Spectre | qualité Developer | E |
+| `Eldanior_MobHead_Void_Tentacle` | Void Tentacle | qualité Developer | E |
+| `Eldanior_MobHead_Voidtaken_Goblin` | Voidtaken Goblin | qualité Developer | E |
+| `Eldanior_MobHead_Vulture` | Eldanior_MobHead_Vulture | qualité Developer | E |
+| `Eldanior_MobHead_Warthog` | Eldanior_MobHead_Warthog | qualité Developer | E |
+| `Eldanior_MobHead_Warthog_Piglet` | Warthog Piglet | qualité Developer | E |
+| `Eldanior_MobHead_Werewolf` | Eldanior_MobHead_Werewolf | qualité Developer | E |
+| `Eldanior_MobHead_Whale_Humpback` | Whale Humpback | qualité Developer | E |
+| `Eldanior_MobHead_Wolf_Black` | Wolf Black | qualité Developer | E |
+| `Eldanior_MobHead_Wolf_Outlander_Priest` | Wolf Outlander Priest | qualité Developer | E |
+| `Eldanior_MobHead_Wolf_Outlander_Sorcerer` | Wolf Outlander Sorcerer | qualité Developer | E |
+| `Eldanior_MobHead_Wolf_Trork_Hunter` | Wolf Trork Hunter | qualité Developer | E |
+| `Eldanior_MobHead_Wolf_Trork_Shaman` | Wolf Trork Shaman | qualité Developer | E |
+| `Eldanior_MobHead_Wolf_White` | Wolf White | qualité Developer | E |
+| `Eldanior_MobHead_Woodpecker` | Eldanior_MobHead_Woodpecker | qualité Developer | E |
+| `Eldanior_MobHead_Wraith` | Eldanior_MobHead_Wraith | qualité Developer | E |
+| `Eldanior_MobHead_Wurmling_Frost` | Wurmling Frost | qualité Developer | E |
+| `Eldanior_MobHead_Yeti` | Eldanior_MobHead_Yeti | qualité Developer | E |
+| `Eldanior_MobHead_Zombie` | Eldanior_MobHead_Zombie | qualité Developer | E |
+| `Eldanior_MobHead_Zombie_Aberrant` | Zombie Aberrant | qualité Developer | E |
+| `Eldanior_MobHead_Zombie_Aberrant_Small` | Zombie Aberrant Small | qualité Developer | E |
+| `Eldanior_MobHead_Zombie_Burnt` | Zombie Burnt | qualité Developer | E |
+| `Eldanior_MobHead_Zombie_Frost` | Zombie Frost | qualité Developer | E |
+| `Eldanior_MobHead_Zombie_Sand` | Zombie Sand | qualité Developer | E |
+| `Eldanior_MobHead_Zombie_Werewolf` | Zombie Werewolf | qualité Developer | E |
+| `Eldanior_Portail_Hub` | Portail du Hub | bloc d'admin : portail de sortie du Hub (scripts/portail/gen_portail_hub.py), jamais vendu | E |
 | `Eldanior_Poste_PNJ` | Poste de PNJ | qualité Technical | E |
 | `Eldanior_Route_PNJ` | Balise de route de PNJ | qualité Technical | E |
+| `Eldanior_SkIcon_Rune_AbimeChaos` | Rune de l'Abîme du Chaos | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AmesErrantes` | Rune des Âmes Errantes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ArkiesDomini` | Rune Arkies Domini | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ArmeBenie` | Rune de l'Arme Bénie | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ArmeeDesTombes` | Rune de l'Armée des Tombes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ArretDuTemps` | Rune de l'Arrêt du Temps | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Aura` | Rune d'Aura | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AuraDeBraise` | Rune de l'Aura de Braise | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AutoriteGravitationnelle` | Rune de l'Autorité Gravitationnelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AvatarDragon` | Rune de l'Avatar du Dragon Divin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AvatarOrage` | Rune de l'Avatar de l'Orage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AvenementBahamut` | Rune de l'Avènement de Bahamut | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Bannissement` | Rune du Bannissement | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Blizzard` | Rune du Blizzard | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Bosquet` | Rune du Bosquet | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Bourrasque` | Rune de Bourrasque | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_BulleTemporelle` | Rune de la Bulle Temporelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CeintureAsteroides` | Rune de la Ceinture d'Astéroïdes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChaineDEclairs` | Rune de la Chaîne d'Éclairs | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChainesNoires` | Rune des Chaînes Noires | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChainHook` | Grappin à chaîne | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChargedShot` | Tir chargé | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Clonage` | Rune de Clonage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ColossePierre` | Rune du Colosse de Pierre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CouronneAutorite` | Rune de la Couronne d'Autorité | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CourrouxFujin` | Rune du Courroux de Fūjin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CourrouxMuspelheim` | Rune du Courroux de Muspelheim | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CroissantKi` | Rune du Croissant de Ki | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DanseDesVents` | Rune de la Danse des Vents | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Decharge` | Rune de Décharge | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Decret` | Rune du Décret | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Distorsion` | Rune de Distorsion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DomaineDeLaMort` | Rune du Domaine de la Mort | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DomaineDivin` | Rune du Domaine Divin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DomaineElementaire` | Rune du Domaine Élémentaire | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DomaineEpee` | Rune du Domaine de l'Épée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Doppelganger` | Rune du Doppelgänger | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EchosDuPasse` | Rune des Échos du Passé | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EclatDeGivre` | Rune d'Éclat de Givre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Effacement` | Rune de l'Effacement | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EgideRoyale` | Rune de l'Égide Royale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Enrage` | Rage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Enseignement` | Rune de l'Enseignement | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EruptionPrimordiale` | Rune de l'Éruption Primordiale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EspritFollet` | Rune de l'Esprit Follet | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EspritForet` | Rune de l'Esprit de la Forêt | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Eternite` | Rune de l'Éternité | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EveilYggdrasil` | Rune de l'Éveil d'Yggdrasil | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ExecutionCeleste` | Rune de l'Exécution Céleste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Faconnage` | Rune du Façonnage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Fireball` | Rune de Boule de Feu | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FissureVide` | Rune de la Fissure du Vide | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Flammeche` | Rune de Flammèche | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FleurPrunier` | Rune de la Fleur de Prunier | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FontaineDeVie` | Rune de la Fontaine de Vie | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FormeSpectrale` | Rune de la Forme Spectrale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FrappeMeridiens` | Rune de la Frappe des Méridiens | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GalerieDesGlaces` | Rune de la Galerie des Glaces | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GardeFleuve` | Rune de la Garde du Fleuve | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GilgameshBabylon` | Rune de Gilgamesh Babylon | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GlyphesFoudroyants` | Rune des Glyphes Foudroyants | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GolemDePierre` | Rune du Golem de Pierre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GolemsCristal` | Rune des Golems de Cristal | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GroundSlam` | Frappe au sol | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Hallucination` | Rune de l'Hallucination | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_HaloProtecteur` | Rune du Halo Protecteur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_IncarnationAme` | Rune de l'Incarnation de l'Âme | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Inversion` | Rune de l'Inversion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_KiEpee` | Rune du Ki de l'Épée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Labyrinthe` | Rune du Labyrinthe | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LanceDeCristal` | Rune de la Lance de Cristal | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LanceDeLumiere` | Rune de la Lance de Lumière | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LancerDePieces` | Rune du Lancer de Pièces | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LentilleGravitationnelle` | Rune de la Lentille Gravitationnelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LienDAme` | Rune du Lien d'Âme | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LoiArcanique` | Rune de la Loi Arcanique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MareeGravitationnelle` | Rune de la Marée Gravitationnelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Marionnette` | Rune de la Marionnette | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MarqueFuneste` | Rune de la Marque Funeste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MarqueInfernale` | Rune de la Marque Infernale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MatiereVive` | Rune de la Matière Vive | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Meditation` | Rune de la Méditation | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MeditationMartiale` | Rune de la Méditation martiale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Meteore` | Rune du Météore | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MeuteSpectrale` | Rune de la Meute Spectrale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Miracle` | Rune du Miracle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MiroirTrompeur` | Rune du Miroir Trompeur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MurDeFlammes` | Rune du Mur de Flammes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_NaineBlanche` | Rune de la Naine Blanche | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_NuageOrage` | Rune du Nuage d'Orage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_NuageToxique` | Rune du Nuage Toxique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OeilOmniscient` | Rune de l'Œil Omniscient | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OndeOriginelle` | Rune de l'Onde Originelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OndeRepulsion` | Rune d'Onde de Répulsion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OrbeStatique` | Rune de l'Orbe Statique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PacteDeSang` | Rune du Pacte de Sang | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PasLeger` | Rune du Pas léger | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PaumeKi` | Rune de la Paume de Ki | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Petrification` | Rune de la Pétrification | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Phylactere` | Rune du Phylactère | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PierrePhilosophale` | Rune de la Pierre Philosophale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PilierAscendant` | Rune du Pilier Ascendant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PilierDuMonde` | Rune du Pilier du Monde | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PlanArchitecte` | Rune du Plan d'Architecte | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PluieCometes` | Rune de la Pluie de Comètes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PluieDeFleches` | Rune de Pluie de Flèches | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PoisonImbue` | Imprégnation de poison | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PontBifrost` | Rune du Pont du Bifröst | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PorteMondes` | Rune de la Porte des Mondes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PorteNiflheim` | Rune de la Porte de Niflheim | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Presage` | Rune du Présage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Prescience` | Rune de Prescience | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PrisonDeGlace` | Rune de la Prison de Glace | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ProjectionAstrale` | Rune de Projection Astrale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ProjectionEpeeAura` | Rune de la Projection d'épée d'Aura | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Prophetie` | Rune de la Prophétie | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PuitsDAmes` | Rune du Puits d'Âmes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PuitsGravitationnel` | Rune du Puits Gravitationnel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Racines` | Rune des Racines | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RayonArcanique` | Rune du Rayon Arcanique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RayonCeleste` | Rune du Rayon Céleste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Reecriture` | Rune de la Réécriture | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Reflexion` | Rune de la Réflexion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ReleveDesMorts` | Rune de la Relève des Morts | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Rempart` | Rune du Rempart | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RenforcementCorps` | Rune du Renforcement corporel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Resurrection` | Rune de la Résurrection | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RetourEnArriere` | Rune du Retour en Arrière | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ReveilGaia` | Rune du Réveil de Gaïa | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Revelation` | Rune de la Révélation | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Ruee` | Rune de Ruée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SablesMouvants` | Rune des Sables Mouvants | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SablierChronos` | Rune du Sablier de Chronos | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SalveArcanique` | Rune de la Salve Arcanique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SanctuaireApollon` | Rune du Sanctuaire d'Apollon | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SanctuaireMineur` | Rune du Sanctuaire Mineur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SanctuaireTaranis` | Rune du Sanctuaire de Taranis | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SansVisage` | Rune Sans Visage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SavoirAccelere` | Rune du Savoir Accéléré | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SculpteurDeGlace` | Rune du Sculpteur de Glace | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SensMartial` | Rune du Sens martial | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Sentence` | Rune de la Sentence | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SentenceSilencieuse` | Rune Sentence Silencieuse | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SentierDHiver` | Rune du Sentier d'Hiver | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SentinelleDeGivre` | Rune de la Sentinelle de Givre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SilenceNeant` | Rune du Silence du Néant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SoinMineur` | Rune de Soin Mineur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Supernova` | Rune de la Supernova | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Surregime` | Rune du Surrégime | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Telekinesie` | Rune de Télékinésie | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TempeteFeuilles` | Rune de la Tempête de Feuilles | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TransformationArme` | Rune de Transformation d'Arme | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TransformationHwakyung` | Rune de la Transformation Hwakyung | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TremblementTectonique` | Rune du Tremblement Tectonique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_UniteCielTerre` | Rune de l'Unité du Ciel et de la Terre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VoileDeFumee` | Rune du Voile de Fumée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VoileNyx` | Rune du Trône du Néant Éternel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VolEpeeKi` | Rune du Vol sur épée de Ki | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_WindStrike` | Frappe de vent | qualité Developer | E |
 | `Eldanior_Spawner_Boss_Duc` | Ancien générateur (sans effet) | qualité Technical | E |
 | `Eldanior_Spawner_Boss_Roi_Squelette` | Ancien générateur (sans effet) | qualité Technical | E |
 | `Eldanior_Spawner_Chevalier_Squelette` | Ancien générateur (sans effet) | qualité Technical | E |
@@ -6138,20 +7243,16 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 | `Rune_Empty` | Pierre runique vierge | qualité Developer | V |
 | `skill_page_absolute_precision` | Frappe Chanceuse : Frappe Cosmique (Unique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_absolute_resolve` | Résolution de Fer : Résolution Éternelle (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_absolute_sight` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
+| `skill_page_absolute_sight` | Érudit : Grand Sage (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_abyssal_vision` | Vision Nocturne (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_active_breathing` | Vigueur Combative (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_adamantine_lungs` | Vigueur Combative : Frénésie Guerrière (Rare) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_adamantine_skin` | Corps Robuste : Corps de Diamant (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_all_seeing_eye` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_arcane_creation` | Frappe Arcanique : Genèse Arcanique (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_armored_skin` | Corps Robuste : Corps de Fer (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_artisanat` | Ancienne page : Artisanat | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_athleticism` | Pas de Vent : Pas de Bourrasque (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_battle_scars` | Résolution de Fer : Résolution d'Acier (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_berserker_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_combatant_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_cosmic_reflexes` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_craft_agriculture` | Ancienne page : Agriculture | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_craft_alchimie` | Ancienne page : Alchimie | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_craft_armurerie` | Ancienne page : Armurerie | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
@@ -6175,65 +7276,40 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 | `skill_page_creator_precision` | Frappe Chanceuse : Frappe de la Genèse (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_creator_step` | Pas de Vent : Pas Céleste (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_creator_strike` | Frappe Chanceuse : Frappe de la Genèse (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_creator_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
+| `skill_page_creator_swiftness` | Élan du Chasseur : Tempête de Chasse (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_creator_vampirism` | Siphon Spirituel : Vampirisme Infini (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_creator_vision` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
+| `skill_page_creator_vision` | Prospecteur : Œil des Profondeurs (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_dark_vision` | Vision Nocturne (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_deadly_precision` | Frappe Chanceuse : Frappe du Destin (Rare) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_demigod_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_detection_of_vital_points` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_divine_aegis` | Peau de Pierre : Peau de Diamant (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_divine_reflexes` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_duelist_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_dyna_aegis` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_eagle_eye` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_eagle_vision` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_eternal_fortification` | Peau de Pierre : Peau d'Obsidienne (Unique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_fatal_precision` | Frappe Chanceuse : Frappe Divine (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_fate_dodge` | Esquive : Esquive Temporelle (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_fortification` | Peau de Pierre : Peau de Bronze (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_fortified_skin` | Corps Robuste : Corps d'Acier (Rare) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_fortune_coins` | Chasseur de Trésors : Chasseur de Reliques (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_genesis_vision` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_god_slayer_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_golden_touch` | Chasseur de Trésors : Chasseur de Légendes (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_hardening` | Peau de Pierre (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_hawk_eye` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_heart_of_creation` | Cœur de Chêne : Coeur de la Genèse (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_iron_fortification` | Peau de Pierre : Peau de Fer (Rare) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_iron_lungs` | Vigueur Combative : Frénésie de Combat (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_judgment_of_genesis` | Frappe Instinctive : Frappe de l'Annihilateur (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_keen_senses` | Frappe Chanceuse (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_koda_judgment` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_light_reflexes` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_lightning_reflexes` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_mana_heart` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_mana_well` | Esprit Éveillé : Esprit de Génie (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_marathon_runner` | Pas de Vent : Pas de Tempête (Rare) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_master_tracker` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_mauvais_presage` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_mind_reader` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_mythril_fortification` | Peau de Pierre : Peau d'Acier (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_mythril_lungs` | Vigueur Combative : Frénésie Sanguinaire (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_omni_sight` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_omniscient_precision` | Frappe Chanceuse : Frappe de la Genèse (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_omniscient_vision` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_pain_tolerance` | Résolution de Fer (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_psychic_awareness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_razor_senses` | Frappe Chanceuse : Chance Critique (Inhabituel) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_sixth_sense` | Instinct de Survie (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_soul_reader` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_thick_skin` | Corps Robuste (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_thunder_reflexes` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_tono_squive` | Esquive : Esquive de la Réalité (Unique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_tracker` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_true_immortality` | Ténacité : Immortalité Céleste (Légendaire) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_true_sight` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_universal_detection` | Instinct de Survie : Prophétie de Guerre (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_void_sight` | Vision Nocturne (Commun) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_war_legend` | Résolution de Fer : Résolution Divine (Épique) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `skill_page_war_veteran` | Résolution de Fer : Résolution de Titan (Rare) | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
-| `skill_page_warrior_swiftness` | Page effacée | ancienne page de passif (doublon ou passif supprimé, refonte du 2026-11-25) | E |
 | `Soil_Clay_Cobble_Orange` | Pavés d’argile orange | qualité Developer | V |
 | `Soil_Clay_Cobble_Orange_Half` | Dalle en pavés d’argile orange | qualité Developer | V |
 | `Soil_Clay_Cobble_Orange_Stairs` | Escalier en pavés d’argile orange | qualité Developer | V |

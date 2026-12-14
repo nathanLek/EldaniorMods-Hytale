@@ -5,7 +5,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -63,7 +62,7 @@ public final class Labyrinthe implements RuneSpell {
                 if (angleGap(a, gap1) < half || angleGap(a, gap2) < half) continue;
                 int x = cx + dx, z = cz + dz;
                 if (occupied.contains(key(x, z))) continue;
-                cells.add(new int[]{x, floor(world, x, cy, z), z});
+                cells.add(new int[]{x, WorldBlockUtil.surfaceY(world, x, cy, z), z});
             }
         }
         long now = System.currentTimeMillis();
@@ -75,15 +74,6 @@ public final class Labyrinthe implements RuneSpell {
     private static long key(int x, int z) { return ((long) x << 32) ^ (z & 0xffffffffL); }
 
     private static double angleGap(double a, double b) { return Math.abs(Math.IEEEremainder(a - b, Math.PI * 2)); }
-
-    /** Premiere case libre au-dessus du sol local (de 3 au-dessus a 4 en dessous), sinon la hauteur visee. */
-    private static int floor(World world, int x, int y0, int z) {
-        for (int y = y0 + 3; y >= y0 - 4; y--) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z), above = WorldBlockUtil.getBlockType(world, x, y + 1, z);
-            if (t != null && t.getMaterial() == BlockMaterial.Solid && above != null && above.getMaterial() != BlockMaterial.Solid) return y + 1;
-        }
-        return y0;
-    }
 
     private static final class Maze implements Instance {
         final World world;

@@ -10,6 +10,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
+import com.eldanior.system.util.Inv;
 
 /**
  * Lire le livre tenu en main (Eldanior_LireLivre, 2026-11-14) : fin de la chaine Eldanior_Livre_Secondaire, quand le joueur
@@ -33,7 +34,7 @@ public class LireLivreInteraction extends SimpleInteraction {
             Player player = store.getComponent(ref, Player.getComponentType());
             PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
             if (player == null || pr == null) return;
-            ItemStack held = player.getInventory().getHotbar().getItemStack(context.getHeldItemSlot());
+            ItemStack held = Inv.of(player).getHotbar().getItemStack(context.getHeldItemSlot());
             if (held == null || held.isEmpty() || !Livres.isLivre(held.getItemId())) return;
             Livres.open(ref, store, player, pr, held.getItemId());
         } catch (Exception e) {

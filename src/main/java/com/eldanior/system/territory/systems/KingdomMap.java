@@ -31,6 +31,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Players;
 
 /**
  * Carte du royaume (panneau d'administration › Tableau › Carte du royaume). Demandes de l'utilisateur :
@@ -214,7 +215,7 @@ public final class KingdomMap {
         if (gen instanceof Realm r) {
             if (area == null) {
                 m.setGenerator(r.delegate);
-                for (Player p : world.getPlayers()) if (p != null && p.getWorldMapTracker() != null) p.getWorldMapTracker().setViewRadiusOverride(null);
+                for (PlayerRef p : world.getPlayerRefs()) if (p != null && p.getWorldMapTracker() != null) p.getWorldMapTracker().setViewRadiusOverride(null);
                 EldaniorLogger.info("[Carte] " + world.getName() + " : carte du royaume coupee");
                 return;
             }
@@ -231,9 +232,8 @@ public final class KingdomMap {
         LongSet empty = EMPTY.get(world.getName());
         LongSet arrived = takeReload(world.getName());                       // images arrivees pour des chunks envoyes vides
         int want = radius(area);                                              // meme rayon partout : rien a refaire apres une teleportation
-        for (Player player : world.getPlayers()) {
-            var tracker = player != null ? player.getWorldMapTracker() : null;
-            PlayerRef pr = player != null ? player.getPlayerRef() : null;
+        for (PlayerRef pr : world.getPlayerRefs()) {
+            var tracker = pr != null ? pr.getWorldMapTracker() : null;
             Vector3d at = pr != null ? PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid()) : null;
             if (tracker == null || at == null) continue;
             int cx = (int) Math.floor(at.x / 32), cz = (int) Math.floor(at.z / 32);
@@ -244,7 +244,7 @@ public final class KingdomMap {
             }
             if (!arrived.isEmpty()) tracker.clearChunks(arrived);
             LongSet upgrade = upgrades(world.getName(), cx, cz);               // esquisses pres du joueur : vraie image
-            if (!upgrade.isEmpty()) for (Player p : world.getPlayers()) if (p != null && p.getWorldMapTracker() != null) p.getWorldMapTracker().clearChunks(upgrade);
+            if (!upgrade.isEmpty()) for (PlayerRef p : world.getPlayerRefs()) if (p != null && p.getWorldMapTracker() != null) p.getWorldMapTracker().clearChunks(upgrade);
             if (SERVED.get(pr.getUuid()) != tracker) {                         // arrivee (ou carte remise a zero) : tout le royaume
                 SERVED.put(pr.getUuid(), tracker);
                 PUSHES.put(pr.getUuid(), new Push(world.getName(), pr, tracker, cx, cz, area, width()));
@@ -258,7 +258,7 @@ public final class KingdomMap {
                         if (empty.remove(idx)) reload.add(idx);
                     }
             }
-            if (!reload.isEmpty()) for (Player p : world.getPlayers()) if (p != null && p.getWorldMapTracker() != null) p.getWorldMapTracker().clearChunks(reload);
+            if (!reload.isEmpty()) for (PlayerRef p : world.getPlayerRefs()) if (p != null && p.getWorldMapTracker() != null) p.getWorldMapTracker().clearChunks(reload);
         }
     }
 
@@ -312,7 +312,7 @@ public final class KingdomMap {
         int w = width();
         float startScale = scale;
         if (!(world.getWorldMapManager().getGenerator() instanceof Realm realm)) return false;
-        com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator gen = MapSketch.generator(realm.delegate);
+        com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator gen = MapSketch.generator(realm.delegate);
         if (gen == null) { EldaniorLogger.warn("[Carte] pas de generateur de monde : pas d'esquisse du royaume"); return true; }
         int x1 = (int) area.min.x, z1 = (int) area.min.y, x2 = (int) area.max.x, z2 = (int) area.max.y;
         prepTotal = (long) (x2 - x1) * (z2 - z1);
@@ -342,7 +342,7 @@ public final class KingdomMap {
         return true;
     }
 
-    private static void sketchBatch(World world, com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator gen, java.util.List<int[]> batch, int w) throws Exception {
+    private static void sketchBatch(World world, com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator gen, java.util.List<int[]> batch, int w) throws Exception {
         int[][] cells = batch.toArray(new int[0][]);
         MapImage[] imgs;
         try {
@@ -549,7 +549,7 @@ public final class KingdomMap {
                 if (realm) draft.add(new int[]{cx, cz});
                 else synchronized (empty) { empty.add(idx); }                   // hors royaume, jamais vu, personne : vide pour l'instant
             }
-            com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator gen = draft.isEmpty() ? null : MapSketch.generator(delegate);
+            com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator gen = draft.isEmpty() ? null : MapSketch.generator(delegate);
             if (!draft.isEmpty() && gen == null) for (int[] c : draft) live.add(ChunkUtil.indexChunk(c[0], c[1]));   // pas d'esquisse possible
             CompletableFuture<Void> liveDone = live.isEmpty() ? CompletableFuture.completedFuture(null)
                     : delegate.generate(w, width, height, live).thenAccept(made -> {

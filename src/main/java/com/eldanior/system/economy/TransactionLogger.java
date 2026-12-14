@@ -55,31 +55,8 @@ public class TransactionLogger {
         log("TRADE", player1Name + " [" + p1Str + "] <-> " + player2Name + " [" + p2Str + "]");
     }
 
-    public static void logTax(String parcelName, String parcelType, long amount, String recipientName) {
-        log("TAX", amount + " Or preleve de " + parcelName + " (" + parcelType + ")"
-                + " -> " + recipientName);
-    }
-
-    public static void logTaxDistribution(long taxAmount, String cityName, long cityShare,
-                                           String territoryInfo) {
-        log("TAX_DISTRIB", taxAmount + " Or distribue : " + cityShare + " -> " + cityName
-                + (territoryInfo != null ? " | " + territoryInfo : ""));
-    }
-
-    public static void logRent(String playerName, String parcelName, long amount) {
-        log("RENT", playerName + " loue " + parcelName + " pour " + amount + " Or");
-    }
-
     public static void logRentEviction(String parcelName, String parcelId) {
         log("RENT_EVICT", "Location expiree : " + parcelName + " (id=" + parcelId + ")");
-    }
-
-    public static void logGuildTreasury(String guildName, long amount, String type) {
-        log("GUILD_TREASURY", guildName + " " + type + " " + amount + " Or");
-    }
-
-    public static void logFamilyTreasury(String familyId, long amount, String source) {
-        log("FAMILY_TREASURY", familyId + " recoit " + amount + " Or de " + source);
     }
 
     // ==================== READING (for admin command) ====================

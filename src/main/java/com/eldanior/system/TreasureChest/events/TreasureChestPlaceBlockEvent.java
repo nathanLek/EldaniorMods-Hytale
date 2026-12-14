@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.eldanior.system.util.Players;
 
 public class TreasureChestPlaceBlockEvent extends EntityEventSystem<EntityStore, PlaceBlockEvent> {
 
@@ -49,16 +50,6 @@ public class TreasureChestPlaceBlockEvent extends EntityEventSystem<EntityStore,
         AUTO_REGISTER_CHESTS.put("ChestTreasureCleBossCB", "cle_boss_cb");
         AUTO_REGISTER_CHESTS.put("ChestTreasureCleBossA", "cle_boss_a");
         AUTO_REGISTER_CHESTS.put("ChestTreasureCleBossS", "cle_boss_s");
-    }
-
-    public static int getChestCount(String lootTableId) {
-        return chestCounts.getOrDefault(lootTableId, 0);
-    }
-
-    public static int getTotalChestCount() {
-        int total = 0;
-        for (int c : chestCounts.values()) total += c;
-        return total;
     }
 
     public TreasureChestPlaceBlockEvent() {
@@ -118,7 +109,7 @@ public class TreasureChestPlaceBlockEvent extends EntityEventSystem<EntityStore,
         }
 
         template.saveTemplate(pos.x(), pos.y(), pos.z(), loot, dropListName);
-        player.getPlayerRef().sendMessage(Message.raw("✔ [Eldanior] Coffre au trésor enregistré automatiquement !"));
+        Players.send(player, Message.raw("✔ [Eldanior] Coffre au trésor enregistré automatiquement !"));
     }
 
     // ✅ Update 4 : BlockModule.getComponent() remplace player.getWorld().getState()

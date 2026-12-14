@@ -64,65 +64,6 @@ public class QuestCondition {
         return failures;
     }
 
-    /**
-     * Nombre total d'objectifs.
-     */
-    public int getObjectiveCount() {
-        int count = 0;
-        if (requiredLevel > 0) count++;
-        if (requiredQuestCompleted != null) count++;
-        if (requiredItemId != null) count++;
-        if (requirePK) count++;
-        return count;
-    }
-
-    /**
-     * Liste des objectifs avec statut (check/cross) pour affichage.
-     */
-    public List<String> getObjectivesWithStatus(PlayerLevelData data, Player player) {
-        List<String> lines = new ArrayList<>();
-        int num = 1;
-
-        if (requiredLevel > 0) {
-            boolean done = data != null && data.getLevel() >= requiredLevel;
-            String progress = done ? "OK" : (data != null ? data.getLevel() + "/" + requiredLevel : "...");
-            lines.add(num + ". Atteindre Niveau " + requiredLevel + "   [" + progress + "]");
-            num++;
-        }
-
-        if (requiredQuestCompleted != null) {
-            boolean done = isQuestCompleted(data, requiredQuestCompleted);
-            lines.add(num + ". Indice   [" + (done ? "OK" : "...") + "]");
-            num++;
-        }
-
-        if (requiredItemId != null) {
-            boolean done = hasItem(player, requiredItemId);
-            // Aussi verifier via un flag dans questData si le player est null (HUD)
-            if (!done && data != null && data.getQuestData() != null
-                    && data.getQuestData().contains("item_found:" + requiredItemId)) {
-                done = true;
-            }
-            lines.add(num + ". Trouver: " + formatItemName(requiredItemId) + "   [" + (done ? "OK" : "...") + "]");
-            num++;
-        }
-
-        if (requirePK) {
-            boolean done = data != null && data.isPK();
-            lines.add(num + ". Devenir PK   [" + (done ? "OK" : "...") + "]");
-        }
-
-        return lines;
-    }
-
-    private boolean isQuestCompleted(PlayerLevelData data, String questId) {
-        if (data == null || data.getQuestData() == null) return false;
-        for (String entry : data.getQuestData().split("\\|")) {
-            if (entry.startsWith(questId + ":") && entry.contains(":COMPLETED")) return true;
-        }
-        return false;
-    }
-
     private boolean hasItem(Player player, String itemId) {
         return com.eldanior.system.quest.QuestManager.hasItemInFullInventory(player, itemId);
     }

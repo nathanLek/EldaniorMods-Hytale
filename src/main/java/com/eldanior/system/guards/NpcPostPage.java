@@ -70,10 +70,10 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
                 shops.add(entry(s.getLabel() + " du Clan Luo · " + r.getLabel(), s.name() + ":" + r.name()));
         // Quetes (2026-11-13) : active les quetes en chapitres sur ce PNJ (le Sensei les a toujours)
         ui.set("#PostQuest.Entries", List.of(entry("Désactivées", ""), entry("Activées (fenêtre des quêtes, carte « + » pour les admins)", NpcServices.CHAPTERS)));
-        ui.set("#PostQuest.Value", p != null && (p.quest != null && p.quest.startsWith(NpcServices.CHAPTERS) || p.type == GuardType.SENSEI) ? NpcServices.CHAPTERS : "");
+        ui.set("#PostQuest.Value", p != null && (p.quest != null && p.quest.startsWith(NpcServices.CHAPTERS) || NpcServices.fixedQuests(p)) ? NpcServices.CHAPTERS : "");
         ui.set("#PostShop.Entries", shops);
         ui.set("#PostShop.Value", p != null && p.shop != null && p.type != GuardType.MARCHAND && p.type != GuardType.COMMERCANT
-                && p.type != GuardType.LEGENDAIRE ? p.shop : "");
+                && p.type != GuardType.LEGENDAIRE && p.type != GuardType.ARTISAN ? p.shop : "");
         ui.set("#PostLines.Value", p != null ? String.join(" | ", NpcServices.lines(p)) : "");
         ui.set("#PostType.Entries", types);
         ui.set("#PostSpec.Entries", specs(p != null ? p.type.getArg() : GuardType.VILLE.getArg()));   // triee selon le PNJ
@@ -82,6 +82,7 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
         ui.set("#PostType.Value", p != null ? p.type.getArg() : GuardType.VILLE.getArg());
         ui.set("#PostSpec.Value", p == null ? RANDOM : p.type == GuardType.LEGENDAIRE ? "legende_" + LegendarySmiths.of(p).arg()
                 : p.type == GuardType.COMMERCANT && NpcTrades.metier(p) != null ? NpcTrades.value(NpcTrades.metier(p))
+                : p.type == GuardType.ARTISAN && com.eldanior.system.ateliers.Atelier.of(p.shop) != null ? com.eldanior.system.ateliers.Atelier.of(p.shop).value()
                 : p.type == GuardType.MARCHAND ? LuoMerchants.shopOf(p).arg
                 : usesClass(p.type) ? AdventurerType.of(p.skinSeed).name().toLowerCase() : RANDOM);
         NpcStatut statut = NpcStatut.current(p);
@@ -142,7 +143,7 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
 
     /** Categories de la liste des PNJ : valeur, libelle. */
     private static final String[][] CATEGORIES = {{"garde", "Gardes et combattants"}, {"peuple", "Peuple (habitants)"},
-            {"commerce", "Commerce (commerçants, marchands)"}, {"exclusif", "Exclusifs (Sensei, maître de guilde, forgeron légendaire)"},
+            {"commerce", "Commerce (commerçants, marchands)"}, {"metier", "Métiers (artisans et forgeron légendaire : un atelier par PNJ)"}, {"exclusif", "Exclusifs (Sensei, maître de guilde, Guide)"},
             {"aventurier", "Aventuriers"}, {"horslaloi", "Hors-la-loi (criminels)"},
             {"monstres", "Monstres (étoilés, mini-boss, boss de donjon, boss de zone, Boss Mondial)"}, {"tous", "Tous les PNJ"}};
 
@@ -154,7 +155,7 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
      * Sensei, guildes, forge du fer divin). Ajouter ici les prochains.
      */
     static boolean exclusive(GuardType t) {
-        return t == GuardType.SENSEI || t == GuardType.MAITRE_GUILDE || t == GuardType.LEGENDAIRE;
+        return t == GuardType.SENSEI || t == GuardType.MAITRE_GUILDE || t == GuardType.TUTORIEL;   // forgeron legendaire : Metiers (2026-12-08)
     }
 
     /** Pseudo-type « monstre etoile » de la categorie Hors-la-loi : cree une zone de contrat (boards.MonsterContracts). */
@@ -199,12 +200,16 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
                 if (t == GuardType.AVENTURIER || BountyHunter.isHunterType(a)) out.add(entry("Classe · " + a.getLabel(), a.name().toLowerCase()));
         } else if (t == GuardType.COMMERCANT) {
             out.add(entry("Métier au hasard", RANDOM));
-            for (NpcTrades.Metier m : NpcTrades.Metier.values()) out.add(entry("Métier · " + m.getLabel(), NpcTrades.value(m)));
+            for (NpcTrades.Metier m : NpcTrades.Metier.values())                         // les metiers sont chez les artisans (2026-12-06)
+                if (ArtisanShops.atelierFor(m) == null) out.add(entry("Métier · " + m.getLabel(), NpcTrades.value(m)));
+        } else if (t == GuardType.ARTISAN) {                                     // 2026-12-06 : un atelier par PNJ
+            out.add(entry("Atelier au hasard", RANDOM));
+            for (com.eldanior.system.ateliers.Atelier a : com.eldanior.system.ateliers.Atelier.artisans())   // Forge divine : forgeron legendaire
+                out.add(entry("Atelier · " + a.title() + "  (" + a.npcTitle() + ", " + a.profession().label() + ")", a.value()));
         } else if (t == GuardType.MARCHAND) {
             out.add(entry("Boutique au hasard", RANDOM));
             for (LuoMerchants.Shop sh : LuoMerchants.Shop.values()) out.add(entry("Boutique Luo · " + sh.getLabel(), sh.arg));
         } else if (t == GuardType.LEGENDAIRE) {
-            out.add(entry("Nom au hasard", RANDOM));
             for (LegendarySmiths.Smith sm : LegendarySmiths.Smith.values()) out.add(entry("Nom : " + sm.getLabel(), "legende_" + sm.arg()));
         } else {
             out.add(entry("Aucune (ce PNJ n'a pas de spécialité)", RANDOM));
@@ -236,6 +241,7 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
 
     private static String category(GuardType t) {
         if (exclusive(t)) return "exclusif";
+        if (t == GuardType.ARTISAN || t == GuardType.LEGENDAIRE) return "metier";   // artisans (2026-12-06), Forge divine (2026-12-08)
         return switch (t.getKind()) {
             case GUARD -> "garde";
             case VILLAGER -> "peuple";
@@ -260,8 +266,8 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
 
     /** Ordre de la liste : gardes, civils, marchands, aventuriers, hors-la-loi. */
     private static final List<GuardType> TYPE_ORDER = List.of(GuardType.VILLE, GuardType.ROYAL, GuardType.CHEVALIER, GuardType.PATROUILLEUR,
-            GuardType.ASSASSIN, GuardType.DISCIPLE, GuardType.MAGE_ROYAL, GuardType.VILLAGEOIS, GuardType.COMMERCANT, GuardType.MARCHAND,
-            GuardType.AMBULANT, GuardType.LEGENDAIRE, GuardType.SENSEI, GuardType.MAITRE_GUILDE, GuardType.AVENTURIER, GuardType.CHASSEUR_PRIME, GuardType.CHEVALIER_ERRANT,
+            GuardType.ASSASSIN, GuardType.DISCIPLE, GuardType.MAGE_ROYAL, GuardType.VILLAGEOIS, GuardType.COMMERCANT, GuardType.ARTISAN, GuardType.LEGENDAIRE, GuardType.MARCHAND,
+            GuardType.AMBULANT, GuardType.SENSEI, GuardType.MAITRE_GUILDE, GuardType.TUTORIEL, GuardType.AVENTURIER, GuardType.CHASSEUR_PRIME, GuardType.CHEVALIER_ERRANT,
             GuardType.CRIMINEL);
 
     /** « Garde · Garde de ville », « Civil · Pèlerin (se parle) »... */
@@ -269,24 +275,15 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
         String group = switch (t.getKind()) {
             case GUARD -> "Garde";
             case VILLAGER -> "Civil";
-            case SERVICE -> t == GuardType.MAITRE_GUILDE ? "Service" : "Marchand";
+            case SERVICE -> t == GuardType.MAITRE_GUILDE || t == GuardType.TUTORIEL ? "Service" : "Marchand";
             case ADVENTURER, HUNTER, ROAMER -> "Aventurier";
             case CRIMINAL -> "Hors-la-loi";
         };
         if (t == GuardType.DISCIPLE) return "Dojo · Disciple (s'entraîne, duel des quêtes du Sensei)";
+        if (t == GuardType.ARTISAN) return "Métier · Artisan (un atelier : scierie, forge, cuisine...)  (se parle)";
+        if (t == GuardType.LEGENDAIRE) return "Métier · Forgeron légendaire (Forge divine : atelier et boutique du fer divin)  (se parle)";
         if (exclusive(t)) return "Exclusif · " + t.getLabel() + (NpcServices.talks(t) ? "  (se parle)" : "");
         return group + " · " + t.getLabel() + (NpcServices.talks(t) ? "  (se parle)" : "");
-    }
-
-    /** « Rodrik le Garde · 3 quêtes (Chasse) » : nom du donneur (NpcData), nombre et categorie de ses quetes. */
-    private static String giverLabel(String giver, List<com.eldanior.system.quest.QuestModel> quests) {
-        String name = null;
-        for (var d : com.eldanior.system.config.configs.Mobs.Mobs.NpcData.values())
-            if (giver.equalsIgnoreCase(d.getKeyword()) && d.getCustomTitle() != null) name = d.getCustomTitle();
-        if (name == null) name = giver.replace("Quest_Npc_", "").replace('_', ' ');
-        String cat = "";
-        try { cat = quests.get(0).getCategory() != null ? " (" + quests.get(0).getCategory().getDisplayName() + ")" : ""; } catch (Exception ignored) { }
-        return name + " · " + quests.size() + (quests.size() > 1 ? " quêtes" : " quête") + cat;
     }
 
     /** Section Services : visible pour un PNJ qui se parle, sinon une explication. */
@@ -395,12 +392,14 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
         if (old != null) GuardManager.removeById(old.id, world);
         com.eldanior.system.boards.MonsterContracts.removeStarredNear(world.getName(), at);  // un seul occupant par poste :
         com.eldanior.system.boards.DungeonBosses.removeNear(world.getName(), at);            // monstre etoile ou boss retire
-        NpcTrades.Rang tradeRang = type == GuardType.COMMERCANT ? (statut != null ? statut.trade() : NpcTrades.rangArg(data.tier)) : null;
+        NpcTrades.Rang tradeRang = type == GuardType.COMMERCANT || type == GuardType.ARTISAN    // artisan : rang de sa boutique (2026-12-06)
+                ? (statut != null ? statut.trade() : NpcTrades.rangArg(data.tier)) : null;
         // exclusifs sans systeme de rang (maitre de guilde, forgeron legendaire) : statut garde et affiche
         // 2026-11-20 : garde pour TOUS (la fenetre le reaffiche) ; il n'apparait dans le nom que pour les PNJ sans rang (NpcStatut.suffix)
         String keptStatut = statut != null ? statut.arg : null;
         LegendarySmiths.Smith smith = type == GuardType.LEGENDAIRE ? LegendarySmiths.ofArg(data.spec) : null;
-        String preset = smith != null ? LegendarySmiths.value(smith) : tradeRang != null && metier != null ? NpcTrades.value(metier, tradeRang) : null;
+        com.eldanior.system.ateliers.Atelier atelier = type == GuardType.ARTISAN ? com.eldanior.system.ateliers.Atelier.ofArg(data.spec) : null;
+        String preset = atelier != null ? ArtisanShops.value(atelier, tradeRang) : smith != null ? LegendarySmiths.value(smith) : tradeRang != null && metier != null ? NpcTrades.value(metier, tradeRang) : null;
         String family = data.family == null || data.family.isBlank() ? null : data.family;
         if (clanRefused(type, family)) { pr.sendMessage(Message.raw(CLAN_REFUSED)); family = null; }
         GuardManager.Post p = GuardManager.place(type, world, at, yaw, advType, advTier,
@@ -409,7 +408,10 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
             p.allegiance = family;
             world.execute(() -> GuardManager.respawn(p, world));
         }
-        if (tradeRang != null && metier == null && NpcTrades.metier(p) != null) p.shop = NpcTrades.value(NpcTrades.metier(p), tradeRang);
+        if (tradeRang != null && metier == null && p.type == GuardType.COMMERCANT && NpcTrades.metier(p) != null)
+            p.shop = NpcTrades.value(NpcTrades.metier(p), tradeRang);
+        if (tradeRang != null && p.type == GuardType.ARTISAN && com.eldanior.system.ateliers.Atelier.of(p.shop) != null)
+            p.shop = ArtisanShops.value(com.eldanior.system.ateliers.Atelier.of(p.shop), tradeRang);
         NpcPostBlocks.link(key, p.id);
         if (NpcServices.talks(type)) applyServices(p, data);
         GuardManager.saveLater();
@@ -586,7 +588,8 @@ public class NpcPostPage extends InteractiveCustomUIPage<NpcPostPage.PostEventDa
 
     /** Commerce (sauf marchand Luo, qui garde sa boutique), repliques. */
     private static void applyServices(GuardManager.Post p, PostEventData data) {
-        if (p.type != GuardType.MARCHAND && p.type != GuardType.COMMERCANT && p.type != GuardType.LEGENDAIRE) p.shop = data.shop == null || data.shop.isBlank() ? null : data.shop;
+        if (p.type != GuardType.MARCHAND && p.type != GuardType.COMMERCANT && p.type != GuardType.LEGENDAIRE
+                && p.type != GuardType.ARTISAN) p.shop = data.shop == null || data.shop.isBlank() ? null : data.shop;
         // quetes en chapitres (2026-11-13) ; un ancien donneur (ancien systeme, desactive) est conserve s'il n'est pas remplace
         boolean on = p.quest != null && p.quest.startsWith(NpcServices.CHAPTERS);    // « chapitres[:quetes ajoutees] »
         if (NpcServices.CHAPTERS.equals(data.quest)) { if (!on) p.quest = NpcServices.CHAPTERS; }

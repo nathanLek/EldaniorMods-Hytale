@@ -67,6 +67,7 @@ public enum NpcStatut {
             case AVENTURIER -> switch (AdventurerTier.of(p)) { case ORDINAIRE -> APPRENTI; case EXCEPTIONNEL -> EXPERT; case HEROS -> MAITRE; };
             case MARCHAND -> of(LuoMerchants.rankOf(p).arg);
             case COMMERCANT -> NpcTrades.metier(p) != null && NpcTrades.metier(p).ranked() ? of(NpcTrades.rang(p).arg) : null;
+            case ARTISAN -> com.eldanior.system.ateliers.Atelier.of(p.shop) != null ? of(ArtisanShops.rang(p).arg) : null;   // 2026-12-06
             default -> null;
         };
     }
@@ -82,6 +83,7 @@ public enum NpcStatut {
      * que la fenetre du poste le retrouve ; un garde Expert garde « Expert Martial » sans « · Expert » en plus).
      */
     static boolean shownInName(GuardType t) {
-        return APPRENTI.levelFor(t) == 0 && t != GuardType.AVENTURIER && t != GuardType.MARCHAND && t != GuardType.COMMERCANT;
+        return APPRENTI.levelFor(t) == 0 && t != GuardType.AVENTURIER && t != GuardType.MARCHAND && t != GuardType.COMMERCANT
+                && t != GuardType.ARTISAN;                                          // artisan : rang de boutique dans son titre
     }
 }

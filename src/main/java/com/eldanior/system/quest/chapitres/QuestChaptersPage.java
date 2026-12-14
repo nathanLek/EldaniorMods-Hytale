@@ -3,7 +3,6 @@ package com.eldanior.system.quest.chapitres;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.quest.PlayerQuest;
 import com.eldanior.system.quest.QuestManager;
 import com.eldanior.system.shop.CoinWallet;
@@ -16,18 +15,15 @@ import com.eldanior.system.quest.chapitres.ChapterQuests.State;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -39,6 +35,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Fenetre des quetes d'un PNJ, sur le modele de la fenetre Chapitres du jeu (Quest/Chapitres.ui, genere par
@@ -89,7 +86,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
      */
     private String bountyAction(Ref<EntityStore> ref, Store<EntityStore> store, Act a) {
         com.eldanior.system.boards.BountyBoard.Wanted w = Primes.wantedOf(a.chain.id);
-        UUID me = uuid(ref, store);
+        UUID me = Players.uuid(ref, store);
         ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
         PlayerLevelData data = store.getComponent(ref, type);
         Player player = store.getComponent(ref, Player.getComponentType());
@@ -137,7 +134,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
         open(ref, store, ChapterQuests.GUILDE, "Tableau de guilde" + (place != null ? " · " + place : ""), null, admin);
     }
 
-    /** Tableau de prime : primes et contrats en cartes, bouton « Mettre a prix » vers l'ancienne fenetre (BountyBoardScreen). */
+    /** Tableau de prime : primes et contrats en cartes, bouton « Mettre a prix » intégré. */
     public static void openBountyBoard(Ref<EntityStore> ref, Store<EntityStore> store, String place, String world,
                                        org.joml.Vector3d pos, boolean admin) {
         Player player = store.getComponent(ref, Player.getComponentType());
@@ -177,7 +174,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
 
     // ==================== AFFICHAGE ====================
 
-    /** Une ligne d'attendu affichee : texte, avancement, rempli. */
+    /* Une ligne d'attendu affichee : texte, avancement, rempli. */
     /** Ligne d'attendu (texte, avancement, rempli) : aussi lue par le HUD des quetes (QuestHud, 2026-11-14). */
     public record Row(String text, String count, boolean ok) {}
 
@@ -258,7 +255,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
     }
 
     private void fill(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store, String hint) {
-        UUID me = uuid(ref, store);
+        UUID me = Players.uuid(ref, store);
         PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
         Player player = store.getComponent(ref, Player.getComponentType());
         List<Act> acts = acts(me, data, player);
@@ -468,12 +465,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
         ui.set("#ChapHint.Text", "Toutes les quêtes de la bibliothèque sont déjà données par ce PNJ.");
     }
 
-    /** Condition d'un acte, lisible (« Expert Martial »). */
-    private static String condition(Act a) {
-        return a.minTier > 0 ? com.eldanior.system.classes.definitions.luo.VoieMartiale.className(a.minTier) : "la quête précédente rendue";
-    }
-
-    /** « Disciple, rang Expert Martial » : l'adversaire demande par un attendu de duel. */
+    /* « Disciple, rang Expert Martial » : l'adversaire demande par un attendu de duel. */
     /**
      * Quete principale (2026-11-13, rappel de l'utilisateur) : differente d'une exclusive, chaque joueur peut la faire une fois,
      * mais il n'y aura qu'un seul Roi.
@@ -651,7 +643,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
 
     private void handle(Ref<EntityStore> ref, Store<EntityStore> store, ChapEventData d) {
         if ("close".equals(d.action)) { close(); return; }
-        UUID me = uuid(ref, store);
+        UUID me = Players.uuid(ref, store);
         PlayerLevelData pdata = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
         Player player = store.getComponent(ref, Player.getComponentType());
         List<Act> acts = acts(me, pdata, player);
@@ -725,7 +717,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
 
     /** Bouton principal : accepter, defier, suivre ou rendre l'acte choisi. Renvoie un message pour la ligne d'aide. */
     private String main(Ref<EntityStore> ref, Store<EntityStore> store, Act a) {
-        UUID me = uuid(ref, store);
+        UUID me = Players.uuid(ref, store);
         if (me == null) return null;
         ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
         PlayerLevelData data = store.getComponent(ref, type);
@@ -802,7 +794,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
         for (Objective o : a.objectives)                                               // objets apportes : retires
             if (o.kind() == Kind.ITEM && !QuestManager.removeItemsFromInventory(player, o.target(), o.amount()))
                 return "Impossible de reprendre les objets demandés.";
-        if (house != null && !HouseQuests.onTurnIn(a, player.getPlayerRef().getUsername())) return "Toutes les places de cette quête ont déjà été rendues.";
+        if (house != null && !HouseQuests.onTurnIn(a, Players.name(player))) return "Toutes les places de cette quête ont déjà été rendues.";
         pq.setCompleted();
 
         boolean guild = GuildQuests.isMission(a);                                      // mission de guilde : bonus de la guilde
@@ -811,11 +803,11 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
         for (Reward r : a.rewards) {
             switch (r.kind()) {
                 case XP -> data.addExperience(guild ? GuildQuests.xp(me, (int) r.amount()) : (int) r.amount());
-                case MONEY -> com.eldanior.system.shop.CoinWallet.receive(player, guild ? GuildQuests.gold(me, r.amount()) : r.amount());
-                case ITEM -> give(ref, store, player, new ItemStack(r.itemId(), (int) r.amount()));
+                case MONEY -> com.eldanior.system.shop.CoinWallet.receive(player, com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(data, guild ? GuildQuests.gold(me, r.amount()) : r.amount()));
+                case ITEM -> Players.giveOrDrop(ref, store, player, new ItemStack(r.itemId(), (int) r.amount()));
                 case OEUF -> {                                                          // oeuf tire au hasard (rare, epique, legendaire)
                     com.eldanior.system.familiers.Espece sp = com.eldanior.system.familiers.Espece.rollHighRarity(new java.util.Random());
-                    give(ref, store, player, new ItemStack(sp.eggItem, 1));
+                    Players.giveOrDrop(ref, store, player, new ItemStack(sp.eggItem, 1));
                     if (pr != null) pr.sendMessage(com.hypixel.hytale.server.core.Message.raw("Le Dresseur vous confie un œuf de " + sp.label
                             + " (" + sp.rarete.label + ") !").color(sp.rarete.color));
                 }
@@ -851,23 +843,6 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
                              PlayerLevelData data, UUID me) {
         data.setQuestData(QuestManager.serializePlayerQuests(me));
         store.putComponent(ref, type, data);
-    }
-
-    /** Donne un objet ; ce qui ne rentre pas tombe aux pieds du joueur. */
-    private static void give(Ref<EntityStore> ref, Store<EntityStore> store, Player player, ItemStack stack) {
-        var result = player.getInventory().getCombinedHotbarFirst().addItemStack(stack);
-        ItemStack rest = result.getRemainder();
-        if (rest == null || rest.isEmpty()) return;
-        TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
-        if (t == null) return;
-        var holder = ItemComponent.generateItemDrop(store, rest, new Vector3d(t.getPosition()), new Rotation3f(), 0, 0.2f, 0);
-        if (holder != null) store.addEntity(holder, AddReason.SPAWN);
-    }
-
-    private static UUID uuid(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pr == null) return null;
-        try { return UUIDExtractor.getUUID(pr); } catch (Exception e) { return null; }
     }
 
     public static class ChapEventData {

@@ -17,10 +17,9 @@ import com.hypixel.hytale.server.core.modules.projectile.config.ProjectileConfig
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -403,7 +402,7 @@ public final class NiflheimGate {
                 SpellFx.fx(FX_SNOW, new Vector3d(at).add(0, PORTAL_IN_GATE, 0), 3.0f, store, cb);
                 SpellFx.sound(SFX_CAST, at, cb);
             }
-            for (Ref<EntityStore> m : new Ref[]{z.gate, z.portal}) {
+            for (Ref<EntityStore> m : java.util.Arrays.asList(z.gate, z.portal)) {
                 if (m == null || !m.isValid()) continue;
                 Velocity gv = store.getComponent(m, Velocity.getComponentType());
                 if (gv != null) gv.setZero();
@@ -457,7 +456,7 @@ public final class NiflheimGate {
     private static boolean frostbiteTarget(Zone z, boolean casterHere, Ref<EntityStore> target, Store<EntityStore> store) {
         if (target == null || !target.isValid()) return false;
         if (casterHere) return SpellFx.isEnemy(z.caster, target, store);
-        return store.getComponent(target, NPCEntity.getComponentType()) != null;
+        return store.getComponent(target, NPCComponent.getComponentType()) != null;
     }
 
     private static void dropIcicle(Zone z, Store<EntityStore> store, CommandBuffer<EntityStore> cb, long now) {
@@ -576,7 +575,7 @@ public final class NiflheimGate {
     }
 
     /**
-     * Briser la glace (appele par {@link com.eldanior.system.skills.runes.NiflheimShatterSystem} pour chaque degat) :
+     * Briser la glace (appele par {@code NiflheimShatterSystem} pour chaque degat) :
      * un ennemi emprisonne subit +50 % de degats (hors glace) et sa prison explosera au prochain tick.
      * Retourne le multiplicateur a appliquer.
      */

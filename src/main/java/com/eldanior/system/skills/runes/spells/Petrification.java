@@ -39,7 +39,7 @@ public final class Petrification implements RuneSpell {
         Vector3d pos = SpellFx.position(caster, store);
         if (pos == null) return null;
         Ref<EntityStore> first = SpellFx.targetEntity(caster, store, RANGE);
-        if (first == null) first = nearestAhead(caster, pos, store);
+        if (first == null) first = SpellFx.nearestAhead(caster, pos, RANGE, store);
         Vector3d fp = first != null ? SpellFx.position(first, store) : null;
         if (fp == null) return null;
         Set<Ref<EntityStore>> statues = ConcurrentHashMap.newKeySet();
@@ -56,21 +56,6 @@ public final class Petrification implements RuneSpell {
         }
         SpellFx.sound(SFX_STONE, fp, cb);
         return new Statues(statues, System.currentTimeMillis());
-    }
-
-    private static Ref<EntityStore> nearestAhead(Ref<EntityStore> caster, Vector3d pos, Store<EntityStore> store) {
-        Vector3d fwd = SpellFx.forward(caster, store);
-        Ref<EntityStore> best = null;
-        double bestD = Double.MAX_VALUE;
-        for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, new Vector3d(pos).add(new Vector3d(fwd).mul(RANGE / 2)), RANGE / 2 + 1, store)) {
-            Vector3d p = SpellFx.position(e, store);
-            if (p == null || RuneSpellRuntime.isSummon(e)) continue;
-            Vector3d to = new Vector3d(p).sub(pos);
-            double d = to.length();
-            if (d > RANGE || to.setComponent(1, 0).normalize().dot(fwd) < 0.5) continue;
-            if (d < bestD) { bestD = d; best = e; }
-        }
-        return best;
     }
 
     private record Hit(Ref<EntityStore> target, float amount) {}

@@ -102,7 +102,7 @@ public final class Criminals {
         return null;
     }
 
-    /**
+    /*
      * Criminel abattu par un joueur (DeathXPSystem, thread du monde) : sa prime (0 si ce n'est pas un criminel), annonce.
      * La prime revient a sa base pour sa prochaine apparition.
      */
@@ -218,7 +218,7 @@ public final class Criminals {
             Ref<EntityStore> ref = world.getEntityStore().getRefFromUUID(u);
             if (ref == null || !ref.isValid()) continue;
             GuardManager.Post ally = allies.computeIfAbsent(u, k -> { GuardManager.Post a = allyPost(chief, index, at); a.guard = k; return a; });
-            com.hypixel.hytale.server.npc.entities.NPCEntity npc = store.getComponent(ref, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+            com.hypixel.hytale.server.npc.components.NPCComponent npc = store.getComponent(ref, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
             var t = store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
             if (npc == null || t == null) continue;
             double a = 2 * Math.PI * index / Math.max(1, chief.allies.size());

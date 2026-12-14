@@ -1,0 +1,12 @@
+{
+  "$Comment": "Épuisé : -10 % d'endurance et de défense par cumul (3 au plus). Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 15,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#302000",
+    "EntityTopTint": "#a08020"
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_Epuise.png"
+}

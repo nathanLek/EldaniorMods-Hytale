@@ -91,7 +91,7 @@ public class ArmorSetBonusSystem extends DelayedEntitySystem<EntityStore> {
     }
 
     private static ItemStack swap(ItemStack from, String id) {
-        return new ItemStack(id, Math.max(1, from.getQuantity()), from.getDurability(), from.getMaxDurability(), from.getMetadata());
+        return new ItemStack(id, Math.max(1, from.getQuantity()), from.getDurability(), from.getMaxDurability(), com.eldanior.system.util.ItemMeta.of(from));
     }
 
     private static List<ComponentType<EntityStore, ? extends InventoryComponent>> sections() {

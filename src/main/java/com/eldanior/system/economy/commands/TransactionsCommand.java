@@ -21,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
  * Commande admin : /es transactions [N]
  * Affiche les N dernieres lignes du log de transactions (defaut: 20).
  */
-public class TransactionsCommand extends AbstractAsyncCommand {
+public final class TransactionsCommand extends AbstractAsyncCommand {
 
     private final OptionalArg<Integer> countArg;
 
@@ -38,7 +38,7 @@ public class TransactionsCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         Integer countVal = this.countArg.get(ctx);

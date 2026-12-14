@@ -14,6 +14,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.eldanior.system.util.Inv;
 
 /**
  * Kits de depart des 5 classes de base (2026-11-25) : donnes une seule fois, a la fin de l'accueil (Welcome.finish), jamais au
@@ -88,8 +89,8 @@ public final class StarterKits {
     /** Donne le kit (thread du monde du joueur). Un objet inconnu est saute (journal). */
     public static void give(Ref<EntityStore> ref, Store<EntityStore> store, String classId) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null || player.getInventory() == null) return;
-        var bag = player.getInventory().getCombinedHotbarFirst();
+        if (player == null || player.getReference() == null) return;
+        var bag = Inv.of(player).getCombinedHotbarFirst();
         List<ItemStack> left = new ArrayList<>();
         for (Entry e : kit(classId)) {
             if (Item.getAssetMap().getAsset(e.itemId()) == null) {

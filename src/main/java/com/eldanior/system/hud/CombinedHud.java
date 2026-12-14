@@ -2,7 +2,6 @@ package com.eldanior.system.hud;
 
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.duel.DuelManager;
-import com.eldanior.system.party.PartyManager;
 import com.eldanior.system.quest.QuestHud;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.hud.CustomUIHud;
@@ -13,14 +12,13 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import java.util.UUID;
 
 /**
- * HUD combine qui affiche les quetes (gauche), le groupe (droite) et le duel (centre haut).
- * Resout le probleme de un seul CustomUIHud a la fois.
+ * HUD combine : suivi des quetes (droite) et duel (centre haut).
+ * 2026-11-29 : le groupe est passe sous le profil en haut a gauche (hud/ProfileHud).
  */
 public class CombinedHud extends CustomUIHud {
 
     private final UUID ownerUUID;
     private final QuestHud questHud;
-    private boolean hasParty;
     private boolean hasDuel;
 
     public CombinedHud(PlayerRef playerRef, UUID ownerUUID) {
@@ -33,21 +31,14 @@ public class CombinedHud extends CustomUIHud {
         questHud.setCachedData(data, player);
     }
 
-    public QuestHud getQuestHud() { return questHud; }
     public UUID getOwnerUUID() { return ownerUUID; }
 
     @Override
     protected void build(UICommandBuilder ui) {
-        // Quetes a gauche
+        // Quetes a droite
         ui.append("Quest/QuestHud.ui");
+        ui.append("Quest/QuestGuide.ui");                             // guide sous la boussole (2026-11-30)
         questHud.renderPublic(ui);
-
-        // Groupe a droite
-        hasParty = PartyManager.hasParty(ownerUUID);
-        if (hasParty) {
-            ui.append("Party/PartyHud.ui");
-            renderParty(ui);
-        }
 
         // Duel au centre haut
         hasDuel = DuelManager.isInDuel(ownerUUID);
@@ -60,23 +51,6 @@ public class CombinedHud extends CustomUIHud {
     @Override
     public void update(boolean firstUpdate, UICommandBuilder ui) {
         questHud.renderPublic(ui);
-
-        // === Groupe ===
-        boolean nowHasParty = PartyManager.hasParty(ownerUUID);
-        if (nowHasParty) {
-            if (!hasParty) {
-                // Vient de rejoindre un groupe -> append le .ui et afficher
-                ui.append("Party/PartyHud.ui");
-                hasParty = true;
-            }
-            renderParty(ui);
-        } else {
-            if (hasParty) {
-                // Vient de quitter le groupe
-                ui.set("#PartyPanel.Visible", false);
-                hasParty = false;
-            }
-        }
 
         // === Duel ===
         boolean nowInDuel = DuelManager.isInDuel(ownerUUID);
@@ -96,11 +70,6 @@ public class CombinedHud extends CustomUIHud {
         }
 
         super.update(firstUpdate, ui);
-    }
-
-    private void renderParty(UICommandBuilder ui) {
-        // Deleguer le rendu du party au PartyHud existant (methode statique ou inline)
-        com.eldanior.system.party.PartyHud.renderPartyStatic(ui, ownerUUID);
     }
 
     private void renderDuel(UICommandBuilder ui) {

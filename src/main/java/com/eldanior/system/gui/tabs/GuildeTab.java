@@ -5,13 +5,12 @@ import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guild.Guild;
 import com.eldanior.system.guild.GuildManager;
 import com.eldanior.system.guild.GuildRole;
-import com.eldanior.system.config.UUIDExtractor;
+import com.eldanior.system.guild.GuildUpgrade;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.NameMatching;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -20,24 +19,21 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 public class GuildeTab {
 
-    public static final int MAX_MEMBER_SLOTS = 5;
-    public static final int MAX_INVITE_SLOTS = 10;
+    /** Cartes de membres (= GM_ROWS de gen_pages_ui.py) : 15 places + 4 niveaux d'Effectifs x 5 ; la liste defile. */
+    public static final int MAX_MEMBER_SLOTS = GuildUpgrade.BASE_MEMBERS + GuildUpgrade.EFFECTIFS.getMaxLevel() * GuildUpgrade.SLOTS_PER_LEVEL;
     public static final int MAX_OPEN_GUILD_SLOTS = 5;
 
-    // Per-player pagination state
-    private static final ConcurrentHashMap<UUID, Integer> memberPages = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<UUID, Integer> invitePages = new ConcurrentHashMap<>();
+    // Pages des guildes qui recrutent (sans guilde)
     private static final ConcurrentHashMap<UUID, Integer> openGuildPages = new ConcurrentHashMap<>();
 
-    // Accordion state: "members" or "invite" — one open at a time, null = all closed
-    private static final ConcurrentHashMap<UUID, String> openAccordion = new ConcurrentHashMap<>();
-
-    // Cached data for slot -> actual index mapping
+    // Liste des membres affichee (ordre des cartes), membre choisi, exclusion a confirmer
     private static final ConcurrentHashMap<UUID, List<UUID>> playerCachedMembers = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<UUID, List<String>> playerCachedInviteNames = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<UUID, UUID> selectedMember = new ConcurrentHashMap<>();
+    private static final Set<UUID> kickConfirm = ConcurrentHashMap.newKeySet();
     private static final ConcurrentHashMap<UUID, List<String>> playerCachedOpenGuilds = new ConcurrentHashMap<>();
 
     // ==================== POPULATE ====================
@@ -47,7 +43,7 @@ public class GuildeTab {
         PlayerLevelData data = store.getComponent(ref, type);
         if (data == null) return;
 
-        UUID playerUUID = getPlayerUUID(ref, store);
+        UUID playerUUID = Players.uuid(ref, store);
         boolean hasGuild = data.hasGuild();
         boolean isNoble = data.getNobleFamilyId() != null && !data.getNobleFamilyId().isEmpty();
 
@@ -73,11 +69,8 @@ public class GuildeTab {
         ui.set("#GuildeName.Text", guild.getName() + " " + guild.getFormattedTag());
 
         // Recruit status
-        if (guild.isOpenRecruitment()) {
-            ui.set("#GuildeRecruitStatus.Text", "Recrutement : Ouvert");
-        } else {
-            ui.set("#GuildeRecruitStatus.Text", "Recrutement : Ferme");
-        }
+        ui.set("#GuildeRecruitStatus.Text", guild.isOpenRecruitment() ? "Recrutement ouvert" : "Recrutement sur invitation");
+        ui.set("#GuildeRecruitStatus.Style.TextColor", guild.isOpenRecruitment() ? "#8fd9a0" : "#9aa4b8");
 
         // Info cards
         ui.set("#GuildeFounder.Text", guild.getFounderName());
@@ -87,8 +80,8 @@ public class GuildeTab {
         ui.set("#GuildeMemberCount.Text", guild.getMemberCount() + " / " + guild.getMaxMembers());
 
         // Treasury
-        ui.set("#GuildeTreasury.Text", guild.getTreasury() + " Or");
-        ui.set("#GuildeContribution.Text", String.valueOf(guild.getContribution()));
+        ui.set("#GuildeTreasury.Text", String.format(Locale.FRANCE, "%,d or", guild.getTreasury()).replace('\u202f', ' ').replace('\u00a0', ' '));
+        ui.set("#GuildeContribution.Text", String.format(Locale.FRANCE, "%,d", guild.getContribution()).replace('\u202f', ' ').replace('\u00a0', ' '));
         ui.set("#GuildeBtnWithdraw.Visible", isChef);
 
         // Stats
@@ -99,44 +92,16 @@ public class GuildeTab {
         populateUpgrades(ui, guild);
         populateContracts(ui, guild, playerUUID);
 
-        // Accordion state
-        String currentAccordion = openAccordion.get(playerUUID);
-        boolean membersOpen = "members".equals(currentAccordion);
-        boolean inviteOpen = "invite".equals(currentAccordion);
-
-        // Members accordion
-        int memberCount = guild.getMemberCount();
-        ui.set("#GuildeBtnToggleMembers.Text", (membersOpen ? "v" : ">") + " MEMBRES (" + memberCount + ")");
-        ui.set("#GuildeMembersContent.Visible", membersOpen);
-
-        if (membersOpen) {
-            populateMembers(ui, guild, playerUUID, isChef, isOfficer);
-        } else {
-            // Hide all slots when collapsed
-            for (int i = 0; i < MAX_MEMBER_SLOTS; i++) {
-                ui.set("#GMemberSlot" + i + ".Visible", false);
-            }
-        }
-
-        // Invite accordion (Chef or Officer only)
-        ui.set("#GuildeInviteAccordion.Visible", isChef || isOfficer);
-        if (isChef || isOfficer) {
-            ui.set("#GuildeBtnToggleInvite.Text", (inviteOpen ? "v" : ">") + " INVITER");
-            ui.set("#GuildeInviteContent.Visible", inviteOpen);
-
-            if (inviteOpen) {
-                populateInviteList(ui, guild, playerUUID);
-            } else {
-                for (int i = 0; i < MAX_INVITE_SLOTS; i++) {
-                    ui.set("#GInviteSlot" + i + ".Visible", false);
-                }
-            }
-        }
+        // Membres en cartes (liste qui defile) et fiche du membre choisi ; recruter = F sur un joueur (Chef, Officiers)
+        populateMembers(ui, guild, playerUUID, isChef);
+        ui.set("#GuildeRecruitHint.Visible", isChef || isOfficer);
 
         // Recruitment section (Chef only)
         ui.set("#GuildeRecruitmentSection.Visible", isChef);
         if (isChef) {
-            ui.set("#GuildeRecruitmentStatus.Text", guild.isOpenRecruitment() ? "Recrutement : Ouvert" : "Recrutement : Ferme");
+            ui.set("#GuildeRecruitmentStatus.Text", guild.isOpenRecruitment() ? "Recrutement ouvert à tous" : "Recrutement sur invitation");
+            ui.set("#GuildeRecruitmentStatus.Style.TextColor", guild.isOpenRecruitment() ? "#8fd9a0" : "#c4ccd8");
+            ui.set("#GuildeBtnToggleRecruitment.Text", guild.isOpenRecruitment() ? "Fermer" : "Ouvrir");
         }
 
         // Danger zone
@@ -174,187 +139,249 @@ public class GuildeTab {
         ui.set("#GuildeMissions.Text", "Vos missions : " + missions + " / " + com.eldanior.system.boards.GuildBoard.MAX_TAKEN + " (tableau de guilde)");
     }
 
-    // ==================== MEMBERS ACCORDION ====================
+    // ==================== MEMBRES (cartes, 2026-12-03) ====================
 
-    private static void populateMembers(UICommandBuilder ui, Guild guild, UUID viewerUUID, boolean isChef, boolean isOfficer) {
-        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
+    /** Un membre tel qu'affiche : connecte ou non, pseudo, role, niveau, classe, derniere presence. */
+    private record Row(UUID uuid, String name, String role, int level, String className, boolean online, long seen) {}
 
-        // Build sorted member list: Chef first, then Officers, then Members
-        List<UUID> chefs = new ArrayList<>();
-        List<UUID> officers = new ArrayList<>();
-        List<UUID> members = new ArrayList<>();
-
-        for (UUID memberUUID : guild.getMembers()) {
-            PlayerRef pRef = Universe.get().getPlayer(memberUUID);
-            String memberRole = "MEMBER";
-
-            if (pRef != null) {
-                try {
-                    var eRef = pRef.getReference();
-                    if (eRef != null) {
-                        var s = eRef.getStore();
-                        PlayerLevelData mData = s.getComponent(eRef, type);
-                        if (mData != null) {
-                            memberRole = mData.getGuildRole();
-                        }
-                    }
-                } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); }
-            }
-
-            if ("CHEF".equals(memberRole)) {
-                chefs.add(memberUUID);
-            } else if ("OFFICER".equals(memberRole)) {
-                officers.add(memberUUID);
-            } else {
-                members.add(memberUUID);
-            }
-        }
-
-        List<UUID> sortedMembers = new ArrayList<>();
-        sortedMembers.addAll(chefs);
-        sortedMembers.addAll(officers);
-        sortedMembers.addAll(members);
-
-        // Cache for action buttons
-        playerCachedMembers.put(viewerUUID, sortedMembers);
-
-        // Pagination
-        int totalMembers = sortedMembers.size();
-        int totalPages = Math.max(1, (int) Math.ceil((double) totalMembers / MAX_MEMBER_SLOTS));
-        int currentPage = memberPages.getOrDefault(viewerUUID, 0);
-        if (currentPage >= totalPages) currentPage = totalPages - 1;
-        if (currentPage < 0) currentPage = 0;
-        memberPages.put(viewerUUID, currentPage);
-
-        int startIdx = currentPage * MAX_MEMBER_SLOTS;
-
-        ui.set("#GMemberPage.Text", (currentPage + 1) + "/" + totalPages);
-
-        for (int i = 0; i < MAX_MEMBER_SLOTS; i++) {
-            int memberIdx = startIdx + i;
-            if (memberIdx < totalMembers) {
-                UUID memberUUID = sortedMembers.get(memberIdx);
-                ui.set("#GMemberSlot" + i + ".Visible", true);
-
-                PlayerRef pRef = Universe.get().getPlayer(memberUUID);
-                boolean isOnline = pRef != null;
-
-                // Status indicator
-                if (isOnline) {
-                    ui.set("#GMemberStatus" + i + ".Text", "\u25cf");
-                } else {
-                    ui.set("#GMemberStatus" + i + ".Text", "\u25cf hors ligne");
-                }
-
-                // Get member data
-                String memberName = "Inconnu";
-                int memberLevel = 0;
-                String memberRole = "MEMBER";
-
-                if (isOnline) {
-                    try {
-                        var eRef = pRef.getReference();
-                        if (eRef != null) {
-                            var s = eRef.getStore();
-                            PlayerLevelData mData = s.getComponent(eRef, type);
-                            if (mData != null) {
-                                memberLevel = mData.getLevel();
-                                memberRole = mData.getGuildRole();
-                            }
-                        }
-                        memberName = pRef.getUsername();
-                    } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); }
-                } else {
-                    // Offline: try to determine role from sorted position
-                    if (chefs.contains(memberUUID)) memberRole = "CHEF";
-                    else if (officers.contains(memberUUID)) memberRole = "OFFICER";
-                }
-
-                // Name + level
-                String nameDisplay = memberName + (memberLevel > 0 ? " Niv." + memberLevel : "");
-                ui.set("#GMemberName" + i + ".Text", nameDisplay);
-
-                // Role display
-                GuildRole guildRole = GuildRole.fromString(memberRole);
-                String roleLabel = guildRole != null ? guildRole.getDisplayName() : "Membre";
-                ui.set("#GMemberRole" + i + ".Text", roleLabel);
-
-                if ("CHEF".equals(memberRole)) {
-                } else if ("OFFICER".equals(memberRole)) {
-                } else {
-                }
-
-                // Contribution (guild-level, shown per member slot — same value)
-                ui.set("#GMemberContrib" + i + ".Text", String.valueOf(guild.getContribution()));
-
-                // Action buttons (Chef only, not on self)
-                boolean isSelf = memberUUID.equals(viewerUUID);
-                boolean canAct = isChef && !isSelf;
-                ui.set("#GMemberBtnPromote" + i + ".Visible", canAct && !"CHEF".equals(memberRole));
-                ui.set("#GMemberBtnDemote" + i + ".Visible", canAct && "OFFICER".equals(memberRole));
-                ui.set("#GMemberBtnKick" + i + ".Visible", canAct);
-
-            } else {
-                ui.set("#GMemberSlot" + i + ".Visible", false);
-            }
-        }
+    private static int roleOrder(String role) {
+        return "CHEF".equals(role) ? 0 : "OFFICER".equals(role) ? 1 : 2;
     }
 
-    // ==================== INVITE ACCORDION ====================
-
-    private static void populateInviteList(UICommandBuilder ui, Guild guild, UUID myUUID) {
+    /** Membres tries : Chef, Officiers, Membres ; connectes d'abord ; puis par pseudo. Met a jour la fiche des connectes. */
+    private static List<Row> rows(Guild guild) {
         ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-        List<String> cachedInviteNames = playerCachedInviteNames.computeIfAbsent(myUUID, k -> new ArrayList<>());
-        cachedInviteNames.clear();
+        List<Row> out = new ArrayList<>();
+        for (UUID u : guild.getMembers()) {
+            var fd = com.eldanior.system.fakedata.FakeData.profile(u);          // /es fakedata (essai de l'interface)
+            if (fd != null) {
+                out.add(new Row(u, fd.name(), fd.guildRole(), fd.level(), fd.className(), fd.online(),
+                        com.eldanior.system.fakedata.FakeData.lastSeen(u)));
+                continue;
+            }
+            PlayerRef pr = Universe.get().getPlayer(u);
+            if (pr != null && pr.getReference() != null) {
+                try {
+                    var r = pr.getReference();
+                    PlayerLevelData d = r.getStore().getComponent(r, type);
+                    guild.touch(u, pr.getUsername());
+                    if (d != null) guild.note(u, d.getGuildRole(), d.getLevel(), d.getPlayerClassId());
+                } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); }
+            }
+            Guild.MemberInfo m = guild.knownInfo(u);
+            String name = pr != null ? pr.getUsername()
+                    : m != null && !m.name.isEmpty() ? m.name
+                    : u.equals(guild.getFounderUUID()) ? guild.getFounderName()
+                    : com.eldanior.system.social.Amis.name(u);
+            String cls = "";
+            if (m != null && !m.classId.isEmpty()) {
+                var c = com.eldanior.system.classes.ClassManager.get(m.classId);
+                cls = c != null ? c.getDisplayName() : "";
+            }
+            out.add(new Row(u, name, guild.roleOf(u), m != null ? m.level : 0, cls, pr != null,
+                    m != null ? m.seen : com.eldanior.system.social.Amis.lastSeen(u)));
+        }
+        out.sort(Comparator.comparingInt((Row r) -> roleOrder(r.role()))
+                .thenComparing(r -> !r.online())
+                .thenComparing(r -> r.name().toLowerCase(Locale.ROOT)));
+        return out;
+    }
 
-        List<PlayerRef> allPlayers = new ArrayList<>(Universe.get().getPlayers());
-        Set<UUID> memberUUIDs = guild.getMembers();
+    private static String roleLabel(String role) {
+        GuildRole r = GuildRole.fromString(role);
+        return r != null ? r.getDisplayName() : "Membre";
+    }
 
-        // Collect all eligible players
-        List<String> eligibleNames = new ArrayList<>();
-        for (PlayerRef pRef : allPlayers) {
-            UUID pUUID = extractUUID(pRef);
-            if (pUUID == null || memberUUIDs.contains(pUUID)) continue;
+    private static String roleColor(String role) {
+        return "CHEF".equals(role) ? "#f2c45e" : "OFFICER".equals(role) ? "#7fb4ff" : "#9aa4b8";
+    }
 
+    private static String ago(long at) {
+        if (at <= 0) return "Hors ligne";
+        long m = (System.currentTimeMillis() - at) / 60_000L;
+        if (m < 2) return "Hors ligne · à l'instant";
+        if (m < 60) return "Hors ligne · vu il y a " + m + " min";
+        if (m < 48 * 60) return "Hors ligne · vu il y a " + m / 60 + " h";
+        return "Hors ligne · vu il y a " + m / (24 * 60) + " j";
+    }
+
+    private static void populateMembers(UICommandBuilder ui, Guild guild, UUID viewer, boolean isChef) {
+        List<Row> list = rows(guild);
+        List<UUID> order = new ArrayList<>();
+        for (Row r : list) order.add(r.uuid());
+        playerCachedMembers.put(viewer, order);
+
+        int online = 0, officers = 0;
+        for (Row r : list) { if (r.online()) online++; if ("OFFICER".equals(r.role())) officers++; }
+        ui.set("#GmCountOnline.Text", String.valueOf(online));
+        ui.set("#GmCountTotal.Text", list.size() + " / " + guild.getMaxMembers());
+        ui.set("#GmCountOfficers.Text", String.valueOf(officers));
+
+        UUID sel = selectedMember.get(viewer);
+        if (sel != null && !order.contains(sel)) { selectedMember.remove(viewer); kickConfirm.remove(viewer); sel = null; }
+
+        for (int i = 0; i < MAX_MEMBER_SLOTS; i++) {
+            boolean on = i < list.size();
+            ui.set("#GmRow" + i + ".Visible", on);
+            if (!on) continue;
+            Row r = list.get(i);
+            boolean me = r.uuid().equals(viewer);
+            String name = r.name() == null || r.name().isEmpty() ? "?" : r.name();
+            ui.set("#GmRow" + i + "On.Visible", r.uuid().equals(sel));
+            ui.set("#GmAccent" + i + ".Background", roleColor(r.role()));
+            ui.set("#GmInitial" + i + ".Text", name.substring(0, 1).toUpperCase(Locale.ROOT));
+            ui.set("#GmInitial" + i + ".Style.TextColor", r.online() ? "#e8b34f" : "#7d8798");
+            ui.set("#GmDotOn" + i + ".Visible", r.online());
+            ui.set("#GmDotOff" + i + ".Visible", !r.online());
+            ui.set("#GmName" + i + ".Text", name + (me ? "  (vous)" : ""));
+            ui.set("#GmName" + i + ".Style.TextColor", r.online() ? "#eef2f8" : "#a3acba");
+            ui.set("#GmLvlBox" + i + ".Visible", r.level() > 0);
+            if (r.level() > 0) ui.set("#GmLvl" + i + ".Text", "Niv. " + r.level());
+            ui.set("#GmRole" + i + ".Text", roleLabel(r.role()));
+            ui.set("#GmRole" + i + ".Style.TextColor", roleColor(r.role()));
+            String info = r.online() ? "En ligne" + (r.className().isEmpty() ? "" : " · " + r.className()) : ago(r.seen());
+            ui.set("#GmInfo" + i + ".Text", info);
+            ui.set("#GmInfo" + i + ".Style.TextColor", r.online() ? "#8fd9a0" : "#8a94a8");
+        }
+
+        // Fiche du membre choisi et actions du Chef
+        Row chosen = null;
+        for (Row r : list) if (r.uuid().equals(sel)) chosen = r;
+        boolean confirm = chosen != null && kickConfirm.contains(viewer);
+        if (chosen == null) {
+            ui.set("#GmSelName.Text", "Aucun membre choisi");
+            ui.set("#GmSelRole.Text", "");
+            ui.set("#GmSelInfo.Text", "Cliquez sur un membre de la liste.");
+        } else {
+            ui.set("#GmSelName.Text", chosen.name() + (chosen.level() > 0 ? "  ·  Niv. " + chosen.level() : ""));
+            ui.set("#GmSelRole.Text", roleLabel(chosen.role()));
+            ui.set("#GmSelRole.Style.TextColor", roleColor(chosen.role()));
+            String info = chosen.online() ? "En ligne" + (chosen.className().isEmpty() ? "" : " · " + chosen.className()) : ago(chosen.seen());
+            if (confirm) info = "Exclure " + chosen.name() + " de la guilde ?";
+            ui.set("#GmSelInfo.Text", info);
+        }
+        ui.set("#GmSelInfo.Style.TextColor", confirm ? "#ffd27a" : "#9aa4b8");
+        boolean self = chosen != null && chosen.uuid().equals(viewer);
+        boolean act = isChef && chosen != null && !self && !"CHEF".equals(chosen.role());
+        ui.set("#GmBtnPromote.Visible", act && !confirm && "MEMBER".equals(chosen.role()));
+        ui.set("#GmBtnDemote.Visible", act && !confirm && "OFFICER".equals(chosen.role()));
+        ui.set("#GmBtnKick.Visible", act && !confirm);
+        ui.set("#GmBtnConfirm.Visible", act && confirm);
+        ui.set("#GmBtnCancel.Visible", act && confirm);
+        String note = chosen == null ? "" : self ? "C'est vous." : "CHEF".equals(chosen.role()) ? "Chef de la guilde."
+                : !isChef ? "Seul le Chef gère les rangs." : "";
+        ui.set("#GmSelNote.Visible", !act);
+        ui.set("#GmSelNote.Text", note);
+    }
+
+    /** Clic sur la carte i : ce membre est choisi (second clic = plus rien de choisi). */
+    public static void handleSelect(UUID viewer, String slotIndex) {
+        if (viewer == null) return;
+        kickConfirm.remove(viewer);
+        try {
+            int i = Integer.parseInt(slotIndex);
+            List<UUID> cached = playerCachedMembers.getOrDefault(viewer, List.of());
+            if (i < 0 || i >= cached.size()) return;
+            UUID u = cached.get(i);
+            if (u.equals(selectedMember.get(viewer))) selectedMember.remove(viewer);
+            else selectedMember.put(viewer, u);
+        } catch (NumberFormatException ignored) { }
+    }
+
+    /** « Exclure » (true) demande confirmation, « Annuler » (false) la retire. */
+    public static void askKick(UUID viewer, boolean ask) {
+        if (viewer == null) return;
+        if (ask && selectedMember.containsKey(viewer)) kickConfirm.add(viewer);
+        else kickConfirm.remove(viewer);
+    }
+
+    // ==================== ACTIONS DU CHEF (membre choisi) ====================
+
+    /** Membre choisi par le Chef, ni lui-meme ni absent de la guilde ; null sinon. */
+    private static UUID chosenTarget(Ref<EntityStore> ref, Store<EntityStore> store) {
+        PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
+        if (data == null || !data.isGuildChef()) return null;
+        UUID me = Players.uuid(ref, store);
+        UUID target = me != null ? selectedMember.get(me) : null;
+        Guild g = me != null ? GuildManager.getPlayerGuild(me) : null;
+        if (target == null || target.equals(me) || g == null || !g.hasMember(target)) return null;
+        return target;
+    }
+
+    private static void tell(Ref<EntityStore> ref, Store<EntityStore> store, String text) {
+        Player player = store.getComponent(ref, Player.getComponentType());
+        if (player != null) Players.send(player, Message.raw(text));
+    }
+
+    /** Change le role d'un membre connecte (le role vit dans ses donnees de joueur). */
+    private static boolean setRole(Ref<EntityStore> ref, Store<EntityStore> store, String role, String toTarget, String toChef) {
+        UUID target = chosenTarget(ref, store);
+        if (target == null) return false;
+        UUID me = Players.uuid(ref, store);
+        Guild g = GuildManager.getPlayerGuild(me);
+        PlayerRef targetRef = Universe.get().getPlayer(target);
+        if (targetRef == null || targetRef.getReference() == null) {
+            tell(ref, store, "Ce joueur est hors ligne : son rang changera quand il sera connecté.");
+            return false;
+        }
+        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
+        try {
+            var tRef = targetRef.getReference();
+            var tStore = tRef.getStore();
+            PlayerLevelData tData = tStore.getComponent(tRef, type);
+            if (tData == null) return false;
+            PlayerLevelData tCopy = (PlayerLevelData) tData.clone();
+            if (tCopy == null) return false;
+            tCopy.setGuildRole(role);
+            tStore.putComponent(tRef, type, tCopy);
+            if (g != null) g.note(target, role, tCopy.getLevel(), tCopy.getPlayerClassId());
+            targetRef.sendMessage(Message.raw(toTarget));
+        } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); return false; }
+        tell(ref, store, targetRef.getUsername() + " " + toChef);
+        return true;
+    }
+
+    public static boolean handlePromote(Ref<EntityStore> ref, Store<EntityStore> store) {
+        return setRole(ref, store, "OFFICER", "Vous avez été promu Officier !", "promu Officier.");
+    }
+
+    public static boolean handleDemote(Ref<EntityStore> ref, Store<EntityStore> store) {
+        return setRole(ref, store, "MEMBER", "Vous avez été rétrogradé au rang de Membre.", "rétrogradé au rang de Membre.");
+    }
+
+    public static boolean handleKick(Ref<EntityStore> ref, Store<EntityStore> store) {
+        UUID me = Players.uuid(ref, store);
+        UUID target = chosenTarget(ref, store);
+        if (me != null) kickConfirm.remove(me);
+        if (target == null) return false;
+        Guild g = GuildManager.getPlayerGuild(me);
+        Guild.MemberInfo info = g != null ? g.knownInfo(target) : null;
+        String targetName = info != null && !info.name.isEmpty() ? info.name : com.eldanior.system.social.Amis.name(target);
+
+        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
+        PlayerRef targetRef = Universe.get().getPlayer(target);
+        if (targetRef != null) {
             try {
-                var eRef = pRef.getReference();
-                if (eRef != null) {
-                    var s = eRef.getStore();
-                    PlayerLevelData d = s.getComponent(eRef, type);
-                    if (d != null && !d.canJoinGuild()) continue;
+                var tRef = targetRef.getReference();
+                if (tRef != null) {
+                    var tStore = tRef.getStore();
+                    PlayerLevelData tData = tStore.getComponent(tRef, type);
+                    if (tData != null) {
+                        PlayerLevelData tCopy = (PlayerLevelData) tData.clone();
+                        if (tCopy != null) {
+                            tCopy.setGuildId("");
+                            tCopy.setGuildRole("");
+                            tStore.putComponent(tRef, type, tCopy);
+                        }
+                    }
                 }
+                targetRef.sendMessage(Message.raw("Vous avez été exclu de la guilde."));
             } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); }
-
-            eligibleNames.add(pRef.getUsername());
         }
-
-        // Pagination
-        int totalPlayers = eligibleNames.size();
-        int totalPages = Math.max(1, (int) Math.ceil((double) totalPlayers / MAX_INVITE_SLOTS));
-        int currentPage = invitePages.getOrDefault(myUUID, 0);
-        if (currentPage >= totalPages) currentPage = totalPages - 1;
-        if (currentPage < 0) currentPage = 0;
-        invitePages.put(myUUID, currentPage);
-
-        int startIdx = currentPage * MAX_INVITE_SLOTS;
-
-        // Cache the visible page for invite action mapping
-        for (int i = 0; i < MAX_INVITE_SLOTS; i++) {
-            int playerIdx = startIdx + i;
-            if (playerIdx < totalPlayers) {
-                cachedInviteNames.add(eligibleNames.get(playerIdx));
-            }
-        }
-
-        for (int i = 0; i < MAX_INVITE_SLOTS; i++) {
-            if (i < cachedInviteNames.size()) {
-                ui.set("#GInviteSlot" + i + ".Visible", true);
-                ui.set("#GInviteName" + i + ".Text", cachedInviteNames.get(i));
-                ui.set("#GInviteBtn" + i + ".Text", "INVITER");
-            } else {
-                ui.set("#GInviteSlot" + i + ".Visible", false);
-            }
-        }
+        GuildManager.leaveGuild(target);
+        selectedMember.remove(me);
+        tell(ref, store, targetName + " a été exclu de la guilde.");
+        return true;
     }
 
     // ==================== OPEN GUILDS (NO GUILD STATE) ====================
@@ -391,46 +418,6 @@ public class GuildeTab {
         }
     }
 
-    // ==================== ACCORDION TOGGLE HANDLERS ====================
-
-    public static void handleToggleMembers(UUID playerUUID) {
-        String current = openAccordion.get(playerUUID);
-        if ("members".equals(current)) {
-            openAccordion.remove(playerUUID);
-        } else {
-            openAccordion.put(playerUUID, "members");
-        }
-    }
-
-    public static void handleToggleInvite(UUID playerUUID) {
-        String current = openAccordion.get(playerUUID);
-        if ("invite".equals(current)) {
-            openAccordion.remove(playerUUID);
-        } else {
-            openAccordion.put(playerUUID, "invite");
-        }
-    }
-
-    // ==================== MEMBER PAGINATION ====================
-
-    public static void handleMemberNext(UUID playerUUID) {
-        memberPages.merge(playerUUID, 1, Integer::sum);
-    }
-
-    public static void handleMemberPrev(UUID playerUUID) {
-        memberPages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
-    }
-
-    // ==================== INVITE PAGINATION ====================
-
-    public static void handleInviteNext(UUID playerUUID) {
-        invitePages.merge(playerUUID, 1, Integer::sum);
-    }
-
-    public static void handleInvitePrev(UUID playerUUID) {
-        invitePages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
-    }
-
     // ==================== OPEN GUILDS PAGINATION ====================
 
     public static void handleOpenNext(UUID playerUUID) {
@@ -441,148 +428,6 @@ public class GuildeTab {
         openGuildPages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
     }
 
-    // ==================== MEMBER ACTION HANDLERS ====================
-
-    public static boolean handlePromote(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
-        int idx;
-        try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-
-        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-        PlayerLevelData data = store.getComponent(ref, type);
-        if (data == null || !data.isGuildChef()) return false;
-
-        UUID myUUID = getPlayerUUID(ref, store);
-        List<UUID> cached = playerCachedMembers.getOrDefault(myUUID, new ArrayList<>());
-        int page = memberPages.getOrDefault(myUUID, 0);
-        int memberIdx = page * MAX_MEMBER_SLOTS + idx;
-        if (memberIdx < 0 || memberIdx >= cached.size()) return false;
-
-        UUID targetUUID = cached.get(memberIdx);
-        if (targetUUID.equals(myUUID)) return false;
-
-        // Find target online and change role to OFFICER
-        PlayerRef targetRef = Universe.get().getPlayer(targetUUID);
-        if (targetRef == null) {
-            Player player = store.getComponent(ref, Player.getComponentType());
-            if (player != null) player.getPlayerRef().sendMessage(Message.raw("Ce joueur est hors ligne."));
-            return false;
-        }
-
-        try {
-            var tRef = targetRef.getReference();
-            if (tRef != null) {
-                var tStore = tRef.getStore();
-                PlayerLevelData tData = tStore.getComponent(tRef, type);
-                if (tData != null) {
-                    PlayerLevelData tCopy = (PlayerLevelData) tData.clone();
-                    if (tCopy != null) {
-                        tCopy.setGuildRole("OFFICER");
-                        tStore.putComponent(tRef, type, tCopy);
-                    }
-                }
-            }
-            targetRef.sendMessage(Message.raw("Vous avez ete promu Officier !"));
-        } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); return false; }
-
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw(targetRef.getUsername() + " promu Officier."));
-        return true;
-    }
-
-    public static boolean handleDemote(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
-        int idx;
-        try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-
-        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-        PlayerLevelData data = store.getComponent(ref, type);
-        if (data == null || !data.isGuildChef()) return false;
-
-        UUID myUUID = getPlayerUUID(ref, store);
-        List<UUID> cached = playerCachedMembers.getOrDefault(myUUID, new ArrayList<>());
-        int page = memberPages.getOrDefault(myUUID, 0);
-        int memberIdx = page * MAX_MEMBER_SLOTS + idx;
-        if (memberIdx < 0 || memberIdx >= cached.size()) return false;
-
-        UUID targetUUID = cached.get(memberIdx);
-        if (targetUUID.equals(myUUID)) return false;
-
-        PlayerRef targetRef = Universe.get().getPlayer(targetUUID);
-        if (targetRef == null) {
-            Player player = store.getComponent(ref, Player.getComponentType());
-            if (player != null) player.getPlayerRef().sendMessage(Message.raw("Ce joueur est hors ligne."));
-            return false;
-        }
-
-        try {
-            var tRef = targetRef.getReference();
-            if (tRef != null) {
-                var tStore = tRef.getStore();
-                PlayerLevelData tData = tStore.getComponent(tRef, type);
-                if (tData != null) {
-                    PlayerLevelData tCopy = (PlayerLevelData) tData.clone();
-                    if (tCopy != null) {
-                        tCopy.setGuildRole("MEMBER");
-                        tStore.putComponent(tRef, type, tCopy);
-                    }
-                }
-            }
-            targetRef.sendMessage(Message.raw("Vous avez ete retrograde au rang de Membre."));
-        } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); return false; }
-
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw(targetRef.getUsername() + " retrograde a Membre."));
-        return true;
-    }
-
-    public static boolean handleKick(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
-        int idx;
-        try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-
-        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-        PlayerLevelData data = store.getComponent(ref, type);
-        if (data == null || !data.isGuildChef()) return false;
-
-        UUID myUUID = getPlayerUUID(ref, store);
-        List<UUID> cached = playerCachedMembers.getOrDefault(myUUID, new ArrayList<>());
-        int page = memberPages.getOrDefault(myUUID, 0);
-        int memberIdx = page * MAX_MEMBER_SLOTS + idx;
-        if (memberIdx < 0 || memberIdx >= cached.size()) return false;
-
-        UUID targetUUID = cached.get(memberIdx);
-        if (targetUUID.equals(myUUID)) return false;
-
-        // Clear guild data for target if online
-        PlayerRef targetRef = Universe.get().getPlayer(targetUUID);
-        if (targetRef != null) {
-            try {
-                var tRef = targetRef.getReference();
-                if (tRef != null) {
-                    var tStore = tRef.getStore();
-                    PlayerLevelData tData = tStore.getComponent(tRef, type);
-                    if (tData != null) {
-                        PlayerLevelData tCopy = (PlayerLevelData) tData.clone();
-                        if (tCopy != null) {
-                            tCopy.setGuildId("");
-                            tCopy.setGuildRole("");
-                            tStore.putComponent(tRef, type, tCopy);
-                        }
-                    }
-                }
-                targetRef.sendMessage(Message.raw("Vous avez ete expulse de la guilde."));
-            } catch (Exception e) { EldaniorLogger.error("GuildeTab", e); }
-        }
-
-        // Remove from guild
-        GuildManager.leaveGuild(targetUUID);
-
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) {
-            String targetName = targetRef != null ? targetRef.getUsername() : "Joueur";
-            player.getPlayerRef().sendMessage(Message.raw(targetName + " a ete expulse de la guilde."));
-        }
-        return true;
-    }
-
     // ==================== EXISTING HANDLERS (kept) ====================
 
     public static boolean handleLeave(Ref<EntityStore> ref, Store<EntityStore> store) {
@@ -590,14 +435,14 @@ public class GuildeTab {
         PlayerLevelData data = store.getComponent(ref, type);
         if (data == null || !data.hasGuild()) return false;
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
 
         if (data.isGuildChef()) {
             Guild guild = GuildManager.getPlayerGuild(uuid);
             if (guild != null && guild.getMemberCount() > 1) {
                 Player player = store.getComponent(ref, Player.getComponentType());
                 if (player != null) {
-                    player.getPlayerRef().sendMessage(Message.raw("Transferez le role de Chef ou dissolvez la guilde."));
+                    Players.send(player, Message.raw("Transferez le role de Chef ou dissolvez la guilde."));
                 }
                 return false;
             }
@@ -619,7 +464,7 @@ public class GuildeTab {
         PlayerLevelData data = store.getComponent(ref, type);
         if (data == null || !data.isGuildChef()) return false;
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         Guild guild = GuildManager.getPlayerGuild(uuid);
         if (guild == null) return false;
 
@@ -652,7 +497,7 @@ public class GuildeTab {
         PlayerLevelData data = store.getComponent(ref, type);
         if (data == null || !data.isGuildChef()) return false;
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         Guild guild = GuildManager.getPlayerGuild(uuid);
         if (guild == null || !guild.withdrawTreasury(1000)) return false;
 
@@ -662,7 +507,7 @@ public class GuildeTab {
         store.putComponent(ref, type, wCopy);
 
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw("-1000 Or retire de la tresorerie !"));
+        if (player != null) Players.send(player, Message.raw("-1000 Or retire de la tresorerie !"));
         return true;
     }
 
@@ -672,7 +517,7 @@ public class GuildeTab {
         if (data == null || !data.hasGuild()) return false;
         if (data.getMoney() < 1000) return false;
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         Guild guild = GuildManager.getPlayerGuild(uuid);
         if (guild == null) return false;
 
@@ -683,51 +528,7 @@ public class GuildeTab {
         guild.addTreasury(1000);
 
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw("+1000 Or depose dans la tresorerie !"));
-        return true;
-    }
-
-    public static boolean handleInviteByIndex(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
-        int idx;
-        try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID myUUID = getPlayerUUID(ref, store);
-        List<String> cachedInviteNames = playerCachedInviteNames.getOrDefault(myUUID, new ArrayList<>());
-        if (idx < 0 || idx >= cachedInviteNames.size()) return false;
-
-        String targetName = cachedInviteNames.get(idx);
-
-        UUID uuid = getPlayerUUID(ref, store);
-        if (uuid == null) return false;
-
-        ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-        PlayerLevelData data = store.getComponent(ref, type);
-        if (data == null || !data.canInviteToGuild()) return false;
-
-        Guild guild = GuildManager.getPlayerGuild(uuid);
-        if (guild == null) return false;
-
-        PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-        if (targetRef == null) return false;
-
-        UUID targetUUID = extractUUID(targetRef);
-        if (targetUUID == null) return false;
-
-        // Check target can join
-        var tRef = targetRef.getReference();
-        if (tRef != null) {
-            var tStore = tRef.getStore();
-            PlayerLevelData tData = tStore.getComponent(tRef, type);
-            if (tData != null && !tData.canJoinGuild()) return false;
-        }
-
-        GuildManager.sendInvite(targetUUID, uuid);
-
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) {
-            player.getPlayerRef().sendMessage(Message.raw("Invitation envoyee a " + targetName));
-        }
-        targetRef.sendMessage(Message.raw("Vous etes invite a rejoindre la guilde " + guild.getFormattedName()));
-        targetRef.sendMessage(Message.raw("Tapez /es guild accept _ pour accepter."));
+        if (player != null) Players.send(player, Message.raw("+1000 Or depose dans la tresorerie !"));
         return true;
     }
 
@@ -736,7 +537,7 @@ public class GuildeTab {
         PlayerLevelData data = store.getComponent(ref, type);
         if (data == null || !data.isGuildChef()) return false;
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         Guild guild = GuildManager.getPlayerGuild(uuid);
         if (guild == null) return false;
 
@@ -745,9 +546,9 @@ public class GuildeTab {
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null) {
             if (guild.isOpenRecruitment()) {
-                player.getPlayerRef().sendMessage(Message.raw("Recrutement ouvert !"));
+                Players.send(player, Message.raw("Recrutement ouvert !"));
             } else {
-                player.getPlayerRef().sendMessage(Message.raw("Recrutement ferme."));
+                Players.send(player, Message.raw("Recrutement ferme."));
             }
         }
         return true;
@@ -756,7 +557,7 @@ public class GuildeTab {
     public static boolean handleJoinByIndex(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         List<String> cachedGuilds = playerCachedOpenGuilds.getOrDefault(myUUID, new ArrayList<>());
         if (idx < 0 || idx >= cachedGuilds.size()) return false;
 
@@ -778,32 +579,20 @@ public class GuildeTab {
 
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null) {
-            com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, player.getPlayerRef());
-            player.getPlayerRef().sendMessage(Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
+            com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, Players.ref(player));
+            Players.send(player, Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
         }
         return true;
     }
 
     // ==================== UTILS ====================
 
-    private static UUID getPlayerUUID(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        return extractUUID(pRef);
-    }
-
-    private static UUID extractUUID(PlayerRef playerRef) {
-        if (playerRef == null) return null;
-        try { return UUIDExtractor.getUUID(playerRef); } catch (Exception e) { return null; }
-    }
-
     /** Nettoyage memoire quand un joueur se deconnecte */
     public static void cleanupPlayer(java.util.UUID uuid) {
-        memberPages.remove(uuid);
-        invitePages.remove(uuid);
         openGuildPages.remove(uuid);
-        openAccordion.remove(uuid);
         playerCachedMembers.remove(uuid);
-        playerCachedInviteNames.remove(uuid);
+        selectedMember.remove(uuid);
+        kickConfirm.remove(uuid);
         playerCachedOpenGuilds.remove(uuid);
     }
 }

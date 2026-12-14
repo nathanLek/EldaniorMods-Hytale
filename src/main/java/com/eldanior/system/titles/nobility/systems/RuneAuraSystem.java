@@ -6,7 +6,6 @@ import com.eldanior.system.Leveling.utils.StatCalculator;
 import com.eldanior.system.config.Effects.EffectsManager;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.config.Player.PlayerPositionTracker;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.ComponentType;
@@ -27,6 +26,7 @@ import org.joml.Vector3d;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 /**
  * Aura de Dignite portee par la Rune d'Aura (toggle canalise).
@@ -35,7 +35,12 @@ import java.util.concurrent.ConcurrentHashMap;
  * - Tant qu'elle est active : marqueur infini Ability_Aura_Buff (visuel + indicateur combat),
  *   consommation de 5 mana/seconde, coupure automatique a court de mana.
  * - Degats infliges +% / degats recus -% (scales dignite) : appliques par CombatStatsSystem.
- * - Paliers normaux (dignite < 1000) : ralentissement des joueurs proches de dignite plus faible.
+ * - Soumission (2026-11-29) : les joueurs de dignite plus faible dans le rayon plient selon l'ECART DE PALIER (degre 1 a 7 :
+ *   tete baissee, inclinaison, inclinaison profonde, un genou, deux genoux, prosterne, ecrase face contre terre ; emotes
+ *   Eldanior_Soumission_*), moins de degres au bord de l'aura, avec un niveau plus haut ou avec le passif Echine Droite.
+ *   Degres 1-3 : geste rejoue toutes les 6 s ; 4-7 : posture tenue (immobile) 2 a 5 s puis 3 s de repit. Celui qui plie perd
+ *   5 % de stats par degre, le porteur en gagne 5 % par degre (le plus fort qu'il impose) ; a partir du 4e degre on ne
+ *   peut plus frapper le porteur (CombatStatsSystem), au 6e plus aucune competence.
  * - Palier DRAGON (dignite >= 1000) : zone de domination draconique sur joueurs ET monstres
  *   (voir {@link #applyDragonZone}) — degats de chaleur croissants a l'approche, overlay ecran
  *   sombre, et barriere de repulsion a 7 blocs ; les monstres faibles sont repousses au bord (fuite).
@@ -55,8 +60,6 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
             "Ability_Aura_Visual_7"
     };
 
-    private static final String SLOW_LIGHT = "Rune_Aura_Slow_Light";
-    private static final String SLOW_MEDIUM = "Rune_Aura_Slow_Medium";
     private static final String SLOW_HEAVY = "Rune_Aura_Slow_Heavy";
 
     private static final String HEAT_LOW = "Rune_Aura_Dragon_Heat_Low";
@@ -77,7 +80,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
     private boolean shouldUpdate = false;
 
     /** Joueurs dont l'aura (rune) est actuellement active (= emetteurs). */
-    private static final java.util.Set<UUID> activeAura = ConcurrentHashMap.newKeySet();
+    static final java.util.Set<UUID> activeAura = ConcurrentHashMap.newKeySet();
     /** Dernier prelevement de mana (ms) par joueur. */
     private static final java.util.Map<UUID, Long> lastDrainMs = new ConcurrentHashMap<>();
     /** Dernier palier d'aura connu par joueur (-1 = aucun), pour l'alerte de changement de palier. */
@@ -105,7 +108,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
         return 0f;
     }
 
-    private static int getAuraRadius(int dignity) {
+    static int getAuraRadius(int dignity) {
         if (dignity >= 1000) return 30;
         if (dignity >= 100) return 25;
         if (dignity >= 75) return 20;
@@ -114,16 +117,6 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
         if (dignity >= 15) return 7;
         if (dignity >= 5) return 4;
         return 0;
-    }
-
-    private static float getMaxSlowPercent(int dignity) {
-        if (dignity >= 100) return 0.90f;
-        if (dignity >= 75) return 0.60f;
-        if (dignity >= 50) return 0.45f;
-        if (dignity >= 30) return 0.27f;
-        if (dignity >= 15) return 0.135f;
-        if (dignity >= 5) return 0.045f;
-        return 0f;
     }
 
     /** Visuel colore correspondant au palier de dignite. */
@@ -150,7 +143,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
     }
 
     /** Index du palier d'aura (0..6 = paliers 5/15/30/50/75/100/1000), -1 sous la dignite minimale. */
-    private static int getTierIndex(int dignity) {
+    static int getTierIndex(int dignity) {
         if (dignity >= 1000) return 6;
         if (dignity >= 100) return 5;
         if (dignity >= 75) return 4;
@@ -198,7 +191,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
         PlayerRef selfPlayerRef = store.getComponent(playerRef, PlayerRef.getComponentType());
         if (selfPlayerRef == null) return;
         UUID selfUUID;
-        try { selfUUID = UUIDExtractor.getUUID(selfPlayerRef); }
+        try { selfUUID = selfPlayerRef.getUuid(); }
         catch (Exception e) { return; }
         if (selfUUID == null) return;
 
@@ -298,68 +291,186 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
 
         if (isMartial(selfData) && activeAura.contains(selfUUID)) deactivate(selfUUID, playerRef, store);   // devenu artiste martial
 
+        // === 2b. Domination : le porteur se renforce selon le degre le plus fort qu'il impose (2026-11-29) ===
+        int dominated = activeAura.contains(selfUUID) ? dominationDegree(selfUUID) : 0;
+        float domination = DEGREE_STEP * dominated;
+        if (Math.abs(selfData.getAuraDominationBonus() - domination) > 0.0001f) {
+            selfData.setAuraDominationBonus(domination);
+            final PlayerLevelData statData = selfData;
+            commandBuffer.run(s -> { if (playerRef.isValid()) StatCalculator.updatePlayerStats(playerRef, s, statData); });
+        }
+
         // === 3. Effets subis par CE joueur (emetteurs = auras actives) ===
-        if (activeAura.isEmpty()) return;
-        if (isMartial(selfData)) return;                                // artiste martial : resiste a l'aura des autres
+        int degree = 0;
+        UUID dominant = null;
+        if (!activeAura.isEmpty() && !isMartial(selfData)) {            // artiste martial : resiste a l'aura des autres
+            TransformComponent selfTransform = store.getComponent(playerRef, TransformComponent.getComponentType());
+            if (selfTransform != null) {
+                Vector3d selfPos = selfTransform.getPosition();
+                // 3a. Zone draconique : chaleur croissante et ralentissement ecrasant pres du porteur (en plus de la posture)
+                Vector3d dragonEmitter = dragonEmitterPosAffecting(selfPos, selfUUID);
+                if (dragonEmitter != null) applyDragonZone(playerRef, selfPos, dragonEmitter, store);
+                // 3b. Degre de soumission impose par l'aura la plus forte
+                int selfTier = getTierIndex(selfDignity);
+                int spine = Math.round(com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(selfData,
+                        com.eldanior.system.skills.skillsInteraction.PassiveSkill.STRAIGHT_SPINE));
+                for (UUID emitterUUID : activeAura) {
+                    if (emitterUUID.equals(selfUUID)) continue;
+                    Integer emitterDignity = PlayerPositionTracker.PLAYER_DIGNITY.get(emitterUUID);
+                    if (emitterDignity == null || emitterDignity < MIN_DIGNITY || emitterDignity <= selfDignity) continue;
+                    Vector3d emitterPos = PlayerPositionTracker.PLAYER_POSITIONS.get(emitterUUID);
+                    int radius = getAuraRadius(emitterDignity);
+                    if (emitterPos == null || radius <= 0) continue;
+                    double dist = Math.sqrt(distanceSquared(selfPos, emitterPos));
+                    if (dist > radius) continue;
+                    Integer emitterLevel = PlayerPositionTracker.PLAYER_LEVELS.get(emitterUUID);
+                    int d = submissionDegree(getTierIndex(emitterDignity), selfTier, dist / radius,
+                            selfData.getLevel() - (emitterLevel != null ? emitterLevel : 1), spine);
+                    if (d > degree) { degree = d; dominant = emitterUUID; }
+                }
+            }
+        }
+        applySubmission(playerRef, selfUUID, selfPlayerRef, selfData, degree, dominant, store, commandBuffer);
+    }
 
-        TransformComponent selfTransform = store.getComponent(playerRef, TransformComponent.getComponentType());
-        if (selfTransform == null) return;
-        Vector3d selfPos = selfTransform.getPosition();
-        int selfLevel = selfData.getLevel();
+    // ===== Soumission : postures imposees par l'aura (2026-11-29) =====
 
-        // 3a. Zone draconique prioritaire (chaleur + barriere + overlay). Les joueurs ne fuient pas.
-        Vector3d dragonEmitter = dragonEmitterPosAffecting(selfPos, selfUUID);
-        if (dragonEmitter != null) {
-            applyDragonZone(playerRef, selfPos, dragonEmitter, store);
+    /** Malus de stats par degre pour celui qui plie, bonus par degre pour le porteur (5 % : 1er degre 5 %, 7e degre 35 %). */
+    public static final float DEGREE_STEP = 0.05f;
+    /** Postures (Server/Emote, scripts/statuts/gen_soumission_anims.py), indice = degre. */
+    private static final String[] DEGREE_NAMES = {"", "Tête baissée", "Inclinaison", "Inclinaison profonde", "Un genou à terre",
+            "À genoux", "Prosterné", "Écrasé face contre terre"};
+    /** Degres 1 a 3 : geste rejoue toutes les GESTURE_EVERY_MS ; 4 a 7 : posture tenue HOLD_MS puis FREE_MS de repit. */
+    static final long GESTURE_EVERY_MS = 6_000;
+    static final long[] HOLD_MS = {0, 0, 0, 0, 2_000, 3_000, 4_000, 5_000};
+    static final long FREE_MS = 3_000;
+    /** Effets du moteur : lent (degre 3 et repit), tenu (immobile), soumis (immobile, sans attaque ni competence). */
+    private static final String EFFECT_SLOW = "Eld_Soumission_Lent";
+    private static final String EFFECT_HELD = "Eld_Soumission_Tenu";
+    private static final String EFFECT_SUBDUED = "Eld_Soumission_Soumis";
+
+    /** Etat de soumission d'un joueur. */
+    private static final class Bow {
+        int degree;
+        UUID emitter;
+        long nextAt;
+        long holdUntil;
+        boolean holding;
+        long seen;
+    }
+
+    private static final java.util.Map<UUID, Bow> BOWS = new ConcurrentHashMap<>();
+
+    /**
+     * Degre de soumission (0 a 7) : ecart de palier entre le porteur et celui qui subit (sans dignite = palier -1), moins 1 au-dela
+     * du tiers du rayon et 2 au-dela des deux tiers, attenue si la victime a un niveau plus haut (insensible a +50 niveaux),
+     * moins Echine Droite. Dragon (palier 6) devant un joueur sans dignite : 7 (ecrase).
+     */
+    static int submissionDegree(int emitterTier, int victimTier, double distRatio, int levelGap, int spine) {
+        int d = emitterTier - victimTier;
+        if (distRatio > 2.0 / 3.0) d -= 2;
+        else if (distRatio > 1.0 / 3.0) d -= 1;
+        if (levelGap > 50) return 0;
+        if (levelGap > 0) d = Math.round(d * (1f - levelGap / 50f));
+        d -= spine;
+        return Math.max(0, Math.min(7, d));
+    }
+
+    /** PNJ qui plient (AuraNpcSystem) : porteur -> {degre, heure}. */
+    private static final java.util.Map<UUID, long[]> NPC_DOMINATION = new ConcurrentHashMap<>();
+
+    static void noteNpcDomination(UUID emitter, int degree) {
+        long now = System.currentTimeMillis();
+        NPC_DOMINATION.merge(emitter, new long[]{degree, now}, (a, b) -> now - a[1] < 1_000 && a[0] > b[0] ? new long[]{a[0], now} : b);
+    }
+
+    /** Degre le plus fort que ce porteur impose en ce moment (vu par les victimes, joueurs ou PNJ, depuis moins de 1,5 s). */
+    private static int dominationDegree(UUID emitter) {
+        long now = System.currentTimeMillis();
+        int best = 0;
+        long[] npc = NPC_DOMINATION.get(emitter);
+        if (npc != null && now - npc[1] < 1_500) best = (int) npc[0];
+        for (Bow b : BOWS.values())
+            if (emitter.equals(b.emitter) && now - b.seen < 1_500 && b.degree > best) best = b.degree;
+        return best;
+    }
+
+    /** Celui qui plie (4e degre et plus) ne peut pas frapper le porteur de l'aura (CombatStatsSystem). */
+    public static boolean cannotStrike(Ref<EntityStore> hitter, Ref<EntityStore> victim, Store<EntityStore> store) {
+        if (AuraNpcSystem.cannotStrike(hitter, victim, store)) return true;       // PNJ a genoux devant le porteur
+        if (BOWS.isEmpty()) return false;
+        UUID h = Players.entityUuid(hitter, store), v = Players.entityUuid(victim, store);
+        Bow b = h != null ? BOWS.get(h) : null;
+        return b != null && v != null && b.degree >= 4 && v.equals(b.emitter) && System.currentTimeMillis() - b.seen < 1_500;
+    }
+
+    /** Applique (ou leve) la soumission : malus de stats, posture forcee, effets de deplacement. Toutes les 0,5 s. */
+    private static void applySubmission(Ref<EntityStore> ref, UUID uuid, PlayerRef pr, PlayerLevelData data, int degree, UUID emitter,
+                                        Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
+        long now = System.currentTimeMillis();
+        Bow bow = BOWS.get(uuid);
+        float malus = DEGREE_STEP * degree;
+        if (Math.abs(data.getAuraSubmissionMalus() - malus) > 0.0001f) {
+            data.setAuraSubmissionMalus(malus);
+            final PlayerLevelData statData = data;
+            cb.run(s -> { if (ref.isValid()) StatCalculator.updatePlayerStats(ref, s, statData); });
+        }
+        if (degree <= 0) {
+            if (bow != null) {
+                BOWS.remove(uuid);
+                if (bow.holding) com.hypixel.hytale.server.core.entity.AnimationUtils.stopAnimation(ref,
+                        com.hypixel.hytale.protocol.AnimationSlot.Emote, store);
+                for (String id : new String[]{EFFECT_SLOW, EFFECT_HELD, EFFECT_SUBDUED}) EffectsManager.removeEffect(ref, id, store);
+            }
             return;
         }
-
-        // 3b. Sinon : ralentissement classique depuis les emetteurs de dignite superieure.
-        float maxSlowReceived = 0f;
-        for (UUID emitterUUID : activeAura) {
-            if (emitterUUID.equals(selfUUID)) continue;
-
-            Integer emitterDignity = PlayerPositionTracker.PLAYER_DIGNITY.get(emitterUUID);
-            if (emitterDignity == null || emitterDignity < MIN_DIGNITY) continue;
-            if (emitterDignity <= selfDignity) continue;
-
-            Vector3d emitterPos = PlayerPositionTracker.PLAYER_POSITIONS.get(emitterUUID);
-            if (emitterPos == null) continue;
-
-            int auraRadius = getAuraRadius(emitterDignity);
-            if (auraRadius <= 0) continue;
-
-            double distSq = distanceSquared(selfPos, emitterPos);
-            double auraRadiusSq = (double) auraRadius * auraRadius;
-            if (distSq > auraRadiusSq) continue;
-
-            Integer emitterLevel = PlayerPositionTracker.PLAYER_LEVELS.get(emitterUUID);
-            if (emitterLevel == null) emitterLevel = 1;
-
-            int levelGap = selfLevel - emitterLevel;
-            float levelRatio;
-            if (levelGap <= 0) {
-                levelRatio = 1.0f;
-            } else if (levelGap <= 50) {
-                levelRatio = 1.0f - (levelGap / 50.0f);
-            } else {
-                continue;
-            }
-
-            float emitterMaxSlow = getMaxSlowPercent(emitterDignity);
-            int dignityGap = emitterDignity - selfDignity;
-            float effectRatio = Math.min(1.0f, dignityGap / (float) Math.max(1, emitterDignity));
-
-            double dist = Math.sqrt(distSq);
-            float distanceRatio = Math.max(0f, 1.0f - (float) (dist / auraRadius));
-
-            float slowFromThisEmitter = emitterMaxSlow * effectRatio * distanceRatio * levelRatio;
-            maxSlowReceived = Math.max(maxSlowReceived, slowFromThisEmitter);
+        if (bow == null) { bow = new Bow(); BOWS.put(uuid, bow); }
+        if (degree > bow.degree || !emitter.equals(bow.emitter)) {               // nouveau degre plus fort : il plie tout de suite
+            bow.nextAt = 0;
+            if (pr != null) NotificationHelper.sendWarning(pr, "<color:#c9a0ff>L'aura de " + name(emitter) + " vous fait plier : "
+                    + DEGREE_NAMES[degree] + " (-" + Math.round(malus * 100) + " % de stats).</color>");
         }
+        bow.degree = degree;
+        bow.emitter = emitter;
+        bow.seen = now;
 
-        String slowId = tierFor(maxSlowReceived);
-        if (slowId != null) {
-            EffectsManager.applyCustomEffect(playerRef, slowId, 1.2f, OverlapBehavior.OVERWRITE, store);
+        if (degree >= 3) EffectsManager.applyCustomEffect(ref, EFFECT_SLOW, 1.2f, OverlapBehavior.OVERWRITE, store);
+        if (degree < 4) {                                                        // geste : tete baissee, inclinaisons
+            if (now >= bow.nextAt) {
+                play(ref, degree, store);
+                bow.nextAt = now + GESTURE_EVERY_MS;
+            }
+            return;
+        }
+        if (bow.holding && now >= bow.holdUntil) {                               // fin de la posture : repit
+            bow.holding = false;
+            com.hypixel.hytale.server.core.entity.AnimationUtils.stopAnimation(ref, com.hypixel.hytale.protocol.AnimationSlot.Emote, store);
+            bow.nextAt = now + FREE_MS;
+        }
+        if (!bow.holding && now >= bow.nextAt) {                                 // posture forcee
+            bow.holding = true;
+            bow.holdUntil = now + HOLD_MS[degree];
+            play(ref, degree, store);
+        }
+        if (bow.holding)
+            EffectsManager.applyCustomEffect(ref, degree >= 6 ? EFFECT_SUBDUED : EFFECT_HELD, 1.2f, OverlapBehavior.OVERWRITE, store);
+    }
+
+    private static void play(Ref<EntityStore> ref, int degree, Store<EntityStore> store) {
+        try {
+            com.hypixel.hytale.server.core.entity.AnimationUtils.playAnimation(ref, com.hypixel.hytale.protocol.AnimationSlot.Emote,
+                    null, "Eldanior_Soumission_" + degree, true, store);
+        } catch (Exception e) {
+            com.eldanior.system.config.EldaniorLogger.error("[Aura] posture " + degree, e);
+        }
+    }
+
+    private static String name(UUID uuid) {
+        try {
+            PlayerRef p = com.hypixel.hytale.server.core.universe.Universe.get().getPlayer(uuid);
+            return p != null ? p.getUsername() : "un noble";
+        } catch (Exception e) {
+            return "un noble";
         }
     }
 
@@ -431,14 +542,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
         return statMap != null ? statMap.get(DefaultEntityStatTypes.getMana()).get() : 0f;
     }
 
-    private static String tierFor(float slow) {
-        if (slow >= 0.55f) return SLOW_HEAVY;
-        if (slow >= 0.30f) return SLOW_MEDIUM;
-        if (slow >= 0.10f) return SLOW_LIGHT;
-        return null;
-    }
-
-    private static double distanceSquared(Vector3d a, Vector3d b) {
+    static double distanceSquared(Vector3d a, Vector3d b) {
         double dx = a.x - b.x;
         double dy = a.y - b.y;
         double dz = a.z - b.z;
@@ -451,6 +555,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
         activeAura.remove(uuid);
         lastDrainMs.remove(uuid);
         lastTier.remove(uuid);
+        BOWS.remove(uuid);
     }
 
     @Nonnull

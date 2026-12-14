@@ -18,6 +18,8 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 /** Avarice (Peche, PK) : +15 % de chance de butin ; en tuant un joueur, 25 % de chance de lui voler un objet de sa barre
  * d'action (recharge d'un jour : PassiveSkill.PECHE_AVARICE). */
@@ -35,7 +37,7 @@ public class Avarice implements IPassiveCombatSkill {
             Player victim = store.getComponent(victimRef, Player.getComponentType());
             Player attacker = store.getComponent(attackerRef, Player.getComponentType());
             if (victim == null || attacker == null) return false;
-            var hotbar = victim.getInventory().getHotbar();
+            var hotbar = Inv.of(victim).getHotbar();
             List<Short> slots = new ArrayList<>();
             for (short i = 0; i < hotbar.getCapacity(); i++) {
                 ItemStack it = hotbar.getItemStack(i);
@@ -46,8 +48,8 @@ public class Avarice implements IPassiveCombatSkill {
             ItemStack stolen = hotbar.getItemStack(slot);
             if (stolen == null) return false;
             hotbar.removeItemStackFromSlot(slot, stolen.getQuantity(), true, false);
-            attacker.getInventory().getCombinedHotbarFirst().addItemStack(stolen);
-            attacker.getPlayerRef().sendMessage(Message.raw("[Avarice] Vous avez volé un objet à votre victime.").color(Color.MAGENTA));
+            Inv.of(attacker).getCombinedHotbarFirst().addItemStack(stolen);
+            Players.send(attacker, Message.raw("[Avarice] Vous avez volé un objet à votre victime.").color(Color.MAGENTA));
             return true;
         } catch (Exception e) {
             EldaniorLogger.error("Avarice", e);

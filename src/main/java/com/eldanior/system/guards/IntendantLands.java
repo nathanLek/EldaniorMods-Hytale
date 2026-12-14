@@ -213,8 +213,6 @@ final class IntendantLands {
     /** Taux du tribut des vassaux (Taxe Imperiale de l'Empire Luo, Taxe Royale du Royaume d'Eldanior) : 10 % par semaine. */
     static final double TRIBUTE_RATE = 0.10;
 
-    static boolean hasVassals(String familyId) { return "luo".equals(familyId) || "eldanior".equals(familyId); }
-
     static String tributeName(String familyId) { return "eldanior".equals(familyId) ? "Taxe Royale" : "Taxe Impériale"; }
 
     /**

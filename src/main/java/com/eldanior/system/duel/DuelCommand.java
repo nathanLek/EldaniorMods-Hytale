@@ -1,6 +1,5 @@
 package com.eldanior.system.duel;
 
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -18,17 +17,18 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class DuelCommand extends AbstractAsyncCommand {
+public final class DuelCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
 
     public DuelCommand() {
         super("duel", "Duel (accept/decline/player)");
-        requireNoPermission();                                   // commande joueur : ouverte a tous
+        // 2026-12-03 : reservee aux admins (permission generee). Les joueurs passent par la touche F sur un joueur, le menu
+        // (touche d'inventaire) et sa cloche (NotificationsTab, qui appelle les methodes statiques de cette commande).
         this.actionArg = this.withRequiredArg("action", "accept|decline|<player>", ArgTypes.STRING);
     }
-
 
     @Nonnull
     @Override
@@ -37,7 +37,7 @@ public class DuelCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -48,100 +48,97 @@ public class DuelCommand extends AbstractAsyncCommand {
                 Player sender = store.getComponent(ref, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
 
                 switch (action.toLowerCase()) {
-                    case "accept" -> {
-                        if (!DuelManager.hasPendingChallenge(senderUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Aucun defi en attente."));
-                            return;
-                        }
-
-                        UUID challengerUUID = DuelManager.getPendingChallenger(senderUUID);
-                        DuelManager.clearChallenge(senderUUID);
-
-                        PlayerRef challengerRef = Universe.get().getPlayer(challengerUUID);
-                        if (challengerRef == null) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Le joueur n'est plus connecte."));
-                            return;
-                        }
-
-                        if (DuelManager.isInDuel(challengerUUID) || DuelManager.isInDuel(senderUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Un des joueurs est deja en duel."));
-                            return;
-                        }
-
-                        // Lancer le duel
-                        DuelManager.startDuel(senderUUID, challengerUUID);
-
-                        sender.getPlayerRef().sendMessage(Message.raw("DUEL COMMENCE ! Battez-vous !"));
-                        challengerRef.sendMessage(Message.raw("DUEL COMMENCE ! " + sender.getPlayerRef().getUsername() + " a accepte !"));
-                    }
-                    case "decline" -> {
-                        if (!DuelManager.hasPendingChallenge(senderUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Aucun defi en attente."));
-                            return;
-                        }
-                        UUID challengerUUID = DuelManager.getPendingChallenger(senderUUID);
-                        DuelManager.clearChallenge(senderUUID);
-
-                        sender.getPlayerRef().sendMessage(Message.raw("Defi refuse."));
-                        PlayerRef challengerRef = Universe.get().getPlayer(challengerUUID);
-                        if (challengerRef != null) {
-                            challengerRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a refuse votre defi."));
-                        }
-                    }
+                    case "accept" -> accept(sender, senderUUID);
+                    case "decline" -> decline(sender, senderUUID);
                     default -> {
                         // Treat action as a player name to challenge
                         String targetName = action;
                         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
                         if (targetRef == null) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable : " + targetName));
+                            Players.send(sender, Message.raw("Joueur introuvable : " + targetName));
                             return;
                         }
 
-                        UUID targetUUID = UUIDExtractor.getUUID(targetRef);
+                        UUID targetUUID = targetRef.getUuid();
                         if (targetUUID == null) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Erreur : impossible d'identifier ce joueur."));
+                            Players.send(sender, Message.raw("Erreur : impossible d'identifier ce joueur."));
                             return;
                         }
 
                         if (targetUUID.equals(senderUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Vous ne pouvez pas vous defier vous-meme."));
+                            Players.send(sender, Message.raw("Vous ne pouvez pas vous defier vous-meme."));
                             return;
                         }
 
                         if (DuelManager.isInDuel(senderUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja en duel."));
+                            Players.send(sender, Message.raw("Vous etes deja en duel."));
                             return;
                         }
 
                         if (DuelManager.isInDuel(targetUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est deja en duel."));
+                            Players.send(sender, Message.raw("" + targetName + " est deja en duel."));
                             return;
                         }
 
                         if (!DuelManager.sendChallenge(senderUUID, targetUUID)) {
-                            sender.getPlayerRef().sendMessage(Message.raw("Vous avez deja un defi en attente ! Attendez qu'il expire ou soit accepte/refuse."));
+                            Players.send(sender, Message.raw("Vous avez deja un defi en attente ! Attendez qu'il expire ou soit accepte/refuse."));
                             return;
                         }
 
-                        sender.getPlayerRef().sendMessage(Message.raw("Defi envoye a " + targetRef.getUsername() + " ! (expire dans 60s)"));
-                        targetRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " vous defie en duel !"));
-                        targetRef.sendMessage(Message.raw("Tapez /es duel accept ou /es duel decline (expire dans 60s)"));
+                        Players.send(sender, Message.raw("Defi envoye a " + targetRef.getUsername() + " ! (expire dans 60s)"));
+                        targetRef.sendMessage(Message.raw("" + Players.name(sender) + " vous defie en duel !"));
+                        targetRef.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire), 60 s pour accepter."));
                     }
                 }
             } catch (Exception e) { e.printStackTrace(); }
         }, world);
     }
 
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return UUIDExtractor.getUUID(pRef);
+    /** Accepter le defi en attente ; aussi appele par les notifications du menu systeme (2026-11-30). */
+    public static void accept(Player sender, UUID senderUUID) {
+            if (!DuelManager.hasPendingChallenge(senderUUID)) {
+                Players.send(sender, Message.raw("Aucun defi en attente."));
+                return;
+            }
+
+            UUID challengerUUID = DuelManager.getPendingChallenger(senderUUID);
+            DuelManager.clearChallenge(senderUUID);
+
+            PlayerRef challengerRef = Universe.get().getPlayer(challengerUUID);
+            if (challengerRef == null) {
+                Players.send(sender, Message.raw("Le joueur n'est plus connecte."));
+                return;
+            }
+
+            if (DuelManager.isInDuel(challengerUUID) || DuelManager.isInDuel(senderUUID)) {
+                Players.send(sender, Message.raw("Un des joueurs est deja en duel."));
+                return;
+            }
+
+            // Lancer le duel
+            DuelManager.startDuel(senderUUID, challengerUUID);
+
+            Players.send(sender, Message.raw("DUEL COMMENCE ! Battez-vous !"));
+            challengerRef.sendMessage(Message.raw("DUEL COMMENCE ! " + Players.name(sender) + " a accepte !"));
+    }
+
+    /** Refuser le defi en attente ; aussi appele par les notifications du menu systeme (2026-11-30). */
+    public static void decline(Player sender, UUID senderUUID) {
+            if (!DuelManager.hasPendingChallenge(senderUUID)) {
+                Players.send(sender, Message.raw("Aucun defi en attente."));
+                return;
+            }
+            UUID challengerUUID = DuelManager.getPendingChallenger(senderUUID);
+            DuelManager.clearChallenge(senderUUID);
+
+            Players.send(sender, Message.raw("Defi refuse."));
+            PlayerRef challengerRef = Universe.get().getPlayer(challengerUUID);
+            if (challengerRef != null) {
+                challengerRef.sendMessage(Message.raw("" + Players.name(sender) + " a refuse votre defi."));
+            }
     }
 }

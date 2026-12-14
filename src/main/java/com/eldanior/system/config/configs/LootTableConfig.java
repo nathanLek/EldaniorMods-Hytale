@@ -12,6 +12,12 @@ public enum LootTableConfig {
     //  DONJON — Armures/armes haut tier + skills 2x (Common 2% → Divine 0.02%)
     // ============================================================
     DUNGEON_CHEST("donjon", 3600,
+            new LootEntry("Eldanior_Manuel_Magie_Combat_CarreauColossal", 1, 1, 1, 1.0),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_Volee", 1, 1, 1, 1.0),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_TourbillonAcier", 1, 1, 1, 1.0),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_Fracas", 1, 1, 1, 1.0),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_LameRasoir", 1, 1, 1, 1.0),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_FrappeVortex", 1, 1, 1, 1.0),
             new LootEntry("Eldanior_Manuel_Magie_Temps_Presage", 1, 1, 1, 0.3),
             new LootEntry("Eldanior_Manuel_Magie_Terre_PlanArchitecte", 1, 1, 1, 0.3),
             new LootEntry("Eldanior_Manuel_Magie_Feu_PluieCometes", 1, 1, 1, 0.3),
@@ -223,6 +229,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_good_omen",            1, 1, 1, 2),
             new LootEntry("skill_page_haunting_thrust",      1, 1, 1, 2),
             new LootEntry("skill_page_hunter_guard",         1, 1, 1, 2),
+            new LootEntry("skill_page_armor_breaker_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_cleave_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_duelist_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_duelist_swiftness",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_eagle_eye",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_executioner_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_fortune_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_guardian_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_last_stand_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_light_reflexes",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_light_step_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_mentor_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_purification_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_resilience_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_scholar_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_thorns_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_tracker",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_unshakable_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_1",   1, 1, 1, 2), // passif-nouveau
+            new LootEntry("skill_page_war_banner_1",   1, 1, 1, 2), // passif-nouveau
             new LootEntry("skill_page_instinctive_strike",   1, 1, 1, 2),
             new LootEntry("skill_page_iron_resolve",         1, 1, 1, 2),
             new LootEntry("skill_page_lucky_strike",         1, 1, 1, 2),
@@ -257,6 +315,58 @@ public enum LootTableConfig {
 
             // --- Compétences Uncommon (1%) — 2x vs donjon_common ---
             new LootEntry("skill_page_bronze_skin",          1, 1, 1, 1),
+            new LootEntry("skill_page_armor_breaker_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_cleave_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_combatant_swiftness",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_executioner_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_fortune_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_guardian_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_hawk_eye",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_last_stand_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_light_step_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_master_tracker",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_mentor_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_psychic_awareness",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_purification_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_resilience_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_thorns_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_thunder_reflexes",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_unshakable_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_2",     1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_war_banner_2",     1, 1, 1, 1), // passif-nouveau
             new LootEntry("skill_page_predatory_strike",     1, 1, 1, 1),
             new LootEntry("skill_page_arcane_shield",         1, 1, 1, 1),
             new LootEntry("skill_page_astral_cloak",          1, 1, 1, 1),
@@ -319,6 +429,11 @@ public enum LootTableConfig {
             new LootEntry("Eldanior_Parchemin_Metier_Armurerie",            1, 1, 1, 0.5),
             new LootEntry("Eldanior_Parchemin_Metier_Forge_Armes",          1, 1, 1, 0.5),
             new LootEntry("Eldanior_Parchemin_Metier_Tannerie",             1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Couture",               1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Maconnerie",            1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Ebenisterie",           1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Peche",                 1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Arcanes",               1, 1, 1, 0.4),
             new LootEntry("Eldanior_Parchemin_Metier_Alchimie",             1, 1, 1, 0.5),
             new LootEntry("Eldanior_Parchemin_Metier_Scierie",              1, 1, 1, 0.8),
             new LootEntry("Eldanior_Parchemin_Metier_Agriculture",          1, 1, 1, 0.8),
@@ -331,6 +446,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_crushing_pressure",           1, 1, 1, 0.6),
             new LootEntry("skill_page_destiny_strike",              1, 1, 1, 0.6),
             new LootEntry("skill_page_dragon_lungs",                1, 1, 1, 0.6),
+            new LootEntry("skill_page_armor_breaker_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_backstab_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_cleave_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_duelist_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_eagle_vision",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_executioner_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_fortune_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_guardian_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_last_stand_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_light_step_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_lightning_reflexes",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_mentor_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_mind_reader",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_purification_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_resilience_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_thorns_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_unshakable_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_war_banner_3",                 1, 1, 1, 0.6), // passif-nouveau
+            new LootEntry("skill_page_warrior_swiftness",                 1, 1, 1, 0.6), // passif-nouveau
             new LootEntry("skill_page_fury_strike",                 1, 1, 1, 0.6),
             new LootEntry("skill_page_great_axe_mastery",           1, 1, 1, 0.6),
             new LootEntry("skill_page_halberd_mastery",             1, 1, 1, 0.6),
@@ -384,6 +551,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_mana_ocean",                   1, 1, 1, 0.2),
             new LootEntry("skill_page_perfect_parry",                1, 1, 1, 0.2),
             new LootEntry("skill_page_phoenix_blood",                1, 1, 1, 0.2),
+            new LootEntry("skill_page_armor_breaker_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_berserker_swiftness",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_cleave_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_detection_of_vital_points",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_divine_reflexes",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_duelist_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_executioner_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_fortune_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_guardian_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_last_stand_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_light_step_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mentor_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_omniscient_vision",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_purification_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_resilience_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_soul_reader",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_thorns_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_unshakable_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_4",               1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_war_banner_4",               1, 1, 1, 0.2), // passif-nouveau
             new LootEntry("skill_page_seismic_strike",               1, 1, 1, 0.2),
             new LootEntry("skill_page_sniper_mastery",               1, 1, 1, 0.2),
             new LootEntry("skill_page_steel_skin",                   1, 1, 1, 0.2),
@@ -555,6 +774,12 @@ public enum LootTableConfig {
     //  DONJON COMMON — Armures/armes bas tier + skills (Common 5% → Rare 1%)
     // ============================================================
     DUNGEON_COMMON_CHEST("donjon_common", 2880,
+            new LootEntry("Eldanior_Manuel_Magie_Combat_CarreauColossal", 1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_Volee", 1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_TourbillonAcier", 1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_Fracas", 1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_LameRasoir", 1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_FrappeVortex", 1, 1, 1, 0.6),
             new LootEntry("Eldanior_Manuel_Magie_Terre_Racines", 1, 1, 1, 0.3),
             new LootEntry("Eldanior_Manuel_Magie_Terre_SablesMouvants", 1, 1, 1, 0.3),
             new LootEntry("Eldanior_Manuel_Magie_Lumiere_Miracle", 1, 1, 1, 0.3),
@@ -726,6 +951,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_good_omen",            1, 1, 1, 1),
             new LootEntry("skill_page_haunting_thrust",      1, 1, 1, 1),
             new LootEntry("skill_page_hunter_guard",         1, 1, 1, 1),
+            new LootEntry("skill_page_armor_breaker_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_cleave_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_swiftness",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_eagle_eye",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_executioner_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_fortune_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_guardian_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_last_stand_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_light_reflexes",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_light_step_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_mentor_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_purification_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_resilience_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_scholar_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_thorns_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_tracker",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_unshakable_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_war_banner_1",   1, 1, 1, 1), // passif-nouveau
             new LootEntry("skill_page_instinctive_strike",   1, 1, 1, 1),
             new LootEntry("skill_page_iron_resolve",         1, 1, 1, 1),
             new LootEntry("skill_page_lucky_strike",         1, 1, 1, 1),
@@ -760,6 +1037,58 @@ public enum LootTableConfig {
 
             // --- Compétences Uncommon (0.5%) ---
             new LootEntry("skill_page_bronze_skin",          1, 1, 1, 0.5),
+            new LootEntry("skill_page_armor_breaker_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_cleave_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_combatant_swiftness",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_duelist_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_executioner_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_fortune_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_guardian_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_hawk_eye",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_last_stand_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_light_step_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_master_tracker",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_mentor_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_psychic_awareness",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_purification_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_resilience_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_thorns_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_thunder_reflexes",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_unshakable_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_war_banner_2",     1, 1, 1, 0.5), // passif-nouveau
             new LootEntry("skill_page_predatory_strike",     1, 1, 1, 0.5),
             new LootEntry("skill_page_arcane_shield",         1, 1, 1, 0.5),
             new LootEntry("skill_page_astral_cloak",          1, 1, 1, 0.5),
@@ -822,6 +1151,11 @@ public enum LootTableConfig {
             new LootEntry("Eldanior_Parchemin_Metier_Armurerie",            1, 1, 1, 0.4),
             new LootEntry("Eldanior_Parchemin_Metier_Forge_Armes",          1, 1, 1, 0.4),
             new LootEntry("Eldanior_Parchemin_Metier_Tannerie",             1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Parchemin_Metier_Couture",               1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Parchemin_Metier_Maconnerie",            1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Parchemin_Metier_Ebenisterie",           1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Parchemin_Metier_Peche",                 1, 1, 1, 0.6),
+            new LootEntry("Eldanior_Parchemin_Metier_Arcanes",               1, 1, 1, 0.3),
             new LootEntry("Eldanior_Parchemin_Metier_Alchimie",             1, 1, 1, 0.4),
             new LootEntry("Eldanior_Parchemin_Metier_Scierie",              1, 1, 1, 0.6),
             new LootEntry("Eldanior_Parchemin_Metier_Agriculture",          1, 1, 1, 0.6),
@@ -834,6 +1168,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_crushing_pressure",           1, 1, 1, 0.2),
             new LootEntry("skill_page_destiny_strike",              1, 1, 1, 0.2),
             new LootEntry("skill_page_dragon_lungs",                1, 1, 1, 0.2),
+            new LootEntry("skill_page_armor_breaker_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_backstab_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_cleave_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_duelist_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_eagle_vision",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_executioner_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_fortune_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_guardian_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_last_stand_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_light_step_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_lightning_reflexes",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mentor_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mind_reader",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_purification_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_resilience_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_thorns_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_unshakable_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_war_banner_3",                 1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_warrior_swiftness",                 1, 1, 1, 0.2), // passif-nouveau
             new LootEntry("skill_page_fury_strike",                 1, 1, 1, 0.2),
             new LootEntry("skill_page_great_axe_mastery",           1, 1, 1, 0.2),
             new LootEntry("skill_page_halberd_mastery",             1, 1, 1, 0.2),
@@ -887,6 +1273,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_mana_ocean",                   1, 1, 1, 0.1),
             new LootEntry("skill_page_perfect_parry",                1, 1, 1, 0.1),
             new LootEntry("skill_page_phoenix_blood",                1, 1, 1, 0.1),
+            new LootEntry("skill_page_armor_breaker_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_berserker_swiftness",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_cleave_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_detection_of_vital_points",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_divine_reflexes",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_duelist_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_executioner_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_fortune_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_guardian_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_last_stand_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_light_step_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_mentor_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_omniscient_vision",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_purification_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_resilience_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_soul_reader",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_thorns_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_unshakable_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_war_banner_4",               1, 1, 1, 0.1), // passif-nouveau
             new LootEntry("skill_page_seismic_strike",               1, 1, 1, 0.1),
             new LootEntry("skill_page_sniper_mastery",               1, 1, 1, 0.1),
             new LootEntry("skill_page_steel_skin",                   1, 1, 1, 0.1),
@@ -1185,6 +1623,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_good_omen",            1, 1, 1, 35),
             new LootEntry("skill_page_haunting_thrust",      1, 1, 1, 35),
             new LootEntry("skill_page_hunter_guard",         1, 1, 1, 35),
+            new LootEntry("skill_page_armor_breaker_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_cleave_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_duelist_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_duelist_swiftness",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_eagle_eye",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_executioner_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_fortune_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_guardian_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_last_stand_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_light_reflexes",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_light_step_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_mentor_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_purification_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_resilience_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_scholar_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_thorns_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_tracker",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_unshakable_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_1",   1, 1, 1, 35), // passif-nouveau
+            new LootEntry("skill_page_war_banner_1",   1, 1, 1, 35), // passif-nouveau
             new LootEntry("skill_page_instinctive_strike",   1, 1, 1, 35),
             new LootEntry("skill_page_iron_resolve",         1, 1, 1, 35),
             new LootEntry("skill_page_lucky_strike",         1, 1, 1, 35),
@@ -1219,6 +1709,58 @@ public enum LootTableConfig {
 
             // --- Compétences Uncommon (25%) ---
             new LootEntry("skill_page_bronze_skin",          1, 1, 1, 25),
+            new LootEntry("skill_page_armor_breaker_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_cleave_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_combatant_swiftness",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_duelist_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_executioner_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_fortune_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_guardian_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_hawk_eye",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_last_stand_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_light_step_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_master_tracker",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_mentor_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_psychic_awareness",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_purification_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_resilience_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_thorns_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_thunder_reflexes",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_unshakable_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_2",     1, 1, 1, 25), // passif-nouveau
+            new LootEntry("skill_page_war_banner_2",     1, 1, 1, 25), // passif-nouveau
             new LootEntry("skill_page_predatory_strike",     1, 1, 1, 25),
             new LootEntry("skill_page_arcane_shield",         1, 1, 1, 25),
             new LootEntry("skill_page_astral_cloak",          1, 1, 1, 25),
@@ -1282,6 +1824,11 @@ public enum LootTableConfig {
             new LootEntry("Eldanior_Parchemin_Metier_Forge_Armes",          1, 1, 1, 20),
             new LootEntry("Eldanior_Parchemin_Metier_Forge_Divine",         1, 1, 1, 3),
             new LootEntry("Eldanior_Parchemin_Metier_Tannerie",             1, 1, 1, 30),
+            new LootEntry("Eldanior_Parchemin_Metier_Couture",               1, 1, 1, 30),
+            new LootEntry("Eldanior_Parchemin_Metier_Maconnerie",            1, 1, 1, 30),
+            new LootEntry("Eldanior_Parchemin_Metier_Ebenisterie",           1, 1, 1, 30),
+            new LootEntry("Eldanior_Parchemin_Metier_Peche",                 1, 1, 1, 30),
+            new LootEntry("Eldanior_Parchemin_Metier_Arcanes",               1, 1, 1, 15),
             new LootEntry("Eldanior_Parchemin_Metier_Alchimie",             1, 1, 1, 20),
             new LootEntry("Eldanior_Parchemin_Metier_Scierie",              1, 1, 1, 30),
             new LootEntry("Eldanior_Parchemin_Metier_Agriculture",          1, 1, 1, 30),
@@ -1294,6 +1841,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_crushing_pressure",           1, 1, 1, 15),
             new LootEntry("skill_page_destiny_strike",              1, 1, 1, 15),
             new LootEntry("skill_page_dragon_lungs",                1, 1, 1, 15),
+            new LootEntry("skill_page_armor_breaker_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_backstab_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_cleave_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_duelist_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_eagle_vision",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_executioner_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_fortune_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_guardian_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_last_stand_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_light_step_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_lightning_reflexes",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_mentor_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_mind_reader",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_purification_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_resilience_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_thorns_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_unshakable_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_war_banner_3",                 1, 1, 1, 15), // passif-nouveau
+            new LootEntry("skill_page_warrior_swiftness",                 1, 1, 1, 15), // passif-nouveau
             new LootEntry("skill_page_fury_strike",                 1, 1, 1, 15),
             new LootEntry("skill_page_great_axe_mastery",           1, 1, 1, 15),
             new LootEntry("skill_page_halberd_mastery",             1, 1, 1, 15),
@@ -1347,6 +1946,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_mana_ocean",                   1, 1, 1, 10),
             new LootEntry("skill_page_perfect_parry",                1, 1, 1, 10),
             new LootEntry("skill_page_phoenix_blood",                1, 1, 1, 10),
+            new LootEntry("skill_page_armor_breaker_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_berserker_swiftness",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_cleave_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_detection_of_vital_points",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_divine_reflexes",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_duelist_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_executioner_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_fortune_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_guardian_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_last_stand_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_light_step_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_mentor_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_omniscient_vision",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_purification_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_resilience_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_soul_reader",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_thorns_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_unshakable_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_4",               1, 1, 1, 10), // passif-nouveau
+            new LootEntry("skill_page_war_banner_4",               1, 1, 1, 10), // passif-nouveau
             new LootEntry("skill_page_seismic_strike",               1, 1, 1, 10),
             new LootEntry("skill_page_sniper_mastery",               1, 1, 1, 10),
             new LootEntry("skill_page_steel_skin",                   1, 1, 1, 10),
@@ -1359,6 +2010,58 @@ public enum LootTableConfig {
 
             // --- Compétences Unique (0.2% ≈ 1/500) ---
             new LootEntry("skill_page_obsidian_skin",        1, 1, 1, 0.2),
+            new LootEntry("skill_page_all_seeing_eye",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_backstab_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_cleave_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_cosmic_reflexes",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_demigod_swiftness",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_duelist_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_executioner_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_fortune_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_guardian_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_last_stand_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_light_step_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mauvais_presage",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_mentor_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_purification_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_resilience_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_thorns_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_true_sight",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_unshakable_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_5",       1, 1, 1, 0.2), // passif-nouveau
+            new LootEntry("skill_page_war_banner_5",       1, 1, 1, 0.2), // passif-nouveau
             new LootEntry("skill_page_phantom_strike",       1, 1, 1, 0.2),
 
             // --- Compétences Épique (8%) ---
@@ -1413,6 +2116,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_time_dodge",                   1, 1, 1, 0.05),
 
             // --- Compétences Légendaires (0.05% ≈ 1/2000) ---
+            new LootEntry("skill_page_armor_breaker_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_backstab_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_cleave_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_duelist_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_dyna_aegis",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_fortune_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_genesis_vision",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_god_slayer_swiftness",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_guardian_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_koda_judgment",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_last_stand_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_light_step_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_mana_heart",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_mentor_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_omni_sight",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_purification_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_resilience_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_steadfast_guard_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_unshakable_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_6",   1, 1, 1, 0.05), // passif-nouveau
+            new LootEntry("skill_page_war_banner_6",   1, 1, 1, 0.05), // passif-nouveau
             new LootEntry("skill_page_annihilator_strike",   1, 1, 1, 0.05),
             new LootEntry("skill_page_diamond_skin",         1, 1, 1, 0.05),
             new LootEntry("skill_page_fly",                  1, 1, 1, 0.05),
@@ -1481,6 +2236,12 @@ public enum LootTableConfig {
     //  DEFAULT — Ingrédients + Ores + skills (Common 2%, Uncommon 1%)
     // ============================================================
     DEFAULT("default", 900,
+            new LootEntry("Eldanior_Manuel_Magie_Combat_CarreauColossal", 1, 1, 1, 0.4),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_Volee", 1, 1, 1, 0.4),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_TourbillonAcier", 1, 1, 1, 0.4),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_Fracas", 1, 1, 1, 0.4),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_LameRasoir", 1, 1, 1, 0.4),
+            new LootEntry("Eldanior_Manuel_Magie_Combat_FrappeVortex", 1, 1, 1, 0.4),
             new LootEntry("Eldanior_Manuel_Magie_Combat_LancerDePieces", 1, 1, 1, 0.8),
             new LootEntry("Eldanior_Manuel_Magie_Combat_PluieDeFleches", 1, 1, 1, 0.8),
             new LootEntry("Eldanior_Manuel_Magie_Tenebres_VoileDeFumee", 1, 1, 1, 0.8),
@@ -1660,6 +2421,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_good_omen",            1, 1, 1, 1),
             new LootEntry("skill_page_haunting_thrust",      1, 1, 1, 1),
             new LootEntry("skill_page_hunter_guard",         1, 1, 1, 1),
+            new LootEntry("skill_page_armor_breaker_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_cleave_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_swiftness",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_eagle_eye",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_executioner_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_fortune_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_guardian_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_last_stand_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_light_reflexes",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_light_step_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_mentor_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_purification_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_resilience_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_scholar_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_thorns_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_tracker",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_unshakable_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_1",   1, 1, 1, 1), // passif-nouveau
+            new LootEntry("skill_page_war_banner_1",   1, 1, 1, 1), // passif-nouveau
             new LootEntry("skill_page_instinctive_strike",   1, 1, 1, 1),
             new LootEntry("skill_page_iron_resolve",         1, 1, 1, 1),
             new LootEntry("skill_page_lucky_strike",         1, 1, 1, 1),
@@ -1694,6 +2507,58 @@ public enum LootTableConfig {
 
             // --- Compétences Uncommon (0.5%) ---
             new LootEntry("skill_page_bronze_skin",          1, 1, 1, 0.5),
+            new LootEntry("skill_page_armor_breaker_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_cleave_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_combatant_swiftness",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_duelist_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_executioner_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_fortune_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_guardian_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_hawk_eye",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_last_stand_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_light_step_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_master_tracker",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_mentor_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_psychic_awareness",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_purification_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_resilience_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_thorns_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_thunder_reflexes",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_unshakable_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_2",     1, 1, 1, 0.5), // passif-nouveau
+            new LootEntry("skill_page_war_banner_2",     1, 1, 1, 0.5), // passif-nouveau
             new LootEntry("skill_page_predatory_strike",     1, 1, 1, 0.5),
             new LootEntry("skill_page_arcane_shield",         1, 1, 1, 0.5),
             new LootEntry("skill_page_astral_cloak",          1, 1, 1, 0.5),
@@ -1756,6 +2621,11 @@ public enum LootTableConfig {
             new LootEntry("Eldanior_Parchemin_Metier_Armurerie",            1, 1, 1, 0.5),
             new LootEntry("Eldanior_Parchemin_Metier_Forge_Armes",          1, 1, 1, 0.5),
             new LootEntry("Eldanior_Parchemin_Metier_Tannerie",             1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Couture",               1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Maconnerie",            1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Ebenisterie",           1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Peche",                 1, 1, 1, 0.8),
+            new LootEntry("Eldanior_Parchemin_Metier_Arcanes",               1, 1, 1, 0.4),
             new LootEntry("Eldanior_Parchemin_Metier_Alchimie",             1, 1, 1, 0.5),
             new LootEntry("Eldanior_Parchemin_Metier_Scierie",              1, 1, 1, 0.8),
             new LootEntry("Eldanior_Parchemin_Metier_Agriculture",          1, 1, 1, 0.8),
@@ -1768,6 +2638,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_crushing_pressure",           1, 1, 1, 0.3),
             new LootEntry("skill_page_destiny_strike",              1, 1, 1, 0.3),
             new LootEntry("skill_page_dragon_lungs",                1, 1, 1, 0.3),
+            new LootEntry("skill_page_armor_breaker_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_backstab_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_cleave_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_duelist_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_eagle_vision",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_executioner_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_fortune_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_guardian_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_last_stand_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_light_step_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_lightning_reflexes",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_mentor_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_mind_reader",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_purification_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_resilience_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_thorns_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_unshakable_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_war_banner_3",                 1, 1, 1, 0.3), // passif-nouveau
+            new LootEntry("skill_page_warrior_swiftness",                 1, 1, 1, 0.3), // passif-nouveau
             new LootEntry("skill_page_fury_strike",                 1, 1, 1, 0.3),
             new LootEntry("skill_page_great_axe_mastery",           1, 1, 1, 0.3),
             new LootEntry("skill_page_halberd_mastery",             1, 1, 1, 0.3),
@@ -1821,6 +2743,58 @@ public enum LootTableConfig {
             new LootEntry("skill_page_mana_ocean",                   1, 1, 1, 0.1),
             new LootEntry("skill_page_perfect_parry",                1, 1, 1, 0.1),
             new LootEntry("skill_page_phoenix_blood",                1, 1, 1, 0.1),
+            new LootEntry("skill_page_armor_breaker_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_berserker_swiftness",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_cleave_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_detection_of_vital_points",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_divine_reflexes",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_duelist_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_executioner_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_fortune_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_guardian_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_last_stand_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_light_step_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_mentor_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_omniscient_vision",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_purification_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_resilience_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_soul_reader",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_thorns_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_unshakable_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_4",               1, 1, 1, 0.1), // passif-nouveau
+            new LootEntry("skill_page_war_banner_4",               1, 1, 1, 0.1), // passif-nouveau
             new LootEntry("skill_page_seismic_strike",               1, 1, 1, 0.1),
             new LootEntry("skill_page_sniper_mastery",               1, 1, 1, 0.1),
             new LootEntry("skill_page_steel_skin",                   1, 1, 1, 0.1),
@@ -2182,6 +3156,58 @@ public enum LootTableConfig {
             new LootEntry("Weapon_Shield_Praetorian",   1, 1, 1, 4),
             new LootEntry("Weapon_Shortbow_Vampire",    1, 1, 1, 6),
             new LootEntry("skill_page_battle_frenzy",   1, 1, 1, 3),
+            new LootEntry("skill_page_armor_breaker_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_arrow_ward_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_berserker_blood_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_bloodthirst_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_brutal_crit_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_calm_mind_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_cleave_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_combatant_swiftness",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_counter_dodge_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_curse_reflect_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_defiant_gaze_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_dodge_recovery_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_duelist_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_duelist_ward_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_elemental_skin_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_executioner_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_fast_learner_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_feather_fall_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_first_hit_ward_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_fortune_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_giant_slayer_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_giant_ward_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_green_thumb_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_guardian_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_hardened_body_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_hawk_eye",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_heavy_armor_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_iron_spirit_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_last_stand_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_light_step_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_lumberjack_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_mana_thrift_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_master_tracker",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_mentor_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_psychic_awareness",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_purification_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_quick_reflexes_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_resilience_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_rune_attunement_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_rune_flow_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_shadow_step_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_silver_tongue_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_storm_skin_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_straight_spine_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_stun_strike_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_thorns_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_thunder_reflexes",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_unbending_soul_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_unshakable_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_venom_blade_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_victor_feast_2",1, 1, 1, 3), // passif-nouveau
+            new LootEntry("skill_page_war_banner_2",1, 1, 1, 3), // passif-nouveau
             new LootEntry("skill_page_predatory_strike",1, 1, 1, 3),
             new LootEntry("skill_page_soul_stealer",    1, 1, 1, 2),
             new LootEntry("skill_page_spellblade",      1, 1, 1, 3),

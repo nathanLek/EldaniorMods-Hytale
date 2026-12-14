@@ -23,16 +23,16 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * /es observateur <proposer|revoquer|renoncer|liste|nom> [--joueur nom] [--trone roi|empereur] [--nom nom d'emprunt]
+ * /es observateur &lt;proposer|revoquer|renoncer|liste|nom> [--joueur nom] [--trone roi|empereur] [--nom nom d'emprunt]
  *  - proposer --joueur X : le Roi ou l'Empereur Luo propose a X de devenir son Observateur (fenetre chez X).
  *  - revoquer : le souverain retire le titre a son Observateur (classe d'avant rendue, tout de suite ou a la connexion).
  *  - renoncer : l'Observateur rend son titre lui-meme.
  *  - liste : qui sert quel trone.
- *  - executer --joueur <nom de l'Observateur> : le souverain le fait executer (personnage efface, niveau 1, point d'apparition).
+ *  - executer --joueur &lt;nom de l'Observateur> : le souverain le fait executer (personnage efface, niveau 1, point d'apparition).
  *  - nom --nom X : l'Observateur se fait appeler X (nameplate) ; sans --nom, il reprend son vrai nom.
  * Les admins choisissent le trone avec --trone (pour tester sans etre Roi ni Empereur).
  */
-public class ObservateurCommand extends AbstractAsyncCommand {
+public final class ObservateurCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final OptionalArg<String> playerArg;

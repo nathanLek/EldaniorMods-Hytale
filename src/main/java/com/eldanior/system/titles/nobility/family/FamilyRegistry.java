@@ -21,10 +21,10 @@ import java.util.concurrent.ConcurrentHashMap;
  *    lecture des membres connectes) ;
  *  - le livre de comptes : les JOURNAL dernieres operations (depots, retraits, achats, entrees, rangs, ordres) ;
  *  - les exclusions en attente d'un membre absent (appliquees a sa connexion, PlayerLoginSystem).
- * Fichier eldanior_data/family_registry.properties : m.<famille>.<uuid> = nom|rang|niveau|classe|vu ;
- * l.<famille>.<n> = instant|texte ; k.<famille>.<uuid> = 1 ; w.<famille>.<uuid> = 1 (manuel du 1er Mouvement deja remis,
- * FamilyMovements, 2026-11-12) ; r.<famille>.<uuid> = rang a appliquer a sa connexion (2026-11-18) ;
- * a.<famille> = allocation hebdomadaire des Doyens et du Seigneur sur les coffres ; s.<famille>.<uuid> = debut|depense (semaine).
+ * Fichier eldanior_data/family_registry.properties : m.&lt;famille>.&lt;uuid> = nom|rang|niveau|classe|vu ;
+ * l.&lt;famille>.&lt;n> = instant|texte ; k.&lt;famille>.&lt;uuid> = 1 ; w.&lt;famille>.&lt;uuid> = 1 (manuel du 1er Mouvement deja remis,
+ * FamilyMovements, 2026-11-12) ; r.&lt;famille>.&lt;uuid> = rang a appliquer a sa connexion (2026-11-18) ;
+ * a.&lt;famille> = allocation hebdomadaire des Doyens et du Seigneur sur les coffres ; s.&lt;famille>.&lt;uuid> = debut|depense (semaine).
  */
 public final class FamilyRegistry {
 
@@ -193,13 +193,6 @@ public final class FamilyRegistry {
         var m = familyId == null || uuid == null ? null : spending.get(FamilyManager.migrateId(familyId));
         long[] v = m != null ? m.get(uuid) : null;
         return v == null || System.currentTimeMillis() - v[0] > WEEK_MS ? 0 : v[1];
-    }
-
-    /** Debut de la semaine de depenses de ce membre (0 : aucune depense en cours). */
-    public static long spendingSince(String familyId, UUID uuid) {
-        var m = familyId == null || uuid == null ? null : spending.get(FamilyManager.migrateId(familyId));
-        long[] v = m != null ? m.get(uuid) : null;
-        return v == null || System.currentTimeMillis() - v[0] > WEEK_MS ? 0 : v[0];
     }
 
     public static void addSpent(String familyId, UUID uuid, long amount) {

@@ -9,7 +9,6 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import org.joml.Vector3d;
 
 import java.util.HashMap;
@@ -30,7 +29,6 @@ public final class Resurrection implements RuneSpell {
     private static final long DURATION_MS = 15_000, GRACE_MS = 2_000, GLOW_EVERY_MS = 1_000;
     private static final double RADIUS = 15.0, WAVE_RADIUS = 5.0, WAVE_PUSH = 8.0;
     private static final float REVIVE_HEALTH = 0.5f, WAVE = 150f, UNDEAD_MULTIPLIER = 2f;
-    private static final String[] UNDEAD = {"Skeleton", "Zombie", "Undead", "Ghoul", "Wraith", "Mummy", "Lich", "Ghost"};
 
     // ===== Assets =====
     private static final String FX_BLESS = "Bifrost_Divine", FX_PILLAR = "Bifrost_Pillar", FX_HEAL = "Apollo_Heal_Pulse";
@@ -123,17 +121,9 @@ public final class Resurrection implements RuneSpell {
                 if (q == null) continue;
                 Vector3d out = new Vector3d(q.x - p.x, 0, q.z - p.z);
                 if (out.lengthSquared() < 1e-4) out.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Elemental", isUndead(e, store) ? WAVE * UNDEAD_MULTIPLIER : WAVE, out.normalize().mul(WAVE_PUSH).add(0, 3, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? WAVE * UNDEAD_MULTIPLIER : WAVE, out.normalize().mul(WAVE_PUSH).add(0, 3, 0), "Impact_Strong", cb);
                 SpellFx.fx(FX_BLESS, new Vector3d(q).add(0, 1, 0), 0.6f, store, cb);
             }
-        }
-
-        private static boolean isUndead(Ref<EntityStore> e, Store<EntityStore> store) {
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
-            String type = npc != null ? npc.getNPCTypeId() : null;
-            if (type == null) return false;
-            for (String k : UNDEAD) if (type.contains(k)) return true;
-            return false;
         }
 
         @Override

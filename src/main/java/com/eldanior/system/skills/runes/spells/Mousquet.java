@@ -34,6 +34,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Inv;
 
 /**
  * Armes a feu (2026-11-15, v2) : le mousquet (Weapon_Mousquet, facon Brown Bess), les trois mousquets legendaires et les
@@ -97,7 +98,7 @@ public final class Mousquet {
     /** Sac du tireur (barre, reserve, sac a dos) : munitions retirees et comptees ici. */
     static CombinedItemContainer bag(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         Player p = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        if (p != null && p.getInventory() != null) return p.getInventory().getCombinedBackpackStorageHotbar();
+        if (p != null && Inv.of(p) != null) return Inv.of(p).getCombinedBackpackStorageHotbar();
         return InventoryComponent.getCombined(store, ref, InventoryComponent.HOTBAR_STORAGE_BACKPACK);
     }
 
@@ -205,7 +206,7 @@ public final class Mousquet {
         return Math.round(endurance(ref, store) * (a != null ? a.scope : 1f));
     }
 
-    /** Multiplicateur des degats au corps a corps d'un mousquet (baionnette) ; 1 pour une balle (deja calculee). */
+    /* Multiplicateur des degats au corps a corps d'un mousquet (baionnette) ; 1 pour une balle (deja calculee). */
     /** Marque une cible touchee par une balle (et purge les vieilles marques : cibles du canon, des Colts, mortes...). */
     private static void markBullet(Ref<EntityStore> e) {
         long now = System.currentTimeMillis();
@@ -351,15 +352,9 @@ public final class Mousquet {
             settle(m, System.currentTimeMillis() + 1);
     }
 
-    /** Balles restantes dans le chargeur des Colts (pour l'affichage eventuel). */
-    static int coltRounds(UUID uuid) {
-        Mag m = uuid == null ? null : MAGS.get(uuid);
-        return m == null || !ArtefactWeapons.AIGLES.equals(m.weapon) ? 0 : m.rounds;
-    }
-
     private static String heldId(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         Player p = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        ItemStack item = p != null && p.getInventory() != null ? p.getInventory().getActiveHotbarItem() : null;
+        ItemStack item = p != null && Inv.of(p) != null ? Inv.of(p).getActiveHotbarItem() : null;
         return item != null && !item.isEmpty() ? item.getItemId() : null;
     }
 
@@ -797,13 +792,13 @@ public final class Mousquet {
     private static synchronized void applyLod() {
         try {
             if (AIMING.isEmpty()) {
-                if (savedLod != null) EntityTrackerSystems.LODCull.ENTITY_LOD_RATIO = savedLod;
+                if (savedLod != null) EntityTrackerSystems.ENTITY_LOD_RATIO = savedLod;
                 savedLod = null;
                 return;
             }
-            if (savedLod == null) savedLod = EntityTrackerSystems.LODCull.ENTITY_LOD_RATIO;
+            if (savedLod == null) savedLod = EntityTrackerSystems.ENTITY_LOD_RATIO;
             double far = AIMING.values().stream().mapToDouble(Double::doubleValue).max().orElse(160);
-            EntityTrackerSystems.LODCull.ENTITY_LOD_RATIO = Math.min(savedLod, ENTITY_THICKNESS / (far * far));
+            EntityTrackerSystems.ENTITY_LOD_RATIO = Math.min(savedLod, ENTITY_THICKNESS / (far * far));
         } catch (Exception e) {
             EldaniorLogger.error("Mousquet: distance de vue", e);
         }

@@ -52,7 +52,7 @@ public final class FamilierEvents {
                 event.setCancelled(true);
                 if (mine != null) FamilierManager.say(pr, mine.espece != espece
                         ? "Vous êtes déjà lié à " + mine.name + " (" + mine.espece.label + "). Un seul compagnon par maître : "
-                          + "relâchez-le depuis son œuf avant d'en adopter un autre."
+                          + "relâchez-le depuis le menu Système (zone Familier) avant d'en adopter un autre."
                         : FamilierManager.refusal(mine), "#e8c060");
                 return;
             }

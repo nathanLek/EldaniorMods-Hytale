@@ -6,7 +6,6 @@ import com.eldanior.system.titles.nobility.NobilityManager;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.NobleFamilyModel;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -25,8 +24,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class RankCommand extends AbstractAsyncCommand {
+public final class RankCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final RequiredArg<String> playerArg;
@@ -46,7 +46,7 @@ public class RankCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -71,22 +71,22 @@ public class RankCommand extends AbstractAsyncCommand {
     }
 
     private void handleSetKing(Player sender, CommandContext ctx, World world) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.rank.setking")) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Pas de permission (Admin requis)."));
+        if (!Players.can(sender, "eldanior.command.rank.setking")) {
+            Players.send(sender, Message.raw("Erreur : Pas de permission (Admin requis)."));
             return;
         }
 
         String targetName = this.playerArg.get(ctx);
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
         if (targetRef == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
+            Players.send(sender, Message.raw("Erreur : Joueur '" + targetName + "' introuvable."));
             return;
         }
 
         try {
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -127,17 +127,17 @@ public class RankCommand extends AbstractAsyncCommand {
             com.eldanior.system.titles.nobility.family.RoyalHouse.sync(ref, store, copy);                // Patriarche d'Eldanior (2026-11-13)
             store.putComponent(ref, type, copy);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est maintenant " + NobilityRank.ROI.getFormattedName() + " !"));
+            Players.send(sender, Message.raw("" + targetName + " est maintenant " + NobilityRank.ROI.getFormattedName() + " !"));
             targetPlayer.sendMessage(Message.raw("Vous etes desormais le " + NobilityRank.ROI.getFormattedName() + " !"));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     private void handleDemote(Player sender, CommandContext ctx, World world) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.rank.demote")) {
+        if (!Players.can(sender, "eldanior.command.rank.demote")) {
             UUID senderUUID;
-            try { senderUUID = getSenderUUID(sender); } catch (Exception e) { return; }
+            try { senderUUID = Players.uuid(sender); } catch (Exception e) { return; }
             if (senderUUID == null || !senderUUID.equals(NobilityManager.getCurrentKingUUID())) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Roi ou un Admin peut retrograder."));
+                Players.send(sender, Message.raw("Seul le Roi ou un Admin peut retrograder."));
                 return;
             }
         }
@@ -146,11 +146,11 @@ public class RankCommand extends AbstractAsyncCommand {
 
         try {
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -161,7 +161,7 @@ public class RankCommand extends AbstractAsyncCommand {
 
             NobilityRank currentRank = NobilityRank.fromString(data.getNobilityRank());
             if (currentRank == null || currentRank == NobilityRank.ROTURIER) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur est deja Roturier.")); return;
+                Players.send(sender, Message.raw("Ce joueur est deja Roturier.")); return;
             }
 
             if (currentRank == NobilityRank.CHEVALIER) NobilityManager.removeKnight(targetUUID);
@@ -187,7 +187,7 @@ public class RankCommand extends AbstractAsyncCommand {
             }
             store.putComponent(ref, type, copy);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " retrogade a " + newRank.getFormattedName()));
+            Players.send(sender, Message.raw("" + targetName + " retrogade a " + newRank.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete retrogade a " + newRank.getFormattedName()));
         } catch (Exception e) { e.printStackTrace(); }
     }
@@ -196,7 +196,7 @@ public class RankCommand extends AbstractAsyncCommand {
         String targetName = this.playerArg.get(ctx);
 
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             var senderRef = sender.getReference();
             if (senderRef == null) return;
             Store<EntityStore> senderStore = senderRef.getStore();
@@ -206,18 +206,18 @@ public class RankCommand extends AbstractAsyncCommand {
 
             NobilityRank senderRank = NobilityRank.fromString(senderData.getNobilityRank());
             if (senderRank == null || !senderRank.isNoble() || senderRank == NobilityRank.CHEVALIER) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous devez etre au moins Baron pour adouber.")); return;
+                Players.send(sender, Message.raw("Vous devez etre au moins Baron pour adouber.")); return;
             }
             if (!NobilityManager.canPromoteKnight(senderUUID, senderRank)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Limite de Chevaliers atteinte (" + senderRank.getMaxKnights() + " max).")); return;
+                Players.send(sender, Message.raw("Limite de Chevaliers atteinte (" + senderRank.getMaxKnights() + " max).")); return;
             }
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -227,7 +227,7 @@ public class RankCommand extends AbstractAsyncCommand {
 
             NobilityRank targetRank = NobilityRank.fromString(data.getNobilityRank());
             if (targetRank != null && targetRank != NobilityRank.ROTURIER) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur a deja un rang.")); return;
+                Players.send(sender, Message.raw("Ce joueur a deja un rang.")); return;
             }
 
             PlayerLevelData copy = (PlayerLevelData) data.clone();
@@ -241,8 +241,8 @@ public class RankCommand extends AbstractAsyncCommand {
             store.putComponent(ref, type, copy);
             NobilityManager.addKnight(senderUUID, targetUUID);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est maintenant votre " + NobilityRank.CHEVALIER.getFormattedName()));
-            targetPlayer.sendMessage(Message.raw("Vous avez ete adoube " + NobilityRank.CHEVALIER.getFormattedName() + " par " + sender.getPlayerRef().getUsername() + " !"));
+            Players.send(sender, Message.raw("" + targetName + " est maintenant votre " + NobilityRank.CHEVALIER.getFormattedName()));
+            targetPlayer.sendMessage(Message.raw("Vous avez ete adoube " + NobilityRank.CHEVALIER.getFormattedName() + " par " + Players.name(sender) + " !"));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
@@ -251,38 +251,38 @@ public class RankCommand extends AbstractAsyncCommand {
 
         try {
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
             Store<EntityStore> store = ref.getStore();
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData data = store.getComponent(ref, type);
-            if (data == null) { sender.getPlayerRef().sendMessage(Message.raw("Aucune donnee.")); return; }
+            if (data == null) { Players.send(sender, Message.raw("Aucune donnee.")); return; }
 
             NobilityRank rank = NobilityRank.fromString(data.getNobilityRank());
             if (rank == null) rank = NobilityRank.ROTURIER;
 
-            sender.getPlayerRef().sendMessage(Message.raw("=== " + targetName + " ==="));
-            sender.getPlayerRef().sendMessage(Message.raw("Rang : " + rank.getFormattedName()));
-            sender.getPlayerRef().sendMessage(Message.raw("Dignite : " + data.getDignity()));
+            Players.send(sender, Message.raw("=== " + targetName + " ==="));
+            Players.send(sender, Message.raw("Rang : " + rank.getFormattedName()));
+            Players.send(sender, Message.raw("Dignite : " + data.getDignity()));
 
             String status = data.getStatus();
             if (status != null && !status.isEmpty()) {
                 String statusDisplay = com.eldanior.system.titles.nobility.family.FamilyRole.labelOf(status);
-                sender.getPlayerRef().sendMessage(Message.raw("Status : " + statusDisplay));
+                Players.send(sender, Message.raw("Status : " + statusDisplay));
             }
 
             String familyId = data.getNobleFamilyId();
             if (familyId != null && !familyId.isEmpty()) {
                 NobleFamilyModel family = FamilyManager.get(familyId);
                 if (family != null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Famille : " + family.getFormattedName()));
-                    sender.getPlayerRef().sendMessage(Message.raw("Devise : " + family.getMotto()));
+                    Players.send(sender, Message.raw("Famille : " + family.getFormattedName()));
+                    Players.send(sender, Message.raw("Devise : " + family.getMotto()));
                 }
             }
 
@@ -291,28 +291,15 @@ public class RankCommand extends AbstractAsyncCommand {
                 if (lord != null) {
                     PlayerRef lordRef = Universe.get().getPlayer(lord);
                     String lordName = (lordRef != null) ? lordRef.getUsername() : "Inconnu";
-                    sender.getPlayerRef().sendMessage(Message.raw("Seigneur : " + lordName));
+                    Players.send(sender, Message.raw("Seigneur : " + lordName));
                 }
             }
 
             if (rank.getMaxKnights() > 0 && rank != NobilityRank.CHEVALIER) {
                 int knightCount = NobilityManager.getKnightsOf(targetUUID).size();
-                sender.getPlayerRef().sendMessage(Message.raw("Chevaliers : " + knightCount + "/" + rank.getMaxKnights()));
+                Players.send(sender, Message.raw("Chevaliers : " + knightCount + "/" + rank.getMaxKnights()));
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
 
-    // ==================== UTILS ====================
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
-
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return extractUUID(pRef);
-    }
 }

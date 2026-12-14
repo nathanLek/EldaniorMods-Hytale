@@ -7,15 +7,13 @@ import com.eldanior.system.classes.models.ClassModel;
 import com.eldanior.system.config.configs.Mobs.MobLevelData;
 import com.eldanior.system.config.configs.StatConfig;
 import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
-import com.eldanior.system.config.Player.PlayerPositionTracker;
 import com.eldanior.system.titles.TitleManager;
 import com.eldanior.system.titles.models.TitleEffect;
 import com.eldanior.system.titles.models.TitleModel;
 import com.eldanior.system.titles.nobility.systems.DignityAuraSystem;
-import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.logger.HytaleLogger;
@@ -23,15 +21,11 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
-import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
-import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
-import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 
 public class CombatStatsSystem extends DamageEventSystem {
 
@@ -44,6 +38,17 @@ public class CombatStatsSystem extends DamageEventSystem {
     public void handle(int index, @Nonnull ArchetypeChunk<EntityStore> archetypeChunk,
                        @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer,
                        @Nonnull Damage damage) {
+        com.eldanior.system.skills.skillsInteraction.PassiveHooks.beginCombat(commandBuffer);   // Epines : frappent avec ce tampon
+        try {
+            handleDamage(index, archetypeChunk, store, commandBuffer, damage);
+        } finally {
+            com.eldanior.system.skills.skillsInteraction.PassiveHooks.endCombat();
+        }
+    }
+
+    private void handleDamage(int index, @Nonnull ArchetypeChunk<EntityStore> archetypeChunk,
+                              @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer,
+                              @Nonnull Damage damage) {
 
         if (damage.isCancelled()) return;
 
@@ -74,7 +79,7 @@ public class CombatStatsSystem extends DamageEventSystem {
                             if (parcel != null && parcel.isPvpEnabled()) {
                                 PlayerRef attackerPRef = store.getComponent(attackerRef, PlayerRef.getComponentType());
                                 if (attackerPRef != null) {
-                                    java.util.UUID attackerUUID = com.eldanior.system.config.UUIDExtractor.getUUID(attackerPRef);
+                                    java.util.UUID attackerUUID = attackerPRef.getUuid();
                                     if (attackerUUID != null && !parcel.hasPermission(attackerUUID, com.eldanior.system.territory.ParcelPermission.PVP)) {
                                         damage.setCancelled(true);
                                         return;
@@ -84,6 +89,19 @@ public class CombatStatsSystem extends DamageEventSystem {
                         }
                     } catch (Exception e) { EldaniorLogger.error("CombatStatsSystem", e); }
                 }
+            }
+        }
+
+        // Statuts et aura de dignite (2026-11-29) : la Peur empeche d'attaquer ; celui qui plie devant une aura (4e degre et plus)
+        // ne peut pas frapper le porteur de cette aura.
+        if (damage.getSource() instanceof Damage.EntitySource blockSrc && blockSrc.getRef() != null && blockSrc.getRef().isValid()
+                && !com.eldanior.system.skills.skillsInteraction.PassiveHooks.isReflected(damage)) {
+            Ref<EntityStore> hitter = blockSrc.getRef();
+            PlayerLevelData hitterData = store.getComponent(hitter, EldaniorSystem.get().getPlayerLevelDataType());
+            if ((hitterData != null && com.eldanior.system.statuts.Statuts.cannotAttack(hitterData))
+                    || com.eldanior.system.titles.nobility.systems.RuneAuraSystem.cannotStrike(hitter, victimRef, store)) {
+                damage.setCancelled(true);
+                return;
             }
         }
 
@@ -102,6 +120,9 @@ public class CombatStatsSystem extends DamageEventSystem {
 
         // 2. Gestion de l'Attaquant (Force + Critique + Passifs)
         applyOffensiveStats(damage, store, victimRef, commandBuffer);
+        // Brise-Armure : la cible affaiblie subit plus de degats, quel que soit l'attaquant (2026-11-29)
+        if (!damage.isCancelled() && damage.getSource() instanceof Damage.EntitySource)
+            damage.setAmount(damage.getAmount() * com.eldanior.system.skills.skillsInteraction.PassiveHooks.armorBreakMultiplier(victimRef));
         float afterAttack = damage.getAmount();
 
         if (damage.isCancelled()) { logHit(logVictim, logHitter, victimRef, logAttacker, store, damage, rawAmount, afterAttack, dodgeLog); return; }
@@ -121,7 +142,7 @@ public class CombatStatsSystem extends DamageEventSystem {
                                Store<EntityStore> store, Damage damage, float raw, float afterAttack, StringBuilder dodgeLog) {
         if (!logVictim && !logHitter) return;
         try {
-            String cause = damage.getCause() != null ? damage.getCause().getId() : "?";
+            String cause = com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : "?";
             String result = damage.isCancelled() ? "ANNULÉ" : CombatLog.num(damage.getAmount());
             String steps = CombatLog.num(raw) + (afterAttack >= 0 ? " → attaque " + CombatLog.num(afterAttack) : "") + " → " + result;
             PlayerLevelData hitterData = attacker != null ? store.getComponent(attacker, EldaniorSystem.get().getPlayerLevelDataType()) : null;
@@ -134,31 +155,6 @@ public class CombatStatsSystem extends DamageEventSystem {
         } catch (Exception e) { EldaniorLogger.error("CombatStatsSystem:journal", e); }
     }
 
-    /**
-     * Notifie l'attaquant que le PvP est bloque dans cette zone.
-     * Utilise un cooldown interne pour eviter le spam de notifications.
-     */
-    private static final java.util.Map<java.util.UUID, Long> pvpBlockedNotifCooldown = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final long PVP_NOTIF_COOLDOWN_MS = 3000L; // 3 secondes entre chaque notification
-
-    private void notifyPvpBlocked(Ref<EntityStore> attackerRef, Store<EntityStore> store) {
-        try {
-            PlayerRef pRef = store.getComponent(attackerRef, PlayerRef.getComponentType());
-            if (pRef == null) return;
-            java.util.UUID uuid = com.eldanior.system.config.UUIDExtractor.getUUID(pRef);
-            if (uuid == null) return;
-
-            long now = System.currentTimeMillis();
-            Long lastNotif = pvpBlockedNotifCooldown.get(uuid);
-            if (lastNotif != null && now - lastNotif < PVP_NOTIF_COOLDOWN_MS) return;
-            pvpBlockedNotifCooldown.put(uuid, now);
-
-            NotificationHelper.sendNotification(pRef,
-                    "<color:red>PvP desactive dans cette zone !</color>",
-                    NotificationStyle.Warning);
-        } catch (Exception e) { EldaniorLogger.error("CombatStatsSystem:pvpNotif", e); }
-    }
-
     private void applyOffensiveStats(Damage damage, Store<EntityStore> store, Ref<EntityStore> victimRef,
                                       CommandBuffer<EntityStore> commandBuffer) {
         Damage.Source source = damage.getSource();
@@ -166,13 +162,15 @@ public class CombatStatsSystem extends DamageEventSystem {
 
         Ref<EntityStore> attackerRef = entitySource.getRef();
         if (!attackerRef.isValid()) return;
+        // Coup renvoye par les Epines : montant fixe, sans les bonus de celui qui renvoie (2026-11-29)
+        if (com.eldanior.system.skills.skillsInteraction.PassiveHooks.isReflected(damage)) return;
 
         ComponentType<EntityStore, MobLevelData> mobLevelType = EldaniorSystem.get().getMobLevelDataType();
         if (mobLevelType != null) {
             var mobData = store.getComponent(attackerRef, mobLevelType);
             if (mobData != null && mobData.isStatsApplied()) {
                 // PNJ de poste (gardes, mage, aventuriers...) : bonus de niveau reduit, leurs degats viennent surtout de leur arme
-                NPCEntity attackerNpc = store.getComponent(attackerRef, NPCEntity.getComponentType());
+                NPCComponent attackerNpc = store.getComponent(attackerRef, NPCComponent.getComponentType());
                 boolean postNpc = attackerNpc != null && com.eldanior.system.guards.GuardType.fromRole(attackerNpc.getNPCTypeId()) != null;
                 float damageBonus = mobData.getLevel() * (postNpc ? com.eldanior.system.config.configs.MobsWorldConfig.POST_NPC_DAMAGE_PER_LEVEL
                         : com.eldanior.system.config.configs.MobsWorldConfig.DAMAGE_PER_LEVEL);
@@ -203,6 +201,12 @@ public class CombatStatsSystem extends DamageEventSystem {
         attackerData.setLastAttackWasCrit(isCrit);
         if (isCrit) {
             currentDamage *= CRIT_MULTIPLIER;
+            float brutal = com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(attackerData, PassiveSkill.BRUTAL_CRIT);
+            if (brutal > 0) {                                                       // Critique Devastateur (2026-11-29)
+                currentDamage *= 1f + brutal / 100f;
+                attackerData.addSkillProc(PassiveSkill.BRUTAL_CRIT.name());
+                com.eldanior.system.skills.skillsInteraction.PassiveNotifier.passive(attackerRef, store, PassiveSkill.BRUTAL_CRIT);
+            }
             LOGGER.atFine().log("Coup Critique Donné ===> " + currentDamage);
             // Effet visuel Red_Flash sur la victime lors d'un coup critique
             try {
@@ -217,6 +221,7 @@ public class CombatStatsSystem extends DamageEventSystem {
         // sauf certains Peches (recharge propre). Un declenchement fait progresser la maitrise (x5 avec Diligence).
         boolean dataChanged = false;
         int procWeight = attackerData.hasActivePassive(PassiveSkill.ANGE_DILIGENCE) ? 5 : 1;
+        java.util.List<PassiveSkill> announced = new java.util.ArrayList<>();   // notification en bas a droite (2026-11-29)
         for (PlayerLevelData.ActivePassive a : attackerData.getActivePassiveEntries()) {
             PassiveSkill skill = a.skill();
             if (skill.getCooldownSeconds() > 0 && !attackerData.canCast(skill.name())) continue;
@@ -226,7 +231,14 @@ public class CombatStatsSystem extends DamageEventSystem {
             for (int p = 0; p < procWeight; p++) attackerData.addSkillProc(skill.name());
             if (skill.getCooldownSeconds() > 0) attackerData.applyCooldown(skill.name(), skill.getCooldownSeconds());
             dataChanged = true;
+            if (skill.getLogic().notifies()) announced.add(skill);
         }
+        com.eldanior.system.skills.skillsInteraction.PassiveNotifier.passives(attackerRef, store, announced);
+
+        // Etendard de Guerre d'un membre du groupe a 15 blocs ; heure du coup (Esprit Calme) — 2026-11-29
+        attackerData.setLastAttackTime(System.currentTimeMillis());
+        if (!damage.isCancelled())
+            damage.setAmount(damage.getAmount() * com.eldanior.system.skills.skillsInteraction.PassiveHooks.bannerMultiplier(attackerRef, store));
 
         // --- Rune d'Aura active : bonus de degats scale sur la dignite (remplace l'ancien passif) ---
         if (!damage.isCancelled()
@@ -237,6 +249,8 @@ public class CombatStatsSystem extends DamageEventSystem {
             float auraBonus = resists ? 0f : com.eldanior.system.titles.nobility.systems.RuneAuraSystem.getDamageBonus(attackerData.getDignity());
             if (auraBonus > 0f) damage.setAmount(damage.getAmount() * (1.0f + auraBonus));
         }
+        if (!damage.isCancelled())
+            damage.setAmount(damage.getAmount() * com.eldanior.system.statuts.Statuts.damageDealtMultiplier(attackerData));
 
         // Persister les changements (procs, cooldowns, stacks)
         if (dataChanged) {
@@ -247,7 +261,7 @@ public class CombatStatsSystem extends DamageEventSystem {
         if (!damage.isCancelled()) {
             String victimMobType = null;
             if (victimRef != null) {
-                NPCEntity npc = store.getComponent(victimRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
                 if (npc != null) {
                     victimMobType = npc.getNPCTypeId().toLowerCase();
                 }
@@ -284,6 +298,10 @@ public class CombatStatsSystem extends DamageEventSystem {
         float defensePct = StatConfig.ENDURANCE_DEFENSE.getFinalValue(victimData, victimClass);
         float currentDamage = damage.getAmount() * (1f - defensePct / 100f);
 
+        // Protections de l'equipement d'artisan selon la cause : feu, givre, foudre, poison, projectiles, chutes (2026-12-06)
+        String resistCause = com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : null;
+        currentDamage *= 1f - com.eldanior.system.ateliers.CraftBonuses.resistance(victimData, resistCause);
+
         if (currentDamage < 1) currentDamage = 1;
         damage.setAmount(currentDamage);
 
@@ -296,6 +314,7 @@ public class CombatStatsSystem extends DamageEventSystem {
         victimData.setLastDamageTakenTime(System.currentTimeMillis());   // Frappe Opportuniste, Retablissement Naturel
         boolean defenseDataChanged = false;
         int defWeight = victimData.hasActivePassive(PassiveSkill.ANGE_DILIGENCE) ? 5 : 1;
+        java.util.List<PassiveSkill> announced = new java.util.ArrayList<>();   // notification en bas a droite (2026-11-29)
         for (PlayerLevelData.ActivePassive a : victimData.getActivePassiveEntries()) {
             PassiveSkill skill = a.skill();
             if (skill.getCooldownSeconds() > 0 && !victimData.canCast(skill.name())) continue;
@@ -305,7 +324,12 @@ public class CombatStatsSystem extends DamageEventSystem {
             for (int p = 0; p < defWeight; p++) victimData.addSkillProc(skill.name());
             if (skill.getCooldownSeconds() > 0) victimData.applyCooldown(skill.name(), skill.getCooldownSeconds());
             defenseDataChanged = true;
+            if (skill.getLogic().notifies()) announced.add(skill);
         }
+        com.eldanior.system.skills.skillsInteraction.PassiveNotifier.passives(victimRef, store, announced);
+        // Protecteur d'un membre du groupe a 10 blocs (2026-11-29)
+        if (!damage.isCancelled())
+            damage.setAmount(damage.getAmount() * com.eldanior.system.skills.skillsInteraction.PassiveHooks.guardianMultiplier(victimRef, store));
 
         // --- Rune d'Aura active : reduction de degats scale sur la dignite (remplace l'ancien passif) ---
         if (!damage.isCancelled()
@@ -317,7 +341,7 @@ public class CombatStatsSystem extends DamageEventSystem {
 
         // --- Artefact tenu : protection elementaire (Ryukiri : feu reduit) ---
         if (!damage.isCancelled()) {
-            String causeId = damage.getCause() != null ? damage.getCause().getId() : null;
+            String causeId = com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : null;
             damage.setAmount(com.eldanior.system.skills.runes.spells.ArtefactWeapons.modifyTaken(damage.getAmount(), causeId, victimRef, store));
         }
 
@@ -330,7 +354,7 @@ public class CombatStatsSystem extends DamageEventSystem {
         if (!damage.isCancelled()) {
             String attackerMobType = null;
             if (attackerRef != null) {
-                NPCEntity npc = store.getComponent(attackerRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(attackerRef, NPCComponent.getComponentType());
                 if (npc != null) {
                     attackerMobType = npc.getNPCTypeId().toLowerCase();
                 }
@@ -351,27 +375,26 @@ public class CombatStatsSystem extends DamageEventSystem {
             }
         }
 
+        // Effets de statut : Fragilite, Armure Brisee, Expose, vulnerabilites elementaires (2026-11-29)
+        if (!damage.isCancelled()) {
+            java.util.UUID attackerUuid = null;
+            if (attackerRef != null && attackerRef.isValid()) {
+                var idc = store.getComponent(attackerRef, com.hypixel.hytale.server.core.entity.UUIDComponent.getComponentType());
+                if (idc != null) attackerUuid = idc.getUuid();
+            }
+            String causeId = com.eldanior.system.util.DamageCauses.of(damage) != null ? com.eldanior.system.util.DamageCauses.of(damage).getId() : null;
+            damage.setAmount(damage.getAmount() * com.eldanior.system.statuts.Statuts.damageTakenMultiplier(victimRef, victimData, attackerUuid, causeId, store));
+        }
+
         if (!damage.isCancelled() && damage.getAmount() < 1) {
             damage.setAmount(1);
         }
     }
 
-    private static SystemGroup<EntityStore> DAMAGE_GROUP_CACHE = null;
-
     @Nullable
     @Override
-    @SuppressWarnings("unchecked")
     public SystemGroup<EntityStore> getGroup() {
-        if (DAMAGE_GROUP_CACHE != null) return DAMAGE_GROUP_CACHE;
-        try {
-            Class<?> mod = Class.forName("com.hypixel.hytale.server.core.modules.entity.damage.DamageModule");
-            Object inst = mod.getMethod("get").invoke(null);
-            DAMAGE_GROUP_CACHE = (SystemGroup<EntityStore>) mod.getMethod("getFilterDamageGroup").invoke(inst);
-            return DAMAGE_GROUP_CACHE;
-        } catch (Throwable e) {
-            LOGGER.atSevere().log("Erreur critique dans CombatStatsSystem : " + e.getMessage());
-            return null;
-        }
+        return DamageModule.get().getFilterDamageGroup();
     }
 
     @Nonnull

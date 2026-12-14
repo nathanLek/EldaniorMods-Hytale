@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import org.joml.Vector3d;
 
 import java.util.HashSet;
@@ -23,7 +22,6 @@ public final class LanceDeLumiere implements RuneSpell {
     // ===== Reglages (equilibrage) =====
     private static final double RANGE = 30.0, WIDTH = 1.4, STEP = 0.5;
     private static final float DAMAGE = 110f, UNDEAD_MULTIPLIER = 2f, HEAL = 0.10f;
-    private static final String[] UNDEAD = {"Skeleton", "Zombie", "Undead", "Ghoul", "Wraith", "Mummy", "Lich", "Ghost"};
 
     // ===== Assets =====
     private static final String FX_BEAM = "Bifrost_Divine", FX_HEAL = "Apollo_Heal_Pulse";
@@ -54,31 +52,17 @@ public final class LanceDeLumiere implements RuneSpell {
         Set<Ref<EntityStore>> seen = new HashSet<>();
         for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, mid, reach, store)) {
             Vector3d p = SpellFx.position(e, store);
-            if (p == null || !seen.add(e) || distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
-            SpellFx.damage(caster, e, "Elemental", isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, new Vector3d(dir).mul(3), "Impact_Light", cb);
+            if (p == null || !seen.add(e) || SpellFx.distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
+            SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, new Vector3d(dir).mul(3), "Impact_Light", cb);
             SpellFx.fx(FX_BEAM, p, 0.6f, store, cb);
         }
         for (Ref<EntityStore> a : SpellFx.alliesAround(caster, mid, reach, store)) {
             Vector3d p = SpellFx.position(a, store);
-            if (p == null || !seen.add(a) || distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
+            if (p == null || !seen.add(a) || SpellFx.distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
             SpellFx.restore(a, DefaultEntityStatTypes.getHealth(), HEAL, cb);
             SpellFx.fx(FX_HEAL, p, 1.0f, store, cb);
         }
         return null;
     }
 
-    private static boolean isUndead(Ref<EntityStore> e, Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
-        String type = npc != null ? npc.getNPCTypeId() : null;
-        if (type == null) return false;
-        for (String k : UNDEAD) if (type.contains(k)) return true;
-        return false;
-    }
-
-    private static double distanceToSegment(Vector3d p, Vector3d a, Vector3d b) {
-        Vector3d ab = new Vector3d(b).sub(a);
-        double len2 = ab.lengthSquared();
-        double t = len2 < 1e-9 ? 0 : Math.max(0, Math.min(1, new Vector3d(p).sub(a).dot(ab) / len2));
-        return p.distance(new Vector3d(a).add(ab.mul(t)));
-    }
 }

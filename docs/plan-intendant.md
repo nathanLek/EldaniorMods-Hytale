@@ -157,7 +157,8 @@ reprises de `Custom/Quest/` par `../Quest/…`). Fichier `Intendant/Intendant.ui
 - **Ordres** : demande ou fondation réservée aux Chevaliers ou plus ; tout membre peut prêter serment ; quitter ; dissoudre
   (Patriarche ou Capitaine).
 - **Couronne** (maison Eldanior, Roi ou admin) : décrets royaux. **Empire** (Luo, Seigneur ou plus) : Taxe Impériale,
-  agréer / révoquer les marchands du Comptoir (`/es family` existe encore, à retirer après essai en jeu).
+  agréer / révoquer les marchands du Comptoir. `/es family` **retirée le 2026-11-29** (choix de la maison : onglet Famille et
+  Terres de l'intendant ; accueillir un noble : intendant ; Comptoir : catégorie Empire).
 - **Quêtes de la maison** (`quest/chapitres/HouseQuests`, type `MissionType.MAISON`, contour orange) : chasse (12 cibles)
   ou collecte (objet tenu en main), quantité, récompense par joueur, places (1/3/5/10/25), maison seule ou tous ; coût
   retiré du compte du Patriarche ; places non prises rendues au retrait ; objets livrés récupérés chez l'intendant.

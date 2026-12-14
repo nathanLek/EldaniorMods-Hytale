@@ -9,13 +9,13 @@ import javax.annotation.Nullable;
 
 public class TreasureChestConfig implements Resource<ChunkStore> {
     public static final BuilderCodec<TreasureChestConfig> CODEC = BuilderCodec.builder(TreasureChestConfig.class, TreasureChestConfig::new)
-            .addField(new KeyedCodec<>("CanPlayerBreakLootChests", Codec.BOOLEAN), (data, value) -> data.canPlayerBreakLootChests = value, (data) -> data.canPlayerBreakLootChests)
-            .addField(new KeyedCodec<>("IsLootRandom", Codec.BOOLEAN), (data, value) -> data.isLootRandom = value, (data) -> data.isLootRandom)
-            .addField(new KeyedCodec<>("IsMessageAppear", Codec.BOOLEAN), (data, value) -> data.isMessageAppear = value, (data) -> data.isMessageAppear)
-            .addField(new KeyedCodec<>("IsParticlesAppear", Codec.BOOLEAN), (data, value) -> data.isParticlesAppear = value, (data) -> data.isParticlesAppear)
-            .addField(new KeyedCodec<>("ParticlesColor", Codec.STRING), (data, value) -> data.particlesColor = value, (data) -> data.particlesColor)
-            .addField(new KeyedCodec<>("NextLootResetInterval", Codec.INTEGER), (data, value) -> data.nextLootResetInterval = value, (data) -> data.nextLootResetInterval)
-            .addField(new KeyedCodec<>("NextLootReset", Codec.INTEGER), (data, value) -> data.nextLootReset = value, (data) -> data.nextLootReset)
+            .append(new KeyedCodec<>("CanPlayerBreakLootChests", Codec.BOOLEAN), (data, value) -> data.canPlayerBreakLootChests = value, (data) -> data.canPlayerBreakLootChests).add()
+            .append(new KeyedCodec<>("IsLootRandom", Codec.BOOLEAN), (data, value) -> data.isLootRandom = value, (data) -> data.isLootRandom).add()
+            .append(new KeyedCodec<>("IsMessageAppear", Codec.BOOLEAN), (data, value) -> data.isMessageAppear = value, (data) -> data.isMessageAppear).add()
+            .append(new KeyedCodec<>("IsParticlesAppear", Codec.BOOLEAN), (data, value) -> data.isParticlesAppear = value, (data) -> data.isParticlesAppear).add()
+            .append(new KeyedCodec<>("ParticlesColor", Codec.STRING), (data, value) -> data.particlesColor = value, (data) -> data.particlesColor).add()
+            .append(new KeyedCodec<>("NextLootResetInterval", Codec.INTEGER), (data, value) -> data.nextLootResetInterval = value, (data) -> data.nextLootResetInterval).add()
+            .append(new KeyedCodec<>("NextLootReset", Codec.INTEGER), (data, value) -> data.nextLootReset = value, (data) -> data.nextLootReset).add()
             .build();
     private boolean canPlayerBreakLootChests;
     private boolean isLootRandom;

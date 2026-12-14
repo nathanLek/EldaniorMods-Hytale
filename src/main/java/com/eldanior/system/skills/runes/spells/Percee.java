@@ -26,6 +26,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Inv;
 
 /**
  * Percee (estoc des katanas Luo, validee le 2026-11-11) : garde levee (clic droit maintenu) puis clic gauche — la garde du sabre
@@ -57,7 +58,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *
  * Degats x la puissance du katana (Bokken et katana de fer : x1 ; Gotetsu : x3). Le Bokken ne tue pas (LuoPassives.trainingCap).
  * Animations : percee_anims.py (instants de frappe ci-dessous, 60 images/s). Assets a la couleur du Ki du palier :
- * gen_percee.py (suffixe _T<palier>).
+ * gen_percee.py (suffixe _T&lt;palier>).
  */
 public final class Percee implements RuneSpell {
 
@@ -77,7 +78,7 @@ public final class Percee implements RuneSpell {
     /** Instants de frappe (images des animations de percee_anims.py, 60 images/s). */
     static final long STRIKE_MS = 133, DOUBLE_A_MS = 100, DOUBLE_B_MS = 267, RUEE_MS = 83, RAFALE_FIRST_MS = 50, RAFALE_STEP_MS = 83,
             RAFALE_FINAL_MS = 667, RUEE_CUT_MS = 260, BLOOM_MS = 450;
-    /** Assets aux couleurs du Ki : <prefixe><palier> (gen_percee.py). */
+    /** Assets aux couleurs du Ki : &lt;prefixe>&lt;palier> (gen_percee.py). */
     static final String AIR = "Percee_Air_T", TRAIT = "Percee_Trait_T", AURA = "Percee_Aura_T", SPIRALE = "Percee_Spirale_T",
             FX_TIP = "Percee_Pointe_T", FX_READY = "Percee_Pret_T", FX_HIT = "Percee_Impact_T", FX_CUT = "Percee_Entaille_T",
             FX_TRACE = "Percee_Trace_T", FX_SOUL = "Percee_Silhouette_T", FX_CONVERGE = "Percee_Convergence_T",
@@ -110,7 +111,7 @@ public final class Percee implements RuneSpell {
 
     static LuoKatanas.Katana held(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player p = store.getComponent(ref, Player.getComponentType());
-        ItemStack it = p == null || p.getInventory() == null ? null : p.getInventory().getActiveHotbarItem();
+        ItemStack it = p == null || Inv.of(p) == null ? null : Inv.of(p).getActiveHotbarItem();
         return it == null ? null : LuoKatanas.of(it.getItemId());
     }
 

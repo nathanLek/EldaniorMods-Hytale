@@ -204,11 +204,6 @@ public final class TerrainRestore {
         return true;
     }
 
-    /** True quand tout le lot a ete restaure (ou qu'il n'est plus suivi). */
-    static boolean isDone(Restore r) {
-        return r == null || !pending.contains(r);
-    }
-
     static boolean isEmpty(World world, int x, int y, int z) {
         BlockType type = WorldBlockUtil.getBlockType(world, x, y, z);
         return type != null && (type == BlockType.EMPTY || EMPTY.equals(type.getId()));

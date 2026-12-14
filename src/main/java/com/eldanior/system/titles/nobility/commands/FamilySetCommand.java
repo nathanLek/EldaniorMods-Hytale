@@ -6,7 +6,6 @@ import com.eldanior.system.titles.nobility.NobilityManager;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.NobleFamilyModel;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -25,8 +24,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class FamilySetCommand extends AbstractAsyncCommand {
+public final class FamilySetCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> playerArg;
     private final RequiredArg<String> familyArg;
@@ -46,7 +46,7 @@ public class FamilySetCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String targetName = this.playerArg.get(ctx);
@@ -60,7 +60,7 @@ public class FamilySetCommand extends AbstractAsyncCommand {
 
                 if (!senderRef.hasPermission("eldanior.command.family.set")) {
                     UUID senderUUID;
-                    try { senderUUID = getSenderUUID(sender); } catch (Exception e) { return; }
+                    try { senderUUID = Players.uuid(sender); } catch (Exception e) { return; }
                     if (senderUUID == null || !senderUUID.equals(NobilityManager.getCurrentKingUUID())) {
                         senderRef.sendMessage(Message.raw("Seul le Roi ou un Admin peut forcer une famille."));
                         return;
@@ -79,11 +79,11 @@ public class FamilySetCommand extends AbstractAsyncCommand {
                 }
 
                 PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-                if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+                if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-                UUID targetUUID = extractUUID(targetRef);
+                UUID targetUUID = Players.uuid(targetRef);
                 PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-                if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+                if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
                 var ref = targetPlayer.getReference();
                 if (ref == null) return;
@@ -94,7 +94,7 @@ public class FamilySetCommand extends AbstractAsyncCommand {
 
                 NobilityRank rank = NobilityRank.fromString(data.getNobilityRank());
                 if (rank == null || !rank.isNoble()) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Ce joueur n'est pas noble."));
+                    Players.send(sender, Message.raw("Ce joueur n'est pas noble."));
                     return;
                 }
 
@@ -113,22 +113,10 @@ public class FamilySetCommand extends AbstractAsyncCommand {
                 // Verifier titres en temps reel apres attribution de famille
                 com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, targetPlayer);
 
-                sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est Patriarche de " + family.getFormattedName()));
+                Players.send(sender, Message.raw("" + targetName + " est Patriarche de " + family.getFormattedName()));
                 targetPlayer.sendMessage(Message.raw("Vous etes Patriarche de " + family.getFormattedName() + " - " + family.getMotto()));
             } catch (Exception e) { e.printStackTrace(); }
         }, world);
     }
 
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
-
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return extractUUID(pRef);
-    }
 }

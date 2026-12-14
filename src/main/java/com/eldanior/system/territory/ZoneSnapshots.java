@@ -32,7 +32,7 @@ import java.util.zip.GZIPOutputStream;
  * joueur est expulse, ne loue plus ou quitte le bien, supprimer les blocs et vider les coffres ajoutes pendant ce temps ».
  *
  * capture() photographie la zone (id de bloc, rotation, case de remplissage) au debut d'une location (RENT) ou d'un achat (BUY),
- * dans eldanior_data/zone_snapshots/<id>.<kind>.snap (gzip). restore() la remet : les blocs qui different sont retires (un
+ * dans eldanior_data/zone_snapshots/&lt;id>.&lt;kind>.snap (gzip). restore() la remet : les blocs qui different sont retires (un
  * contenant retire est vide avant, rien ne tombe au sol), puis ceux de la photo sont reposes. Les contenants deja la au debut
  * gardent leur contenu (le reposer permettrait de dupliquer ce que le locataire en a sorti) ; un contenant d'origine casse est
  * repose vide. Un bloc dans un autre etat (porte ouverte, coffre ouvert) compte comme identique. Liquides et entites : non suivis.
@@ -111,7 +111,7 @@ public final class ZoneSnapshots {
                         if (r == null || !r.isValid()) loads.add(chunks.getChunkSectionReferenceAtBlockAsync(x, y, z));
                     }
             if (loads.isEmpty()) { run(work); return; }
-            CompletableFuture.allOf(loads.toArray(new CompletableFuture[0])).orTimeout(60, TimeUnit.SECONDS)
+            CompletableFuture.allOf(loads.toArray(new CompletableFuture<?>[0])).orTimeout(60, TimeUnit.SECONDS)
                     .whenComplete((v, err) -> world.execute(() -> run(work)));
         });
     }

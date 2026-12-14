@@ -1,14 +1,13 @@
 {
-  "Version": 4,
+  "Version": 5,
   "UUID": {
     "$binary": "3mNXzhjpSVSvHSx0GxnWUQ==",
     "$type": "04"
   },
   "Seed": 1769599830401,
   "WorldGen": {
-    "Type": "Hytale",
-    "Name": "Default",
-    "Version": "0.0.0"
+    "Type": "HytaleAssets",
+    "Config": "Default"
   },
   "WorldMap": {
     "Type": "WorldGen"
@@ -21,8 +20,9 @@
   "IsBlockTicking": true,
   "IsPvpEnabled": false,
   "IsFallDamageEnabled": true,
+  "IsSeasonalModelAttachmentsEnabled": true,
   "IsGameTimePaused": false,
-  "GameTime": "0001-01-03T15:54:59.539089158Z",
+  "GameTime": "0001-01-03T17:55:10.513960776Z",
   "ClientEffects": {
     "SunHeightPercent": 100.0,
     "SunAngleDegrees": 0.0,

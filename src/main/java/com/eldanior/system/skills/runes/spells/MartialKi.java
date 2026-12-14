@@ -25,7 +25,7 @@ final class MartialKi {
 
     private MartialKi() {}
 
-    /** Modele de lame d'air par palier (Tenryumaru_Lame_<cle>) : blanc, blanc, bleu, cyan, violet, or, blanc nacre, blanc. */
+    /** Modele de lame d'air par palier (Tenryumaru_Lame_&lt;cle>) : blanc, blanc, bleu, cyan, violet, or, blanc nacre, blanc. */
     private static final String[] BLADE = {"Shirasagi_H", "Shirasagi_H", "Aonami_H", "Aonami_H", "Tsukikage_H", "H", "Shirasagi_H", "Shirasagi_H"};
 
     /** Palier de la voie martiale du lanceur (1 a 8) ; 1 hors de la voie (rune obtenue autrement, admins). */
@@ -47,7 +47,7 @@ final class MartialKi {
 
     static String bladeKey(int tier) { return BLADE[Math.clamp(tier, 1, 8) - 1]; }
 
-    /** Lame de la couleur du palier inclinee comme le coup : orient = H, G, D ou V (Tenryumaru_Lame_<couleur>_<orient>). */
+    /** Lame de la couleur du palier inclinee comme le coup : orient = H, G, D ou V (Tenryumaru_Lame_&lt;couleur>_&lt;orient>). */
     static String bladeKey(int tier, String orient) {
         String key = bladeKey(tier);
         return key.substring(0, key.length() - 1) + orient;

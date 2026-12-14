@@ -1,4 +1,4 @@
-"""Tableaux (boards/BoardType) : prime, guilde, quetes, classements, duels ; blocs-objets 3x3 poses au mur par un admin.
+"""Tableaux au mur (boards/BoardType) : classements, duels (prime, guilde et quetes : tableaux sur pieds, gen_tableau_pied.py) ; blocs-objets 3x3 poses au mur par un admin.
 
 Modele : le tableau de taverne vanilla (Furniture_Tavern_Painting, TavernPainting.blockymodel) agrandi x3 a partir du plan
 du mur (cadre : montants vanilla etires x3, memes coordonnees de texture), fond en liege a la place de la toile et six
@@ -476,7 +476,10 @@ write("Server/Item/Block/Hitboxes/Eldanior/Tableau_3x3.json",
 
 BOARDS = (("Prime", "Tableau de prime", 7), ("Guilde", "Tableau de guilde", 11), ("Quetes", "Tableau des quêtes", 13),
           ("Classement", "Tableau des classements", 17), ("Duel", "Tableau des duels", 19))
+STANDING = {"Prime", "Guilde", "Quetes"}   # 2026-12-07 : tableaux sur pieds, objets et icones ecrits par gen_tableau_pied.py
 for kind, name, seed in BOARDS:
+    if kind in STANDING:
+        continue
     icon(kind, texture(kind, seed))
     write(f"Server/Item/Items/Furniture/Eldanior/Eldanior_Tableau_{kind}.json", {
         "TranslationProperties": {"Name": name},

@@ -17,7 +17,7 @@ import javax.annotation.Nonnull;
 import java.util.concurrent.CompletableFuture;
 
 /** /es combat log (admin) : active ou coupe le journal de combat dans le chat (CombatLog, 2026-11-25). */
-public class CombatLogCommand extends AbstractCommandCollection {
+public final class CombatLogCommand extends AbstractCommandCollection {
 
     public CombatLogCommand() {
         super("combat", "Combat (admin) : log = journal des coups dans le chat");

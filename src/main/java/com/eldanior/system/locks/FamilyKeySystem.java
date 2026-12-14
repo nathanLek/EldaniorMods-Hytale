@@ -20,6 +20,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.Map;
+import com.eldanior.system.util.Inv;
 
 /**
  * Seul le Patriarche possede la cle du tresor : chaque Patriarche a la sienne, en un exemplaire, et toute autre cle de famille
@@ -76,7 +77,7 @@ public class FamilyKeySystem extends DelayedEntitySystem<EntityStore> {
         if (player == null || pr == null || data == null) return;
 
         String own = ownKey(data);
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         boolean kept = false;
         for (short slot = 0; slot < bag.getCapacity(); slot++) {
             ItemStack stack = bag.getItemStack(slot);
@@ -101,7 +102,7 @@ public class FamilyKeySystem extends DelayedEntitySystem<EntityStore> {
         List<String> mine = ownRelics(data);
         boolean admin = pr.hasPermission(com.eldanior.system.config.EldaniorLogger.ADMIN_PERMISSION);
         java.util.Set<String> held = new java.util.HashSet<>();
-        ItemContainer armor = player.getInventory().getArmor();
+        ItemContainer armor = Inv.of(player).getArmor();
         for (ItemContainer c : armor != null ? List.of(armor, bag) : List.of(bag)) {          // pieces portees d'abord
             for (short slot = 0; slot < c.getCapacity(); slot++) {
                 ItemStack stack = c.getItemStack(slot);

@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.church.ChurchManager;
 import com.eldanior.system.titles.church.ChurchRank;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -23,8 +22,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class ChurchCommand extends AbstractAsyncCommand {
+public final class ChurchCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
     private final RequiredArg<String> playerArg;
@@ -44,7 +44,7 @@ public class ChurchCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -71,19 +71,19 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
     // ==================== SET POPE (Admin only) ====================
     private void handleSetPope(Player sender, CommandContext ctx) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.church.setpope")) {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur : Pas de permission (Admin requis)."));
+        if (!Players.can(sender, "eldanior.command.church.setpope")) {
+            Players.send(sender, Message.raw("Erreur : Pas de permission (Admin requis)."));
             return;
         }
 
         String targetName = this.playerArg.get(ctx);
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-        if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+        if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
         try {
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -123,18 +123,18 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
             ChurchManager.setPope(targetUUID, targetName);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est maintenant " + ChurchRank.PAPE.getFormattedName() + " !"));
+            Players.send(sender, Message.raw("" + targetName + " est maintenant " + ChurchRank.PAPE.getFormattedName() + " !"));
             targetPlayer.sendMessage(Message.raw("Vous etes desormais le " + ChurchRank.PAPE.getFormattedName() + " !"));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ==================== DEMOTE ====================
     private void handleDemote(Player sender, CommandContext ctx) {
-        if (!sender.getPlayerRef().hasPermission("eldanior.command.church.demote")) {
+        if (!Players.can(sender, "eldanior.command.church.demote")) {
             UUID senderUUID;
-            try { senderUUID = getSenderUUID(sender); } catch (Exception e) { return; }
+            try { senderUUID = Players.uuid(sender); } catch (Exception e) { return; }
             if (senderUUID == null || !senderUUID.equals(ChurchManager.getCurrentPopeUUID())) {
-                sender.getPlayerRef().sendMessage(Message.raw("Seul le Pape ou un Admin peut retrograder.")); return;
+                Players.send(sender, Message.raw("Seul le Pape ou un Admin peut retrograder.")); return;
             }
         }
 
@@ -142,11 +142,11 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
         try {
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -157,7 +157,7 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
             ChurchRank currentRank = ChurchRank.fromString(data.getChurchRank());
             if (currentRank == null || currentRank == ChurchRank.LAIQUE) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur est deja Laique.")); return;
+                Players.send(sender, Message.raw("Ce joueur est deja Laique.")); return;
             }
 
             if (currentRank == ChurchRank.RELIGIEUX) ChurchManager.removeAcolyte(targetUUID);
@@ -179,7 +179,7 @@ public class ChurchCommand extends AbstractAsyncCommand {
             copy.setFaith(newRank.getBaseFaith());
             store.putComponent(ref, type, copy);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " retrogade a " + newRank.getFormattedName()));
+            Players.send(sender, Message.raw("" + targetName + " retrogade a " + newRank.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete retrogade a " + newRank.getFormattedName()));
         } catch (Exception e) { e.printStackTrace(); }
     }
@@ -189,7 +189,7 @@ public class ChurchCommand extends AbstractAsyncCommand {
         String targetName = this.playerArg.get(ctx);
 
         try {
-            UUID senderUUID = getSenderUUID(sender);
+            UUID senderUUID = Players.uuid(sender);
             var senderRef = sender.getReference();
             if (senderRef == null) return;
             Store<EntityStore> senderStore = senderRef.getStore();
@@ -199,18 +199,18 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
             ChurchRank senderRank = ChurchRank.fromString(senderData.getChurchRank());
             if (senderRank == null || !senderRank.isClergy() || senderRank == ChurchRank.RELIGIEUX) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous devez etre au moins Pretre pour ordonner.")); return;
+                Players.send(sender, Message.raw("Vous devez etre au moins Pretre pour ordonner.")); return;
             }
             if (!ChurchManager.canPromoteAcolyte(senderUUID, senderRank)) {
-                sender.getPlayerRef().sendMessage(Message.raw("Limite d'acolytes atteinte (" + senderRank.getMaxAcolytes() + " max).")); return;
+                Players.send(sender, Message.raw("Limite d'acolytes atteinte (" + senderRank.getMaxAcolytes() + " max).")); return;
             }
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
@@ -220,7 +220,7 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
             ChurchRank targetRank = ChurchRank.fromString(data.getChurchRank());
             if (targetRank != null && targetRank != ChurchRank.LAIQUE) {
-                sender.getPlayerRef().sendMessage(Message.raw("Ce joueur a deja un rang d'eglise.")); return;
+                Players.send(sender, Message.raw("Ce joueur a deja un rang d'eglise.")); return;
             }
 
             PlayerLevelData copy = (PlayerLevelData) data.clone();
@@ -230,8 +230,8 @@ public class ChurchCommand extends AbstractAsyncCommand {
             store.putComponent(ref, type, copy);
             ChurchManager.addAcolyte(senderUUID, targetUUID);
 
-            sender.getPlayerRef().sendMessage(Message.raw("" + targetName + " est maintenant " + ChurchRank.RELIGIEUX.getFormattedName()));
-            targetPlayer.sendMessage(Message.raw("Vous avez ete ordonne " + ChurchRank.RELIGIEUX.getFormattedName() + " par " + sender.getPlayerRef().getUsername() + " !"));
+            Players.send(sender, Message.raw("" + targetName + " est maintenant " + ChurchRank.RELIGIEUX.getFormattedName()));
+            targetPlayer.sendMessage(Message.raw("Vous avez ete ordonne " + ChurchRank.RELIGIEUX.getFormattedName() + " par " + Players.name(sender) + " !"));
         } catch (Exception e) { e.printStackTrace(); }
     }
 
@@ -241,38 +241,38 @@ public class ChurchCommand extends AbstractAsyncCommand {
 
         try {
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef == null) { sender.getPlayerRef().sendMessage(Message.raw("Joueur introuvable.")); return; }
+            if (targetRef == null) { Players.send(sender, Message.raw("Joueur introuvable.")); return; }
 
-            UUID targetUUID = extractUUID(targetRef);
+            UUID targetUUID = Players.uuid(targetRef);
             PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
-            if (targetPlayer == null) { sender.getPlayerRef().sendMessage(Message.raw("Le joueur doit etre connecte.")); return; }
+            if (targetPlayer == null) { Players.send(sender, Message.raw("Le joueur doit etre connecte.")); return; }
 
             var ref = targetPlayer.getReference();
             if (ref == null) return;
             Store<EntityStore> store = ref.getStore();
             ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
             PlayerLevelData data = store.getComponent(ref, type);
-            if (data == null) { sender.getPlayerRef().sendMessage(Message.raw("Aucune donnee.")); return; }
+            if (data == null) { Players.send(sender, Message.raw("Aucune donnee.")); return; }
 
             ChurchRank rank = ChurchRank.fromString(data.getChurchRank());
             if (rank == null) rank = ChurchRank.LAIQUE;
 
-            sender.getPlayerRef().sendMessage(Message.raw("=== Eglise - " + targetName + " ==="));
-            sender.getPlayerRef().sendMessage(Message.raw("Rang : " + rank.getFormattedName()));
-            sender.getPlayerRef().sendMessage(Message.raw("Foi : " + data.getFaith()));
+            Players.send(sender, Message.raw("=== Eglise - " + targetName + " ==="));
+            Players.send(sender, Message.raw("Rang : " + rank.getFormattedName()));
+            Players.send(sender, Message.raw("Foi : " + data.getFaith()));
 
             if (rank == ChurchRank.RELIGIEUX) {
                 UUID master = ChurchManager.getMasterOf(targetUUID);
                 if (master != null) {
                     PlayerRef masterRef = Universe.get().getPlayer(master);
                     String masterName = (masterRef != null) ? masterRef.getUsername() : "Inconnu";
-                    sender.getPlayerRef().sendMessage(Message.raw("Ordonne par : " + masterName));
+                    Players.send(sender, Message.raw("Ordonne par : " + masterName));
                 }
             }
 
             if (rank.getMaxAcolytes() > 0 && rank != ChurchRank.RELIGIEUX) {
                 int count = ChurchManager.getAcolytesOf(targetUUID).size();
-                sender.getPlayerRef().sendMessage(Message.raw("Acolytes : " + count + "/" + rank.getMaxAcolytes()));
+                Players.send(sender, Message.raw("Acolytes : " + count + "/" + rank.getMaxAcolytes()));
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
@@ -280,27 +280,14 @@ public class ChurchCommand extends AbstractAsyncCommand {
     // ==================== STATUS ====================
     private void handleStatus(Player sender) {
         String popeName = ChurchManager.getCurrentPopeName();
-        if (popeName.isEmpty()) { sender.getPlayerRef().sendMessage(Message.raw("Aucun Pape n'a ete nomme.")); return; }
+        if (popeName.isEmpty()) { Players.send(sender, Message.raw("Aucun Pape n'a ete nomme.")); return; }
 
-        sender.getPlayerRef().sendMessage(Message.raw("=== Eglise ==="));
-        sender.getPlayerRef().sendMessage(Message.raw("Pape : " + popeName));
+        Players.send(sender, Message.raw("=== Eglise ==="));
+        Players.send(sender, Message.raw("Pape : " + popeName));
         for (ChurchRank rank : new ChurchRank[]{ChurchRank.CARDINAL, ChurchRank.ARCHEVEQUE, ChurchRank.PRETRE}) {
             int remaining = ChurchManager.getRemainingSlots(rank);
-            sender.getPlayerRef().sendMessage(Message.raw("" + rank.getDisplayName() + " : " + rank.getColorCode() + remaining + "/" + rank.getMaxPerChurch() + " places"));
+            Players.send(sender, Message.raw("" + rank.getDisplayName() + " : " + rank.getColorCode() + remaining + "/" + rank.getMaxPerChurch() + " places"));
         }
     }
 
-    // ==================== UTILS ====================
-    private UUID extractUUID(PlayerRef playerRef) throws Exception {
-        return UUIDExtractor.getUUID(playerRef);
-    }
-
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return extractUUID(pRef);
-    }
 }

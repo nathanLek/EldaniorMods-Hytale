@@ -497,7 +497,7 @@ public class FarmRegenSystem extends EntityEventSystem<EntityStore, BreakBlockEv
 
     /**
      * Envoie un avertissement aux joueurs dans la parcelle 10s avant la regen.
-     * Si le delai est <= 10s, l'avertissement est envoye immediatement.
+     * Si le delai est &lt;= 10s, l'avertissement est envoye immediatement.
      */
     private void scheduleWarning(ParcelData parcel, int delaySec) {
         int warningDelay = Math.max(0, delaySec - WARNING_BEFORE_SEC);
@@ -655,7 +655,7 @@ public class FarmRegenSystem extends EntityEventSystem<EntityStore, BreakBlockEv
         }, WARNING_BEFORE_SEC, TimeUnit.SECONDS);
     }
 
-    /**
+    /*
      * Initialise les snapshots et timers pour tous les donjons existants.
      * A appeler au demarrage avec une reference au World.
      */
@@ -907,13 +907,6 @@ public class FarmRegenSystem extends EntityEventSystem<EntityStore, BreakBlockEv
         } catch (Exception e) { return null; }
     }
 
-    public static void resetSnapshot(String parcelId) {
-        parcelSnapshots.remove(parcelId);
-        pendingSnapshotRegen.remove(parcelId);
-        lastScanTime.remove(parcelId);
-        farmSnapshots.remove(parcelId);
-    }
-
     public static void cleanup() {
         pendingSimpleRegen.clear();
         parcelSnapshots.clear();
@@ -924,16 +917,6 @@ public class FarmRegenSystem extends EntityEventSystem<EntityStore, BreakBlockEv
         dungeonSnapshots.clear();
         dungeonTimersStarted.clear();
         cachedWorlds.clear();
-    }
-
-    public static int getPendingCount() {
-        int total = pendingSimpleRegen.size();
-        for (Set<String> s : pendingSnapshotRegen.values()) total += s.size();
-        return total;
-    }
-
-    public static int getSnapshotCount() {
-        return parcelSnapshots.size() + farmSnapshots.size() + dungeonSnapshots.size();
     }
 
     @Override

@@ -1,9 +1,5 @@
 package com.eldanior.system.titles.nobility;
 
-import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.titles.church.ChurchManager;
-import com.eldanior.system.titles.nobility.family.FamilyManager;
-import com.eldanior.system.titles.nobility.family.NobleFamilyModel;
 
 import java.util.*;
 
@@ -121,7 +117,7 @@ public class NobilityManager {
     /**
      * Registre personnel et cumulatif : ce que chaque noble a deja confere, tous rangs confondus et depuis toujours. Restant =
      * quota de son rang actuel - deja donne (un Comte qui a donne ses 2 Chevaliers et devient Duc n'en a plus qu'1 sur 3).
-     * Persiste dans hierarchies.properties : nobility.grant.<uuid>.<RANG> = nombre ; nobility.grantlog.<uuid>.<n> = instant|rang.
+     * Persiste dans hierarchies.properties : nobility.grant.&lt;uuid>.&lt;RANG> = nombre ; nobility.grantlog.&lt;uuid>.&lt;n> = instant|rang.
      */
     private static final Map<UUID, Map<NobilityRank, Integer>> grants = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Map<UUID, List<long[]>> grantLog = new java.util.concurrent.ConcurrentHashMap<>();
@@ -204,48 +200,6 @@ public class NobilityManager {
     }
 
     // ==================== NAMEPLATE ====================
-
-    public static String buildNameplate(String playerName, PlayerLevelData data) {
-        NobilityRank nobilityRank = NobilityRank.fromString(data.getNobilityRank());
-        if (nobilityRank == null) nobilityRank = NobilityRank.ROTURIER;
-
-        String churchPrefix = ChurchManager.buildChurchPrefix(data);
-
-        boolean hasNobility = nobilityRank.isNoble();
-        boolean hasChurch = !churchPrefix.isEmpty();
-        boolean isPK = data.isPK();
-
-        if (!hasNobility && !hasChurch && !isPK) {
-            return playerName;
-        }
-
-        StringBuilder sb = new StringBuilder();
-
-        // PK en premier (rouge vif)
-        if (isPK) {
-            sb.append("[PK] ");
-        }
-
-        // Prefixes : [PK] [Rang Noblesse] [Rang Eglise] Nom Famille
-        if (hasNobility) {
-            sb.append(nobilityRank.getColorCode()).append("[").append(nobilityRank.getDisplayName()).append("] ");
-        }
-        if (hasChurch) {
-            sb.append(churchPrefix);
-        }
-
-        sb.append(playerName);
-
-        String familyId = data.getNobleFamilyId();
-        if (familyId != null && !familyId.isEmpty()) {
-            NobleFamilyModel family = FamilyManager.get(familyId);
-            if (family != null) {
-                sb.append(" ").append(family.getDisplayName());
-            }
-        }
-
-        return sb.toString();
-    }
 
     // ==================== PERSISTENCE ====================
 
@@ -357,10 +311,4 @@ public class NobilityManager {
     }
 
     // ==================== DIGNITY ====================
-
-    public static int getDignity(PlayerLevelData data) {
-        NobilityRank rank = NobilityRank.fromString(data.getNobilityRank());
-        if (rank == null) return 0;
-        return rank.getBaseDignity();
-    }
 }

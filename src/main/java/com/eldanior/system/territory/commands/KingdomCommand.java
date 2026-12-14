@@ -23,7 +23,7 @@ import java.util.concurrent.CompletableFuture;
  * /es royaume barriere on|off (OP) : mur infranchissable (Barrier + particules d'energie) autour du royaume ou
  * vous vous trouvez. Il se pose / se retire progressivement autour des joueurs qui approchent de la frontiere.
  */
-public class KingdomCommand extends AbstractCommandCollection {
+public final class KingdomCommand extends AbstractCommandCollection {
 
     public KingdomCommand() {
         super("royaume", "Royaume (OP) : barriere on|off");

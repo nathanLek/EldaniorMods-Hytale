@@ -5,9 +5,11 @@ import com.hypixel.hytale.protocol.packets.worldmap.MapImage;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.palette.BitFieldArr;
 import com.hypixel.hytale.server.core.universe.world.worldmap.IWorldMap;
-import com.hypixel.hytale.server.worldgen.biome.Biome;
-import com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator;
-import com.hypixel.hytale.server.worldgen.chunk.ZoneBiomeResult;
+import com.hypixel.hytale.builtin.worldgen.biome.Biome;
+import com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator;
+import com.hypixel.hytale.builtin.worldgen.chunk.ZoneBiomeResult;
+import com.hypixel.hytale.server.core.work.WorkBand;
+import com.hypixel.hytale.server.core.work.WorkItem;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
@@ -59,14 +61,23 @@ final class MapSketch {
     /** Esquisses de ces chunks {cx, cz}, calculees sur les fils du generateur de monde (largeur d'image width). */
     static CompletableFuture<MapImage[]> draw(World world, ChunkGenerator gen, int[][] chunks, int width) {
         int seed = (int) world.getWorldConfig().getSeed();
-        return gen.execute(seed, (s, g) -> {
-            MapImage[] out = new MapImage[chunks.length];
-            for (int i = 0; i < chunks.length; i++) {
-                try { out[i] = sketch((ChunkGenerator) g, s, chunks[i][0], chunks[i][1], width); }
-                catch (Exception e) { out[i] = null; }
+        // Update 8 : ChunkGenerator.execute n'existe plus ; callBound lie le generateur au fil courant, et la file de
+        // travail du plugin remplace ses fils (priorite basse : la generation des vrais chunks passe d'abord).
+        WorkItem<MapImage[]> job = new WorkItem<>() {
+            @Override
+            protected MapImage[] run() {
+                return gen.callBound(() -> {
+                    MapImage[] out = new MapImage[chunks.length];
+                    for (int i = 0; i < chunks.length; i++) {
+                        try { out[i] = sketch(gen, seed, chunks[i][0], chunks[i][1], width); }
+                        catch (Exception e) { out[i] = null; }
+                    }
+                    return out;
+                });
             }
-            return out;
-        });
+        };
+        job.setPriority(WorkBand.LOW, WorkItem.LOWEST_PRIORITY_COST);
+        return com.eldanior.system.EldaniorSystem.get().getWorkScope().submit(job);
     }
 
     private static MapImage sketch(ChunkGenerator g, int seed, int cx, int cz, int width) {
@@ -123,7 +134,7 @@ final class MapSketch {
         return Math.clamp(1f + d * 0.22f, 0.62f, 1.3f);
     }
 
-    /** RGBA de la carte (r << 24 | g << 16 | b << 8 | a), couleurs arrondies a 8 (palette courte, comme le jeu). */
+    /** RGBA de la carte (r &lt;&lt; 24 | g &lt;&lt; 16 | b &lt;&lt; 8 | a), couleurs arrondies a 8 (palette courte, comme le jeu). */
     private static int pack(int rgb, float shade) {
         int r = q(((rgb >> 16) & 255) * shade), g = q(((rgb >> 8) & 255) * shade), b = q((rgb & 255) * shade);
         return (r << 24) | (g << 16) | (b << 8) | 255;

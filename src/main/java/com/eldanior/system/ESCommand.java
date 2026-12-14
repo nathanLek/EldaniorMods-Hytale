@@ -14,13 +14,12 @@ import com.eldanior.system.guild.commands.GuildDisbandCommand;
 import com.eldanior.system.titles.nobility.commands.*;
 import com.eldanior.system.titles.church.commands.ChurchCommand;
 import com.eldanior.system.titles.church.commands.ChurchPromoteCommand;
-import com.eldanior.system.gui.SystemCommand;
 import com.eldanior.system.duel.DuelCommand;
 import com.eldanior.system.shop.SellCommand;
 import com.eldanior.system.party.commands.PartyCommand;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractCommandCollection;
 
-public class ESCommand extends AbstractCommandCollection {
+public final class ESCommand extends AbstractCommandCollection {
 
     public ESCommand() {
         super("es", "Commande principale Eldanior System");
@@ -29,10 +28,14 @@ public class ESCommand extends AbstractCommandCollection {
         requireNoPermission();
         this.addSubCommand(new AddXPCommand());
         this.addSubCommand(new SetLevelCommand());
-        this.addSubCommand(new com.eldanior.system.Leveling.commands.CombatLogCommand());   // /es combat log : journal de combat (admin, 2026-11-25)
+        this.addSubCommand(new com.eldanior.system.Leveling.commands.CombatLogCommand());
+        this.addSubCommand(new com.eldanior.system.statuts.StatutCommand());
+        this.addSubCommand(new com.eldanior.system.social.plaque.PlaqueCommand());   // /es plaque on|off|hauteur|taille (admin, essai de la plaque de nom 3D)
+        this.addSubCommand(new com.eldanior.system.titles.nobility.commands.AuraTestCommand());   // /es aura dignite|basculer (admin, essai)   // /es statut donner|retirer|liste (admin, 2026-11-29)   // /es combat log : journal de combat (admin, 2026-11-25)
         this.addSubCommand(new com.eldanior.system.guards.GuardCommand());
         this.addSubCommand(new com.eldanior.system.guards.IntendantCommand());   // /es intendant fictifs ajouter|retirer (essai, admin)
         this.addSubCommand(new com.eldanior.system.territory.commands.KingdomCommand());   // /es royaume barriere on|off
+        this.addSubCommand(new com.eldanior.system.territory.hub.HubCommand());   // /es hub (admin, 2026-12-08)
         this.addSubCommand(new com.eldanior.system.territory.laws.InvasionCommand());
         this.addSubCommand(new com.eldanior.system.territory.teleport.PortalCommand());
         this.addSubCommand(new com.eldanior.system.guards.CityCommand());   // /es ville : registre de la ville du Comte (joueurs, 2026-11-19)   // /es portail info|retirer (admin, 2026-11-19)   // /es invasion lancer|arreter|liste (admin, 2026-11-18)
@@ -66,7 +69,8 @@ public class ESCommand extends AbstractCommandCollection {
         this.addSubCommand(new PartyCommand());
 
         // Famille
-        this.addSubCommand(new FamilyCommand());
+        // /es family retiree le 2026-11-29 : choisir sa maison (onglet Famille, Terres de l'intendant), accueillir un noble et
+        // agreer les marchands du Comptoir (intendant, categorie Empire) se font dans les fenetres.
         this.addSubCommand(new FamilySetCommand());
 
         // Duel
@@ -94,7 +98,10 @@ public class ESCommand extends AbstractCommandCollection {
         this.addSubCommand(new com.eldanior.system.territory.commands.ParcelSetRegenCommand());
 
         // Interface unifiee
-        this.addSubCommand(new SystemCommand());
+        // /es system supprimee le 2026-12-03 : le menu s'ouvre par la touche d'inventaire (gui/InventoryKey)
+        this.addSubCommand(new com.eldanior.system.gui.InventaireCommand());
+        this.addSubCommand(new com.eldanior.system.fakedata.FakeDataCommand());   // /es fakedata : fausses donnees de profil pour essayer l'interface (admin, 2026-12-02)
+        this.addSubCommand(new com.eldanior.system.guards.FictifCommand());   // /es fictif creer|inviter|retirer (admin, 2026-11-30)   // /es inventaire : touche d'inventaire (2026-11-29)
         this.addSubCommand(new com.eldanior.system.accueil.WelcomeCommand());   // /es accueil : apercu de l'accueil (admin, 2026-11-25)
         // /es runes retiree le 2026-11-12 : les runes se gerent dans le menu systeme (onglet Competences, RunesTab)
 
@@ -106,6 +113,7 @@ public class ESCommand extends AbstractCommandCollection {
 
         // Transactions (admin)
         this.addSubCommand(new com.eldanior.system.economy.commands.TransactionsCommand());
+        this.addSubCommand(new com.eldanior.system.shop.EclatsCommand());   // /es eclats donner|retirer|voir (admin, console : boutique en ligne)
         this.addSubCommand(new com.eldanior.system.economy.commands.PrixCommand());   // /es prix : editeur des prix (admin)
 
         // Eviction groupee (admin)

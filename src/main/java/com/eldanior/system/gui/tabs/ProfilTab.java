@@ -68,33 +68,42 @@ public class ProfilTab {
             String cr = data.getChurchRank();
             if (cr != null && !cr.isEmpty()) rank = com.eldanior.system.titles.church.ChurchRank.valueOf(cr.toUpperCase());
         } catch (IllegalArgumentException ignored) { }
+        boolean clergy = rank != null && rank.isClergy();                  // Eglise et reputation : tuiles separees (v4)
+        ui.set("#IdChurch.Text", clergy ? accent(rank.getDisplayName()) : "Laïque");
+        ui.set("#IdChurch.Style.TextColor", clergy ? "#f0d58c" : "#d1dae6");
+        icon(ui, "#IdIconChurch", clergy ? "Benediction_" + rank.getDisplayName() : "Furniture_Human_Ruins_Candle",
+                "Furniture_Temple_Light_Statue");
         if (data.isPK()) {
             com.hypixel.hytale.server.core.universe.PlayerRef me = store.getComponent(ref, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
             boolean starred = me != null && com.eldanior.system.guards.BankLoans.isStarred(me.getUuid());   // dette impayee
-            ui.set("#IdChurch.Text", (starred ? "Criminel étoilé · " : "Criminel · ") + data.getBounty() + " or");
-            ui.set("#IdChurch.Style.TextColor", "#ff6b5e");
-            icon(ui, "#IdIconChurch", "Deco_Bone_Skulls", null);
+            ui.set("#IdPk.Text", (starred ? "Criminel ★ · " : "Criminel · ") + data.getBounty() + " or");
+            ui.set("#IdPk.Style.TextColor", "#ff6b5e");
+            icon(ui, "#IdIconPk", "Deco_Bone_Skulls", null);
         } else {
-            boolean clergy = rank != null && rank.isClergy();
-            ui.set("#IdChurch.Text", clergy ? accent(rank.getDisplayName()) : "Laïque");
-            ui.set("#IdChurch.Style.TextColor", clergy ? "#f0d58c" : "#d1dae6");
-            icon(ui, "#IdIconChurch", clergy ? "Benediction_" + rank.getDisplayName() : "Furniture_Human_Ruins_Candle",
-                    "Furniture_Temple_Light_Statue");
+            ui.set("#IdPk.Text", "Honorable");
+            ui.set("#IdPk.Style.TextColor", "#8fe0a0");
+            icon(ui, "#IdIconPk", "Weapon_Shield_Iron", "Furniture_Human_Ruins_Banner");
         }
 
         // Famille et guilde : seulement si le joueur en a une
         String familyId = data.getNobleFamilyId();
         NobleFamilyModel family = familyId != null && !familyId.isEmpty() ? FamilyManager.get(familyId) : null;
-        ui.set("#IdRowFamily.Visible", family != null);
-        if (family != null) {
+        ui.set("#IdRowFamily.Visible", true);                              // tuile toujours la (v4)
+        if (family == null) {
+            ui.set("#IdFamily.Text", "Aucune");
+            icon(ui, "#IdIconFamily", "Furniture_Outlander_Banner", null);
+        } else {
             var role = data.getFamilyRole();
             ui.set("#IdFamily.Text", family.getDisplayName() + (role != null ? " · " + role.label() : ""));
             icon(ui, "#IdIconFamily", "Eldanior_Banniere_Famille_" + Character.toUpperCase(familyId.charAt(0)) + familyId.substring(1),
                     "Furniture_Outlander_Banner");
         }
         var g = data.hasGuild() ? com.eldanior.system.guild.GuildManager.get(data.getGuildId()) : null;
-        ui.set("#IdRowGuild.Visible", g != null);
-        if (g != null) {
+        ui.set("#IdRowGuild.Visible", true);
+        if (g == null) {
+            ui.set("#IdGuild.Text", "Aucune");
+            icon(ui, "#IdIconGuild", "Furniture_Human_Ruins_Banner", null);
+        } else {
             String gr = data.getGuildRole() == null ? "" : data.getGuildRole().toUpperCase();
             String grLabel = switch (gr) { case "CHEF" -> "Chef"; case "OFFICER" -> "Officier"; default -> "Membre"; };
             ui.set("#IdGuild.Text", g.getName() + " · " + grLabel);
@@ -105,16 +114,20 @@ public class ProfilTab {
         ui.set("#ProfilXPLabel.Text", data.getLevel() >= PlayerLevelData.MAX_LEVEL ? "Niveau maximal"
                 : group(data.getExperience()) + " / " + group(data.getRequiredExperience()));
         ui.set("#ProfilXPBar.Value", Math.max(0f, Math.min(1f, data.getExperienceProgress())));
+        ui.set("#SbXpTitle.Text", data.getLevel() >= PlayerLevelData.MAX_LEVEL ? "Expérience" : "Vers le niveau " + (data.getLevel() + 1));
 
         ui.set("#ProfilPreviewBox.TooltipText", combatTooltip(data));
 
         // Statistiques reelles (vie, endurance, mana, defense) : remplacent la barre de mana (2026-11-12)
         populateResourceBars(ui, ref, store);
         populateDerived(ui, data, classModel);
+        populateCombat(ui, ref, store, data, classModel);                 // colonnes offensives / defensives (2026-12-01)
 
         // Points disponibles : les boutons + n'apparaissent que s'il en reste (+5 : au moins 5)
         int pts = data.getAttributePoints();
-        ui.set("#ProfilPoints.Text", pts > 0 ? pts + (pts > 1 ? " points à répartir" : " point à répartir") : "Aucun point");
+        ui.set("#ProfilPoints.Text", pts > 1 ? "Points de caractéristique à répartir" : "Point de caractéristique à répartir");
+        ui.set("#SbPoints.Visible", pts > 0);                               // avis facon « Attribute point available »
+        ui.set("#SbPointsCount.Text", pts > 99 ? "99+" : String.valueOf(pts));
         String[][] attrs = {{"Str", String.valueOf(data.getStrength()), String.valueOf(bStr)},
                 {"Vit", String.valueOf(data.getVitality()), String.valueOf(bVit)},
                 {"Int", String.valueOf(data.getIntelligence()), String.valueOf(bInt)},
@@ -130,7 +143,6 @@ public class ProfilTab {
         // Foi & Dignite
         ui.set("#ProfilFaith.Text", String.valueOf(data.getFaith()));
         ui.set("#ProfilDignity.Text", String.valueOf(data.getDignity()));
-
     }
 
     /** Icone d'objet d'une ligne d'identite ; repli si l'objet n'existe pas (un ItemId inconnu n'est jamais envoye). */
@@ -147,19 +159,6 @@ public class ProfilTab {
 
     private static String group(long v) {
         return String.format(java.util.Locale.FRANCE, "%,d", v).replace('\u202f', ' ').replace('\u00a0', ' ');
-    }
-
-    private static String formatMobName(String mobId) {
-        String[] parts = mobId.replace("_", " ").split(" ");
-        StringBuilder sb = new StringBuilder();
-        for (String part : parts) {
-            if (!part.isEmpty()) {
-                if (sb.length() > 0) sb.append(" ");
-                sb.append(Character.toUpperCase(part.charAt(0)));
-                if (part.length() > 1) sb.append(part.substring(1));
-            }
-        }
-        return sb.toString();
     }
 
     /** Vie, endurance et mana actuelles / maximum, comme le panneau de l'inventaire. */
@@ -204,12 +203,84 @@ public class ProfilTab {
             float dmg = com.eldanior.system.config.configs.StatConfig.STRENGTH_DAMAGE.getFinalValue(data, model);
             float crit = com.eldanior.system.config.configs.StatConfig.LUCK_CRITICAL.getFinalValue(data, model);
             float dodge = com.eldanior.system.config.configs.StatConfig.DODGE_CHANCE.getFinalValue(data, model);
-            ui.set("#RealDefense.Text", "-" + num(def) + " % de dégâts reçus");       // CombatStatsSystem (en % depuis le 2026-11-25)
+            ui.set("#RealDefense.Text", num(def) + " %");                           // CombatStatsSystem (en % depuis le 2026-11-25)
             ui.set("#RealDerived.Text", "Dégâts +" + num(dmg) + " %   ·   Critique " + num(crit) + " %   ·   Esquive " + num(dodge) + " %");
         } catch (Exception e) {
             ui.set("#RealDefense.Text", "—");
             ui.set("#RealDerived.Text", "");
         }
+    }
+
+    /** Stats de combat de la carte du personnage (bouton « Afficher les stats de combat », 2026-12-01) : memes formules que
+     *  le combat (StatConfig, CombatStatsSystem.CRIT_MULTIPLIER = x2) et memes unites que l'ecran admin. */
+    private static void populateCombat(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store, PlayerLevelData d, ClassModel m) {
+        // 8 offensives + 10 defensives (2026-12-01, comme la reference) ; libelles et icones : scripts/system/gen_menu_ui.py
+        try {
+            float brutal = com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(d,
+                    com.eldanior.system.skills.skillsInteraction.PassiveSkill.BRUTAL_CRIT);
+            float critDmg = 2f * (1f + brutal / 100f) - 1f;                         // CombatStatsSystem : x2, puis Critique Devastateur
+            float jump = com.eldanior.system.config.configs.StatConfig.AGILITY_JUMP.getFinalValue(d, m);
+            float jumpBase = com.eldanior.system.config.configs.StatConfig.AGILITY_JUMP.getBaseValue();
+            float xp = com.eldanior.system.statuts.Statuts.xpMultiplier(d) * (1f + com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(d,
+                    com.eldanior.system.skills.skillsInteraction.PassiveSkill.SCHOLAR) / 100f) - 1f;
+            String[] off = {"+" + num(com.eldanior.system.config.configs.StatConfig.STRENGTH_DAMAGE.getFinalValue(d, m)) + " %",
+                    num(com.eldanior.system.config.configs.StatConfig.LUCK_CRITICAL.getFinalValue(d, m)) + " %",
+                    "+" + num(critDmg * 100f) + " %",
+                    "×" + num(com.eldanior.system.config.configs.StatConfig.AGILITY_SPEED.getFinalValue(d, m)),
+                    signed(jumpBase > 0 ? (jump / jumpBase - 1f) * 100f : 0f) + " %",
+                    num(com.eldanior.system.config.configs.StatConfig.LUCK_LOOT.getFinalValue(d, m)) + " %",
+                    num(com.eldanior.system.config.configs.StatConfig.LUCK_EVENT.getFinalValue(d, m)) + " %",
+                    signed(xp * 100f) + " %"};
+            EntityStatMap statMap = store.getComponent(ref, EntityStatsModule.get().getEntityStatMapComponentType());
+            float[] max = new float[3];
+            int[] ids = {DefaultEntityStatTypes.getHealth(), DefaultEntityStatTypes.getMana(), DefaultEntityStatTypes.getStamina()};
+            for (int i = 0; i < 3; i++) {
+                var v = statMap != null ? statMap.get(ids[i]) : null;
+                max[i] = v != null ? v.getMax() : -1f;
+            }
+            float hardened = com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(d,
+                    com.eldanior.system.skills.skillsInteraction.PassiveSkill.HARDENED_BODY);
+            String[] def = {num(com.eldanior.system.config.configs.StatConfig.ENDURANCE_DEFENSE.getFinalValue(d, m)) + " %",
+                    num(com.eldanior.system.config.configs.StatConfig.DODGE_CHANCE.getFinalValue(d, m)) + " %",
+                    max[0] < 0 ? "—" : String.valueOf(Math.round(max[0])),
+                    max[0] < 0 ? "—" : num(regenPerMinute(d, com.eldanior.system.config.configs.StatConfig.VITALITY, max[0])) + " /min",
+                    max[1] < 0 ? "—" : String.valueOf(Math.round(max[1])),
+                    max[1] < 0 ? "—" : num(regenPerMinute(d, com.eldanior.system.config.configs.StatConfig.INTELLIGENCE, max[1])) + " /min",
+                    max[2] < 0 ? "—" : String.valueOf(Math.round(max[2])),
+                    num(com.eldanior.system.config.configs.StatConfig.AGILITY_FALL_RESISTANCE.getFinalValue(d, m) * 100f) + " %",
+                    "-" + num(Math.min(90f, hardened)) + " %",
+                    num(com.eldanior.system.config.configs.StatConfig.THREAT_AWARENESS.getFinalValue(d, m)) + " blocs"};
+            for (int i = 0; i < off.length; i++) ui.set("#SbOff" + i + ".Text", off[i]);
+            for (int i = 0; i < def.length; i++) ui.set("#SbDef" + i + ".Text", def[i]);
+            // couleurs facon reference : bonus en vert, rien en gris
+            for (int i = 0; i < off.length; i++) ui.set("#SbOff" + i + ".Style.TextColor", tone(off[i]));
+            for (int i = 0; i < def.length; i++) ui.set("#SbDef" + i + ".Style.TextColor", tone(def[i]));
+            ui.set("#SbDef8.Style.TextColor", hardened > 0 ? "#8fe0a0" : "#8a94a8");     // malus en moins = bonus
+        } catch (Exception e) {
+            com.eldanior.system.config.EldaniorLogger.error("[Profil] stats de combat", e);
+        }
+    }
+
+    /** Regeneration par minute, comme GlobalRegenSystem.getAmountToAdd (max x taux par seconde, passifs et statuts compris). */
+    private static float regenPerMinute(PlayerLevelData d, com.eldanior.system.config.configs.StatConfig c, float max) {
+        float rate = c.getRegenRate();
+        for (PlayerLevelData.ActivePassive a : d.getActivePassiveEntries())
+            rate *= a.skill().getLogic().getRegenMultiplier(c, a.rank(), d.isSkillMastered(a.skill().name()), d);
+        rate *= com.eldanior.system.statuts.Statuts.regenMultiplier(d, c.name());
+        return max * rate * 60f;
+    }
+
+    private static String signed(float v) {
+        return (v >= 0 ? "+" : "") + num(v);
+    }
+
+    /** Vert pour un bonus, gris pour zero, rouge pour un malus ; blanc pour une valeur sans signe. */
+    private static String tone(String v) {
+        String t = v.replace(" %", "").replace("+", "").trim();
+        if (t.equals("0") || t.equals("-0") || t.equals("×1")) return "#8a94a8";
+        if (v.startsWith("+")) return "#8fe0a0";
+        if (v.startsWith("-")) return "#ff8f84";
+        return "#eef2f8";
     }
 
     private static String num(float v) {

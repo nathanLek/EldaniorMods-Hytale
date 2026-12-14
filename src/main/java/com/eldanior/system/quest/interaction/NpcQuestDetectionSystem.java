@@ -9,15 +9,13 @@ import com.eldanior.system.quest.dialogue.NpcDialogueQuest;
 import com.eldanior.system.quest.dialogue.NpcMessageScreen;
 import com.eldanior.system.quest.dialogue.QuestCompletionScreen;
 import com.eldanior.system.quest.dialogue.QuestCondition;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
-import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
@@ -25,6 +23,7 @@ import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import javax.annotation.Nonnull;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 /**
  * Systeme ECS qui detecte les interactions joueur-NPC de quete.
@@ -48,7 +47,7 @@ public class NpcQuestDetectionSystem extends EntityTickingSystem<EntityStore> {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return Archetype.of(NPCEntity.getComponentType());
+        return Archetype.of(NPCComponent.getComponentType());
     }
 
     @Override
@@ -71,7 +70,7 @@ public class NpcQuestDetectionSystem extends EntityTickingSystem<EntityStore> {
         Ref<EntityStore> npcRef = chunk.getReferenceTo(index);
         if (!npcRef.isValid()) return;
 
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) return;
 
         String typeId = npc.getNPCTypeId();
@@ -105,7 +104,7 @@ public class NpcQuestDetectionSystem extends EntityTickingSystem<EntityStore> {
                     PlayerRef playerRef = store.getComponent(targetRef, PlayerRef.getComponentType());
                     if (playerRef == null) continue;
 
-                    UUID playerUUID = extractUUID(playerRef);
+                    UUID playerUUID = Players.uuid(playerRef);
                     String cooldownKey = npcHash + ":" + playerUUID;
                     long now = System.currentTimeMillis();
                     Long last = cooldowns.get(cooldownKey);
@@ -204,8 +203,4 @@ public class NpcQuestDetectionSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
-    private static UUID extractUUID(PlayerRef playerRef) {
-        try { return UUIDExtractor.getUUID(playerRef); }
-        catch (Exception e) { return null; }
-    }
 }

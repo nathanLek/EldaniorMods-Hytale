@@ -34,11 +34,11 @@ public class TreasureChestConfigPage extends InteractiveCustomUIPage<TreasureChe
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder uiCommandBuilder, @Nonnull UIEventBuilder uiEventBuilder, @Nonnull Store<EntityStore> store) {
         uiCommandBuilder.append("TreasureChest/TreasureChestConfigPage.ui");
 
-        Player player = (Player) store.getComponent(ref, Player.getComponentType());
+        Player player = store.getComponent(ref, Player.getComponentType());
         // REMPLACER : 'votreResourceType' par l'instance du type de ressource enregistrée dans votre plugin
         assert player != null;
         assert player.getWorld() != null;
-        TreasureChestConfig config = (TreasureChestConfig) player.getWorld().getChunkStore().getStore().getResource(EldaniorSystem.CONFIG_RESOURCE_TYPE); // Ou votre instance de ResourceType
+        TreasureChestConfig config = player.getWorld().getChunkStore().getStore().getResource(EldaniorSystem.CONFIG_RESOURCE_TYPE); // Ou votre instance de ResourceType
 
         List<DropdownEntryInfo> entries = new ArrayList<>();
         entries.add(new DropdownEntryInfo(LocalizableString.fromString("true"), "true"));
@@ -77,10 +77,10 @@ public class TreasureChestConfigPage extends InteractiveCustomUIPage<TreasureChe
     public void handleDataEvent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull TreasureConfigData data) {
         super.handleDataEvent(ref, store, data);
 
-        Player player = (Player) store.getComponent(ref, Player.getComponentType());
+        Player player = store.getComponent(ref, Player.getComponentType());
         assert player != null;
         assert player.getWorld() != null;
-        TreasureChestConfig config = (TreasureChestConfig) player.getWorld().getChunkStore().getStore().getResource(EldaniorSystem.CONFIG_RESOURCE_TYPE);
+        TreasureChestConfig config = player.getWorld().getChunkStore().getStore().getResource(EldaniorSystem.CONFIG_RESOURCE_TYPE);
 
         // Gestion des Dropdowns (Boolean)
         if (data.config != null) {
@@ -119,10 +119,10 @@ public class TreasureChestConfigPage extends InteractiveCustomUIPage<TreasureChe
         private int days;
 
         public static final BuilderCodec<TreasureConfigData> CODEC = BuilderCodec.builder(TreasureConfigData.class, TreasureConfigData::new)
-                .addField(new KeyedCodec<>("Config", Codec.STRING), (d, v) -> d.config = v, (d) -> d.config)
-                .addField(new KeyedCodec<>("@DropdownValue", Codec.STRING), (d, v) -> d.dropdownValue = v, (d) -> d.dropdownValue)
-                .addField(new KeyedCodec<>("@Color", Codec.STRING), (d, v) -> d.color = v, (d) -> d.color)
-                .addField(new KeyedCodec<>("@Days", Codec.INTEGER), (d, v) -> d.days = v, (d) -> d.days)
+                .append(new KeyedCodec<>("Config", Codec.STRING), (d, v) -> d.config = v, (d) -> d.config).add()
+                .append(new KeyedCodec<>("@DropdownValue", Codec.STRING), (d, v) -> d.dropdownValue = v, (d) -> d.dropdownValue).add()
+                .append(new KeyedCodec<>("@Color", Codec.STRING), (d, v) -> d.color = v, (d) -> d.color).add()
+                .append(new KeyedCodec<>("@Days", Codec.INTEGER), (d, v) -> d.days = v, (d) -> d.days).add()
                 .build();
     }
 }

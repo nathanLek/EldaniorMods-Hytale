@@ -5,7 +5,7 @@
     "Description": "server.items.skill_page_dyna_aegis.description"
   },
   "Icon": "Icons/ItemsGenerated/Recipe_Page.png",
-  "Quality": "Divin",
+  "Quality": "Legendary",
   "Tags": {
     "Type": [
       "Item",
@@ -30,5 +30,8 @@
   },
   "Interactions": {
     "Use": "Root_ConsumableItemSkillInteraction"
-  }
+  },
+  "Categories": [
+    "Eldanior_System.Parchemin"
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "$Comment": "Execution Celeste (Maitre Supreme) : le temps se suspend, l'ennemi est fige et perd ses couleurs. Retire par le code au rengainage.",
+  "Duration": 2.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "EntityTopTint": "#d8d4c8",
+    "EntityBottomTint": "#6e6a60",
+    "MovementEffects": {
+      "DisableAll": true
+    },
+    "KnockbackMultiplier": 0,
+    "AbilityEffects": {
+      "Disabled": ["Primary", "Secondary", "Ability1", "Ability3"]
+    }
+  }
+}

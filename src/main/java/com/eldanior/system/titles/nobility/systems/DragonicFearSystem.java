@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import javax.annotation.Nonnull;
@@ -45,7 +45,7 @@ public class DragonicFearSystem extends EntityTickingSystem<EntityStore> {
         Ref<EntityStore> mobRef = chunk.getReferenceTo(index);
         if (!mobRef.isValid()) return;
 
-        NPCEntity npc = store.getComponent(mobRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(mobRef, NPCComponent.getComponentType());
         if (npc == null) return;
 
         TransformComponent transform = store.getComponent(mobRef, TransformComponent.getComponentType());
@@ -61,6 +61,6 @@ public class DragonicFearSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 }

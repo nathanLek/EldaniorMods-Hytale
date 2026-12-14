@@ -1,0 +1,88 @@
+{
+  "$Comment": "Minerai Divin (Update 8, ex-OreCluster) : colonne de hauteur = Length, puis un filon fissure autour d'un coeur.",
+  "Type": "EMPTY_LINE",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        {
+          "Type": "EMPTY_LINE",
+          "Children": [
+            {
+              "SeedIndex": 0,
+              "Node": [
+                {
+                  "Type": "PIPE",
+                  "Filling": "Ore_Divin_Slate_Cracked",
+                  "Radius": [
+                    1.0,
+                    2.0
+                  ],
+                  "Length": [
+                    3.0,
+                    6.0
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            },
+            {
+              "SeedIndex": 1,
+              "Node": [
+                {
+                  "Type": "EMPTY_LINE",
+                  "Children": [
+                    {
+                      "SeedIndex": 0,
+                      "Node": [
+                        {
+                          "Type": "PIPE",
+                          "Filling": "Ore_Divin_Slate",
+                          "Radius": [
+                            0.75,
+                            1.0
+                          ],
+                          "Length": [
+                            2.0,
+                            4.0
+                          ]
+                        }
+                      ],
+                      "Weights": [
+                        100
+                      ]
+                    }
+                  ],
+                  "Length": [
+                    0.5,
+                    0.5
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            }
+          ]
+        }
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0,
+        180
+      ],
+      "YawSet": [
+        0,
+        360
+      ]
+    }
+  ],
+  "Length": [
+    8.0,
+    90.0
+  ]
+}

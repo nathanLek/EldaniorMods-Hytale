@@ -27,7 +27,9 @@ public enum NpcData implements IMobConfig {
     PNJ_COMMERCANT("Eldanior_Npc_Commercant", "Commerçant", true),            // metiers : banquier, intendant, alchimiste... invincible
     PNJ_FORGERON_LEGENDAIRE("Eldanior_Npc_Forgeron_Legendaire", "Forgeron légendaire", true),
     PNJ_SENSEI("Eldanior_Npc_Sensei", "Sensei", true),                                            // un par famille (2026-11-10)   // Humain (Luo), Nain, Elfe : fer divin
-    PNJ_MARCHAND_AMBULANT("Eldanior_Npc_Marchand_Ambulant", "Marchand ambulant", true),   // vend un peu de tout, invincible
+    PNJ_MARCHAND_AMBULANT("Eldanior_Npc_Marchand_Ambulant", "Marchand ambulant", true),
+    PNJ_TUTORIEL("Eldanior_Npc_Tutoriel", "Guide", true),                                         // PNJ Tutoriel (2026-12-03), invincible   // vend un peu de tout, invincible
+    PNJ_ARTISAN("Eldanior_Npc_Artisan", "Artisan", true),                                       // PNJ Artisans (2026-12-06), invincible
 
     // PNJ de quetes (norme : Quest_Npc_{Categorie}_{Type}_N{numero})
     QUEST_NPC_SECONDAIRE_MULTIPLE_N1("Quest_Npc_Secondaire_Multiple_N1", "Ancien Conseiller", true),

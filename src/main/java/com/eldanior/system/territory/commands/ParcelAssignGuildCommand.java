@@ -1,7 +1,6 @@
 package com.eldanior.system.territory.commands;
 
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -18,11 +17,13 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.territory.ParcelManager;
+import com.eldanior.system.util.Players;
 
 /**
- * /es passignguild <guilde> — Assigner une ville a une guilde (admin)
+ * /es passignguild &lt;guilde> — Assigner une ville a une guilde (admin)
  */
-public class ParcelAssignGuildCommand extends AbstractAsyncCommand {
+public final class ParcelAssignGuildCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> guildArg;
 
@@ -40,7 +41,7 @@ public class ParcelAssignGuildCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String capturedGuild = this.guildArg.get(ctx);
@@ -51,43 +52,33 @@ public class ParcelAssignGuildCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
                 if (!isAdmin) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Commande admin uniquement."));
+                    Players.send(sender, Message.raw("Commande admin uniquement."));
                     return;
                 }
 
-                ParcelData parcel = getParcelAtPlayer(sender);
+                ParcelData parcel = ParcelManager.getParcelAtPlayer(sender);
                 if (parcel == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous n'etes dans aucune parcelle."));
+                    Players.send(sender, Message.raw("Vous n'etes dans aucune parcelle."));
                     return;
                 }
 
                 if (parcel.getType() != ParcelType.CITY) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Seules les villes peuvent etre assignees a une guilde."));
+                    Players.send(sender, Message.raw("Seules les villes peuvent etre assignees a une guilde."));
                     return;
                 }
 
                 parcel.setGuildId(capturedGuild);
                 ParcelManager.save();
-                sender.getPlayerRef().sendMessage(Message.raw("Ville " + parcel.getName() + " assignee a la guilde " + capturedGuild));
+                Players.send(sender, Message.raw("Ville " + parcel.getName() + " assignee a la guilde " + capturedGuild));
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }, world);
     }
 
-    private ParcelData getParcelAtPlayer(Player sender) {
-        try {
-            var ref = sender.getReference();
-            if (ref == null) return null;
-            var store = ref.getStore();
-            var transform = store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
-            if (transform == null || sender.getWorld() == null) return null;
-            return ParcelManager.getParcelAt(sender.getWorld().getName(), transform.getPosition().x, transform.getPosition().y, transform.getPosition().z);
-        } catch (Exception e) { return null; }
-    }
 }

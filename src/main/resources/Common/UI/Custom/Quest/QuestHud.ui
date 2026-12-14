@@ -1,416 +1,397 @@
-// HUD des quetes en cours (quest/QuestHud.java), genere par scripts/quetes/gen_quest_hud.py.
+// Suivi des quetes en cours a droite de l'ecran (quest/QuestHud.java), genere par scripts/quetes/gen_quest_hud.py.
+// 2026-11-29 : style compact facon MMO (la quete principale, la quete suivie, l'autre quete en cours).
 Group {
+    Anchor: (Right: 16, Top: 290, Width: 380, Height: 620);
     LayoutMode: Top;
-    Padding: (Top: 10);
 
     Group {
+        Anchor: (Height: 22);
         LayoutMode: Left;
-        Anchor: (Height: 520);
+        Group { Anchor: (Width: 260, Height: 16, Top: 3); Background: "QTrackHeader.png"; }
+        Label {
+            FlexWeight: 1;
+            Text: "Quêtes";
+            Style: (FontSize: 14, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: #e8b34f, HorizontalAlignment: End, VerticalAlignment: Center);
+        }
+    }
+    Group { Anchor: (Height: 4); }
 
-        Group { Anchor: (Width: 10); }
-
-        Group {
-            Anchor: (Width: 430);
+        // === QUETE PRINCIPALE ===
+        Group #QHudMainPanel {
             LayoutMode: Top;
+            Visible: false;
+            Background: "QTrackFade.png";
+            Padding: (Left: 12, Right: 14, Top: 8, Bottom: 10);
 
-            // === QUETE PRINCIPALE ===
-            Group #QHudMainPanel {
-                LayoutMode: Top;
-                Visible: false;
-                Padding: (Full: 2);
-                Background: #f2c45e;
-
+            Group {
+                Anchor: (Height: 32);
+                LayoutMode: Left;
                 Group {
-                    LayoutMode: Top;
-                    Background: (TexturePath: "QHudPatch.png", Border: 16);
-                    Padding: (Left: 8, Right: 14, Top: 8, Bottom: 10);
-
-                    Group {
-                        Anchor: (Height: 58);
-                        LayoutMode: Left;
-                        Group #QHudMainRankTab {
-                            Anchor: (Width: 62, Height: 58);
-                            LayoutMode: Left;
-                            Group {
-                                Anchor: (Width: 58, Height: 58);
-                                Group #QHudMainBadgeF { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankF.png"); Visible: false; }
-                                Group #QHudMainBadgeE { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankE.png"); Visible: false; }
-                                Group #QHudMainBadgeD { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankD.png"); Visible: false; }
-                                Group #QHudMainBadgeC { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankC.png"); Visible: false; }
-                                Group #QHudMainBadgeB { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankB.png"); Visible: false; }
-                                Group #QHudMainBadgeA { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankA.png"); Visible: false; }
-                                Group #QHudMainBadgeS { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankS.png"); Visible: false; }
-                                Group #QHudMainBadgeSS { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankSS.png"); Visible: false; }
-                                Group #QHudMainBadgeEX { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankEX.png"); Visible: false; }
-                                Label #QHudMainRank {
-                                    Anchor: (Left: 0, Top: 0, Width: 58, Height: 58);
-                                    Style: (FontName: "Secondary", FontSize: 24, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 14);
-                                }
-                            }
-                            Group { Anchor: (Width: 2); }
-                            Group #QHudMainRankLine { Anchor: (Width: 2); Background: #f2c45e; }
-                        }
-                        Group {
-                            FlexWeight: 1;
-                            LayoutMode: Top;
-                            Padding: (Left: 10, Top: 4);
-                            Label #QHudMainType {
-                                Anchor: (Height: 16);
-                                Style: (FontSize: 10, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
-                            }
-                            Label #QHudMainName {
-                                Style: (FontSize: 15, RenderBold: true, TextColor: #f2c45e, Wrap: true);
-                            }
-                        }
+                    Anchor: (Width: 32, Height: 32);
+                Group #QHudMainBadgeF { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankF.png"); Visible: false; }
+                Group #QHudMainBadgeE { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankE.png"); Visible: false; }
+                Group #QHudMainBadgeD { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankD.png"); Visible: false; }
+                Group #QHudMainBadgeC { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankC.png"); Visible: false; }
+                Group #QHudMainBadgeB { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankB.png"); Visible: false; }
+                Group #QHudMainBadgeA { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankA.png"); Visible: false; }
+                Group #QHudMainBadgeS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankS.png"); Visible: false; }
+                Group #QHudMainBadgeSS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankSS.png"); Visible: false; }
+                Group #QHudMainBadgeEX { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankEX.png"); Visible: false; }
+                    Label #QHudMainRank {
+                        Anchor: (Left: 0, Top: 0, Width: 32, Height: 32);
+                        Style: (FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10);
                     }
-                    Group { Anchor: (Top: 4, Height: 1); Background: #ffffff(0.14); }
-                    Group { Anchor: (Height: 4); }
+                }
+                Label #QHudMainName {
+                    FlexWeight: 1;
+                    Anchor: (Left: 10);
+                    Style: (FontSize: 18, RenderBold: true, TextColor: #f2c45e, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13);
+                }
+            }
+            Group {
+                Anchor: (Top: 2, Height: 18);
+                LayoutMode: Left;
+                Padding: (Left: 16);
+                Group #QHudMainRankLine { Anchor: (Width: 18, Height: 2, Top: 8); Background: #f2c45e; }
+                Label #QHudMainType {
+                    FlexWeight: 1;
+                    Anchor: (Left: 6);
+                    Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
+                }
+            }
+            Group {
+                LayoutMode: Top;
+                Padding: (Left: 18, Top: 4);
                     Group #QHudMainObj0 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudMainObjOff0 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudMainObjOn0 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudMainObjText0 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudMainObjCount0 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudMainObj1 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudMainObjOff1 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudMainObjOn1 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudMainObjText1 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudMainObjCount1 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudMainObj2 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudMainObjOff2 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudMainObjOn2 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudMainObjText2 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudMainObjCount2 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudMainObj3 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudMainObjOff3 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudMainObjOn3 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudMainObjText3 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudMainObjCount3 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
+                    }
+            }
+        }
+
+        Group { Anchor: (Height: 6); }
+
+        // === QUETE SUIVIE ===
+        Group #QHudPanel {
+            LayoutMode: Top;
+            Visible: false;
+            Background: "QTrackFade.png";
+            Padding: (Left: 12, Right: 14, Top: 8, Bottom: 10);
+
+            Group {
+                Anchor: (Height: 32);
+                LayoutMode: Left;
+                Group {
+                    Anchor: (Width: 32, Height: 32);
+                Group #QHudBadgeF { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankF.png"); Visible: false; }
+                Group #QHudBadgeE { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankE.png"); Visible: false; }
+                Group #QHudBadgeD { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankD.png"); Visible: false; }
+                Group #QHudBadgeC { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankC.png"); Visible: false; }
+                Group #QHudBadgeB { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankB.png"); Visible: false; }
+                Group #QHudBadgeA { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankA.png"); Visible: false; }
+                Group #QHudBadgeS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankS.png"); Visible: false; }
+                Group #QHudBadgeSS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankSS.png"); Visible: false; }
+                Group #QHudBadgeEX { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankEX.png"); Visible: false; }
+                    Label #QHudRank {
+                        Anchor: (Left: 0, Top: 0, Width: 32, Height: 32);
+                        Style: (FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10);
                     }
                 }
+                Label #QHudName {
+                    FlexWeight: 1;
+                    Anchor: (Left: 10);
+                    Style: (FontSize: 18, RenderBold: true, TextColor: #f2c45e, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13);
+                }
             }
-
-            Group { Anchor: (Height: 6); }
-
-            // === QUETE SUIVIE ===
-            Group #QHudPanel {
+            Group {
+                Anchor: (Top: 2, Height: 18);
+                LayoutMode: Left;
+                Padding: (Left: 16);
+                Group #QHudRankLine { Anchor: (Width: 18, Height: 2, Top: 8); Background: #f2c45e; }
+                Label #QHudType {
+                    FlexWeight: 1;
+                    Anchor: (Left: 6);
+                    Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
+                }
+            }
+            Group {
                 LayoutMode: Top;
-                Visible: false;
-                Padding: (Full: 2);
-                Background: #f2c45e;
-
-                Group {
-                    LayoutMode: Top;
-                    Background: (TexturePath: "QHudPatch.png", Border: 16);
-                    Padding: (Left: 8, Right: 14, Top: 8, Bottom: 10);
-
-                    Group {
-                        Anchor: (Height: 58);
-                        LayoutMode: Left;
-                        Group #QHudRankTab {
-                            Anchor: (Width: 62, Height: 58);
-                            LayoutMode: Left;
-                            Group {
-                                Anchor: (Width: 58, Height: 58);
-                                Group #QHudBadgeF { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankF.png"); Visible: false; }
-                                Group #QHudBadgeE { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankE.png"); Visible: false; }
-                                Group #QHudBadgeD { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankD.png"); Visible: false; }
-                                Group #QHudBadgeC { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankC.png"); Visible: false; }
-                                Group #QHudBadgeB { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankB.png"); Visible: false; }
-                                Group #QHudBadgeA { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankA.png"); Visible: false; }
-                                Group #QHudBadgeS { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankS.png"); Visible: false; }
-                                Group #QHudBadgeSS { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankSS.png"); Visible: false; }
-                                Group #QHudBadgeEX { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankEX.png"); Visible: false; }
-                                Label #QHudRank {
-                                    Anchor: (Left: 0, Top: 0, Width: 58, Height: 58);
-                                    Style: (FontName: "Secondary", FontSize: 24, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 14);
-                                }
-                            }
-                            Group { Anchor: (Width: 2); }
-                            Group #QHudRankLine { Anchor: (Width: 2); Background: #f2c45e; }
-                        }
-                        Group {
-                            FlexWeight: 1;
-                            LayoutMode: Top;
-                            Padding: (Left: 10, Top: 4);
-                            Label #QHudType {
-                                Anchor: (Height: 16);
-                                Style: (FontSize: 10, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
-                            }
-                            Label #QHudName {
-                                Style: (FontSize: 15, RenderBold: true, TextColor: #f2c45e, Wrap: true);
-                            }
-                        }
-                    }
-                    Group { Anchor: (Top: 4, Height: 1); Background: #ffffff(0.14); }
-                    Group { Anchor: (Height: 4); }
+                Padding: (Left: 18, Top: 4);
                     Group #QHudObj0 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudObjOff0 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudObjOn0 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudObjText0 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudObjCount0 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudObj1 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudObjOff1 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudObjOn1 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudObjText1 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudObjCount1 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudObj2 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudObjOff2 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudObjOn2 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudObjText2 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudObjCount2 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudObj3 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudObjOff3 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudObjOn3 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudObjText3 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudObjCount3 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
+                    }
+            }
+        }
+
+        Group { Anchor: (Height: 6); }
+
+        // === AUTRE QUETE EN COURS (limite : 2 + la principale) ===
+        Group #QHudAltPanel {
+            LayoutMode: Top;
+            Visible: false;
+            Background: "QTrackFade.png";
+            Padding: (Left: 12, Right: 14, Top: 8, Bottom: 10);
+
+            Group {
+                Anchor: (Height: 32);
+                LayoutMode: Left;
+                Group {
+                    Anchor: (Width: 32, Height: 32);
+                Group #QHudAltBadgeF { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankF.png"); Visible: false; }
+                Group #QHudAltBadgeE { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankE.png"); Visible: false; }
+                Group #QHudAltBadgeD { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankD.png"); Visible: false; }
+                Group #QHudAltBadgeC { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankC.png"); Visible: false; }
+                Group #QHudAltBadgeB { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankB.png"); Visible: false; }
+                Group #QHudAltBadgeA { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankA.png"); Visible: false; }
+                Group #QHudAltBadgeS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankS.png"); Visible: false; }
+                Group #QHudAltBadgeSS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankSS.png"); Visible: false; }
+                Group #QHudAltBadgeEX { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: (TexturePath: "QTrackRankEX.png"); Visible: false; }
+                    Label #QHudAltRank {
+                        Anchor: (Left: 0, Top: 0, Width: 32, Height: 32);
+                        Style: (FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10);
                     }
                 }
+                Label #QHudAltName {
+                    FlexWeight: 1;
+                    Anchor: (Left: 10);
+                    Style: (FontSize: 18, RenderBold: true, TextColor: #f2c45e, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13);
+                }
             }
-
-            Group { Anchor: (Height: 6); }
-
-            // === AUTRE QUETE EN COURS (limite : 2 + la principale) ===
-            Group #QHudAltPanel {
+            Group {
+                Anchor: (Top: 2, Height: 18);
+                LayoutMode: Left;
+                Padding: (Left: 16);
+                Group #QHudAltRankLine { Anchor: (Width: 18, Height: 2, Top: 8); Background: #f2c45e; }
+                Label #QHudAltType {
+                    FlexWeight: 1;
+                    Anchor: (Left: 6);
+                    Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
+                }
+            }
+            Group {
                 LayoutMode: Top;
-                Visible: false;
-                Padding: (Full: 2);
-                Background: #f2c45e;
-
-                Group {
-                    LayoutMode: Top;
-                    Background: (TexturePath: "QHudPatch.png", Border: 16);
-                    Padding: (Left: 8, Right: 14, Top: 8, Bottom: 10);
-
-                    Group {
-                        Anchor: (Height: 58);
-                        LayoutMode: Left;
-                        Group #QHudAltRankTab {
-                            Anchor: (Width: 62, Height: 58);
-                            LayoutMode: Left;
-                            Group {
-                                Anchor: (Width: 58, Height: 58);
-                                Group #QHudAltBadgeF { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankF.png"); Visible: false; }
-                                Group #QHudAltBadgeE { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankE.png"); Visible: false; }
-                                Group #QHudAltBadgeD { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankD.png"); Visible: false; }
-                                Group #QHudAltBadgeC { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankC.png"); Visible: false; }
-                                Group #QHudAltBadgeB { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankB.png"); Visible: false; }
-                                Group #QHudAltBadgeA { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankA.png"); Visible: false; }
-                                Group #QHudAltBadgeS { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankS.png"); Visible: false; }
-                                Group #QHudAltBadgeSS { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankSS.png"); Visible: false; }
-                                Group #QHudAltBadgeEX { Anchor: (Left: 0, Top: 0, Width: 58, Height: 58); Background: (TexturePath: "QHudRankEX.png"); Visible: false; }
-                                Label #QHudAltRank {
-                                    Anchor: (Left: 0, Top: 0, Width: 58, Height: 58);
-                                    Style: (FontName: "Secondary", FontSize: 24, RenderBold: true, TextColor: #ffe98a, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 14);
-                                }
-                            }
-                            Group { Anchor: (Width: 2); }
-                            Group #QHudAltRankLine { Anchor: (Width: 2); Background: #f2c45e; }
-                        }
-                        Group {
-                            FlexWeight: 1;
-                            LayoutMode: Top;
-                            Padding: (Left: 10, Top: 4);
-                            Label #QHudAltType {
-                                Anchor: (Height: 16);
-                                Style: (FontSize: 10, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, VerticalAlignment: Center, LetterSpacing: 1);
-                            }
-                            Label #QHudAltName {
-                                Style: (FontSize: 15, RenderBold: true, TextColor: #f2c45e, Wrap: true);
-                            }
-                        }
-                    }
-                    Group { Anchor: (Top: 4, Height: 1); Background: #ffffff(0.14); }
-                    Group { Anchor: (Height: 4); }
+                Padding: (Left: 18, Top: 4);
                     Group #QHudAltObj0 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudAltObjOff0 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudAltObjOn0 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudAltObjText0 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudAltObjCount0 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudAltObj1 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudAltObjOff1 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudAltObjOn1 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudAltObjText1 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudAltObjCount1 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudAltObj2 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudAltObjOff2 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudAltObjOn2 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudAltObjText2 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudAltObjCount2 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
                     Group #QHudAltObj3 {
-                        Anchor: (Height: 21);
+                        Anchor: (Height: 24);
                         LayoutMode: Left;
                         Visible: false;
                         Group {
-                            Anchor: (Width: 16, Height: 16, Top: 2);
+                            Anchor: (Width: 16, Height: 16, Top: 4);
                             Group #QHudAltObjOff3 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOff.png"); }
                             Group #QHudAltObjOn3 { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: (TexturePath: "ChapCheckOn.png"); Visible: false; }
                         }
                         Label #QHudAltObjText3 {
                             FlexWeight: 1;
-                            Anchor: (Left: 7);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #b8c2d0, VerticalAlignment: Center);
+                            Anchor: (Left: 8);
+                            Style: (FontSize: 15, RenderBold: true, TextColor: #d2d9e4, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
                         }
                         Label #QHudAltObjCount3 {
-                            Anchor: (Width: 78);
-                            Style: (FontSize: 12, RenderBold: true, TextColor: #77879d, HorizontalAlignment: End, VerticalAlignment: Center);
+                            Anchor: (Width: 84);
+                            Style: (FontSize: 14, RenderBold: true, TextColor: #8fa0b8, HorizontalAlignment: End, VerticalAlignment: Center);
                         }
                     }
-                }
             }
         }
-
-        Group { FlexWeight: 1; }
-    }
 }

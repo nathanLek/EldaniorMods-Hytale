@@ -1,0 +1,11 @@
+{
+  "$Comment": "Execution Celeste : le lanceur reste immobile pendant les phases de posture et de concentration (duree donnee par le code). Aucun visuel.",
+  "Duration": 4.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "ApplicationEffects": {
+    "MovementEffects": {
+      "DisableAll": true
+    }
+  }
+}

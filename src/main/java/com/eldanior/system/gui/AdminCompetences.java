@@ -26,6 +26,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.*;
+import com.eldanior.system.util.Inv;
 
 /**
  * Categorie « Competences » du panneau admin (2026-11-24, demande de l'utilisateur : « ameliorer l'interface admin par
@@ -607,7 +608,7 @@ final class AdminCompetences {
     private static Result give(Store<EntityStore> store, Ref<EntityStore> ref, String itemId, String who) {
         Player p = store.getComponent(ref, Player.getComponentType());
         if (p == null) return Result.err("Joueur introuvable.");
-        var res = p.getInventory().getCombinedHotbarFirst().addItemStack(new ItemStack(itemId, 1));
+        var res = Inv.of(p).getCombinedHotbarFirst().addItemStack(new ItemStack(itemId, 1));
         return res.succeeded() ? Result.ok(itemId + " donné à " + who + ".") : Result.err("Inventaire de " + who + " plein.");
     }
 

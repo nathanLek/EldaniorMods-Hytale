@@ -1,7 +1,7 @@
 {
   "$Comment": "Dragon de feu adulte : familier lie a un joueur (FamilierManager : niveau, PV, degats, laisse, monture). Genere par scripts/familiers/gen_familiers.py.",
   "Type": "Variant",
-  "Reference": "Template_Eldanior_Familier",
+  "Reference": "Template_Eldanior_Familier_Volant",
   "Modify": {
     "Appearance": "Eldanior_Familier_DragonFeu_Adulte",
     "DropList": "Empty",
@@ -41,7 +41,7 @@
     "OffHand": [],
     "DefaultOffHandSlot": -1,
     "NighttimeOffhandSlot": -1,
-    "WakingIdleBehaviorComponent": "Component_Instruction_Eldanior_Leash_Follow",
+    "WakingIdleBehaviorComponent": "Component_Instruction_Eldanior_Leash_Follow_Volant",
     "WanderRadius": 1,
     "LeashDistance": 40,
     "HardLeashDistance": 80,

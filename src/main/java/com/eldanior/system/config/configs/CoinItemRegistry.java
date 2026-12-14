@@ -1,7 +1,6 @@
 package com.eldanior.system.config.configs;
 
 import java.util.Map;
-import java.util.Optional;
 
 public final class CoinItemRegistry {
 
@@ -16,14 +15,6 @@ public final class CoinItemRegistry {
     );
 
     private CoinItemRegistry() {}
-
-    public static Optional<Long> getValueFor(String itemId) {
-        return Optional.ofNullable(COIN_VALUES.get(itemId));
-    }
-
-    public static boolean isCoinItem(String itemId) {
-        return COIN_VALUES.containsKey(itemId);
-    }
 
     public static String getCoinTypeForLevel(int level) {
         if (level >= 600) return "Elda_Zenith_Coins";

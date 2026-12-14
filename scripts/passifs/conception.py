@@ -164,10 +164,142 @@ def soin_vie_basse(t, v):
 
 def radar(m):
     return E(f"PassiveEffects.radar({arr(m)})",
-             lambda r: f"Signale les présences proches (portée ×{pct(at(m, r))}), joueurs invisibles compris.")
+             lambda r: f"Alerte quand une menace (monstre hostile, joueur hors de ton groupe) approche, avec sa distance et sa "
+                       f"direction ; portée des menaces ×{pct(at(m, r))} ; révèle les joueurs invisibles.")
 
 
 AUCUN = lambda phrase: E("PassiveEffects.AUCUN", lambda r: phrase)
+
+
+# ---- nouveaux passifs du 2026-11-29 -------------------------------------------------------------------------------
+
+def cible_vie_basse(t, b):
+    return E(f"PassiveEffects.cibleVieBasse({arr(t)}, {arr(b)})",
+             lambda r: f"+{pct(at(b, r))} % de dégâts contre une cible sous {pct(at(t, r))} % de vie.")
+
+
+def attaque_vie_basse(t, b):
+    return E(f"PassiveEffects.attaqueVieBasse({arr(t)}, {arr(b)})",
+             lambda r: f"Sous {pct(at(t, r))} % de vie : +{pct(at(b, r))} % de dégâts.")
+
+
+def dans_le_dos(b):
+    return E(f"PassiveEffects.dansLeDos({arr(b)})", lambda r: f"+{pct(at(b, r))} % de dégâts quand tu frappes une cible de dos.")
+
+
+def brise_armure(v):
+    return E(f"PassiveEffects.briseArmure({arr(v)})",
+             lambda r: f"Chaque coup affaiblit la cible : +{pct(at(v, r))} % de dégâts subis par charge, de tous les attaquants "
+                       f"(5 charges, 5 s).")
+
+
+def vol_de_vie(v):
+    return E(f"PassiveEffects.volDeVie({arr(v)})", lambda r: f"Rend {pct(at(v, r))} % des dégâts infligés en vie.")
+
+
+def flux_runique(b):
+    return E(f"PassiveEffects.fluxRunique({arr(b)})",
+             lambda r: f"Après avoir lancé une rune : +{pct(at(b, r))} % de dégâts pendant 5 s.")
+
+
+def epines(v):
+    return E(f"PassiveEffects.epines({arr(v)})",
+             lambda r: f"Renvoie {pct(at(v, r))} % des dégâts de corps à corps reçus à l'attaquant.")
+
+
+def garde(v):
+    return E(f"PassiveEffects.garde({arr(v)})",
+             lambda r: f"En garde, les coups bloqués usent {pct(at(v, r))} % d'endurance en moins.")
+
+
+def peau_elementaire(v):
+    return E(f"PassiveEffects.peauElementaire({arr(v)})",
+             lambda r: f"-{pct(at(v, r))} % de dégâts de feu, de froid et de poison.")
+
+
+def esprit_calme(x):
+    return E(f"PassiveEffects.espritCalme({arr(x)})",
+             lambda r: f"Hors combat depuis 5 s : régénération de vie et de mana ×{pct(at(x, r))}.")
+
+
+def dernier_rempart(cd):
+    return E(f"PassiveEffects.dernierRempart({arr(cd)})",
+             lambda r: f"Un coup mortel te laisse à 1 PV, puis -50 % de dégâts reçus pendant 3 s "
+                       f"(une fois toutes les {pct(at(cd, r) / 60)} min).")
+
+
+def resistance(mots, v, nom, total=False):
+    """-v % des degats dont la cause contient l'un des mots ; total : 100 % annule le coup."""
+    jm = "new String[]{" + ", ".join(f'"{m}"' for m in mots) + "}"
+    return E(f"PassiveEffects.resistance({jm}, {arr(v)}, {'true' if total else 'false'})",
+             lambda r: (f"Aucun dégât de {nom}." if total and at(v, r) >= 100 else f"-{pct(at(v, r))} % de dégâts de {nom}."))
+
+
+def chance_purge(c):
+    return E(f"PassiveEffects.purification({arr(c)})",
+             lambda r: f"{pct(at(c, r))} % de chance, quand tu es touché, de retirer tes effets négatifs (poison, gel, lenteur…).")
+
+
+def contre_plus_fort(v):
+    return E(f"PassiveEffects.contrePlusFort({arr(v)})",
+             lambda r: f"-{pct(at(v, r))} % de dégâts reçus des ennemis de plus haut niveau que toi.")
+
+
+def contre_joueurs(v):
+    return E(f"PassiveEffects.contreJoueurs({arr(v)})", lambda r: f"-{pct(at(v, r))} % de dégâts reçus des joueurs.")
+
+
+def cible_plus_forte(b):
+    return E(f"PassiveEffects.ciblePlusForte({arr(b)})",
+             lambda r: f"+{pct(at(b, r))} % de dégâts contre un ennemi de plus haut niveau que toi.")
+
+
+def cible_joueur(b):
+    return E(f"PassiveEffects.cibleJoueur({arr(b)})", lambda r: f"+{pct(at(b, r))} % de dégâts contre les joueurs.")
+
+
+def venin(c, dps):
+    return E(f"PassiveEffects.venin({arr(c)})",
+             lambda r: f"{pct(at(c, r))} % de chance d'empoisonner la cible : {pct(at(dps, r))} dégâts par seconde pendant 4 s.")
+
+
+def tourbillon(c, part):
+    return E(f"PassiveEffects.tourbillon({arr(c)}, {part}f)",
+             lambda r: f"{pct(at(c, r))} % de chance que le coup touche aussi les ennemis à 3 blocs, pour {pct(part)} % des dégâts.")
+
+
+def etourdir(c):
+    return E(f"PassiveEffects.etourdir({arr(c)})",
+             lambda r: f"{pct(at(c, r))} % de chance d'étourdir la cible 1 s (0,5 s contre un joueur).")
+
+
+def armure_lourde(v):
+    return E(f"PassiveEffects.armureLourde({arr(v)})",
+             lambda r: f"-{pct(at(v, r))} % de dégâts reçus par pièce d'armure portée (4 pièces au plus).")
+
+
+def garde_preparee(v):
+    return E(f"PassiveEffects.gardePreparee({arr(v)})",
+             lambda r: f"Le premier coup reçu après 8 s sans être touché est réduit de {pct(at(v, r))} %.")
+
+
+def recul(v):
+    return E(f"PassiveEffects.recul({arr(v)})", lambda r: f"-{pct(at(v, r))} % de recul subi quand tu es frappé.")
+
+
+def contre_attaque(b):
+    return E(f"PassiveEffects.contreAttaque({arr(b)})",
+             lambda r: f"Après une esquive, ton prochain coup (dans les 3 s) inflige +{pct(at(b, r))} % de dégâts.")
+
+
+def apres_esquive(v):
+    return E(f"PassiveEffects.apresEsquive({arr(v)})",
+             lambda r: f"Après une esquive : -{pct(at(v, r))} % de dégâts reçus pendant 2 s.")
+
+
+def valeur(vals, texte):
+    """Passif applique hors du combat (PassiveHooks) ; texte : phrase avec {v}."""
+    return E(f"PassiveEffects.valeur({arr(vals)})", lambda r: texte.replace("{v}", pct(at(vals, r))))
 
 # Stats : (stat Java, mode, valeurs, libelle)
 STAT_TXT = {
@@ -210,7 +342,7 @@ def stats(declencheur, *parts):
 # --------------------------------------------------------------------------------------------------------------------
 
 class Serie:
-    def __init__(self, ident, nom, theme, effet, membres, absorbes=(), rang_min=None):
+    def __init__(self, ident, nom, theme, effet, membres, absorbes=(), rang_min=None, noms=None, pages=None):
         self.id = ident
         self.nom = nom
         self.theme = theme
@@ -218,6 +350,14 @@ class Serie:
         self.membres = list(membres)        # anciens ids de la serie elle-meme (ordre croissant)
         self.absorbes = list(absorbes)      # (ancien id, rang) venus d'une autre serie fusionnee
         self.rang_min = rang_min
+        # Series nouvelles (2026-11-29) : pas d'ancien passif. noms = nom de chaque rang (1..6) ;
+        # pages = {page effacee reutilisee: rang} (les autres rangs ont une page neuve skill_page_<id>_<rang>).
+        self.noms = list(noms) if noms else None
+        self.pages = dict(pages or {})
+
+    @property
+    def nouvelle(self):
+        return self.noms is not None
 
 
 ATTAQUE, DEFENSE, VIE, ENDURANCE, AGILITE, CHANCE, MAGIE = "ATTAQUE", "DEFENSE", "VIE", "ENDURANCE", "AGILITE", "CHANCE", "MAGIE"
@@ -344,6 +484,175 @@ SERIES = [
           absorbes=[("FORTUNE_COINS", 2), ("GOLDEN_TOUCH", 4)]),
     Serie("GOOD_OMEN", "Bon Présage", CHANCE, stats("AUCUN", ("LUCK_EVENT", "FLAT", [15, 25, 35, 50])),
           ["GOOD_OMEN", "FATED_OMEN", "PROPHECY_OMEN", "COSMIC_OMEN"]),
+
+    # ================================================================ NOUVELLES SERIES (2026-11-29)
+    # Liste validee par l'utilisateur le 2026-11-29. Les « Pages effacées » (passifs supprimes le 2026-11-24) reprennent du
+    # service : chacune apprend desormais un rang d'une nouvelle serie (rang = sa qualite ; Divin -> rang 6, page en double).
+    # Le Flux Runique devait reduire la recharge des runes : impossible cote serveur (le client garde sa propre recharge),
+    # il donne a la place un bonus de degats apres une rune.
+    # ---------------------------------------------------------------- ATTAQUE
+    Serie("EXECUTIONER", "Exécuteur", ATTAQUE, cible_vie_basse([30] * 6, [10, 15, 20, 30, 40, 50]), [],
+          noms=["Coup de Grâce", "Achèvement", "Exécution", "Bourreau", "Faucheur", "Jugement Final"],
+          pages={"skill_page_koda_judgment": 6}),
+    Serie("BACKSTAB", "Coup dans le Dos", ATTAQUE, dans_le_dos([15, 25, 35, 50, 65, 80]), [],
+          noms=["Coup Sournois", "Lame Traîtresse", "Poignard Fantôme", "Ombre Mortelle", "Assassinat", "Main de l'Ombre"],
+          pages={"skill_page_tracker": 1, "skill_page_master_tracker": 2, "skill_page_detection_of_vital_points": 4}),
+    Serie("ARMOR_BREAKER", "Brise-Armure", ATTAQUE, brise_armure([2, 3, 4, 5, 6, 8]), [],
+          noms=["Entaille d'Armure", "Fente", "Brèche", "Fracas", "Briseur de Remparts", "Ruine des Titans"],
+          pages={"skill_page_mauvais_presage": 5}),
+    Serie("BERSERKER_BLOOD", "Sang du Berserker", ATTAQUE, attaque_vie_basse([50] * 6, [8, 12, 16, 20, 25, 30]), [],
+          noms=["Rage Contenue", "Colère Montante", "Furie Sanglante", "Sang Bouillant", "Transe du Berserker", "Furie Immortelle"]),
+    Serie("WAR_BANNER", "Étendard de Guerre", ATTAQUE,
+          valeur([2, 3, 4, 5, 6, 8], "Les membres de ton groupe à moins de 15 blocs infligent +{v} % de dégâts."), [],
+          noms=["Cri de Ralliement", "Fanion", "Bannière", "Étendard", "Oriflamme", "Étendard du Roi"]),
+    # ---------------------------------------------------------------- DEFENSE
+    Serie("THORNS", "Épines", DEFENSE, epines([5, 8, 12, 16, 20, 25]), [],
+          noms=["Ronces", "Épines", "Carapace Hérissée", "Peau d'Oursin", "Armure de Ronces", "Égide Vengeresse"],
+          pages={"skill_page_dyna_aegis": 6}),
+    Serie("ELEMENTAL_SKIN", "Peau Élémentaire", DEFENSE, peau_elementaire([15, 25, 35, 45, 60, 75]), [],
+          noms=["Peau Tannée", "Cuir des Steppes", "Peau de Salamandre", "Écailles de Wyverne", "Peau Primordiale",
+                "Corps des Éléments"]),
+    # ---------------------------------------------------------------- ENDURANCE
+    Serie("STEADFAST_GUARD", "Garde Inébranlable", ENDURANCE, garde([10, 15, 20, 30, 40, 50]), [],
+          noms=["Garde Ferme", "Garde Solide", "Garde de Fer", "Garde d'Acier", "Garde du Colosse", "Garde Inébranlable"],
+          pages={"skill_page_light_reflexes": 1, "skill_page_thunder_reflexes": 2, "skill_page_lightning_reflexes": 3,
+                 "skill_page_divine_reflexes": 4, "skill_page_cosmic_reflexes": 5}),
+    Serie("LIGHT_STEP", "Pas Léger", ENDURANCE, valeur([5, 10, 15, 20, 25, 30], "Courir use {v} % d'endurance en moins."), [],
+          noms=["Foulée Souple", "Pas Léger", "Course du Renard", "Foulée du Cerf", "Course du Vent", "Pas de Plume"]),
+    # ---------------------------------------------------------------- VIE
+    Serie("BLOODTHIRST", "Soif de Sang", VIE, vol_de_vie([1, 1.5, 2, 3, 4, 5]), [],
+          noms=["Goût du Sang", "Soif de Sang", "Sangsue", "Vampirisme", "Seigneur du Sang", "Soif Éternelle"]),
+    Serie("VICTOR_FEAST", "Festin du Vainqueur", VIE,
+          valeur([3, 5, 7, 10, 13, 16], "Chaque ennemi tué te rend {v} % de ta vie max."), [],
+          noms=["Petit Trophée", "Trophée", "Festin", "Grand Festin", "Banquet du Vainqueur", "Festin des Rois"]),
+    Serie("CALM_MIND", "Esprit Calme", VIE, esprit_calme([1.5, 2, 2.5, 3, 4, 5]), [],
+          noms=["Respiration", "Repos", "Sérénité", "Quiétude", "Paix Intérieure", "Esprit Serein"]),
+    Serie("LAST_STAND", "Dernier Rempart", VIE, dernier_rempart([600, 480, 420, 360, 300, 240]), [],
+          noms=["Sursaut", "Volonté de Vivre", "Refus de Mourir", "Dernier Rempart", "Cœur Indomptable", "Immortel d'un Instant"]),
+    # ---------------------------------------------------------------- AGILITE
+    Serie("KILL_MOMENTUM", "Élan du Chasseur", AGILITE,
+          valeur([5, 8, 12, 16, 20, 25], "Après chaque ennemi tué : +{v} % de vitesse de déplacement pendant 4 s."), [],
+          noms=["Élan", "Course du Traqueur", "Élan du Prédateur", "Ruée Sauvage", "Élan Foudroyant", "Tempête de Chasse"],
+          pages={"skill_page_duelist_swiftness": 1, "skill_page_combatant_swiftness": 2, "skill_page_warrior_swiftness": 3,
+                 "skill_page_berserker_swiftness": 4, "skill_page_demigod_swiftness": 5, "skill_page_god_slayer_swiftness": 6,
+                 "skill_page_creator_swiftness": 6}),
+    # ---------------------------------------------------------------- MAGIE
+    Serie("RUNE_ATTUNEMENT", "Affinité Runique", MAGIE, valeur([5, 8, 12, 16, 20, 25], "+{v} % de dégâts des runes."), [],
+          noms=["Initié des Runes", "Graveur de Runes", "Runiste", "Maître des Runes", "Seigneur Runique", "Runes Primordiales"]),
+    Serie("RUNE_FLOW", "Flux Runique", MAGIE, flux_runique([5, 8, 12, 16, 20, 25]), [],
+          noms=["Écho Runique", "Résonance", "Flux", "Torrent Runique", "Marée Runique", "Flux Infini"]),
+    Serie("MANA_THRIFT", "Économie Arcanique", MAGIE,
+          valeur([4, 7, 10, 14, 18, 22], "Chaque rune lancée te rend {v} % de son coût en mana."), [],
+          noms=["Prudence", "Parcimonie", "Économie", "Frugalité Arcanique", "Source Intarissable", "Cœur de Mana"],
+          pages={"skill_page_mana_heart": 6}),
+    # ---------------------------------------------------------------- CHANCE
+    Serie("PROSPECTOR", "Prospecteur", CHANCE,
+          valeur([5, 8, 12, 16, 20, 25], "{v} % de chance d'obtenir un minerai de plus en cassant un filon."), [],
+          noms=["Œil du Mineur", "Flair du Prospecteur", "Veine Riche", "Filon", "Cœur de la Montagne", "Œil des Profondeurs"],
+          pages={"skill_page_eagle_eye": 1, "skill_page_hawk_eye": 2, "skill_page_eagle_vision": 3,
+                 "skill_page_omniscient_vision": 4, "skill_page_all_seeing_eye": 5, "skill_page_genesis_vision": 6,
+                 "skill_page_creator_vision": 6}),
+    Serie("SCHOLAR", "Érudit", CHANCE, valeur([3, 5, 8, 11, 15, 20], "+{v} % d'expérience gagnée."), [],
+          noms=["Curieux", "Studieux", "Lettré", "Érudit", "Sage", "Grand Sage"],
+          pages={"skill_page_psychic_awareness": 2, "skill_page_mind_reader": 3, "skill_page_soul_reader": 4,
+                 "skill_page_true_sight": 5, "skill_page_omni_sight": 6, "skill_page_absolute_sight": 6}),
+    Serie("SILVER_TONGUE", "Langue d'Argent", CHANCE,
+          valeur([2, 3, 5, 7, 9, 12], "Les marchands PNJ te vendent {v} % moins cher et te rachètent {v} % plus cher."), [],
+          noms=["Marchandeur", "Beau Parleur", "Négociant", "Langue d'Argent", "Langue d'Or", "Prince des Marchands"]),
+
+    # ================================================================ 2e LOT (2026-11-29) : esquive, resistances, combat,
+    # protection, XP et gains. Liste validee par l'utilisateur. Pages neuves pour chaque rang.
+    # ---------------------------------------------------------------- ESQUIVE (Agilite)
+    Serie("QUICK_REFLEXES", "Réflexes Aiguisés", AGILITE,
+          valeur([0.5, 1, 1.5, 2, 2.5, 3], "Attente entre deux esquives automatiques : -{v} s (2 s au moins)."), [],
+          noms=["Vif", "Prompt", "Alerte", "Réflexes de Chat", "Réflexes de Faucon", "Instinct Parfait"]),
+    Serie("COUNTER_DODGE", "Contre-Attaque", AGILITE, contre_attaque([15, 25, 35, 50, 65, 80]), [],
+          noms=["Riposte Vive", "Contre", "Retour de Lame", "Contre Fulgurant", "Châtiment", "Contre Absolu"]),
+    Serie("SHADOW_STEP", "Pas de l'Ombre", AGILITE, apres_esquive([10, 15, 20, 30, 40, 50]), [],
+          noms=["Silhouette", "Pénombre", "Voile d'Ombre", "Ombre Mouvante", "Spectre", "Insaisissable"]),
+    Serie("DODGE_RECOVERY", "Second Élan", AGILITE,
+          valeur([2, 3, 4, 6, 8, 10], "Chaque esquive te rend {v} % de ta vie max."), [],
+          noms=["Souffle Court", "Reprise", "Regain", "Second Élan", "Renouveau", "Élan Vital"]),
+    # ---------------------------------------------------------------- RESISTANCES (Defense)
+    Serie("ARROW_WARD", "Pare-Flèches", DEFENSE,
+          resistance(["Projectile"], [5, 10, 15, 20, 25, 30], "projectiles (flèches, balles…)"), [],
+          noms=["Cuir Épais", "Pare-Traits", "Bouclier de Bois", "Rempart contre les Traits", "Égide des Archers", "Intouchable"]),
+    Serie("STORM_SKIN", "Peau du Tonnerre", DEFENSE,
+          resistance(["Lightning", "Thunder", "Electric", "Shock"], [15, 25, 35, 45, 60, 75], "foudre"), [],
+          noms=["Peau Isolée", "Cuir de Tempête", "Paratonnerre", "Peau d'Orage", "Cœur de Foudre", "Enfant du Tonnerre"]),
+    Serie("FEATHER_FALL", "Chute Féline", DEFENSE,
+          resistance(["Fall"], [20, 35, 50, 65, 80, 100], "chute", total=True), [],
+          noms=["Réception", "Roulade", "Pattes de Chat", "Chute Légère", "Plume", "Apesanteur"]),
+    Serie("PURIFICATION", "Sang Pur", DEFENSE, chance_purge([3, 5, 8, 11, 15, 20]), [],
+          noms=["Sang Clair", "Sang Sain", "Sang Purifié", "Antidote Vivant", "Sang Sacré", "Pureté Absolue"]),
+    Serie("GIANT_WARD", "Défi des Géants", DEFENSE, contre_plus_fort([5, 8, 12, 16, 20, 25]), [],
+          noms=["Tête Haute", "Défi", "Cœur Vaillant", "Rempart des Humbles", "Bravoure", "Défi des Géants"]),
+    Serie("DUELIST_WARD", "Garde du Duelliste", DEFENSE, contre_joueurs([3, 5, 8, 11, 14, 18]), [],
+          noms=["Garde Haute", "Parade du Duelliste", "Garde de Bretteur", "Garde du Champion", "Garde du Maître d'Armes",
+                "Garde Invaincue"]),
+    # ---------------------------------------------------------------- COMBAT (Attaque)
+    Serie("GIANT_SLAYER", "Tueur de Géants", ATTAQUE, cible_plus_forte([8, 12, 16, 22, 28, 35]), [],
+          noms=["Chasseur de Grands", "Abatteur", "Tueur de Trolls", "Tueur de Géants", "Fléau des Titans", "Tueur de Colosses"]),
+    Serie("BRUTAL_CRIT", "Critique Dévastateur", ATTAQUE,
+          valeur([10, 15, 20, 30, 40, 50], "Tes coups critiques infligent {v} % de dégâts en plus."), [],
+          noms=["Coup Net", "Coup Précis", "Coup Brutal", "Coup Dévastateur", "Frappe Fatale", "Anéantissement"]),
+    Serie("DUELIST", "Duelliste", ATTAQUE, cible_joueur([3, 5, 8, 11, 14, 18]), [],
+          noms=["Bretteur", "Escrimeur", "Duelliste", "Champion", "Maître d'Armes", "Lame Invaincue"]),
+    Serie("VENOM_BLADE", "Lame Venimeuse", ATTAQUE, venin([8, 10, 12, 14, 16, 20], [2, 3, 4, 6, 8, 10]), [],
+          noms=["Lame Souillée", "Lame Toxique", "Croc de Vipère", "Venin de Wyverne", "Lame Nécrosante", "Baiser de l'Hydre"]),
+    Serie("CLEAVE", "Tourbillon", ATTAQUE, tourbillon([5, 8, 12, 16, 20, 25], 40), [],
+          noms=["Large Coup", "Fauchage", "Moulinet", "Tourbillon", "Cyclone d'Acier", "Tempête de Lames"]),
+    Serie("STUN_STRIKE", "Frappe Étourdissante", ATTAQUE, etourdir([2, 3, 4, 5, 6, 8]), [],
+          noms=["Coup Sourd", "Choc", "Frappe Assommante", "Coup de Massue", "Fracas", "Frappe du Titan"]),
+    # ---------------------------------------------------------------- PROTECTION (Defense)
+    Serie("HEAVY_ARMOR", "Armure Lourde", DEFENSE, armure_lourde([1, 1.5, 2, 2.5, 3, 4]), [],
+          noms=["Porteur de Mailles", "Fantassin", "Cuirassier", "Chevalier Lourd", "Forteresse Ambulante", "Colosse d'Acier"]),
+    Serie("FIRST_HIT_WARD", "Garde Préparée", DEFENSE, garde_preparee([20, 30, 40, 50, 60, 70]), [],
+          noms=["Vigilance", "Aux Aguets", "Garde Prête", "Sentinelle", "Vétéran Averti", "Œil du Gardien"]),
+    Serie("GUARDIAN", "Protecteur", DEFENSE,
+          valeur([2, 3, 4, 5, 6, 8], "Les membres de ton groupe à moins de 10 blocs subissent -{v} % de dégâts."), [],
+          noms=["Compagnon", "Protecteur", "Gardien", "Bouclier du Groupe", "Rempart Vivant", "Égide des Siens"]),
+    Serie("UNSHAKABLE", "Inébranlable", DEFENSE, recul([15, 25, 35, 50, 65, 80]), [],
+          noms=["Pieds Ancrés", "Roc", "Enraciné", "Montagne", "Inébranlable", "Pilier du Monde"]),
+    # ---------------------------------------------------------------- XP ET GAINS (Chance)
+    Serie("MENTOR", "Mentor", CHANCE,
+          valeur([3, 5, 8, 11, 15, 20], "Les membres de ton groupe à moins de 30 blocs gagnent +{v} % d'XP en tuant."), [],
+          noms=["Conseiller", "Instructeur", "Mentor", "Maître", "Grand Maître", "Légende Vivante"]),
+    Serie("FAST_LEARNER", "Apprenti Prodige", CHANCE,
+          valeur([5, 10, 15, 20, 30, 40], "{v} % de chance qu'un déclenchement compte double pour la maîtrise de tes passifs."), [],
+          noms=["Élève Attentif", "Apprenti Doué", "Prodige", "Génie", "Virtuose", "Maître Inné"]),
+    Serie("FORTUNE", "Fortune", CHANCE,
+          valeur([3, 5, 8, 11, 15, 20], "+{v} % d'or gagné (primes, contrats de monstres, récompenses de quêtes et de failles)."), [],
+          noms=["Petite Chance", "Bourse Ronde", "Bonne Fortune", "Main d'Or", "Fortune des Rois", "Corne d'Abondance"]),
+    Serie("GREEN_THUMB", "Main Verte", CHANCE,
+          valeur([5, 8, 12, 16, 20, 25], "{v} % de chance d'obtenir une récolte de plus sur une culture mûre."), [],
+          noms=["Jardinier", "Cultivateur", "Main Verte", "Fermier Émérite", "Maître des Récoltes", "Cœur de la Terre"]),
+    Serie("LUMBERJACK", "Bûcheron", CHANCE,
+          valeur([5, 8, 12, 16, 20, 25], "{v} % de chance d'obtenir une bûche de plus en coupant un tronc."), [],
+          noms=["Coupeur", "Bûcheron", "Hache Sûre", "Maître Bûcheron", "Abatteur des Forêts", "Seigneur des Bois"]),
+    # ---------------------------------------------------------------- CONTRE LES STATUTS (2026-11-29, package statuts)
+    # Valeurs lues par Statuts.java (PassiveHooks.value) ; Echine Droite par RuneAuraSystem (degres de soumission).
+    Serie("IRON_SPIRIT", "Esprit d'Acier", DEFENSE,
+          valeur([10, 15, 20, 30, 40, 50], "Durée des malédictions subies -{v} %."), [],
+          noms=["Esprit Ferme", "Esprit Tenace", "Esprit Trempé", "Esprit d'Acier", "Esprit Indomptable", "Esprit Inaltérable"]),
+    Serie("UNBENDING_SOUL", "Âme Inflexible", DEFENSE,
+          valeur([5, 8, 12, 16, 22, 30], "{v} % de chance d'ignorer une malédiction."), [],
+          noms=["Âme Têtue", "Âme Fière", "Âme Inflexible", "Âme Bénie", "Âme Sacrée", "Âme Intouchable"]),
+    Serie("HARDENED_BODY", "Corps Endurci", DEFENSE,
+          valeur([10, 15, 20, 30, 40, 50], "Les malus de stats des statuts (malédictions et effets) sont réduits de {v} %."), [],
+          noms=["Peau Dure", "Corps Robuste", "Corps Endurci", "Corps de Fer", "Corps d'Airain", "Corps Immuable"]),
+    Serie("RESILIENCE", "Résilience", DEFENSE,
+          valeur([5, 8, 10, 13, 16, 20], "Quand un effet de combat prend fin, tu y es immunisé pendant {v} s."), [],
+          noms=["Endurant", "Coriace", "Résilient", "Increvable", "Indestructible", "Inaltérable"]),
+    Serie("DEFIANT_GAZE", "Regard du Défi", DEFENSE,
+          valeur([20, 35, 50, 65, 80, 100], "Durée de la Peur -{v} % (immunisé à 100 %)."), [],
+          noms=["Sang-Froid", "Nerfs Solides", "Regard Ferme", "Cœur de Lion", "Sans Peur", "Regard du Défi"]),
+    Serie("CURSE_REFLECT", "Renvoi du Mal", DEFENSE,
+          valeur([3, 5, 8, 11, 15, 20], "{v} % de chance de renvoyer une malédiction à celui qui l'a lancée."), [],
+          noms=["Contre-Charme", "Miroir Terni", "Miroir Clair", "Renvoi", "Miroir Sacré", "Retour à l'Envoyeur"]),
+    Serie("STRAIGHT_SPINE", "Échine Droite", DEFENSE,
+          valeur([1, 1, 2, 2, 3, 4], "L'aura de dignité d'un autre te fait plier de {v} degré(s) de moins (et ses malus avec)."), [],
+          noms=["Nuque Raide", "Dos Droit", "Tête Haute", "Échine Droite", "Fierté Inébranlable", "Genou Jamais Plié"]),
 ]
 
 # Anciens passifs supprimes (ne faisaient rien, faisaient doublon avec une rune, ou rang Divin isole).
@@ -383,4 +692,12 @@ METIERS = [
     ("CRAFT_SCIERIE", "Scierie", "la scierie", "Uncommon", "Eldanior_Parchemin_Metier_Scierie"),
     ("CRAFT_AGRICULTURE", "Agriculture", "l'établi de ferme", "Common", "Eldanior_Parchemin_Metier_Agriculture"),
     ("CRAFT_RECYCLAGE", "Recyclage", "l'établi de recyclage", "Uncommon", "Eldanior_Parchemin_Metier_Recyclage"),
+    # 2026-12-06 : Couture (PNJ Artisans : Metier a tisser et Couture), cle du metier a tisser du jeu
+    ("CRAFT_COUTURE", "Couture", "le métier à tisser", "Uncommon", "Eldanior_Parchemin_Metier_Couture"),
+    # 2026-12-06 : PNJ Artisans (Tailleur de pierre, Ebeniste, Pecheur), cles des ateliers sans etabli du jeu
+    ("CRAFT_MACONNERIE", "Maçonnerie", "l'atelier du tailleur de pierre", "Uncommon", "Eldanior_Parchemin_Metier_Maconnerie"),
+    ("CRAFT_EBENISTERIE", "Ébénisterie", "l'atelier de l'ébéniste", "Uncommon", "Eldanior_Parchemin_Metier_Ebenisterie"),
+    ("CRAFT_PECHE", "Pêche", "la pêcherie", "Common", "Eldanior_Parchemin_Metier_Peche"),
+    # 2026-12-06 : Arcaniste (PNJ Artisan de la magie : bâtons, baguettes, grimoires, totems, clés de portail)
+    ("CRAFT_ARCANES", "Arcanes", "l'atelier de l'arcaniste", "Rare", "Eldanior_Parchemin_Metier_Arcanes"),
 ]

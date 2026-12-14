@@ -2,7 +2,6 @@ package com.eldanior.system.boards;
 
 import com.eldanior.system.classement.ClassementManager;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.duel.DuelManager;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -15,12 +14,13 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Tableau des duels (bloc Eldanior_Tableau_Duel) : informations sur les duels d'honneur (DuelManager) :
  *   - En cours : duels du moment, vie des deux duellistes, duree ;
  *   - Champions : classement des victoires ; fiche d'un joueur en ligne : le defier (meme defi que l'onglet Duel du menu,
- *     accepte par /es duel accept) ;
+ *     accepte depuis la cloche du menu) ;
  *   - Mes duels : les 10 derniers duels du joueur (vainqueur, vie restante de chacun).
  * Tuiles : victoires, defaites, serie en cours, record.
  */
@@ -53,7 +53,7 @@ final class DuelBoardScreen extends BoardScreen {
     }
 
     private Tab running(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID me = me(ref, store);
+        UUID me = Players.uuid(ref, store);
         List<Row> rows = new ArrayList<>();
         long now = System.currentTimeMillis();
         for (DuelManager.ActiveDuel duel : DuelManager.getActiveDuels()) {
@@ -77,13 +77,13 @@ final class DuelBoardScreen extends BoardScreen {
         for (int i = 0; i < champions.size(); i++) {
             ClassementManager.RankEntry e = champions.get(i);
             PlayerRef pr = online(e.name());
-            String meta = pr == null ? "Hors ligne" : DuelManager.isInDuel(uuid(pr)) ? "En duel" : "En ligne";
+            String meta = pr == null ? "Hors ligne" : DuelManager.isInDuel(Players.uuid(pr)) ? "En duel" : "En ligne";
             rows.add(new Row(String.valueOf(i + 1), e.name(), meta, gold(e.value()) + " victoires", null, true,
                     e.name().equalsIgnoreCase(me), i == selected));
         }
         return new Tab("Champions du royaume", rows, "Aucun duel n'a encore été gagné.", "Les " + TOP + " meilleurs duellistes.", null,
                 "Le classement des duels gagnés.\n\nOuvrez la fiche d'un joueur en ligne pour le défier : il a 60 secondes "
-                        + "pour accepter (/es duel accept).");
+                        + "pour accepter, depuis la cloche du menu.");
     }
 
     private Tab history(Ref<EntityStore> ref, Store<EntityStore> store) {
@@ -109,9 +109,9 @@ final class DuelBoardScreen extends BoardScreen {
         ClassementManager.RankEntry e = champions.get(selected);
         PlayerRef target = online(e.name());
         String me = name(ref, store);
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         boolean self = e.name().equalsIgnoreCase(me);
-        boolean can = target != null && !self && mine != null && !DuelManager.isInDuel(mine) && !DuelManager.isInDuel(uuid(target));
+        boolean can = target != null && !self && mine != null && !DuelManager.isInDuel(mine) && !DuelManager.isInDuel(Players.uuid(target));
         String text = "Duels gagnés : " + gold(e.value()) + "\nMonstres vaincus : " + gold(ClassementManager.mobKillsOf(e.name()))
                 + "\nJoueurs vaincus : " + gold(ClassementManager.pvpKillsOf(e.name()))
                 + (self ? "\n\nC'est vous." : target == null ? "\n\nHors ligne : impossible de le défier." :
@@ -130,12 +130,12 @@ final class DuelBoardScreen extends BoardScreen {
         if (tab != 1 || selected < 0 || selected >= champions.size()) return;
         PlayerRef target = online(champions.get(selected).name());
         PlayerRef self = store.getComponent(ref, PlayerRef.getComponentType());
-        UUID mine = me(ref, store), theirs = target != null ? uuid(target) : null;
+        UUID mine = Players.uuid(ref, store), theirs = target != null ? Players.uuid(target) : null;
         if (self == null || mine == null || theirs == null || mine.equals(theirs)) { error("Ce joueur n'est pas en ligne."); return; }
         if (DuelManager.isInDuel(mine) || DuelManager.isInDuel(theirs)) { error("Un duel est déjà en cours."); return; }
         if (!DuelManager.sendChallenge(mine, theirs)) { error("Vous avez déjà un défi en attente."); return; }
         target.sendMessage(Message.raw(self.getUsername() + " vous défie en duel !"));
-        target.sendMessage(Message.raw("Tapez /es duel accept ou /es duel decline (expire dans 60 s)"));
+        target.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire), 60 s pour accepter."));
         ok("Défi envoyé à " + target.getUsername() + " (expire dans 60 s).");
     }
 
@@ -152,15 +152,6 @@ final class DuelBoardScreen extends BoardScreen {
     private static PlayerRef online(String name) {
         for (PlayerRef pr : Universe.get().getPlayers()) if (pr.getUsername().equalsIgnoreCase(name)) return pr;
         return null;
-    }
-
-    private static UUID uuid(PlayerRef pr) {
-        try { return UUIDExtractor.getUUID(pr); } catch (Exception e) { return null; }
-    }
-
-    private static UUID me(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        return pr != null ? uuid(pr) : null;
     }
 
     private static String name(Ref<EntityStore> ref, Store<EntityStore> store) {

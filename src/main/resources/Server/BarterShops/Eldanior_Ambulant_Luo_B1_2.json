@@ -1,0 +1,3511 @@
+{
+  "DisplayNameKey": "Marchand ambulant",
+  "RefreshInterval": {
+    "Days": 1
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Parchemin_Voie_Martiale",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 10
+          }
+        ],
+        "Stock": 1
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Weapon_Sword_Katana_Bokken",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Armor_Kimono_Ronin_Head",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Armor_Kimono_Ronin_Chest",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Armor_Kimono_Ronin_Hands",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Silver_Coins",
+            "Quantity": 12
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Armor_Kimono_Ronin_Legs",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Pool",
+      "SlotCount": 16,
+      "Trades": [
+        {
+          "Output": {
+            "ItemId": "Plant_Crop_Turnip_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Repair_Kit_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Fabric_Scrap_Silk",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Thorium_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Cloth_Cotton_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Bronze_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Ecaille_Piranha",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Strap_Leather",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Bronze_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Axe_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 10
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Arrow_Iron",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Hide_Dark",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Plant_Crop_Onion_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ferronnerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Wood_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Thorium_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shortbow_Iron",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Stone_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hatchet_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Drill_Scrap",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Club_Stone_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Steel",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shield_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Frost",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Copper_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Pulpe_Cactee",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Lightning_Essence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Mace_Stone_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Battleaxe_Steel_Rusty",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shortbow_Doomed",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Battleaxe_Iron",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Epine_Cactee",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Antidote",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hoe_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Battleaxe_Stone_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Club_Zombie_Leg",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Hide_Medium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Doomed",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Machoire_Piranha",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Bone",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Jardin_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Scierie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Fishbone",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Stone_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Battleaxe_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 5
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Forge_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bolt_Shadoweave",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Queue_Lezard",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Sickle_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Cloth_Wool_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Repair_Kit_Iron",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Fabric_Scrap_Prismaloom",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shield_Wood",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Luo_The_Vert",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Health",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Stamina_Lesser",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Copper_Coins",
+              "Quantity": 10
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Kweebec_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Scierie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Spear_Leaf",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Fire_Essence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Forge_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Runic",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Bronze",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Water_Essence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Croc_Loup",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Fonderie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Steel_Ancient_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Kweebec_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Doomed",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tannerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Spear_Bone",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Cutlass",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Maconnerie_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Wood_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Arcanes_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ferronnerie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Trork_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Plant_Crop_Carrot_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Fish_Bluegill_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Axe_Iron_Rusty",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bolt_Wool",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Copper_Coins",
+              "Quantity": 10
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Sac_Venom",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Cloth_Wool_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Fleur_Cactee",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Soft_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bolt_Silk",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Health_Small",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Longsword_Flame",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 1
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Shovel_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Flour",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Cloth_Linen_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Staff_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Pecherie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Dent_Piranha",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hoe_Iron",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Fish_Tang_Lemon_Peel_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Fabric_Scrap_Linen",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Ebenisterie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Stats_Small",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 1
+        },
+        {
+          "Output": {
+            "ItemId": "Food_Salad_Mushroom",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Fish_Tang_Blue_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tannerie_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Food_Chicken_Raw",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Plant_Crop_Potato_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Fabric_Scrap_Stormsilk",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Longsword_Tribal",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shortbow_Bomb",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Bronze_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Repair_Kit_Goblin",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 15
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shortbow_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 7
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Scrap",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Patte_Araignee",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Fang_Doomed",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Medium_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hoe_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Food_Wildmeat_Cooked",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Staff_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shortbow_Frost",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Crane_Capitaine",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 1
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Peau_Hyene",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Leather_Medium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Wool_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Staff_Wood_Kweebec",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Coeur_Loup",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Cloth_Cotton_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Charpente_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Chitin_Sturdy",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Coquille_Magma",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Battleaxe_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shield_Scrap_Spiked",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Signature",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Perle_Magma",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Staff_Voidcrystal",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Hide_Soft",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Couture_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Food_Bread",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Tricorne_Use",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shield_Scrap",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Scraps",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Spear_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Health_Lesser",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Copper_Coins",
+              "Quantity": 10
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Club_Scrap",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Trork_Head",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Copper_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Sellerie_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Mace_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Food_Egg",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Club_Zombie_Sand_Leg",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Croc_Hyene",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shield_Iron",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Iron_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Club_Zombie_Arm",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Hide_Heavy",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Tissage_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Oeil_Laiteux",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Steel_Chest",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hatchet_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Spear_Bronze",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Cuisine_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Axe_Stone_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Staff_Bronze",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Claw_Bone",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Butin_Sac_Venin_Ancien",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bolt_Stormsilk",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Staff_Crystal_Fire_Trork",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shield_Doomed",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Wood_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Life_Essence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Artisan_Alchimie_Hands",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Spear_Tribal",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hoe_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 10
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Sickle_Crude",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Hatchet_Copper",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 9
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Sinue_Cindersinue",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Fish_Tang_Sailfin_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Sword_Nexus",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Daggers_Bronze",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Potion_Signature_Lesser",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Copper_Coins",
+              "Quantity": 13
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Wood",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Shortbow_Flame",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 2
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Mace_Scrap",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 14
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 30
+        },
+        {
+          "Output": {
+            "ItemId": "Armor_Leather_Soft_Legs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Gold_Coins",
+              "Quantity": 8
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Battleaxe_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Weapon_Axe_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Plant_Crop_Cotton_Item",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        }
+      ]
+    }
+  ]
+}

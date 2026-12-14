@@ -17,7 +17,7 @@ import java.util.Objects;
  * Carte de l'entite visee pendant la rune Arkies Domini de l'Observateur (Hud/ArkiesDomini.ui, refaite le 2026-11-17 au
  * style des cartes de quete du HUD) : contour et type a la couleur du genre (joueur, PNJ, creature), blason du rang de
  * menace (F a EX, textures Quest/QHudRank*), nom, sous-titre, modele 3D (ItemPreviewComponent : portrait
- * Eldanior_Visage_<modele>, voir classes/observateur/Visages), vie, mana, classe, rang, 6 caracteristiques a icones,
+ * Eldanior_Visage_&lt;modele>, voir classes/observateur/Visages), vie, mana, classe, rang, 6 caracteristiques a icones,
  * ROWS lignes de details (masquees si vides), distance. Placee a droite SOUS le panneau de groupe.
  * HUD a part (cle KEY), pose a l'activation de la rune, retire a son arret. Ne renvoie que ce qui a change.
  */
@@ -35,7 +35,7 @@ public class ArkiesDominiHud extends CustomUIHud {
 
     /**
      * Profil montre. kindLine : « Joueur · Niveau 120 ». rank : blason (null = « ? »). portrait : id d'objet (null = « ? »).
-     * manaMax <= 0 : pas de barre de mana. stats : null ou STATS valeurs (Force, Vitalite, Intelligence, Endurance, Agilite,
+     * manaMax &lt;= 0 : pas de barre de mana. stats : null ou STATS valeurs (Force, Vitalite, Intelligence, Endurance, Agilite,
      * Chance). rows : au plus ROWS lignes.
      */
     public record Profile(Kind kind, String kindLine, String title, String sub, QuestDifficulty rank, String portrait,

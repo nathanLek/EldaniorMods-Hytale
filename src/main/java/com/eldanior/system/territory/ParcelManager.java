@@ -141,24 +141,11 @@ public class ParcelManager {
      */
     public static final long CITY_PRICE = 5_000_000L;
 
-    /**
-     * Trouve les villes sans proprietaire joueur dans un territoire.
-     */
-    public static List<ParcelData> getAvailableCities() {
-        List<ParcelData> cities = new ArrayList<>();
-        for (ParcelData p : parcels.values()) {
-            if (p.getType() == ParcelType.CITY && p.getOwnerUUID() == null) {
-                cities.add(p);
-            }
-        }
-        return cities;
-    }
-
     /** Table de hierarchie valide : type parent → types enfants autorises */
     private static final java.util.Map<ParcelType, java.util.Set<ParcelType>> VALID_CHILDREN = java.util.Map.of(
-        ParcelType.KINGDOM, java.util.Set.of(ParcelType.GRAND_TERRITORY, ParcelType.TERRITORY, ParcelType.CITY, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE, ParcelType.FARM, ParcelType.FOREST, ParcelType.PLOT, ParcelType.HOUSING),
-        ParcelType.GRAND_TERRITORY, java.util.Set.of(ParcelType.TERRITORY, ParcelType.CITY, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE, ParcelType.FARM, ParcelType.FOREST, ParcelType.PLOT, ParcelType.HOUSING),
-        ParcelType.TERRITORY, java.util.Set.of(ParcelType.CITY, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE, ParcelType.FARM, ParcelType.FOREST, ParcelType.PLOT, ParcelType.HOUSING),
+        ParcelType.KINGDOM, java.util.Set.of(ParcelType.HUB, ParcelType.GRAND_TERRITORY, ParcelType.TERRITORY, ParcelType.CITY, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE, ParcelType.FARM, ParcelType.FOREST, ParcelType.PLOT, ParcelType.HOUSING),
+        ParcelType.GRAND_TERRITORY, java.util.Set.of(ParcelType.HUB, ParcelType.TERRITORY, ParcelType.CITY, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE, ParcelType.FARM, ParcelType.FOREST, ParcelType.PLOT, ParcelType.HOUSING),
+        ParcelType.TERRITORY, java.util.Set.of(ParcelType.HUB, ParcelType.CITY, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE, ParcelType.FARM, ParcelType.FOREST, ParcelType.PLOT, ParcelType.HOUSING),
         ParcelType.CITY, java.util.Set.of(ParcelType.PLOT, ParcelType.HOUSING, ParcelType.FARM, ParcelType.FOREST, ParcelType.ARENA, ParcelType.DUNGEON, ParcelType.MINE),
         ParcelType.HOUSING, java.util.Set.of(ParcelType.ROOM),
         ParcelType.MINE, java.util.Set.of(ParcelType.FARM)
@@ -314,23 +301,6 @@ public class ParcelManager {
         save();
     }
 
-    /**
-     * Supprime une parcelle ET tous ses enfants recursivement.
-     * A utiliser pour un nettoyage complet (ex: reset).
-     */
-    public static void deleteParcelRecursive(String id) {
-        deleteParcelRecursiveInternal(id);
-        save();
-    }
-
-    private static void deleteParcelRecursiveInternal(String id) {
-        List<String> children = getChildrenOf(id);
-        for (String childId : children) {
-            deleteParcelRecursiveInternal(childId);
-        }
-        parcels.remove(id);
-    }
-
     public static ParcelData get(String id) {
         return parcels.get(id);
     }
@@ -343,14 +313,6 @@ public class ParcelManager {
         int count = 0;
         for (ParcelData p : parcels.values()) {
             if (ownerUUID.equals(p.getOwnerUUID())) count++;
-        }
-        return count;
-    }
-
-    public static int countOwnedParcelsOfType(UUID ownerUUID, ParcelType type) {
-        int count = 0;
-        for (ParcelData p : parcels.values()) {
-            if (ownerUUID.equals(p.getOwnerUUID()) && p.getType() == type) count++;
         }
         return count;
     }
@@ -401,12 +363,6 @@ public class ParcelManager {
     }
 
     // ==================== PERMISSION CHECK ====================
-
-    public static boolean canPerform(String world, int x, int y, int z, UUID playerUUID, ParcelPermission permission) {
-        ParcelData parcel = getParcelAt(world, x, y, z);
-        if (parcel == null) return true; // Monde sauvage, pas de protection
-        return parcel.hasPermission(playerUUID, permission);
-    }
 
     // ==================== ACHAT / LOCATION ====================
 
@@ -551,19 +507,6 @@ public class ParcelManager {
         save();
     }
 
-    public static void releaseParcel(String parcelId) {
-        ParcelData parcel = get(parcelId);
-        if (parcel == null) return;
-        restoreAll(parcel);
-        parcel.clearOwnership();
-        parcel.setEvictionAt(0);
-        parcel.setOwnerGuests("");
-        parcel.setForSale(parcel.getPrice() > 0);
-        parcel.setForRent(parcel.getRentPrice() > 0);
-        syncRooms(parcel, null, null);
-        save();
-    }
-
     /**
      * Chambres d'un logement (2026-11-19, regle rappelee par l'utilisateur : « comme un joueur qui achete une auberge et loue
      * des chambres ») : celui qui ACHETE ou LOUE le logement devient le proprietaire (bailleur) de toutes ses chambres. Il en
@@ -594,12 +537,6 @@ public class ParcelManager {
         } else {
             ZoneSnapshots.restore(parcel, ZoneSnapshots.RENT);
         }
-    }
-
-    public static List<ParcelData> getAvailable() {
-        return parcels.values().stream()
-                .filter(ParcelData::isAvailable)
-                .collect(Collectors.toList());
     }
 
     public static List<ParcelData> getByFamily(String familyId) {
@@ -694,7 +631,7 @@ public class ParcelManager {
                 com.eldanior.system.config.Player.PlayerLevelData data = store.getComponent(ref,
                         com.eldanior.system.EldaniorSystem.get().getPlayerLevelDataType());
                 if (data != null && familyId.equals(data.getNobleFamilyId()) && "PATRIARCH".equals(data.getStatus())) {
-                    return com.eldanior.system.config.UUIDExtractor.getUUID(pRef);
+                    return pRef.getUuid();
                 }
             } catch (Exception e) { /* skip */ }
         }
@@ -715,7 +652,7 @@ public class ParcelManager {
     }
 
     public static boolean isValidParent(String parentId, ParcelType childType) {
-        if (parentId == null) return childType == ParcelType.KINGDOM;
+        if (parentId == null) return childType == ParcelType.KINGDOM || childType == ParcelType.HUB;
         ParcelData parent = get(parentId);
         if (parent == null) return false;
 
@@ -729,6 +666,7 @@ public class ParcelManager {
             case ROOM -> pt == ParcelType.HOUSING;
             case FARM, FOREST -> pt == ParcelType.CITY || pt == ParcelType.TERRITORY || pt == ParcelType.GRAND_TERRITORY || pt == ParcelType.MINE || pt == ParcelType.KINGDOM;
             case ARENA, DUNGEON, MINE -> pt == ParcelType.KINGDOM || pt == ParcelType.GRAND_TERRITORY || pt == ParcelType.TERRITORY || pt == ParcelType.CITY;
+            case HUB -> pt == ParcelType.KINGDOM || pt == ParcelType.GRAND_TERRITORY || pt == ParcelType.TERRITORY;
         };
     }
 
@@ -887,7 +825,6 @@ public class ParcelManager {
                         props.getProperty(prefix + "firstDiscovererName", ""),
                         props.getProperty(prefix + "firstDiscovererUUID", ""));
 
-
                 // Fix: si location et proprio == locataire, enlever le proprio
                 if (p.isRented() && p.getOwnerUUID() != null && p.getRenterUUID() != null
                         && p.getOwnerUUID().equals(p.getRenterUUID())) {
@@ -995,5 +932,16 @@ public class ParcelManager {
                         "TITRE DEBLOQUE", title.getDisplayName(), true);
             }
         }
+    }
+
+    /** Parcelle sous les pieds du joueur qui lance une commande (null hors parcelle). */
+    public static ParcelData getParcelAtPlayer(com.hypixel.hytale.server.core.entity.entities.Player sender) {
+        try {
+            var ref = sender.getReference();
+            if (ref == null) return null;
+            var transform = ref.getStore().getComponent(ref, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
+            if (transform == null || sender.getWorld() == null) return null;
+            return getParcelAt(sender.getWorld().getName(), transform.getPosition().x, transform.getPosition().y, transform.getPosition().z);
+        } catch (Exception e) { return null; }
     }
 }

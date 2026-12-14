@@ -5,7 +5,6 @@ import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
-import com.hypixel.hytale.server.core.asset.type.entityeffect.config.RemovalBehavior;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.effect.ActiveEntityEffect;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -138,15 +137,6 @@ public class EffectsManager {
         return controller != null && controller.isInvulnerable();
     }
 
-    public static ActiveEntityEffect getActiveEffect(Ref<EntityStore> entityRef, String effectId, ComponentAccessor<EntityStore> store) {
-        int index = getEffectIndex(effectId);
-        if (index < 0) return null;
-
-        EffectControllerComponent controller = getController(entityRef, store);
-        if (controller == null) return null;
-        return controller.getActiveEffects().get(index);
-    }
-
     public static void forEachActiveEffect(Ref<EntityStore> entityRef, ComponentAccessor<EntityStore> store, BiConsumer<Integer, ActiveEntityEffect> action) {
         EffectControllerComponent controller = getController(entityRef, store);
         if (controller != null) {
@@ -158,7 +148,6 @@ public class EffectsManager {
 
     // --- LECTURE DE L'INSTANCE (ActiveEntityEffect) ---
 
-    public static float getRemainingTime(ActiveEntityEffect active) { return active.getRemainingDuration(); }
     public static float getInitialDuration(ActiveEntityEffect active) { return active.getInitialDuration(); }
     public static boolean isInfinite(ActiveEntityEffect active) { return active.isInfinite(); }
     public static boolean isDebuff(ActiveEntityEffect active) { return active.isDebuff(); }
@@ -166,13 +155,7 @@ public class EffectsManager {
 
     // --- LECTURE DE LA CONFIGURATION (EntityEffect JSON) ---
 
-    public static String getEffectName(EntityEffect effect) { return effect.getName(); }
-    public static String getIcon(EntityEffect effect) { return effect.getStatusEffectIcon(); }
-    public static OverlapBehavior getOverlap(EntityEffect effect) { return effect.getOverlapBehavior(); }
-    public static RemovalBehavior getRemoval(EntityEffect effect) { return effect.getRemovalBehavior(); }
     public static String getModelChange(EntityEffect effect) { return effect.getModelChange(); }
-    public static float getDamageCooldown(EntityEffect effect) { return effect.getDamageCalculatorCooldown(); }
     public static Object getDamageCalculator(EntityEffect effect) { return effect.getDamageCalculator(); }
     public static String getValueType(EntityEffect effect) { return effect.getValueType().toString(); }
-    public static boolean isConfigInvulnerable(EntityEffect effect) { return effect.isInvulnerable(); }
 }

@@ -6,17 +6,13 @@ import com.eldanior.system.territory.ParcelType;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.math.vector.Transform;
 import org.joml.Vector3d;
-import org.joml.Vector3f;
 import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.protocol.packets.worldmap.ClearWorldMap;
 import com.hypixel.hytale.protocol.packets.worldmap.MapImage;
 import com.hypixel.hytale.protocol.packets.worldmap.MapMarker;
 import com.hypixel.hytale.protocol.packets.worldmap.TintComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.WorldMapTracker;
 import com.hypixel.hytale.server.core.universe.world.events.StartWorldEvent;
 import com.hypixel.hytale.server.core.universe.world.worldmap.IWorldMap;
 import com.hypixel.hytale.server.core.universe.world.worldmap.WorldMapManager;
@@ -61,6 +57,8 @@ public class ParcelMapSystem {
             mapManager.addMarkerProvider("eldanior_zones", new ZoneMarkerProvider());
             // 2026-11-19 : Boss Mondial et failles d'invasion, marques comme les failles des gobelins du jeu
             mapManager.addMarkerProvider("eldanior_events", new EventMarkerProvider());
+            // 2026-12-02 : cibles suivies de chaque joueur (fleche sous la boussole), sur sa carte et dans sa boussole
+            mapManager.addMarkerProvider("eldanior_suivi", new com.eldanior.system.tracking.TrackMarkers());
 
             // Feature B : overlay colore DESACTIVE pour le moment
             // L'overlay modifie les MapImage et cause des IndexOutOfRangeException cote client.
@@ -92,7 +90,6 @@ public class ParcelMapSystem {
                 for (MapMarker marker : cachedMarkers) {
                     collector.addIgnoreViewDistance(marker);
                 }
-
             } catch (Exception e) {
                 EldaniorLogger.error("ZoneMarkerProvider.update", e);
             }
@@ -341,17 +338,6 @@ public class ParcelMapSystem {
             case ARENA -> new Color((byte) 0xE7, (byte) 0x4C, (byte) 0x3C);         // Rouge
             case FOREST -> new Color((byte) 0x1E, (byte) 0x8A, (byte) 0x3A);        // Vert sombre (2026-11-19, forets posees par borne)
             default -> new Color((byte) 0xFF, (byte) 0xFF, (byte) 0xFF);
-        };
-    }
-
-    private static int getOverlayColorRGBA(ParcelType type) {
-        return switch (type) {
-            case KINGDOM -> 0xFFD700A0;
-            case GRAND_TERRITORY -> 0x9B59FF90;
-            case TERRITORY -> 0x3498DBA0;
-            case CITY -> 0x2ECC71A0;
-            case ARENA -> 0xE74C3CA0;
-            default -> 0xFFFFFF60;
         };
     }
 

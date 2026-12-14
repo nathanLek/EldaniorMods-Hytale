@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
+import com.eldanior.system.util.WorldBlockUtil;
 
 /** Touche d'interaction sur un presentoir. Traitee au tick suivant du monde : l'entite decor s'ajoute hors du passage des systemes. */
 public class PresentoirUseEvent extends EntityEventSystem<EntityStore, UseBlockEvent.Pre> {
@@ -32,7 +33,7 @@ public class PresentoirUseEvent extends EntityEventSystem<EntityStore, UseBlockE
         UUIDComponent uuid = store.getComponent(ref, UUIDComponent.getComponentType());
         World world = player != null ? player.getWorld() : null;
         if (pr == null || uuid == null || world == null) return;
-        Vector3i base = PresentoirManager.base(world, event.getTargetBlock());
+        Vector3i base = WorldBlockUtil.baseBlock(world, event.getTargetBlock());
         world.execute(() -> {
             if (ref.isValid()) PresentoirManager.use(world, ref, player, pr, uuid.getUuid(), base);
         });

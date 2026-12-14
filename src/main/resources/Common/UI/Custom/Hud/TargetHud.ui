@@ -1,0 +1,46 @@
+// Cadre de la cible (2026-12-01), miroir du profil : genere par scripts/system/gen_target_hud.py, rempli par
+// hud/TargetHud.java. Le groupe exterieur (1060 de large) est centre : le cadre occupe sa partie gauche, son bord droit
+// est a 170 u a gauche du centre de l'ecran. #TgPortraitSlot recoit PlayerPortrait (joueur vise) ; #TgMob = embleme
+// d'un monstre sans tete connue ; #TgIcon = repli (icone de classe d'un joueur fictif ou portrait coupe) ; #TgHead = tete
+// du monstre vise (objet cache Eldanior_MobHead_<modele>, scripts/system/gen_tetes_monstres.py, 2026-12-06).
+Group {
+  Anchor: (Top: 26, Width: 1060, Height: 124);
+  LayoutMode: Left;
+
+  Group #TgRoot {
+    Anchor: (Width: 360, Height: 124);
+    Visible: false;
+
+    Group { Anchor: (Left: 0, Top: 19, Width: 290, Height: 84); Background: "HudTargetPlate.png"; }
+
+    Group {
+      Anchor: (Left: 248, Top: 4, Width: 112, Height: 112);
+      Group { Anchor: (Left: 18, Top: 18, Width: 76, Height: 76); Background: "HudPortraitBack.png"; }
+      Group #TgMob { Anchor: (Left: 28, Top: 28, Width: 56, Height: 56); Background: "HudTargetMob.png"; Visible: false; }
+      ItemIcon #TgIcon { Anchor: (Left: 30, Top: 30, Width: 52, Height: 52); Visible: false; }
+      ItemIcon #TgHead { Anchor: (Left: 26, Top: 26, Width: 60, Height: 60); Visible: false; }
+      Group #TgPortraitSlot { Anchor: (Left: 26, Top: 26, Width: 60, Height: 60); }
+      Group { Anchor: (Left: 0, Top: 0, Width: 112, Height: 112); Background: "HudMedallion.png"; }
+    }
+
+    Group {
+      Anchor: (Left: 287, Top: 83, Width: 34, Height: 34);
+      Background: "HudLevelBadge.png";
+      Label #TgLevel { Anchor: (Left: 0, Top: 0, Width: 34, Height: 34); Text: "1"; Style: (FontSize: 15, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9); }
+    }
+
+    Label #TgName { Anchor: (Left: 20, Top: 22, Width: 192, Height: 30); Style: (FontSize: 22, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13); }
+    ItemIcon #TgClass { Anchor: (Left: 216, Top: 23, Width: 28, Height: 28); Visible: false; }
+
+    Group {
+      Anchor: (Left: 16, Top: 58, Width: 230, Height: 14);
+      Background: #05070b(0.9);
+      ProgressBar #TgHp { Anchor: (Left: 1, Top: 1, Width: 228, Height: 12); BarTexturePath: "HudHpFill.png"; Value: 1.0; }
+    }
+    Group #TgManaBox {
+      Anchor: (Left: 16, Top: 76, Width: 230, Height: 9);
+      Background: #05070b(0.9);
+      ProgressBar #TgMana { Anchor: (Left: 1, Top: 1, Width: 228, Height: 7); BarTexturePath: "HudManaFill.png"; Value: 1.0; }
+    }
+  }
+}

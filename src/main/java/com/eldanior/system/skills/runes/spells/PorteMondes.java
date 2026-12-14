@@ -81,11 +81,11 @@ public final class PorteMondes implements RuneSpell {
             return anchor.arrival();
         }
         try {
-            Transform[] spawns = world.getWorldConfig().getSpawnProvider().getSpawnPoints();
-            if (spawns != null && spawns.length > 0 && spawns[0] != null) {
+            Transform spawn = com.eldanior.system.util.Spawns.point(world, null);
+            if (spawn != null) {
                 tell(caster, store, anchor != null ? "Cette ancre a disparu : la porte mène au point d'apparition du monde."
                         : "Aucune ancre dans ce monde (posez un Cercle d'Ancrage) : la porte mène au point d'apparition.");
-                return new Vector3d(spawns[0].getPosition());
+                return new Vector3d(spawn.getPosition());
             }
         } catch (Exception e) {
             EldaniorLogger.error("PorteMondes: point d'apparition", e);

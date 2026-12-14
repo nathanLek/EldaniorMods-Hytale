@@ -1,0 +1,12 @@
+{
+  "$Comment": "Esprit Embrumé : -10 % de mana maximal et de régénération de mana par cumul (3 au plus). Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 15,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#101030",
+    "EntityTopTint": "#5060a0"
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_Embrume.png"
+}

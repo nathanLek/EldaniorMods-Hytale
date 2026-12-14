@@ -24,48 +24,62 @@ Group {
         Pressed: (Background: (TexturePath: "ChapCardHover.png", Color: #ffffff(0.6))),
         Sounds: $C.@ButtonSounds
       );
-      Group #ChapArtAubeG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeG.png"); Visible: false; }
+      Group #ChapArtAubeG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAubeC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeC.png"); Visible: false; }
-      Group #ChapArtNuitG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitG.png"); Visible: false; }
+      Group #ChapArtNuitG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtNuitC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitC.png"); Visible: false; }
-      Group #ChapArtDuelG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelG.png"); Visible: false; }
+      Group #ChapArtDuelG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDuelC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelC.png"); Visible: false; }
-      Group #ChapArtTroneG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneG.png"); Visible: false; }
+      Group #ChapArtTroneG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtTroneC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneC.png"); Visible: false; }
-      Group #ChapArtDojoG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoG.png"); Visible: false; }
+      Group #ChapArtDojoG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDojoC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoC.png"); Visible: false; }
-      Group #ChapArtVentG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentG.png"); Visible: false; }
+      Group #ChapArtVentG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtVentC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentC.png"); Visible: false; }
-      Group #ChapArtBrigandsG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsG.png"); Visible: false; }
+      Group #ChapArtBrigandsG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtBrigandsC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsC.png"); Visible: false; }
-      Group #ChapArtTrorkG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkG.png"); Visible: false; }
+      Group #ChapArtTrorkG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtTrorkC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkC.png"); Visible: false; }
-      Group #ChapArtSenseiG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiG.png"); Visible: false; }
+      Group #ChapArtSenseiG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtSenseiC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiC.png"); Visible: false; }
-      Group #ChapArtLisiereG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereG.png"); Visible: false; }
+      Group #ChapArtLisiereG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtLisiereC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereC.png"); Visible: false; }
-      Group #ChapArtMaraisG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisG.png"); Visible: false; }
+      Group #ChapArtMaraisG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtMaraisC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisC.png"); Visible: false; }
-      Group #ChapArtForgeG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeG.png"); Visible: false; }
+      Group #ChapArtForgeG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtForgeC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeC.png"); Visible: false; }
-      Group #ChapArtDunesG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesG.png"); Visible: false; }
+      Group #ChapArtDunesG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDunesC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesC.png"); Visible: false; }
-      Group #ChapArtOutlandersG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersG.png"); Visible: false; }
+      Group #ChapArtOutlandersG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtOutlandersC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersC.png"); Visible: false; }
-      Group #ChapArtAreneG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneG.png"); Visible: false; }
+      Group #ChapArtAreneG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAreneC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneC.png"); Visible: false; }
-      Group #ChapArtVideG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideG.png"); Visible: false; }
+      Group #ChapArtVideG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtVideC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideC.png"); Visible: false; }
-      Group #ChapArtOmbreG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreG.png"); Visible: false; }
+      Group #ChapArtOmbreG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtOmbreC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreC.png"); Visible: false; }
-      Group #ChapArtRumeursG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursG.png"); Visible: false; }
+      Group #ChapArtRumeursG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtRumeursC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursC.png"); Visible: false; }
-      Group #ChapArtHameauG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauG.png"); Visible: false; }
+      Group #ChapArtHameauG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtHameauC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauC.png"); Visible: false; }
-      Group #ChapArtAzurG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurG.png"); Visible: false; }
+      Group #ChapArtAzurG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAzurC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurC.png"); Visible: false; }
-      Group #ChapArtMineG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineG.png"); Visible: false; }
+      Group #ChapArtMineG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtMineC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineC.png"); Visible: false; }
+      Group #ChapArtGuideG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGuideC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtGuideC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGuideC.png"); Visible: false; }
+      Group #ChapArtHabitantsG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHabitantsC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtHabitantsC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHabitantsC.png"); Visible: false; }
+      Group #ChapArtTableauxG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTableauxC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtTableauxC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTableauxC.png"); Visible: false; }
+      Group #ChapArtGalerieG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGalerieC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtGalerieC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGalerieC.png"); Visible: false; }
+      Group #ChapArtBosquetG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBosquetC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtBosquetC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBosquetC.png"); Visible: false; }
+      Group #ChapArtCirqueG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtCirqueC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtCirqueC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtCirqueC.png"); Visible: false; }
+      Group #ChapArtPortailG0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtPortailC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtPortailC0 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtPortailC.png"); Visible: false; }
       Group #ChapCardShade0 { Anchor: (Left: 34, Top: 483, Width: 324, Height: 165); Background: (TexturePath: "ChapCardShade.png"); }
       Group #ChapFrameL0 { Anchor: (Left: 0, Top: 0, Width: 392, Height: 720); Background: (TexturePath: "ChapFrameLocked.png"); Visible: false; }
       Group #ChapFrameLS0 { Anchor: (Left: 0, Top: 0, Width: 392, Height: 720); Background: (TexturePath: "ChapFrameDefault.png"); Visible: false; }
@@ -296,48 +310,62 @@ Group {
         Pressed: (Background: (TexturePath: "ChapCardHover.png", Color: #ffffff(0.6))),
         Sounds: $C.@ButtonSounds
       );
-      Group #ChapArtAubeG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeG.png"); Visible: false; }
+      Group #ChapArtAubeG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAubeC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeC.png"); Visible: false; }
-      Group #ChapArtNuitG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitG.png"); Visible: false; }
+      Group #ChapArtNuitG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtNuitC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitC.png"); Visible: false; }
-      Group #ChapArtDuelG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelG.png"); Visible: false; }
+      Group #ChapArtDuelG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDuelC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelC.png"); Visible: false; }
-      Group #ChapArtTroneG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneG.png"); Visible: false; }
+      Group #ChapArtTroneG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtTroneC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneC.png"); Visible: false; }
-      Group #ChapArtDojoG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoG.png"); Visible: false; }
+      Group #ChapArtDojoG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDojoC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoC.png"); Visible: false; }
-      Group #ChapArtVentG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentG.png"); Visible: false; }
+      Group #ChapArtVentG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtVentC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentC.png"); Visible: false; }
-      Group #ChapArtBrigandsG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsG.png"); Visible: false; }
+      Group #ChapArtBrigandsG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtBrigandsC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsC.png"); Visible: false; }
-      Group #ChapArtTrorkG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkG.png"); Visible: false; }
+      Group #ChapArtTrorkG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtTrorkC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkC.png"); Visible: false; }
-      Group #ChapArtSenseiG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiG.png"); Visible: false; }
+      Group #ChapArtSenseiG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtSenseiC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiC.png"); Visible: false; }
-      Group #ChapArtLisiereG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereG.png"); Visible: false; }
+      Group #ChapArtLisiereG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtLisiereC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereC.png"); Visible: false; }
-      Group #ChapArtMaraisG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisG.png"); Visible: false; }
+      Group #ChapArtMaraisG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtMaraisC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisC.png"); Visible: false; }
-      Group #ChapArtForgeG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeG.png"); Visible: false; }
+      Group #ChapArtForgeG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtForgeC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeC.png"); Visible: false; }
-      Group #ChapArtDunesG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesG.png"); Visible: false; }
+      Group #ChapArtDunesG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDunesC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesC.png"); Visible: false; }
-      Group #ChapArtOutlandersG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersG.png"); Visible: false; }
+      Group #ChapArtOutlandersG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtOutlandersC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersC.png"); Visible: false; }
-      Group #ChapArtAreneG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneG.png"); Visible: false; }
+      Group #ChapArtAreneG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAreneC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneC.png"); Visible: false; }
-      Group #ChapArtVideG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideG.png"); Visible: false; }
+      Group #ChapArtVideG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtVideC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideC.png"); Visible: false; }
-      Group #ChapArtOmbreG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreG.png"); Visible: false; }
+      Group #ChapArtOmbreG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtOmbreC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreC.png"); Visible: false; }
-      Group #ChapArtRumeursG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursG.png"); Visible: false; }
+      Group #ChapArtRumeursG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtRumeursC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursC.png"); Visible: false; }
-      Group #ChapArtHameauG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauG.png"); Visible: false; }
+      Group #ChapArtHameauG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtHameauC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauC.png"); Visible: false; }
-      Group #ChapArtAzurG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurG.png"); Visible: false; }
+      Group #ChapArtAzurG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAzurC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurC.png"); Visible: false; }
-      Group #ChapArtMineG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineG.png"); Visible: false; }
+      Group #ChapArtMineG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtMineC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineC.png"); Visible: false; }
+      Group #ChapArtGuideG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGuideC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtGuideC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGuideC.png"); Visible: false; }
+      Group #ChapArtHabitantsG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHabitantsC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtHabitantsC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHabitantsC.png"); Visible: false; }
+      Group #ChapArtTableauxG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTableauxC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtTableauxC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTableauxC.png"); Visible: false; }
+      Group #ChapArtGalerieG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGalerieC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtGalerieC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGalerieC.png"); Visible: false; }
+      Group #ChapArtBosquetG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBosquetC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtBosquetC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBosquetC.png"); Visible: false; }
+      Group #ChapArtCirqueG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtCirqueC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtCirqueC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtCirqueC.png"); Visible: false; }
+      Group #ChapArtPortailG1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtPortailC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtPortailC1 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtPortailC.png"); Visible: false; }
       Group #ChapCardShade1 { Anchor: (Left: 34, Top: 483, Width: 324, Height: 165); Background: (TexturePath: "ChapCardShade.png"); }
       Group #ChapFrameL1 { Anchor: (Left: 0, Top: 0, Width: 392, Height: 720); Background: (TexturePath: "ChapFrameLocked.png"); Visible: false; }
       Group #ChapFrameLS1 { Anchor: (Left: 0, Top: 0, Width: 392, Height: 720); Background: (TexturePath: "ChapFrameDefault.png"); Visible: false; }
@@ -568,48 +596,62 @@ Group {
         Pressed: (Background: (TexturePath: "ChapCardHover.png", Color: #ffffff(0.6))),
         Sounds: $C.@ButtonSounds
       );
-      Group #ChapArtAubeG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeG.png"); Visible: false; }
+      Group #ChapArtAubeG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAubeC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAubeC.png"); Visible: false; }
-      Group #ChapArtNuitG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitG.png"); Visible: false; }
+      Group #ChapArtNuitG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtNuitC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtNuitC.png"); Visible: false; }
-      Group #ChapArtDuelG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelG.png"); Visible: false; }
+      Group #ChapArtDuelG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDuelC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDuelC.png"); Visible: false; }
-      Group #ChapArtTroneG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneG.png"); Visible: false; }
+      Group #ChapArtTroneG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtTroneC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTroneC.png"); Visible: false; }
-      Group #ChapArtDojoG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoG.png"); Visible: false; }
+      Group #ChapArtDojoG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDojoC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDojoC.png"); Visible: false; }
-      Group #ChapArtVentG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentG.png"); Visible: false; }
+      Group #ChapArtVentG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtVentC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVentC.png"); Visible: false; }
-      Group #ChapArtBrigandsG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsG.png"); Visible: false; }
+      Group #ChapArtBrigandsG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtBrigandsC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBrigandsC.png"); Visible: false; }
-      Group #ChapArtTrorkG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkG.png"); Visible: false; }
+      Group #ChapArtTrorkG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtTrorkC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTrorkC.png"); Visible: false; }
-      Group #ChapArtSenseiG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiG.png"); Visible: false; }
+      Group #ChapArtSenseiG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtSenseiC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtSenseiC.png"); Visible: false; }
-      Group #ChapArtLisiereG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereG.png"); Visible: false; }
+      Group #ChapArtLisiereG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtLisiereC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtLisiereC.png"); Visible: false; }
-      Group #ChapArtMaraisG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisG.png"); Visible: false; }
+      Group #ChapArtMaraisG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtMaraisC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMaraisC.png"); Visible: false; }
-      Group #ChapArtForgeG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeG.png"); Visible: false; }
+      Group #ChapArtForgeG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtForgeC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtForgeC.png"); Visible: false; }
-      Group #ChapArtDunesG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesG.png"); Visible: false; }
+      Group #ChapArtDunesG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtDunesC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtDunesC.png"); Visible: false; }
-      Group #ChapArtOutlandersG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersG.png"); Visible: false; }
+      Group #ChapArtOutlandersG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtOutlandersC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOutlandersC.png"); Visible: false; }
-      Group #ChapArtAreneG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneG.png"); Visible: false; }
+      Group #ChapArtAreneG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAreneC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAreneC.png"); Visible: false; }
-      Group #ChapArtVideG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideG.png"); Visible: false; }
+      Group #ChapArtVideG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtVideC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtVideC.png"); Visible: false; }
-      Group #ChapArtOmbreG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreG.png"); Visible: false; }
+      Group #ChapArtOmbreG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtOmbreC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtOmbreC.png"); Visible: false; }
-      Group #ChapArtRumeursG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursG.png"); Visible: false; }
+      Group #ChapArtRumeursG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtRumeursC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtRumeursC.png"); Visible: false; }
-      Group #ChapArtHameauG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauG.png"); Visible: false; }
+      Group #ChapArtHameauG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtHameauC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHameauC.png"); Visible: false; }
-      Group #ChapArtAzurG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurG.png"); Visible: false; }
+      Group #ChapArtAzurG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtAzurC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtAzurC.png"); Visible: false; }
-      Group #ChapArtMineG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineG.png"); Visible: false; }
+      Group #ChapArtMineG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineC.png", Color: #8c93a6); Visible: false; }
       Group #ChapArtMineC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtMineC.png"); Visible: false; }
+      Group #ChapArtGuideG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGuideC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtGuideC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGuideC.png"); Visible: false; }
+      Group #ChapArtHabitantsG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHabitantsC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtHabitantsC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtHabitantsC.png"); Visible: false; }
+      Group #ChapArtTableauxG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTableauxC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtTableauxC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtTableauxC.png"); Visible: false; }
+      Group #ChapArtGalerieG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGalerieC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtGalerieC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtGalerieC.png"); Visible: false; }
+      Group #ChapArtBosquetG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBosquetC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtBosquetC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtBosquetC.png"); Visible: false; }
+      Group #ChapArtCirqueG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtCirqueC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtCirqueC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtCirqueC.png"); Visible: false; }
+      Group #ChapArtPortailG2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtPortailC.png", Color: #8c93a6); Visible: false; }
+      Group #ChapArtPortailC2 { Anchor: (Left: 34, Top: 62, Width: 324, Height: 586); Background: (TexturePath: "ChapArtPortailC.png"); Visible: false; }
       Group #ChapCardShade2 { Anchor: (Left: 34, Top: 483, Width: 324, Height: 165); Background: (TexturePath: "ChapCardShade.png"); }
       Group #ChapFrameL2 { Anchor: (Left: 0, Top: 0, Width: 392, Height: 720); Background: (TexturePath: "ChapFrameLocked.png"); Visible: false; }
       Group #ChapFrameLS2 { Anchor: (Left: 0, Top: 0, Width: 392, Height: 720); Background: (TexturePath: "ChapFrameDefault.png"); Visible: false; }

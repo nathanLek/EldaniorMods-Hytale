@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import javax.annotation.Nonnull;
@@ -51,7 +51,7 @@ public final class MannequinDamage {
 
         @Nonnull
         @Override
-        public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+        public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
     }
 
     /** Apres les filtres : degats affiches sur la plaque, energie de signature rendue au joueur qui frappe. */
@@ -88,7 +88,7 @@ public final class MannequinDamage {
 
         @Nonnull
         @Override
-        public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+        public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
     }
 
     /**
@@ -100,7 +100,7 @@ public final class MannequinDamage {
         public void onEntityAdded(@NonNullDecl Ref<EntityStore> ref, @NonNullDecl AddReason reason, @NonNullDecl Store<EntityStore> store,
                                   @NonNullDecl CommandBuffer<EntityStore> cb) {
             if (Mannequins.spawning) return;                                                // le notre, en cours d'apparition
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null || !Mannequins.ID.equals(npc.getRoleName())) return;
             UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());
             if (u == null || !Mannequins.isCurrent(u.getUuid())) cb.tryRemoveEntity(ref, RemoveReason.REMOVE);
@@ -112,6 +112,6 @@ public final class MannequinDamage {
 
         @Nonnull
         @Override
-        public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+        public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
     }
 }

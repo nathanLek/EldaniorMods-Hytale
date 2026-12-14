@@ -12,8 +12,8 @@ import java.util.List;
 /**
  * Voie martiale (enseignee par le dojo du Clan Luo, demandee le 2026-11-08, classes et competences validees le 2026-11-09,
  * docs/plan-clan-luo.md) : une chaine de classes OUVERTE A TOUS (on peut etre artiste martial sans etre du clan) :
- *   Apprenti en Arts Martiaux < Disciple Martial (100) < Expert Martial (180) < Maitre Martial (280)
- *   < Grand Maitre Martial (400) < Saint Martial (550) < Maitre Supreme (750) < Dieu Martial (999).
+ *   Apprenti en Arts Martiaux &lt; Disciple Martial (100) &lt; Expert Martial (180) &lt; Maitre Martial (280)
+ *   &lt; Grand Maitre Martial (400) &lt; Saint Martial (550) &lt; Maitre Supreme (750) &lt; Dieu Martial (999).
  * On y entre seulement par le Rouleau de la Voie Martiale (luo.VoieMartialePage, retour de test du 2026-11-09) : le
  * personnage perd tout sauf 5 % de ses caracteristiques et recommence Apprenti au niveau 1. Aucune autre classe ne mene a la voie ; elle n'est jamais proposee
  * comme classe de depart (ClassManager.isEvolution). Chaque palier n'a qu'une suite.
@@ -22,7 +22,7 @@ import java.util.List;
  * (Eldanior_Manuel_Luo_*, spells.LuoManuels), remis au serment puis a chaque promotion. Ki de l'Epee et Meditation
  * martiale evoluent avec le palier (tier), plus une competence nouvelle par palier a partir du Disciple ; les precedentes
  * restent. Competences de palier (validees le 2026-11-10) : Renforcement corporel, Pas leger, Sens martial, Projection d'epee
- * d'Aura, Vol sur epee de Ki, Incarnation de l'Ame, Domaine Divin. Les 8 anciennes runes de palier (Paume de Ki ... Unite du
+ * d'Aura, Vol sur epee de Ki, Domaine Divin (Maitre Supreme), Incarnation de l'Ame (Dieu Martial ; echangees le 2026-11-29). Les 8 anciennes runes de palier (Paume de Ki ... Unite du
  * Ciel et de la Terre) sont devenues les techniques des clans de l'Empire Luo (luo.LuoClans.TECHNIQUES).
  */
 public final class VoieMartiale {
@@ -52,9 +52,9 @@ public final class VoieMartiale {
             new Step("saint_martial", "Saint Martial", "Transcendance", Rarity.UNIQUE, 750, new int[]{66, 40, 12, 36, 64, 16},
                     "Rune_VolEpeeKi", "Le saint dépasse les limites humaines et atteint une maîtrise absolue du Ki."),
             new Step("maitre_supreme", "Maître Suprême", "Hwakyung", Rarity.LEGENDARY, 999, new int[]{78, 46, 14, 42, 76, 18},
-                    "Rune_IncarnationAme", "Le maître suprême subit une transformation physique et spirituelle : son Ki devient une énergie supérieure."),
+                    "Rune_DomaineDivin", "Le maître suprême subit une transformation physique et spirituelle : son Ki devient une énergie supérieure."),
             new Step("dieu_martial", "Dieu Martial", "Unité Naturelle", Rarity.LEGENDARY, 9999, new int[]{92, 54, 16, 50, 90, 22},
-                    "Rune_DomaineDivin", "Le Dieu Martial atteint l'unité parfaite avec la nature et transcende les limites de l'humanité."));
+                    "Rune_IncarnationAme", "Le Dieu Martial atteint l'unité parfaite avec la nature et transcende les limites de l'humanité."));
 
     private static final class Tier extends ClassModel {
         Tier(Step s, String next, List<String> runes) {
@@ -106,14 +106,8 @@ public final class VoieMartiale {
         return data != null && FAMILY.equals(data.getNobleFamilyId());
     }
 
-    /** true pour un membre du Clan Luo (seuls eux peuvent preter serment). */
-    public static boolean isMember(PlayerLevelData data) { return member(data); }
-
     /** Nom de la classe d'un palier (Apprenti en Arts Martiaux ... Dieu Martial). */
     public static String className(int tier) { return tier >= 1 && tier <= STEPS.size() ? STEPS.get(tier - 1).name() : ""; }
-
-    /** Rune enseignee au palier (1 a 8), sinon null. */
-    public static String tierRune(int tier) { return tier >= 1 && tier <= STEPS.size() ? STEPS.get(tier - 1).rune() : null; }
 
     /** Palier auquel une technique s'apprend : 1 pour le Ki et la Meditation, le palier de sa classe sinon, 0 hors voie. */
     public static int runeTier(String runeId) {

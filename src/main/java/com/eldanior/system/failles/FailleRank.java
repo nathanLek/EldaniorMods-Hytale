@@ -3,7 +3,7 @@ package com.eldanior.system.failles;
 /**
  * Rangs des failles (docs/plan-failles-donjons.md, decisions du 2026-11-22/23). Bandes de niveau et couleurs : celles des quetes
  * (quest/QuestDifficulty, skill quest-creation § 3), sauf F en BLANC (demande de l'utilisateur). La faille grandit avec le rang
- * (blocs Eldanior_Faille_<Rang>, scripts/failles/gen_failles.py). Recompense de fermeture : reperes des quetes du meme rang.
+ * (blocs Eldanior_Faille_&lt;Rang>, scripts/failles/gen_failles.py). Recompense de fermeture : reperes des quetes du meme rang.
  */
 public enum FailleRank {
     F("F", "#FFFFFF", 1, 60, 300, 100, "donjon_common"),
@@ -40,12 +40,5 @@ public enum FailleRank {
         if (s == null) return null;
         for (FailleRank k : values()) if (k.label.equalsIgnoreCase(s.trim())) return k;
         return null;
-    }
-
-    /** Niveau d'un monstre prevu pour le rang `from`, ramene dans la bande de ce rang (faille ouverte a un autre rang). */
-    public int remap(int level, FailleRank from) {
-        if (from == this) return level;
-        double t = (level - from.minLevel) / (double) Math.max(1, from.maxLevel - from.minLevel);
-        return (int) Math.round(minLevel + Math.max(0, Math.min(1.2, t)) * (maxLevel - minLevel));
     }
 }

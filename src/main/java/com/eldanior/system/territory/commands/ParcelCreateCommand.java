@@ -3,7 +3,6 @@ package com.eldanior.system.territory.commands;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -24,11 +23,12 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
 /**
- * /es pcreate <TYPE> <NOM> — Creer une parcelle
+ * /es pcreate &lt;TYPE> &lt;NOM> — Creer une parcelle
  */
-public class ParcelCreateCommand extends AbstractAsyncCommand {
+public final class ParcelCreateCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> typeArg;
     private final RequiredArg<String> nameArg;
@@ -48,7 +48,7 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String typeStr = this.typeArg.get(ctx);
@@ -60,7 +60,7 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
@@ -103,14 +103,14 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
 
     private void handleCreate(Player sender, UUID uuid, String typeStr, String name, boolean isAdmin) {
         if (typeStr == null || typeStr.isEmpty() || name == null || name.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage : /es pcreate <type> <nom>"));
+            Players.send(sender, Message.raw("Usage : /es pcreate <type> <nom>"));
             return;
         }
 
         ParcelType type;
         try { type = ParcelType.valueOf(typeStr.toUpperCase()); }
         catch (Exception e) {
-            sender.getPlayerRef().sendMessage(Message.raw("Type invalide. Valides: KINGDOM, TERRITORY, CITY, PLOT, HOUSING, ROOM, FARM"));
+            Players.send(sender, Message.raw("Type invalide. Valides: KINGDOM, TERRITORY, CITY, PLOT, HOUSING, ROOM, FARM"));
             return;
         }
 
@@ -125,11 +125,11 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
                 case TERRITORY -> "MARQUIS".equals(rank) || "DUC".equals(rank);
                 case CITY -> "COMTE".equals(rank);
                 case PLOT, HOUSING, ROOM, FARM, FOREST -> false;
-                case ARENA, DUNGEON, MINE -> false;
+                case ARENA, DUNGEON, MINE, HUB -> false;
             };
 
             if (!allowed) {
-                sender.getPlayerRef().sendMessage(Message.raw("Vous n'avez pas le rang requis pour creer un " + type.getLabel() + "."));
+                Players.send(sender, Message.raw("Vous n'avez pas le rang requis pour creer un " + type.getLabel() + "."));
                 return;
             }
         }
@@ -155,9 +155,9 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
 
         // Autres types : selection manuelle requise
         if (!ParcelManager.hasFullSelection(uuid)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Aucune selection detectee !"));
-            sender.getPlayerRef().sendMessage(Message.raw("Utilisez le Selection Tool dans le jeu, ou :"));
-            sender.getPlayerRef().sendMessage(Message.raw("/es parcel pos1 puis /es parcel pos2"));
+            Players.send(sender, Message.raw("Aucune selection detectee !"));
+            Players.send(sender, Message.raw("Utilisez le Selection Tool dans le jeu, ou :"));
+            Players.send(sender, Message.raw("/es parcel pos1 puis /es parcel pos2"));
             return;
         }
 
@@ -176,11 +176,11 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
             if (ParcelManager.isValidParent(parentParcel.getId(), type)) {
                 parentId = parentParcel.getId();
             } else {
-                sender.getPlayerRef().sendMessage(Message.raw("Un " + type.getLabel() + " ne peut pas etre cree dans un " + parentParcel.getType().getLabel() + "."));
+                Players.send(sender, Message.raw("Un " + type.getLabel() + " ne peut pas etre cree dans un " + parentParcel.getType().getLabel() + "."));
                 return;
             }
         } else if (type != ParcelType.TERRITORY && type != ParcelType.CITY) {
-            sender.getPlayerRef().sendMessage(Message.raw("Un " + type.getLabel() + " doit etre cree dans une zone existante."));
+            Players.send(sender, Message.raw("Un " + type.getLabel() + " doit etre cree dans une zone existante."));
             return;
         }
 
@@ -199,12 +199,12 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
         int sizeY = Math.abs(sel[4] - sel[1]) + 1;
         int sizeZ = Math.abs(sel[5] - sel[2]) + 1;
 
-        sender.getPlayerRef().sendMessage(Message.raw("" + type.getLabel() + " cree ! " + name));
-        sender.getPlayerRef().sendMessage(Message.raw("ID: " + id + " | Taille: " + sizeX + "x" + sizeY + "x" + sizeZ));
+        Players.send(sender, Message.raw("" + type.getLabel() + " cree ! " + name));
+        Players.send(sender, Message.raw("ID: " + id + " | Taille: " + sizeX + "x" + sizeY + "x" + sizeZ));
 
         if (parentId != null) {
             ParcelData parent = ParcelManager.get(parentId);
-            sender.getPlayerRef().sendMessage(Message.raw("Parent: " + (parent != null ? parent.getName() : parentId)));
+            Players.send(sender, Message.raw("Parent: " + (parent != null ? parent.getName() : parentId)));
         }
     }
 
@@ -222,14 +222,14 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
                 null, "", worldStr, kx1, yMin, kz1, kx2, yMax, kz2, null);
         ParcelManager.assignToFamily(kingdomId, "eldanior");
 
-        sender.getPlayerRef().sendMessage(Message.raw("=== CREATION DU ROYAUME ==="));
-        sender.getPlayerRef().sendMessage(Message.raw("Royaume " + kingdomName + " cree ! (Famille Eldanior)"));
-        sender.getPlayerRef().sendMessage(Message.raw("Centre: " + cx + ", " + cz + " | 10000x10000"));
+        Players.send(sender, Message.raw("=== CREATION DU ROYAUME ==="));
+        Players.send(sender, Message.raw("Royaume " + kingdomName + " cree ! (Famille Eldanior)"));
+        Players.send(sender, Message.raw("Centre: " + cx + ", " + cz + " | 10000x10000"));
 
         String royalId = ParcelManager.createParcel("Domaine_Royal", ParcelType.TERRITORY,
                 null, "", worldStr, cx - N, yMin, cz - N, cx + N, yMax, cz + N, kingdomId);
         ParcelManager.assignToFamily(royalId, "eldanior");
-        sender.getPlayerRef().sendMessage(Message.raw("  Domaine Royal (Famille Eldanior)"));
+        Players.send(sender, Message.raw("  Domaine Royal (Famille Eldanior)"));
 
         String marqNO = ParcelManager.createParcel("Marquisat_Zippel", ParcelType.GRAND_TERRITORY,
                 null, "", worldStr, kx1, yMin, kz1, kx1 + M, yMax, kz1 + M, kingdomId);
@@ -247,7 +247,7 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
                 null, "", worldStr, kx2 - M, yMin, kz2 - M, kx2, yMax, kz2, kingdomId);
         ParcelManager.assignToFamily(marqSE, "valmontis");
 
-        sender.getPlayerRef().sendMessage(Message.raw("  4 Marquisats (Zippel, Runkandel, Luo, Valmontis)"));
+        Players.send(sender, Message.raw("  4 Marquisats (Zippel, Runkandel, Luo, Valmontis)"));
 
         int duchW = 1500;
         int gap = 1000;
@@ -279,10 +279,10 @@ public class ParcelCreateCommand extends AbstractAsyncCommand {
                 kx2 - duchW, yMin, kz2 - M, kx2, yMax, kz2, marqSE);
         ParcelManager.assignToFamily(dSE2, "silkroad");
 
-        sender.getPlayerRef().sendMessage(Message.raw("  6 Duches (familles assignees automatiquement ; pas de duche dans l'Empire Luo)"));
-        sender.getPlayerRef().sendMessage(Message.raw("  4 Zones Neutres (bras de la croix, terres de la couronne)"));
-        sender.getPlayerRef().sendMessage(Message.raw("  1 Domaine Royal (Famille Eldanior)"));
-        sender.getPlayerRef().sendMessage(Message.raw("=== 12 parcelles creees ! ==="));
+        Players.send(sender, Message.raw("  6 Duches (familles assignees automatiquement ; pas de duche dans l'Empire Luo)"));
+        Players.send(sender, Message.raw("  4 Zones Neutres (bras de la croix, terres de la couronne)"));
+        Players.send(sender, Message.raw("  1 Domaine Royal (Famille Eldanior)"));
+        Players.send(sender, Message.raw("=== 12 parcelles creees ! ==="));
 
         ParcelManager.optimizeHierarchy();
     }

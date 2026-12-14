@@ -10,8 +10,8 @@
   "emblem": "ExecutionCeleste",
   "classes": "clan",
   "persistent": true,
-  "summary": "Katana Luo en main. Apprenti, Disciple : posture iai accroupie puis degaine court arrete devant soi (3,5 / 4,5 blocs). Expert, Maitre, Grand Maitre : ruee de 8 / 10 / 12 blocs qui traverse la cible visee, images remanentes qui la tranchent, epees de Ki qui l'encerclent et tombent au rengainage. Saint, Maitre Supreme, Dieu Martial : katana presente au fourreau, la lame sort de quelques centimetres et tous les ennemis de la zone (8 / 11 / 15 blocs) sont tranches (images remanentes, eclairs, ame de Ki). Execution sous 10 a 25 % de vie (boss : degats x2, joueurs : degats seuls). Degats x la puissance du katana.",
-  "description": "Technique de famille du Clan Luo, réservée à ses membres. Il faut tenir un katana du clan. Apprenti et Disciple : posture iai accroupie, la main sur la poignée, puis un dégainé éclair qui s'arrête net devant vous. Expert à Grand Maître : vous traversez l'ennemi visé d'un pas léger (8 à 12 blocs), vos images rémanentes le tranchent au passage, des épées de Ki l'encerclent et tombent quand vous rengainez. Saint Martial et au-delà : vous présentez votre katana au fourreau, la lame sort de quelques centimètres… et tous les ennemis de la zone (8 à 15 blocs) sont déjà tranchés. Un ennemi qui tombe sous le seuil d'exécution est décapité (10 à 25 % de sa vie selon la classe ; boss : dégâts doublés ; joueurs : dégâts seuls). Épargne votre groupe, votre guilde et votre famille.",
+  "summary": "Katana Luo en main, un geste par rang (description de l'utilisateur, 2026-11-29, execution_anims.py + ExecutionCeleste.java) : Iaijutsu elementaire, Iaijutsu renforce, Pas du sabre, Epees de Ki, Pluie de lames celestes, Mille reflets du sabre, Jugement des mille lames. Execution sous 10 a 25 % (boss x2, joueurs degats seuls). Degats x la puissance du katana.",
+  "description": "Technique de famille du Clan Luo, réservée à ses membres. Il faut tenir un katana du clan. Le geste change avec votre rang martial : l'Apprenti apprend à dégainer (une coupe horizontale précise), le Disciple à enchaîner (deux coupes en croix), l'Expert à se déplacer avec son sabre (une ruée et trois coupes), le Maître à contrôler des épées de Ki qui convergent sur les ennemis traversés, le Grand Maître commande un arsenal qui s'abat du ciel, le Saint projette ses propres reflets qui tranchent toute la zone au même instant, et le Maître Suprême fait naître une lame divine dans son dos, suspend le temps et juge toute la zone d'un seul geste. Un ennemi qui tombe sous le seuil d'exécution est décapité (10 à 25 % de sa vie selon le rang ; boss : dégâts doublés ; joueurs : dégâts seuls). Épargne votre groupe, votre guilde et votre famille.",
   "pageDescription": "« La lame n'a pas quitté le fourreau. L'ennemi le croit encore. » Technique de la famille Luo : elle s'apprend dans son manuel secret, auprès du Sensei de la famille, jamais en butin.",
   "keywords": [
     "Damage",
@@ -57,5 +57,6 @@
   },
   "category": "Eldanior_Empire_Luo.Runes",
   "manual": "Eldanior_Mouvement_Luo_01",
-  "$Comment_manual": "Technique apprise par son manuel secret (gen_voie_martiale_objets.py) : pas de parchemin rune_page_*."
+  "$Comment_manual": "Technique apprise par son manuel secret (gen_voie_martiale_objets.py) : pas de parchemin rune_page_*.",
+  "$Comment_cast": "Ability_ExecutionCeleste_Cast.json retouche a la main le 2026-11-29 : plus d'animation dans l'interaction (le sort joue ses phases). Ne pas regenerer avec `rune_tool.py new --force` (il ecraserait aussi ExecutionCeleste.java)."
 }

@@ -14,7 +14,7 @@ import javax.annotation.Nonnull;
 import java.util.concurrent.CompletableFuture;
 
 /** /es portail info|retirer (admin, 2026-11-19) : teleporteur du Marquisat ou se tient l'admin. */
-public class PortalCommand extends AbstractAsyncCommand {
+public final class PortalCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
 

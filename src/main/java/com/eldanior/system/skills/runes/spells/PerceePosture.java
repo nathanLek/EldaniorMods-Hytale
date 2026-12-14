@@ -16,9 +16,9 @@ import java.util.UUID;
 /**
  * Posture de la Percee (maintien de l'attaque du Bokken, 2026-11-12 : « ameliore l'animation du chargement, associe la couleur
  * de Ki du joueur »). Lancee au debut du maintien (Luo_Bokken_Percee, gen_luo_katanas.py), avant la charge de 0,5 s :
- *  - lame au clair : effet Percee_Posture_T<palier> sur la lame (Ki de la couleur de la classe aspire vers le fil) ;
+ *  - lame au clair : effet Percee_Posture_T&lt;palier> sur la lame (Ki de la couleur de la classe aspire vers le fil) ;
  *  - au fourreau : anneau de Ki au sol (la lame n'est pas encore en main) ;
- *  - charge pleine (READY_MS) : eclat en etoile Percee_Pret_T<palier> a la pointe, et un souffle.
+ *  - charge pleine (READY_MS) : eclat en etoile Percee_Pret_T&lt;palier> a la pointe, et un souffle.
  * La posture prend fin quand le joueur relache (l'interaction de charge cede la place a la suivante, ou la chaine se ferme),
  * quand la Percee part (Percee.start appelle {@link #release}) ou apres MAX_MS. Les PNJ n'ont pas de posture.
  */

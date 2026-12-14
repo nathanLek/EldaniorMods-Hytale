@@ -1,7 +1,6 @@
 package com.eldanior.system.titles.nobility;
 
 import java.util.Map;
-import java.util.EnumMap;
 
 public enum NobilityRank {
     ROTURIER("Roturier", "", 0),

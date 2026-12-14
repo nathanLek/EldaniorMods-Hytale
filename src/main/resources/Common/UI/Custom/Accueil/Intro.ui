@@ -1,0 +1,400 @@
+$C = "../Common.ui";
+
+// Intro de la premiere connexion (accueil/IntroPage) : fond noir, bouton « Rejoindre le Serveur », runes volantes qui
+// dessinent les 5 classes de base, choix de la classe dans cette fenetre, puis le noir se leve.
+// Genere par scripts/accueil/gen_intro_ui.py : ne pas modifier a la main.
+Group {
+  // ---- fond : noir plein ; a la fin, calques de fondu de plus en plus clairs (la vue du joueur revient) ----
+  Group #IBlack { Anchor: (Full: 0); Background: #000000; }
+  Group #IFade0 { Anchor: (Full: 0); Background: #000000(0.8); Visible: false; }
+  Group #IFade1 { Anchor: (Full: 0); Background: #000000(0.7); Visible: false; }
+  Group #IFade2 { Anchor: (Full: 0); Background: #000000(0.6); Visible: false; }
+  Group #IFade3 { Anchor: (Full: 0); Background: #000000(0.5); Visible: false; }
+  Group #IFade4 { Anchor: (Full: 0); Background: #000000(0.4); Visible: false; }
+  Group #IFade5 { Anchor: (Full: 0); Background: #000000(0.3); Visible: false; }
+  Group #IFade6 { Anchor: (Full: 0); Background: #000000(0.2); Visible: false; }
+  Group #IFade7 { Anchor: (Full: 0); Background: #000000(0.1); Visible: false; }
+
+  Group {
+    Anchor: (Full: 0);
+    LayoutMode: Middle;
+
+    Group #IStage {
+      Anchor: (Width: 1920, Height: 1080);
+
+      // ---- titre, cartes des classes, description et choix : devoiles par IntroPage ----
+      Label #ITitle {
+        Anchor: (Left: 0, Top: 62, Width: 1920, Height: 70);
+        Text: "Choisissez votre voie";
+        Visible: false;
+        Style: (FontName: "Secondary", FontSize: 54, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center);
+      }
+      Label #ISub {
+        Anchor: (Left: 0, Top: 134, Width: 1920, Height: 36);
+        Text: "Les runes ont tracé cinq chemins. Lequel sera le vôtre ?";
+        Visible: false;
+        Style: (FontSize: 19, RenderBold: true, TextColor: #b9a2d8, HorizontalAlignment: Center, VerticalAlignment: Center);
+      }
+      Button #ICard0 {
+        Anchor: (Left: 163, Top: 200, Width: 290, Height: 560);
+        Visible: false;
+        Style: (Default: (Background: #070a12(0.95)), Hovered: (Background: #141c30(0.97)), Pressed: (Background: #0a0e18), Sounds: $C.@ButtonSounds);
+        Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 559, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group { Anchor: (Left: 289, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group #ICardSel0 {
+          Anchor: (Left: 0, Top: 0, Width: 290, Height: 560);
+          Visible: false;
+          Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 557, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+          Group { Anchor: (Left: 287, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+        }
+        Group { Anchor: (Left: 30, Top: 18, Width: 230, Height: 416); Background: (TexturePath: "ChapArtGuerrierC.png"); }
+        Label #ICardName0 { Anchor: (Left: 10, Top: 444, Width: 270, Height: 44); Style: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        Label #ICardTag0 {
+          Anchor: (Left: 16, Top: 490, Width: 258, Height: 60);
+          Style: (FontSize: 15, RenderBold: true, TextColor: #c9d2de, HorizontalAlignment: Center, Wrap: true);
+        }
+        Group #IVeilA0 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.8); Visible: false; }
+        Group #IVeilB0 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.55); Visible: false; }
+        Group #IVeilC0 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.3); Visible: false; }
+      }
+      Button #ICard1 {
+        Anchor: (Left: 489, Top: 200, Width: 290, Height: 560);
+        Visible: false;
+        Style: (Default: (Background: #070a12(0.95)), Hovered: (Background: #141c30(0.97)), Pressed: (Background: #0a0e18), Sounds: $C.@ButtonSounds);
+        Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 559, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group { Anchor: (Left: 289, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group #ICardSel1 {
+          Anchor: (Left: 0, Top: 0, Width: 290, Height: 560);
+          Visible: false;
+          Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 557, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+          Group { Anchor: (Left: 287, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+        }
+        Group { Anchor: (Left: 30, Top: 18, Width: 230, Height: 416); Background: (TexturePath: "ChapArtMageC.png"); }
+        Label #ICardName1 { Anchor: (Left: 10, Top: 444, Width: 270, Height: 44); Style: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        Label #ICardTag1 {
+          Anchor: (Left: 16, Top: 490, Width: 258, Height: 60);
+          Style: (FontSize: 15, RenderBold: true, TextColor: #c9d2de, HorizontalAlignment: Center, Wrap: true);
+        }
+        Group #IVeilA1 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.8); Visible: false; }
+        Group #IVeilB1 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.55); Visible: false; }
+        Group #IVeilC1 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.3); Visible: false; }
+      }
+      Button #ICard2 {
+        Anchor: (Left: 815, Top: 200, Width: 290, Height: 560);
+        Visible: false;
+        Style: (Default: (Background: #070a12(0.95)), Hovered: (Background: #141c30(0.97)), Pressed: (Background: #0a0e18), Sounds: $C.@ButtonSounds);
+        Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 559, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group { Anchor: (Left: 289, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group #ICardSel2 {
+          Anchor: (Left: 0, Top: 0, Width: 290, Height: 560);
+          Visible: false;
+          Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 557, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+          Group { Anchor: (Left: 287, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+        }
+        Group { Anchor: (Left: 30, Top: 18, Width: 230, Height: 416); Background: (TexturePath: "ChapArtArcherC.png"); }
+        Label #ICardName2 { Anchor: (Left: 10, Top: 444, Width: 270, Height: 44); Style: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        Label #ICardTag2 {
+          Anchor: (Left: 16, Top: 490, Width: 258, Height: 60);
+          Style: (FontSize: 15, RenderBold: true, TextColor: #c9d2de, HorizontalAlignment: Center, Wrap: true);
+        }
+        Group #IVeilA2 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.8); Visible: false; }
+        Group #IVeilB2 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.55); Visible: false; }
+        Group #IVeilC2 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.3); Visible: false; }
+      }
+      Button #ICard3 {
+        Anchor: (Left: 1141, Top: 200, Width: 290, Height: 560);
+        Visible: false;
+        Style: (Default: (Background: #070a12(0.95)), Hovered: (Background: #141c30(0.97)), Pressed: (Background: #0a0e18), Sounds: $C.@ButtonSounds);
+        Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 559, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group { Anchor: (Left: 289, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group #ICardSel3 {
+          Anchor: (Left: 0, Top: 0, Width: 290, Height: 560);
+          Visible: false;
+          Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 557, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+          Group { Anchor: (Left: 287, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+        }
+        Group { Anchor: (Left: 30, Top: 18, Width: 230, Height: 416); Background: (TexturePath: "ChapArtAssassinC.png"); }
+        Label #ICardName3 { Anchor: (Left: 10, Top: 444, Width: 270, Height: 44); Style: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        Label #ICardTag3 {
+          Anchor: (Left: 16, Top: 490, Width: 258, Height: 60);
+          Style: (FontSize: 15, RenderBold: true, TextColor: #c9d2de, HorizontalAlignment: Center, Wrap: true);
+        }
+        Group #IVeilA3 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.8); Visible: false; }
+        Group #IVeilB3 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.55); Visible: false; }
+        Group #IVeilC3 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.3); Visible: false; }
+      }
+      Button #ICard4 {
+        Anchor: (Left: 1467, Top: 200, Width: 290, Height: 560);
+        Visible: false;
+        Style: (Default: (Background: #070a12(0.95)), Hovered: (Background: #141c30(0.97)), Pressed: (Background: #0a0e18), Sounds: $C.@ButtonSounds);
+        Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 559, Width: 290, Height: 1); Background: #3d4660; }
+        Group { Anchor: (Left: 0, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group { Anchor: (Left: 289, Top: 0, Width: 1, Height: 560); Background: #3d4660; }
+        Group #ICardSel4 {
+          Anchor: (Left: 0, Top: 0, Width: 290, Height: 560);
+          Visible: false;
+          Group { Anchor: (Left: 0, Top: 0, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 557, Width: 290, Height: 3); Background: #f2c45e; }
+          Group { Anchor: (Left: 0, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+          Group { Anchor: (Left: 287, Top: 0, Width: 3, Height: 560); Background: #f2c45e; }
+        }
+        Group { Anchor: (Left: 30, Top: 18, Width: 230, Height: 416); Background: (TexturePath: "ChapArtMarchandC.png"); }
+        Label #ICardName4 { Anchor: (Left: 10, Top: 444, Width: 270, Height: 44); Style: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+        Label #ICardTag4 {
+          Anchor: (Left: 16, Top: 490, Width: 258, Height: 60);
+          Style: (FontSize: 15, RenderBold: true, TextColor: #c9d2de, HorizontalAlignment: Center, Wrap: true);
+        }
+        Group #IVeilA4 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.8); Visible: false; }
+        Group #IVeilB4 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.55); Visible: false; }
+        Group #IVeilC4 { Anchor: (Left: 0, Top: 0, Width: 290, Height: 560); Background: #000000(0.3); Visible: false; }
+      }
+      Label #IDesc {
+        Anchor: (Left: 310, Top: 806, Width: 1300, Height: 104);
+        Visible: false;
+        Style: (FontSize: 18, RenderBold: true, TextColor: #d1dae6, HorizontalAlignment: Center, Wrap: true);
+      }
+      TextButton #IPick {
+        Anchor: (Left: 610, Top: 924, Width: 700, Height: 72);
+        Text: "Choisir";
+        Visible: false;
+        Style: (
+          Default: (Background: #2a1f0c(0.92), LabelStyle: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #f2c45e)),
+          Hovered: (Background: #4a3614(0.95), LabelStyle: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #fff1c4)),
+          Pressed: (Background: #1a1408, LabelStyle: (FontName: "Secondary", FontSize: 30, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #c58643)),
+          Sounds: $C.@ButtonSounds
+        );
+      }
+
+      // ---- runes : lointaines (0-119), moyennes, proches ; placees par IntroPage ----
+      Group #IR0 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR1 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR2 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR3 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR4 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ffd54a(0.55)); Visible: false; }
+      Group #IR5 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR6 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR7 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR8 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR9 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR10 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR11 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR12 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR13 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR14 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR15 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR16 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR17 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR18 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR19 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR20 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR21 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR22 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR23 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR24 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR25 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR26 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR27 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR28 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR29 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ffd54a(0.55)); Visible: false; }
+      Group #IR30 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR31 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR32 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR33 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune00.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR34 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR35 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR36 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR37 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR38 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR39 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR40 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #9dff5c(0.55)); Visible: false; }
+      Group #IR41 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR42 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR43 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR44 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR45 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR46 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR47 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR48 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ffd54a(0.55)); Visible: false; }
+      Group #IR49 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR50 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR51 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR52 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #9dff5c(0.55)); Visible: false; }
+      Group #IR53 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR54 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR55 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR56 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ffd54a(0.55)); Visible: false; }
+      Group #IR57 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #9dff5c(0.55)); Visible: false; }
+      Group #IR58 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR59 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR60 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR61 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR62 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #3ce0ff(0.55)); Visible: false; }
+      Group #IR63 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #3ce0ff(0.55)); Visible: false; }
+      Group #IR64 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #9dff5c(0.55)); Visible: false; }
+      Group #IR65 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR66 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR67 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR68 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR69 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR70 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR71 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR72 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR73 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune00.png", Color: #ffd54a(0.55)); Visible: false; }
+      Group #IR74 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR75 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR76 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR77 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR78 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR79 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR80 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR81 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ffd54a(0.55)); Visible: false; }
+      Group #IR82 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR83 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR84 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR85 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #9dff5c(0.55)); Visible: false; }
+      Group #IR86 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR87 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR88 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR89 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR90 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR91 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR92 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR93 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR94 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR95 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR96 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR97 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR98 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR99 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR100 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR101 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR102 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff9a3c(0.55)); Visible: false; }
+      Group #IR103 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR104 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR105 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR106 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR107 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR108 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR109 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR110 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #4d8bff(0.55)); Visible: false; }
+      Group #IR111 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR112 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #b8f4ff(0.55)); Visible: false; }
+      Group #IR113 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #3cffb0(0.55)); Visible: false; }
+      Group #IR114 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #3ce0ff(0.55)); Visible: false; }
+      Group #IR115 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ffffff(0.55)); Visible: false; }
+      Group #IR116 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ff4d4d(0.55)); Visible: false; }
+      Group #IR117 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune00.png", Color: #ff5ca8(0.55)); Visible: false; }
+      Group #IR118 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #8a5cff(0.55)); Visible: false; }
+      Group #IR119 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #e05cff(0.55)); Visible: false; }
+      Group #IR120 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR121 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #e05cff(0.8)); Visible: false; }
+      Group #IR122 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR123 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #4d8bff(0.8)); Visible: false; }
+      Group #IR124 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR125 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR126 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune00.png", Color: #ff5ca8(0.8)); Visible: false; }
+      Group #IR127 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR128 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR129 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #4d8bff(0.8)); Visible: false; }
+      Group #IR130 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #ff9a3c(0.8)); Visible: false; }
+      Group #IR131 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #4d8bff(0.8)); Visible: false; }
+      Group #IR132 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #9dff5c(0.8)); Visible: false; }
+      Group #IR133 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #3cffb0(0.8)); Visible: false; }
+      Group #IR134 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #8a5cff(0.8)); Visible: false; }
+      Group #IR135 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #ffd54a(0.8)); Visible: false; }
+      Group #IR136 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #ff4d4d(0.8)); Visible: false; }
+      Group #IR137 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR138 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #8a5cff(0.8)); Visible: false; }
+      Group #IR139 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ffd54a(0.8)); Visible: false; }
+      Group #IR140 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ffd54a(0.8)); Visible: false; }
+      Group #IR141 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #9dff5c(0.8)); Visible: false; }
+      Group #IR142 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #8a5cff(0.8)); Visible: false; }
+      Group #IR143 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR144 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #4d8bff(0.8)); Visible: false; }
+      Group #IR145 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #8a5cff(0.8)); Visible: false; }
+      Group #IR146 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ffd54a(0.8)); Visible: false; }
+      Group #IR147 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #8a5cff(0.8)); Visible: false; }
+      Group #IR148 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #b8f4ff(0.8)); Visible: false; }
+      Group #IR149 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR150 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff5ca8(0.8)); Visible: false; }
+      Group #IR151 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #e05cff(0.8)); Visible: false; }
+      Group #IR152 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #b8f4ff(0.8)); Visible: false; }
+      Group #IR153 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #8a5cff(0.8)); Visible: false; }
+      Group #IR154 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ff5ca8(0.8)); Visible: false; }
+      Group #IR155 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #4d8bff(0.8)); Visible: false; }
+      Group #IR156 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff9a3c(0.8)); Visible: false; }
+      Group #IR157 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff5ca8(0.8)); Visible: false; }
+      Group #IR158 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR159 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #ff5ca8(0.8)); Visible: false; }
+      Group #IR160 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ff4d4d(0.8)); Visible: false; }
+      Group #IR161 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR162 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff9a3c(0.8)); Visible: false; }
+      Group #IR163 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR164 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune00.png", Color: #ff9a3c(0.8)); Visible: false; }
+      Group #IR165 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #ffd54a(0.8)); Visible: false; }
+      Group #IR166 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff4d4d(0.8)); Visible: false; }
+      Group #IR167 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #3cffb0(0.8)); Visible: false; }
+      Group #IR168 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #3cffb0(0.8)); Visible: false; }
+      Group #IR169 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff9a3c(0.8)); Visible: false; }
+      Group #IR170 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #e05cff(0.8)); Visible: false; }
+      Group #IR171 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #b8f4ff(0.8)); Visible: false; }
+      Group #IR172 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #3cffb0(0.8)); Visible: false; }
+      Group #IR173 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR174 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR175 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune09.png", Color: #9dff5c(0.8)); Visible: false; }
+      Group #IR176 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #4d8bff(0.8)); Visible: false; }
+      Group #IR177 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #3ce0ff(0.8)); Visible: false; }
+      Group #IR178 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff5ca8(0.8)); Visible: false; }
+      Group #IR179 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ffffff(0.8)); Visible: false; }
+      Group #IR180 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #3cffb0(1.0)); Visible: false; }
+      Group #IR181 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #3cffb0(1.0)); Visible: false; }
+      Group #IR182 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune01.png", Color: #ff9a3c(1.0)); Visible: false; }
+      Group #IR183 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #8a5cff(1.0)); Visible: false; }
+      Group #IR184 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune03.png", Color: #ff4d4d(1.0)); Visible: false; }
+      Group #IR185 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff9a3c(1.0)); Visible: false; }
+      Group #IR186 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff5ca8(1.0)); Visible: false; }
+      Group #IR187 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #3ce0ff(1.0)); Visible: false; }
+      Group #IR188 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #4d8bff(1.0)); Visible: false; }
+      Group #IR189 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #4d8bff(1.0)); Visible: false; }
+      Group #IR190 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune08.png", Color: #ff4d4d(1.0)); Visible: false; }
+      Group #IR191 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune04.png", Color: #3cffb0(1.0)); Visible: false; }
+      Group #IR192 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #ff4d4d(1.0)); Visible: false; }
+      Group #IR193 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune05.png", Color: #ff9a3c(1.0)); Visible: false; }
+      Group #IR194 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #3ce0ff(1.0)); Visible: false; }
+      Group #IR195 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune02.png", Color: #3ce0ff(1.0)); Visible: false; }
+      Group #IR196 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune10.png", Color: #ffffff(1.0)); Visible: false; }
+      Group #IR197 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune07.png", Color: #ffffff(1.0)); Visible: false; }
+      Group #IR198 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune06.png", Color: #9dff5c(1.0)); Visible: false; }
+      Group #IR199 { Anchor: (Left: -200, Top: -200, Width: 24, Height: 24); Background: (TexturePath: "Intro/IntroRune11.png", Color: #9dff5c(1.0)); Visible: false; }
+
+      // ---- le seul bouton de l'ecran d'accueil ----
+      TextButton #IJoin {
+        Anchor: (Left: 560, Top: 500, Width: 800, Height: 80);
+        Text: "Rejoindre le Serveur";
+        Style: (
+          Default: (LabelStyle: (FontName: "Secondary", FontSize: 46, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #d9b45a)),
+          Hovered: (LabelStyle: (FontName: "Secondary", FontSize: 46, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #fff1c4)),
+          Pressed: (LabelStyle: (FontName: "Secondary", FontSize: 46, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #a8823a)),
+          Sounds: $C.@ButtonSounds
+        );
+      }
+    }
+  }
+}

@@ -123,6 +123,14 @@ public class GuildManager {
         return pendingInvites.containsKey(targetUUID);
     }
 
+    /** Membre connecte : pseudo et presence dans la fiche de sa guilde (InteractionJoueurSystem, chaque seconde). */
+    public static void touch(UUID playerUUID, String name, com.eldanior.system.config.Player.PlayerLevelData data) {
+        Guild g = getPlayerGuild(playerUUID);
+        if (g == null) return;
+        g.touch(playerUUID, name);
+        if (data != null) g.note(playerUUID, data.getGuildRole(), data.getLevel(), data.getPlayerClassId());
+    }
+
     /** Nettoie les invitations en attente d'un joueur qui se deconnecte. */
     public static void handleDisconnect(UUID playerUUID) {
         if (playerUUID == null) return;

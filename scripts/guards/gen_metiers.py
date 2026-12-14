@@ -1,7 +1,9 @@
 """Boutiques des commercants : trois rangs par metier (guards/NpcTrades.Rang), comme les marchands Luo.
 
 Eldanior_Metier_<Metier>_<Rang>.json pour forgeron, alchimiste, tavernier, fermier, mineur, bucheron, eleveur, poissonnier,
-menuisier et marchand de meubles (banquier : fenetre de banque, BankPage ; intendant : a part).
+menuisier et marchand de meubles (banquier : fenetre de banque, BankPage ; intendant : a part) ; depuis le 2026-12-06, ces
+boutiques sont tenues par les PNJ Artisans (guards/ArtisanShops), qui en ont 6 de plus : sellier, tisserand, tailleur, macon
+(tailleur de pierre), ferronnier, arcaniste.
   - Apprenti  : Commun et Peu commun, reassort chaque jour, stocks genereux ;
   - Compagnon : Rare et Epique, tous les 2 jours ;
   - Maitre    : Unique et Legendaire, une piece, tous les 3 jours.
@@ -58,17 +60,47 @@ SELLS = {
     "Menuisier": ("Bench_", "Furniture_Village", "Furniture_Crude", "Furniture_Tavern", "Furniture_Lumberjack", "Furniture_Human",
                   "Furniture_Royal"),
     "Meubles": ("Furniture_",),
+    # 2026-12-06 : l'artisan est aussi commercant (guards/ArtisanShops) ; boutiques neuves des ateliers sans ancien commercant
+    "Sellier": ("Armor_Leather_", "Ingredient_Leather_", "Ingredient_Strap_Leather", "Utility_Leather"),
+    "Tisserand": ("Ingredient_Bolt_", "Ingredient_Fabric_Scrap_", "Ingredient_Fibre", "Eldanior_Bobine_Fil"),
+    "Tailleur": lambda i: i.startswith("Armor_Cloth_") or (i.startswith("Cloth_Block_Wool") and i.count("_") == 3),
+    "Macon": lambda i: i.startswith("Rock_") and i.endswith(("_Brick", "_Cobble", "_Brick_Smooth", "_Bricks")) or i.startswith(
+        ("Tool_Pickaxe", "Tool_Hammer")),
+    "Ferronnier": lambda i: i.startswith(("Ingredient_Bar_", "Scrap_")) or (i.startswith("Metal_") and i.count("_") <= 2),
+    "Arcaniste": lambda i: i.startswith(("Weapon_Staff_", "Weapon_Wand_", "Weapon_Spellbook_", "Ingredient_Crystal_", "Rock_Gem_"))
+                           or (i.startswith("Ingredient_") and i.endswith("_Essence")),
 }
 BUYLIST_KEY = {"Forgeron": "FORGERON", "Alchimiste": "ALCHIMISTE", "Tavernier": "TAVERNIER", "Fermier": "FERMIER", "Mineur": "MINEUR",
                "Bucheron": "BUCHERON", "Eleveur": "ELEVEUR", "Poissonnier": "POISSONNIER", "Menuisier": "MENUISIER", "Meubles": "MEUBLES"}
+# (boutiques neuves du 2026-12-06 : pas de liste de rachat Kweebec, le rachat vient de ArtisanShops.buys)
 TITLE = {"Forgeron": "Forgeron", "Alchimiste": "Alchimiste", "Tavernier": "Tavernier", "Fermier": "Fermier", "Mineur": "Mineur",
-         "Bucheron": "Bûcheron", "Eleveur": "Éleveur", "Poissonnier": "Poissonnier", "Menuisier": "Menuisier", "Meubles": "Marchand de meubles"}
+         "Bucheron": "Bûcheron", "Eleveur": "Éleveur", "Poissonnier": "Poissonnier", "Menuisier": "Menuisier", "Meubles": "Marchand de meubles",
+         "Sellier": "Sellier", "Tisserand": "Tisserand", "Tailleur": "Tailleur", "Macon": "Tailleur de pierre",
+         "Ferronnier": "Ferronnier", "Arcaniste": "Arcaniste"}
 RANK_LABEL = {"Apprenti": "Apprenti", "Compagnon": "Compagnon", "Maitre": "Maître"}
 # Kits de reparation, toujours en rayon chez le forgeron (perte de durabilite max a la reparation : Crude 20 %, Iron 10 %,
 # Rare 15 %, Goblin 0 %)
 REPAIR = {"Apprenti": [("Tool_Repair_Kit_Crude", 10), ("Tool_Repair_Kit_Iron", 6)],
           "Compagnon": [("Tool_Repair_Kit_Iron", 10), ("Tool_Repair_Kit_Rare", 4)],
           "Maitre": [("Tool_Repair_Kit_Iron", 10), ("Tool_Repair_Kit_Goblin", 3)]}
+
+
+# Etabli dedie de l'atelier (scripts/ateliers/gen_etablis.py, 2026-12-07) : en rayon a chaque rang, prix de prix.json
+ETABLI = {"Bucheron": "Scierie", "Mineur": "Fonderie", "Forgeron": "Forge", "Tavernier": "Cuisine", "Eleveur": "Tannerie",
+          "Sellier": "Sellerie", "Tisserand": "Tissage", "Tailleur": "Couture", "Menuisier": "Charpente", "Macon": "Maconnerie",
+          "Ferronnier": "Ferronnerie", "Meubles": "Ebenisterie", "Alchimiste": "Alchimie", "Fermier": "Jardin",
+          "Poissonnier": "Pecherie", "Arcaniste": "Arcanes"}
+# Banniere du metier de l'atelier (scripts/ateliers/gen_bannieres_metiers.py, 2026-12-09) : en rayon avec l'etabli
+BANNIERE = {"Scierie": "Charpenterie", "Charpente": "Charpenterie", "Fonderie": "Forge", "Forge": "Forge",
+            "Ferronnerie": "Forge", "Cuisine": "Cuisine", "Tannerie": "Cuir", "Sellerie": "Cuir", "Tissage": "Couture",
+            "Couture": "Couture", "Maconnerie": "Maconnerie", "Ebenisterie": "Ebenisterie", "Alchimie": "Alchimie",
+            "Jardin": "Jardinage", "Pecherie": "Peche", "Arcanes": "Arcanes"}
+
+
+def bench_prices():
+    with open(os.path.join(HERE, "..", "economie", "prix.json"), encoding="utf-8") as f:
+        families = json.load(f)["ressources"]
+    return {iid: v for fam in families.values() for iid, v in fam.items() if iid.startswith(("Eldanior_Etabli_", "Eldanior_Banniere_Metier_"))}
 
 
 def all_ids():
@@ -146,6 +178,9 @@ def rank_shop(metier, asset, days, slots, cands, buylist):
     weight = lambda q: g.WEIGHT.get(q or "Common", 20)
     entries = [(iid, weight(q), 1, stock(iid)) for iid, _, _, q in band]
     trade_slots = [g.fixed(iid, 1, n) for iid, n in REPAIR[asset]] if metier == "Forgeron" else []
+    if metier in ETABLI:                                                # l'etabli de l'atelier, toujours en rayon
+        trade_slots.append(g.fixed("Eldanior_Etabli_" + ETABLI[metier], 1, 2))
+        trade_slots.append(g.fixed("Eldanior_Banniere_Metier_" + BANNIERE[ETABLI[metier]], 1, 4))
     trade_slots.append(g.pool(min(slots, len(entries)), entries))
     for tr in buylist:                                                  # liste de rachat (onglet Rachat)
         tr = dict(tr)
@@ -157,15 +192,16 @@ def rank_shop(metier, asset, days, slots, cands, buylist):
 def main():
     with open(os.path.join(HERE, "data", "rachats_metiers.json"), encoding="utf-8") as f:
         buylists = json.load(f)
+    g.PRICE_OVERRIDE.update(bench_prices())
     random.seed(7)
     total = 0
     for metier in SELLS:
         cands = candidates(metier)
         counts = [sum(1 for c in cands if c[1] == t) for t in (1, 2, 3)]
         print("%-12s %3d objets (apprenti %d, compagnon %d, maitre %d), rachat %d"
-              % (metier, len(cands), *counts, len(buylists.get(BUYLIST_KEY[metier], []))))
+              % (metier, len(cands), *counts, len(buylists.get(BUYLIST_KEY.get(metier, ""), []))))
         for asset, days, slots in RANKS:
-            data = rank_shop(metier, asset, days, slots, cands, buylists.get(BUYLIST_KEY[metier], []))
+            data = rank_shop(metier, asset, days, slots, cands, buylists.get(BUYLIST_KEY.get(metier, ""), []))
             g.write("Server/BarterShops/Eldanior_Metier_%s_%s.json" % (metier, asset), data)
             total += 1
     print("%d boutiques ecrites" % total)

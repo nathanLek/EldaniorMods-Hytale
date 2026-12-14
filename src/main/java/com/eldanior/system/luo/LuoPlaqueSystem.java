@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
@@ -19,6 +18,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
+import com.eldanior.system.util.Inv;
 
 /**
  * Remise et reprise des plaques d'identification Luo, sur le modele de la cle du tresor (FamilyKeySystem) : toutes les 5 s,
@@ -40,13 +40,13 @@ public class LuoPlaqueSystem extends DelayedEntitySystem<EntityStore> {
         PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
         if (player == null || pr == null || data == null) return;
 
-        com.eldanior.system.titles.nobility.family.PatriarchOutfit.check(player, pr, data, UUIDExtractor.getUUID(pr));   // 2026-11-18
-        com.eldanior.system.titles.nobility.family.HouseRoles.sync(ref, pr, data, UUIDExtractor.getUUID(pr), cb);   // rangs automatiques
-        LuoPlaques.Plaque own = LuoPlaques.owned(data, UUIDExtractor.getUUID(pr));
+        com.eldanior.system.titles.nobility.family.PatriarchOutfit.check(player, pr, data, pr.getUuid());   // 2026-11-18
+        com.eldanior.system.titles.nobility.family.HouseRoles.sync(ref, pr, data, pr.getUuid(), cb);   // rangs automatiques
+        LuoPlaques.Plaque own = LuoPlaques.owned(data, pr.getUuid());
         if (own != null && Item.getAssetMap().getAsset(own.itemId()) == null) own = null;   // assets absents : ne rien toucher
         boolean admin = pr.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         boolean kept = false, expired = false;
         LuoPlaques.Plaque lost = null;
         for (short slot = 0; slot < bag.getCapacity(); slot++) {

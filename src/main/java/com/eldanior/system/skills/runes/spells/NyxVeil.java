@@ -29,7 +29,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import org.joml.Vector3d;
 
@@ -569,7 +569,7 @@ public final class NyxVeil {
     /** Le monstre prend l'ombre pour cible (si son IA l'accepte). */
     private static void lock(Ref<EntityStore> npcRef, Ref<EntityStore> target, Store<EntityStore> store) {
         try {
-            if (store.getComponent(npcRef, NPCEntity.getComponentType()) == null) return;
+            if (store.getComponent(npcRef, NPCComponent.getComponentType()) == null) return;
             MarkedEntitySupport marks = MarkedEntitySupport.get(npcRef, store);
             if (marks != null) marks.setMarkedEntity(MarkedEntitySupport.DEFAULT_TARGET_SLOT, target);
         } catch (Exception ignored) {}
@@ -597,7 +597,7 @@ public final class NyxVeil {
         if (now - s.lastLock >= LOCK_EVERY_MS) { s.lastLock = now; lock(s.target, s.ref, store); }
         double reach = Math.hypot(tp.x - s.pos.x, tp.z - s.pos.z);
         boolean bound = r.chains.stream().anyMatch(c -> c.target.equals(s.target)) || r.sinkings.stream().anyMatch(k -> k.target.equals(s.target));
-        if (!bound && store.getComponent(s.target, NPCEntity.getComponentType()) != null && reach <= MOB_REACH && now - s.lastMobHit >= MOB_HIT_EVERY_MS) {   // enchaine : il ne frappe plus
+        if (!bound && store.getComponent(s.target, NPCComponent.getComponentType()) != null && reach <= MOB_REACH && now - s.lastMobHit >= MOB_HIT_EVERY_MS) {   // enchaine : il ne frappe plus
             s.lastMobHit = now;
             hurt(s, s.power / SHADOW_STRENGTH, now, store, cb);                              // le monstre frappe un peu plus fort
         }

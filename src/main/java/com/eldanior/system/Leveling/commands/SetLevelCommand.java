@@ -3,7 +3,6 @@ package com.eldanior.system.Leveling.commands;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.StatCalculator; // <-- L'import vital pour appliquer les stats
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -22,8 +21,9 @@ import com.hypixel.hytale.server.core.Message;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import javax.annotation.Nonnull;
+import com.eldanior.system.util.Players;
 
-public class SetLevelCommand extends AbstractAsyncCommand {
+public final class SetLevelCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> playerArg;
     private final RequiredArg<Integer> levelArg;
@@ -44,7 +44,7 @@ public class SetLevelCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String playerName = this.playerArg.get(ctx);
@@ -69,11 +69,11 @@ public class SetLevelCommand extends AbstractAsyncCommand {
                     return;
                 }
 
-                UUID targetUUID = UUIDExtractor.getUUID(targetRef);
+                UUID targetUUID = targetRef.getUuid();
 
                 PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
                 if (targetPlayer == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le joueur doit être connecté."));
+                    Players.send(sender, Message.raw("Erreur : Le joueur doit être connecté."));
                     return;
                 }
 
@@ -166,7 +166,7 @@ public class SetLevelCommand extends AbstractAsyncCommand {
                 // Verifier titres en temps reel apres changement de niveau
                 com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, data, targetPlayer);
 
-                sender.getPlayerRef().sendMessage(Message.raw("Niveau défini sur " + clampedLevel + " pour " + playerName + "."));
+                Players.send(sender, Message.raw("Niveau défini sur " + clampedLevel + " pour " + playerName + "."));
                 targetPlayer.sendMessage(Message.raw("Votre niveau a été changé à : " + clampedLevel + "."));
 
             } catch (Exception e) {

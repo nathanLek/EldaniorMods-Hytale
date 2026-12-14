@@ -16,7 +16,7 @@ import java.util.List;
  * Force = degats de la balle, Agilite = rechargement, Endurance = portee et lunette (Mousquet.java). Rune de classe :
  * Rune de Transformation d'Arme (mousquets legendaires).
  */
-public class Mousquetaire extends ClassModel {
+public final class Mousquetaire extends ClassModel {
 
     public static final String ID = "mousquetaire";
 

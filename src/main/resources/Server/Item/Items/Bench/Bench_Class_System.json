@@ -1,37 +1,39 @@
 {
   "TranslationProperties": {
-    "Name": "server.items.Bench_Memories.name",
-    "Description": "server.items.Bench_Memories.description"
+    "Name": "server.items.Bench_Class_System.name",
+    "Description": "server.items.Bench_Class_System.description"
   },
   "PlayerAnimationsId": "Block",
   "Categories": [
     "Eldanior_System.Autres"
   ],
   "Quality": "Technical",
-  "Icon": "Icons/ItemsGenerated/Bench_Memories.png",
+  "Icon": "Icons/ItemsGenerated/Bench_Class_System.png",
   "IconProperties": {
-    "Scale": 0.31,
+    "Scale": 0.3,
     "Rotation": [
       22.5,
       45.0,
       22.5
     ],
     "Translation": [
-      2.0,
-      -41.0
+      0.0,
+      -30.0
     ]
   },
   "BlockType": {
     "BlockParticleSetId": "Stone",
-    "ParticleColor": "#bbbbaf",
+    "ParticleColor": "#e8e4da",
     "BlockSoundSetId": "Stone",
-    "CustomModel": "Blocks/Benches/Memory_Bench.blockymodel",
+    "CustomModel": "Blocks/Eldanior/Statue_Classes.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Benches/Memory_Bench_Texture.png",
+        "Texture": "Blocks/Eldanior/Statue_Classes_Texture.png",
         "Weight": 1
       }
     ],
+    "CustomModelAnimation": "Blocks/Eldanior/Statue_Classes_Idle.blockyanim",
+    "Looping": true,
     "DrawType": "Model",
     "Flags": {},
     "Gathering": {
@@ -39,7 +41,7 @@
         "GatherType": "Rocks"
       }
     },
-    "HitboxType": "Statue_Large",
+    "HitboxType": "Bench_Class_System",
     "Material": "Solid",
     "Opacity": "Transparent",
     "Support": {
@@ -50,6 +52,10 @@
       ]
     },
     "VariantRotation": "NESW",
+    "Light": {
+      "Radius": 6,
+      "Color": "#8cf"
+    },
     "Interactions": {
       "Use": {
         "Interactions": [
@@ -61,17 +67,14 @@
     },
     "Particles": [
       {
-        "SystemId": "ForgottenTemple_Beam",
-        "RotationOffset": {
-          "Pitch": 0.0,
-          "Roll": -90.0,
-          "Yaw": 0.0
-        },
+        "SystemId": "Lore_Note_Glow",
         "PositionOffset": {
           "Y": 0.0
         }
       }
-    ]
+    ],
+    "PhysicalMaterialId": "Stone",
+    "TextureComputedColor": "#DCD8CE"
   },
   "Tags": {
     "Type": [

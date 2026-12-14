@@ -19,6 +19,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 
 public class FallDamageSystem extends DamageEventSystem {
 
@@ -34,7 +35,7 @@ public class FallDamageSystem extends DamageEventSystem {
         boolean sourceIsFall = source.getClass().getSimpleName().contains("Fall");
 
         // Atterrissage apres la levitation du Courroux de Muspelheim : aucun degat de chute
-        boolean causeIsFall = damage.getCause() != null && "Fall".equalsIgnoreCase(damage.getCause().getId());
+        boolean causeIsFall = com.eldanior.system.util.DamageCauses.of(damage) != null && "Fall".equalsIgnoreCase(com.eldanior.system.util.DamageCauses.of(damage).getId());
         if ((sourceIsFall || causeIsFall)
                 && (com.eldanior.system.skills.runes.spells.MuspelheimWrath.isFallProtected(archetypeChunk.getReferenceTo(index), store)
                     || com.eldanior.system.skills.runes.spells.SpellFx.isFallProtected(archetypeChunk.getReferenceTo(index), store))) {
@@ -78,21 +79,10 @@ public class FallDamageSystem extends DamageEventSystem {
     }
 
     // --- Partie Technique Hytale (Ne pas toucher si ça fonctionne) ---
-    private static SystemGroup<EntityStore> DAMAGE_GROUP_CACHE = null;
-
     @Nullable
     @Override
-    @SuppressWarnings("unchecked")
     public SystemGroup<EntityStore> getGroup() {
-        if (DAMAGE_GROUP_CACHE != null) return DAMAGE_GROUP_CACHE;
-        try {
-            Class<?> mod = Class.forName("com.hypixel.hytale.server.core.modules.entity.damage.DamageModule");
-            Object inst = mod.getMethod("get").invoke(null);
-            DAMAGE_GROUP_CACHE = (SystemGroup<EntityStore>) mod.getMethod("getFilterDamageGroup").invoke(inst);
-            return DAMAGE_GROUP_CACHE;
-        } catch (Throwable e) {
-            return null;
-        }
+        return DamageModule.get().getFilterDamageGroup();
     }
 
     @Nonnull

@@ -38,44 +38,6 @@ public class PartyHud extends CustomUIHud {
         super.update(firstUpdate, ui);
     }
 
-    /** Methode statique pour le CombinedHud - delegue a l'instance existante */
-    public static void renderPartyStatic(UICommandBuilder ui, UUID uuid) {
-        Party party = PartyManager.getParty(uuid);
-        if (party == null) {
-            ui.set("#PartyPanel.Visible", false);
-            return;
-        }
-        ui.set("#PartyPanel.Visible", true);
-        ui.set("#PartyTitle.Text", "Groupe (" + party.getSize() + "/" + Party.MAX_MEMBERS + ")");
-
-        List<Map.Entry<UUID, String>> memberList = new ArrayList<>(party.getMembers().entrySet());
-        for (int i = 0; i < 5; i++) {
-            int slot = i + 1;
-            String card = "#Member" + slot + "Card";
-            if (i < memberList.size()) {
-                Map.Entry<UUID, String> entry = memberList.get(i);
-                String name = entry.getValue();
-                boolean isCaptain = party.isCaptain(entry.getKey());
-
-                ui.set(card + ".Visible", true);
-                ui.set("#Member" + slot + "Badge.Text", isCaptain ? "CAP" : "---");
-                ui.set("#Member" + slot + "Badge.Style.TextColor", isCaptain ? "#FFD700" : "#667788");
-                ui.set("#Member" + slot + "Name.Text", name);
-
-                // Infos du membre via getMemberInfoStatic
-                MemberInfo info = getMemberInfoStatic(entry.getKey());
-                if (info.familyName != null) {
-                    ui.set("#Member" + slot + "Name.Text", name + " " + info.familyName);
-                }
-                ui.set("#Member" + slot + "Level.Text", "Lv." + info.level);
-                ui.set("#Member" + slot + "Class.Text", info.className);
-                ui.set("#Member" + slot + "Bar.Value", info.hpRatio);
-            } else {
-                ui.set(card + ".Visible", false);
-            }
-        }
-    }
-
     private void renderMembers(UICommandBuilder ui) {
         Party party = PartyManager.getParty(ownerUUID);
         if (party == null) return;
@@ -128,6 +90,13 @@ public class PartyHud extends CustomUIHud {
                     info.hpRatio = companion[1];
                     return info;
                 }
+                var fd = com.eldanior.system.fakedata.FakeData.profile(playerUUID);   // /es fakedata (essai de l'interface)
+                if (fd != null) {
+                    info.level = fd.level();
+                    info.className = fd.className();
+                    info.hpRatio = fd.hp();
+                    return info;
+                }
                 info.className = "Offline";
                 return info;
             }
@@ -171,7 +140,8 @@ public class PartyHud extends CustomUIHud {
         return info;
     }
 
-    private static MemberInfo getMemberInfoStatic(UUID playerUUID) {
+    /** Niveau, classe, famille et vie d'un membre (joueur ou aventurier recrute) ; aussi lu par hud/ProfileHud. */
+    public static MemberInfo getMemberInfoStatic(UUID playerUUID) {
         MemberInfo info = new MemberInfo();
         try {
             PlayerRef playerRef = Universe.get().getPlayer(playerUUID);
@@ -181,6 +151,13 @@ public class PartyHud extends CustomUIHud {
                     info.level = (int) companion[0];
                     info.className = com.eldanior.system.guards.GuardManager.companionClass(playerUUID);
                     info.hpRatio = companion[1];
+                    return info;
+                }
+                var fd = com.eldanior.system.fakedata.FakeData.profile(playerUUID);   // /es fakedata (essai de l'interface)
+                if (fd != null) {
+                    info.level = fd.level();
+                    info.className = fd.className();
+                    info.hpRatio = fd.hp();
                     return info;
                 }
                 info.className = "Offline";
@@ -219,10 +196,10 @@ public class PartyHud extends CustomUIHud {
         return info;
     }
 
-    private static class MemberInfo {
-        int level = 1;
-        String className = "?";
-        String familyName = null;
-        float hpRatio = 1.0f;
+    public static class MemberInfo {
+        public int level = 1;
+        public String className = "?";
+        public String familyName = null;
+        public float hpRatio = 1.0f;
     }
 }

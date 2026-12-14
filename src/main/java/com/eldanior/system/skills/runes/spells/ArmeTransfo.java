@@ -1,13 +1,11 @@
 package com.eldanior.system.skills.runes.spells;
 
-import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.Inventory;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
@@ -20,6 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Inv;
 
 /**
  * Transformations des mousquets legendaires (Rune de Transformation d'Arme : garde Eldanior_ArmeLegendaireTenue, sort
@@ -68,7 +67,7 @@ public final class ArmeTransfo {
     /** Le joueur tient-il un mousquet legendaire (variante a baionnette comprise) ? Garde de la rune. */
     static boolean canTransform(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         Player p = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        ItemStack held = p != null && p.getInventory() != null ? p.getInventory().getActiveHotbarItem() : null;
+        ItemStack held = p != null && Inv.of(p) != null ? Inv.of(p).getActiveHotbarItem() : null;
         Mousquet.Arme a = held == null || held.isEmpty() ? null : Mousquet.arme(held.getItemId());
         return a != null && a.transform != null;
     }
@@ -79,15 +78,15 @@ public final class ArmeTransfo {
             InventoryComponent hotbar = store.getComponent(caster, InventoryComponent.Hotbar.getComponentType());
             Player player = store.getComponent(caster, Player.getComponentType());
             UUID uuid = SpellFx.uuid(caster, store);
-            if (hotbar == null || player == null || player.getInventory() == null || uuid == null) return;
-            short slot = player.getInventory().getActiveHotbarSlot();
+            if (hotbar == null || player == null || player.getReference() == null || uuid == null) return;
+            short slot = Inv.of(player).getActiveHotbarSlot();
             if (slot < 0) return;
             ItemContainer container = hotbar.getInventory();
             ItemStack stack = container.getItemStack(slot);
             Mousquet.Arme a = stack == null || stack.isEmpty() ? null : Mousquet.arme(stack.getItemId());
             if (a == null || a.transform == null) return;
             long end = System.currentTimeMillis() + DURATION_MS;
-            ItemStack weapon = new ItemStack(a.transform, 1, stack.getDurability(), stack.getMaxDurability(), stack.getMetadata())
+            ItemStack weapon = new ItemStack(a.transform, 1, stack.getDurability(), stack.getMaxDurability(), com.eldanior.system.util.ItemMeta.of(stack))
                     .withMetadata(KEY_END, Codec.LONG, end)
                     .withMetadata(KEY_ORIGIN, Codec.STRING, a.id);
             container.setItemStackForSlot(slot, weapon);
@@ -153,7 +152,7 @@ public final class ArmeTransfo {
     /** Detente : si l'arme tenue est une transformation expiree, elle redevient son mousquet (vrai = rien ne tire). */
     static boolean expireHeld(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         Player p = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        ItemStack held = p != null && p.getInventory() != null ? p.getInventory().getActiveHotbarItem() : null;
+        ItemStack held = p != null && Inv.of(p) != null ? Inv.of(p).getActiveHotbarItem() : null;
         if (held == null || held.isEmpty() || originOf(held.getItemId()) == null) return false;
         long now = System.currentTimeMillis();
         if (now < endOf(held, SpellFx.uuid(ref, store))) return false;
@@ -178,7 +177,7 @@ public final class ArmeTransfo {
      */
     static long sweep(Ref<EntityStore> ref, long now, ComponentAccessor<EntityStore> store) {
         Player player = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        Inventory inv = player != null ? player.getInventory() : null;
+        Inv inv = player != null ? Inv.of(player) : null;
         if (inv == null) return -1;
         UUID uuid = SpellFx.uuid(ref, store);
         boolean bayonetBusy = uuid != null && BAYONET.contains(uuid);
@@ -217,7 +216,7 @@ public final class ArmeTransfo {
 
     /** Meme objet sous un autre identifiant (durabilite et metadonnees gardees ; cles de transformation retirees). */
     static ItemStack swapped(ItemStack from, String id, boolean dropKeys) {
-        BsonDocument meta = from.getMetadata();
+        BsonDocument meta = com.eldanior.system.util.ItemMeta.of(from);
         if (dropKeys && meta != null) {
             meta = meta.clone();
             meta.remove(KEY_END);
@@ -239,8 +238,8 @@ public final class ArmeTransfo {
             UUID uuid = SpellFx.uuid(caster, store);
             InventoryComponent hotbar = store.getComponent(caster, InventoryComponent.Hotbar.getComponentType());
             Player player = store.getComponent(caster, Player.getComponentType());
-            if (uuid == null || hotbar == null || player == null || player.getInventory() == null || BAYONET.contains(uuid)) return null;
-            short slot = player.getInventory().getActiveHotbarSlot();
+            if (uuid == null || hotbar == null || player == null || player.getReference() == null || BAYONET.contains(uuid)) return null;
+            short slot = Inv.of(player).getActiveHotbarSlot();
             ItemContainer container = hotbar.getInventory();
             ItemStack stack = slot < 0 ? null : container.getItemStack(slot);
             if (stack == null || stack.isEmpty() || stack.getItemId().endsWith(Mousquet.BAYONET_SUFFIX) || !Mousquet.isMusket(stack.getItemId())) return null;

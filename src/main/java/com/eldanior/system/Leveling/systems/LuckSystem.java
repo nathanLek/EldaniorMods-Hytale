@@ -23,13 +23,4 @@ public class LuckSystem {
         ClassModel model = ClassManager.get(data.getPlayerClassId());
         return StatConfig.LUCK_LOOT.getFinalValue(data, model);
     }
-
-    public static boolean rollRareEvent(PlayerLevelData data, float difficulty) {
-        if (data == null) return false;
-        ClassModel model = ClassManager.get(data.getPlayerClassId());
-        float playerBonus = StatConfig.LUCK_EVENT.getFinalValue(data, model);
-        float roll = random.nextFloat() * 100;
-
-        return roll < (difficulty + playerBonus);
-    }
 }

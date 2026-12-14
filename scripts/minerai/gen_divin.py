@@ -6,9 +6,9 @@
   Lingot         Ingredient_Bar_Divin       2 minerais bruts au four
   Bloc Divin     Metal_Divin                4 lingots, a la Forge Divine
 
-Generation : modificateur officiel du generateur Hytale (Server/WorldGen/Modifier, generateur OreCluster), sans ecraser aucun
-fichier vanilla. Chaque roche a son propre type de "grotte" : BlockMask = cette roche, Blocks = sa variante, donc une veine a
-toujours la bonne texture. Zones hautes uniquement. Seuls les chunks pas encore generes recoivent le minerai.
+Generation (Update 8, 2026-12-13) : assets types du generateur V1 (Server/WorldGen/CaveTypes, CaveNodes, BlockMasks), sans
+ecraser aucun fichier vanilla ; l'ancien Modifier/OreCluster n'existe plus. Chaque roche a son propre type de "grotte" :
+masque = cette roche, filon = sa variante, donc une veine a toujours la bonne texture. Zones hautes uniquement. Seuls les chunks pas encore generes recoivent le minerai.
 
 La forge est dans scripts/minerai/gen_forge_divine.py, les recettes des artefacts dans scripts/artefacts/artefact_recipes.py.
 Tout part d'assets vanilla (minerai de Mithril, lingot, metal de bronze) recolores par une rampe de couleurs.
@@ -318,25 +318,47 @@ def metal_block(suffix, label, cost):
     return item
 
 
+ZONES = ["Zone3_Tier3", "Zone3_Shallow_Ocean_Tier3", "Zone3_Shore_Tier3",
+         "Zone4_Tier4", "Zone4_Shallow_Ocean_Tier4", "Zone4_Shore_Tier4",
+         "Zone4_Tier5", "Zone4_Shallow_Ocean_Tier5", "Zone4_Shore_Tier5"]
+
+
 def worldgen():
-    """Un type de 'grotte' par roche : le masque ne remplace que cette roche, la veine a donc toujours la bonne texture."""
-    operations = []
-    for rock, (block, _, _, _) in ROCKS.items():
-        operations.append({"Type": "Add", "Content": {
-            "Type": "CaveType",
-            "Name": "Minerai_Divin_" + rock,
-            "PointGrid": {"Seed": "Eldanior-Minerai-Divin-" + rock, "Scale": 0.009, "Jitter": 0.75, "Density": {"Min": 0.0, "Max": 1.0}},
-            "HeightRange": {"Min": 8, "Max": 90},
-            "BlockMask": {"Include": {"Blocks": [block]}},
-            "Generator": {
-                "Type": "OreCluster",
-                "Blocks": [{"Block": "Ore_Divin_" + rock, "Weight": 35}, {"Block": "Ore_Divin_%s_Cracked" % rock, "Weight": 65}],
-                "Radius": {"Min": 1, "Max": 2},
-                "Length": {"Min": 3, "Max": 6},
-                "Repetitions": {"Min": 2, "Max": 3},
-            },
-        }})
-    return {"Target": {"Root": "Default", "Rules": ["*Zone3_Tier3*", "*Zone4_Tier4*", "*Zone4_Tier5*"]}, "Operations": operations}
+    """Un type de 'grotte' par roche (Update 8 : assets types, plus de Modifier ni d'OreCluster).
+
+    Pour chaque roche : un masque (BlockMasks) qui ne remplace que cette roche, un noeud (CaveNodes) = colonne de 8 a 90 blocs
+    puis un filon fissure autour d'un coeur, et le type (CaveTypes) qui s'inscrit lui-meme dans les zones hautes (CaveConfigs),
+    sans ecraser aucun fichier vanilla. Rend {chemin relatif a Server/: contenu}.
+    """
+    files = {}
+    for i, (rock, (block, _, _, _)) in enumerate(ROCKS.items()):
+        name = "Minerai_Divin_" + rock
+        files["WorldGen/BlockMasks/Eldanior/Eldanior_%s.json" % name] = {
+            "$Comment": "Minerai Divin (%s) : ne remplace que %s ; l'eau reste (Update 8, ex-Modifier)." % (rock, block),
+            "Type": "Replacement",
+            "Default": [{"Block": block}, {"Fluid": "Water_Source", "Replace": False}]}
+        files["WorldGen/CaveNodes/Eldanior/Ores/%s_Placement.json" % name] = {
+            "$Comment": "Minerai Divin (Update 8, ex-OreCluster) : colonne de hauteur = Length, puis un filon fissure autour d'un coeur.",
+            "Type": "EMPTY_LINE",
+            "Children": [{"SeedIndex": 0, "Node": [{"Type": "EMPTY_LINE", "Children": [
+                {"SeedIndex": 0, "Node": [{"Type": "PIPE", "Filling": "Ore_Divin_%s_Cracked" % rock,
+                                           "Radius": [1.0, 2.0], "Length": [3.0, 6.0]}], "Weights": [100]},
+                {"SeedIndex": 1, "Node": [{"Type": "EMPTY_LINE", "Children": [
+                    {"SeedIndex": 0, "Node": [{"Type": "PIPE", "Filling": "Ore_Divin_" + rock,
+                                               "Radius": [0.75, 1.0], "Length": [2.0, 4.0]}], "Weights": [100]}],
+                    "Length": [0.5, 0.5]}], "Weights": [100]}]}],
+                "Weights": [100], "PitchSet": [0, 180], "YawSet": [0, 360]}],
+            "Length": [8.0, 90.0]}
+        files["WorldGen/CaveTypes/Eldanior/Ores/%s.json" % name] = {
+            "$Comment": "Minerai Divin dans %s (Update 8 : remplace Server/WorldGen/Modifier/Minerai_Divin.json)." % block,
+            "Name": name, "SeedName": name, "Entry": name + "_Placement",
+            "EntryPoints": {"Seed": "Eldanior-Minerai-Divin-" + rock, "Scale": 0.009, "Density": [0.0, 1.0], "Jitter": 0.75},
+            "Pitch": 0,
+            "HeightRadiusFactor": {"Type": "Basic", "Positions": [0, 255], "Values": [1, 1]},
+            "BlockMask": "Eldanior_" + name,
+            "FixedEntryHeight": 0,
+            "CaveConfigs": [{"CaveConfig": z, "Order": 20 + i, "ConvertedPin": True} for z in ZONES]}
+    return files
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -383,7 +405,8 @@ for suffix, (label, cost) in METALS.items():
     w, h, px = vanilla("Common/Icons/ItemsGenerated/Metal_Bronze%s.png" % suffix)
     write_png("Icons/ItemsGenerated/Metal_Divin%s.png" % suffix, w, h, recolor(px, 1.0, 0.08))
 
-write_json("WorldGen/Modifier/Minerai_Divin.json", worldgen())
+for rel, data in worldgen().items():
+    write_json(rel, data)
 
 if PREVIEW:
     os.makedirs(PREVIEW, exist_ok=True)

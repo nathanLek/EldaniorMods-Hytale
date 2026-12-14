@@ -10,6 +10,9 @@ public class InteractionManager {
 
     public static void registerInteractions(JavaPlugin plugin) {
         // On récupère le registre dédié aux Interactions via le plugin
+        plugin.getCodecRegistry(Interaction.CODEC)                                                  // touche T (2026-12-01)
+                .register("Eldanior_CompetenceT", com.eldanior.system.skills.runes.Competences.TInteraction.class,
+                        com.eldanior.system.skills.runes.Competences.TInteraction.CODEC);
         plugin.getCodecRegistry(Interaction.CODEC)
                 .register("ConsumableItemSkillInteraction",
                         ConsumableItemSkillInteraction.class, ConsumableItemSkillInteraction.CODEC);

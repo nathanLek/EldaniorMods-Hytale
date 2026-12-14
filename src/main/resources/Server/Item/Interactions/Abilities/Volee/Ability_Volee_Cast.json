@@ -1,0 +1,344 @@
+{
+  "$Comment": "Rune de Volée : maintenir pour charger, paliers 0.0, 0.75, 1.5 s, relacher pour lancer. Genere par rune_tool.py (cast.hold.levels), cout au relachement.",
+  "Type": "StatsCondition",
+  "UseAbilityCost": true,
+  "Failed": "Ability_Cast_Fail",
+  "Next": {
+    "Type": "Serial",
+    "Interactions": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "Effects": {
+          "WorldSoundEventId": "SFX_Bow_T2_Signature_Nock",
+          "LocalSoundEventId": "SFX_Bow_T2_Signature_Nock_Local"
+        }
+      },
+      {
+        "Type": "Charging",
+        "AllowIndefiniteHold": true,
+        "DisplayProgress": true,
+        "CancelOnOtherClick": false,
+        "HorizontalSpeedMultiplier": 0.667,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Shortbow",
+          "ItemAnimationId": "ShootCharging",
+          "ClearAnimationOnFinish": true,
+          "ClearSoundEventOnFinish": true,
+          "WorldSoundEventId": "SFX_Bow_T2_Draw",
+          "LocalSoundEventId": "SFX_Bow_T2_Draw_Local",
+          "Particles": [
+            {
+              "PositionOffset": {
+                "X": -0.125,
+                "Y": -0.4,
+                "Z": 0.075
+              },
+              "RotationOffset": {
+                "Pitch": 15,
+                "Roll": 0,
+                "Yaw": 90
+              },
+              "Scale": 0.5,
+              "TargetNodeName": "Handle",
+              "SystemId": "Bow_Charging"
+            },
+            {
+              "PositionOffset": {
+                "X": 0.075,
+                "Y": -0.4,
+                "Z": 0.075
+              },
+              "RotationOffset": {
+                "Pitch": 0,
+                "Roll": 0,
+                "Yaw": 90
+              },
+              "Scale": 0.5,
+              "TargetNodeName": "Handle",
+              "SystemId": "Bow_Charging"
+            },
+            {
+              "PositionOffset": {
+                "X": 0.275,
+                "Y": -0.4,
+                "Z": 0.075
+              },
+              "RotationOffset": {
+                "Pitch": -15,
+                "Roll": 0,
+                "Yaw": 90
+              },
+              "Scale": 0.5,
+              "TargetNodeName": "Handle",
+              "SystemId": "Bow_Charging"
+            }
+          ]
+        },
+        "Next": {
+          "0.0": {
+            "Type": "StatsCondition",
+            "UseAbilityCost": true,
+            "Failed": {
+              "Type": "TriggerCooldown",
+              "Cooldown": {
+                "Id": "Root_Ability_Volee",
+                "Cooldown": 0.5
+              }
+            },
+            "Next": {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Parallel",
+                      "Interactions": [
+                        {
+                          "Interactions": [
+                            {
+                              "Type": "Simple",
+                              "RunTime": 0.05,
+                              "Effects": {
+                                "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local",
+                                "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                                "Particles": [
+                                  {
+                                    "PositionOffset": {
+                                      "X": -0.075,
+                                      "Y": 0.4,
+                                      "Z": 0.075
+                                    },
+                                    "RotationOffset": {
+                                      "Pitch": 0,
+                                      "Roll": 0,
+                                      "Yaw": 90
+                                    },
+                                    "TargetNodeName": "Handle",
+                                    "SystemId": "Bow_Signature_Launch"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "Interactions": [
+                            {
+                              "Type": "RuneSpell",
+                              "RunTime": 0.05,
+                              "Spell": "Volee"
+                            },
+                            {
+                              "Type": "Simple",
+                              "RunTime": 0.2,
+                              "Effects": {
+                                "ItemPlayerAnimationsId": "Shortbow",
+                                "ItemAnimationId": "Shoot",
+                                "ClearAnimationOnFinish": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "Type": "TriggerCooldown",
+                      "UseAbilityCooldown": true
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "Type": "ChangeStat",
+                      "UseAbilityCost": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "0.75": {
+            "Type": "StatsCondition",
+            "UseAbilityCost": true,
+            "Failed": {
+              "Type": "TriggerCooldown",
+              "Cooldown": {
+                "Id": "Root_Ability_Volee",
+                "Cooldown": 0.5
+              }
+            },
+            "Next": {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Parallel",
+                      "Interactions": [
+                        {
+                          "Interactions": [
+                            {
+                              "Type": "Simple",
+                              "RunTime": 0.05,
+                              "Effects": {
+                                "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local",
+                                "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                                "Particles": [
+                                  {
+                                    "PositionOffset": {
+                                      "X": -0.075,
+                                      "Y": 0.4,
+                                      "Z": 0.075
+                                    },
+                                    "RotationOffset": {
+                                      "Pitch": 0,
+                                      "Roll": 0,
+                                      "Yaw": 90
+                                    },
+                                    "TargetNodeName": "Handle",
+                                    "SystemId": "Bow_Signature_Launch"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "Interactions": [
+                            {
+                              "Type": "RuneSpell",
+                              "RunTime": 0.05,
+                              "Spell": "VoleeBandee"
+                            },
+                            {
+                              "Type": "Simple",
+                              "RunTime": 0.2,
+                              "Effects": {
+                                "ItemPlayerAnimationsId": "Shortbow",
+                                "ItemAnimationId": "Shoot",
+                                "ClearAnimationOnFinish": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "Type": "TriggerCooldown",
+                      "UseAbilityCooldown": true
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "Type": "ChangeStat",
+                      "UseAbilityCost": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "1.5": {
+            "Type": "StatsCondition",
+            "UseAbilityCost": true,
+            "Failed": {
+              "Type": "TriggerCooldown",
+              "Cooldown": {
+                "Id": "Root_Ability_Volee",
+                "Cooldown": 0.5
+              }
+            },
+            "Next": {
+              "Type": "Parallel",
+              "Interactions": [
+                {
+                  "Interactions": [
+                    {
+                      "Type": "Parallel",
+                      "Interactions": [
+                        {
+                          "Interactions": [
+                            {
+                              "Type": "Simple",
+                              "RunTime": 0.05,
+                              "Effects": {
+                                "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local",
+                                "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                                "Particles": [
+                                  {
+                                    "PositionOffset": {
+                                      "X": -0.075,
+                                      "Y": 0.4,
+                                      "Z": 0.075
+                                    },
+                                    "RotationOffset": {
+                                      "Pitch": 0,
+                                      "Roll": 0,
+                                      "Yaw": 90
+                                    },
+                                    "TargetNodeName": "Handle",
+                                    "SystemId": "Bow_Signature_Launch"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "Interactions": [
+                            {
+                              "Type": "RuneSpell",
+                              "RunTime": 0.05,
+                              "Spell": "VoleeTendue"
+                            },
+                            {
+                              "Type": "Simple",
+                              "RunTime": 0.2,
+                              "Effects": {
+                                "ItemPlayerAnimationsId": "Shortbow",
+                                "ItemAnimationId": "Shoot",
+                                "ClearAnimationOnFinish": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "Type": "TriggerCooldown",
+                      "UseAbilityCooldown": true
+                    }
+                  ]
+                },
+                {
+                  "Interactions": [
+                    {
+                      "Type": "ChangeStat",
+                      "UseAbilityCost": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

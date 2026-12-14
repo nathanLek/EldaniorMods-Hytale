@@ -8,7 +8,7 @@ package com.eldanior.system.config;
 public enum MessageConfig {
 
     // ==================== GENERAL ====================
-    LOGIN_WELCOME("Bienvenue sur Eldanior, {0} !\nNiveau {1} - {2}\nTapez /es system pour commencer votre aventure !"),
+    LOGIN_WELCOME("Bienvenue sur Eldanior, {0} !\nNiveau {1} - {2}\nOuvrez le menu avec la touche d'inventaire pour commencer votre aventure !"),
     PERMISSION_DENIED("Vous n'avez pas la permission."),
     PLAYER_NOT_FOUND("Joueur introuvable : {0}"),
     PLAYER_MUST_BE_ONLINE("Le joueur doit etre connecte."),
@@ -32,7 +32,7 @@ public enum MessageConfig {
     // ==================== DUEL ====================
     DUEL_CHALLENGE_SENT("Defi envoye a {0} ! (expire dans 60s)"),
     DUEL_CHALLENGE_RECEIVED("{0} vous defie en duel !"),
-    DUEL_CHALLENGE_INSTRUCTIONS("Tapez /es duel accept ou /es duel decline (expire dans 60s)"),
+    DUEL_CHALLENGE_INSTRUCTIONS("Répondez dans la cloche du menu (touche d'inventaire), 60 s pour accepter."),
     DUEL_STARTED("DUEL COMMENCE ! Battez-vous !"),
     DUEL_STARTED_OPPONENT("DUEL COMMENCE ! {0} a accepte !"),
     DUEL_WON("Duel gagne ! Vous avez battu {0}"),
@@ -61,7 +61,7 @@ public enum MessageConfig {
     GUILD_NOT_FOUND("Guilde '{0}' introuvable."),
     GUILD_INVITE_SENT("Invitation envoyee a {0} pour rejoindre {1}"),
     GUILD_INVITE_RECEIVED("{0} vous invite a rejoindre la guilde {1}"),
-    GUILD_INVITE_INSTRUCTIONS("Tapez /es guild accept pour accepter ou /es guild decline pour refuser."),
+    GUILD_INVITE_INSTRUCTIONS("Répondez dans la cloche du menu (touche d'inventaire)."),
     GUILD_NO_INVITE("Aucune invitation en attente."),
     GUILD_NO_LONGER_EXISTS("La guilde n'existe plus."),
     GUILD_INVITE_DECLINED("Invitation refusee."),
@@ -84,7 +84,7 @@ public enum MessageConfig {
     GUILD_NOT_IN_YOURS("Ce joueur n'est pas dans votre guilde."),
     GUILD_CREATED("Guilde {0} {1} creee !"),
     GUILD_CREATED_INFO("Vous etes le Chef. -150,000 or."),
-    GUILD_CREATED_INSTRUCTIONS("Invitez des membres avec /es guild invite <joueur>"),
+    GUILD_CREATED_INSTRUCTIONS("Invitez des membres : touche F en regardant un joueur."),
     GUILD_TAG_LENGTH("Le tag doit faire entre 2 et 5 caracteres."),
     GUILD_NAME_EXISTS("Une guilde avec ce nom existe deja."),
     GUILD_TAG_EXISTS("Ce tag est deja utilise."),
@@ -100,7 +100,7 @@ public enum MessageConfig {
     GUILD_DISBAND_CHEF_ONLY("Seul le Chef peut dissoudre la guilde."),
 
     // ==================== FAMILY / NOBILITY ====================
-    FAMILY_USAGE("Usage : /es family <choose|invite|info> <familyId/joueur>"),
+    FAMILY_USAGE("La gestion de la maison se fait chez l'intendant."),
     FAMILY_UNKNOWN("Famille '{0}' inconnue."),
     FAMILY_AVAILABLE("Disponibles : {0}"),
     FAMILY_TAKEN("Cette famille est deja prise."),
@@ -127,7 +127,7 @@ public enum MessageConfig {
     RANK_PERMISSION("Seul le Roi ou un Admin peut promouvoir."),
     RANK_NO_SLOTS("Plus de places pour {0}"),
     RANK_PROMOTED("{0} promu au rang de {1}"),
-    RANK_CHOOSE_FAMILY("Choisissez votre famille : /es family choose <familyId>"),
+    RANK_CHOOSE_FAMILY("Choisissez votre maison : menu (touche d'inventaire), onglet Famille."),
 
     // ==================== CHURCH ====================
     CHURCH_USAGE("Usage : /es church <setpope|demote|ordain|info|status> <joueur>"),
@@ -158,7 +158,7 @@ public enum MessageConfig {
     // ==================== TRADE / SHOP ====================
     TRADE_SENT("Demande d'echange envoyee a {0}"),
     TRADE_RECEIVED("{0} veut echanger avec vous !"),
-    TRADE_INSTRUCTIONS("Tapez /es trade accept ou /es trade decline"),
+    TRADE_INSTRUCTIONS("Répondez dans la cloche du menu (touche d'inventaire)."),
     TRADE_FORCED("Echange force avec {0} !"),
     TRADE_ADMIN_OPENED("Un admin a ouvert un echange avec vous !"),
     SHOP_ALREADY_PURCHASED("Cet objet a deja ete achete !"),

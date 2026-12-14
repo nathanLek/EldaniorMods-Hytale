@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guild.Guild;
 import com.eldanior.system.guild.GuildManager;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -21,8 +20,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class GuildCreateCommand extends AbstractAsyncCommand {
+public final class GuildCreateCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> nameArg;
     private final RequiredArg<String> tagArg;
@@ -42,7 +42,7 @@ public class GuildCreateCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String name = this.nameArg.get(ctx);
@@ -82,23 +82,23 @@ public class GuildCreateCommand extends AbstractAsyncCommand {
 
                 // Verifications
                 if (data.getLevel() < 120) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Niveau minimum requis : 120 (vous etes niveau " + data.getLevel() + ")"));
+                    Players.send(sender, Message.raw("Niveau minimum requis : 120 (vous etes niveau " + data.getLevel() + ")"));
                     return;
                 }
                 if (data.getMoney() < 150000) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Argent minimum requis : 150,000 (vous avez " + data.getMoney() + ")"));
+                    Players.send(sender, Message.raw("Argent minimum requis : 150,000 (vous avez " + data.getMoney() + ")"));
                     return;
                 }
                 if (!data.canJoinGuild()) {
                     if (data.hasGuild()) {
-                        sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja dans une guilde."));
+                        Players.send(sender, Message.raw("Vous etes deja dans une guilde."));
                     } else {
-                        sender.getPlayerRef().sendMessage(Message.raw("Vous faites partie d'une famille noble. Les nobles ne peuvent pas creer de guilde."));
+                        Players.send(sender, Message.raw("Vous faites partie d'une famille noble. Les nobles ne peuvent pas creer de guilde."));
                     }
                     return;
                 }
 
-                UUID senderUUID = getSenderUUID(sender);
+                UUID senderUUID = Players.uuid(sender);
 
                 // Deduire l'argent
                 PlayerLevelData copy = (PlayerLevelData) data.clone();
@@ -107,30 +107,22 @@ public class GuildCreateCommand extends AbstractAsyncCommand {
                 copy.setGuildRole("CHEF");
 
                 // Creer la guilde
-                Guild guild = GuildManager.createGuild(name, tag, senderUUID, sender.getPlayerRef().getUsername());
+                Guild guild = GuildManager.createGuild(name, tag, senderUUID, Players.name(sender));
                 if (guild == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Nom ou tag invalide (3-24 chars, tag 2-5 lettres, pas de doublon)."));
+                    Players.send(sender, Message.raw("Nom ou tag invalide (3-24 chars, tag 2-5 lettres, pas de doublon)."));
                     return;
                 }
                 copy.setGuildId(guild.getId());
                 store.putComponent(ref, type, copy);
 
                 // Verifier titres en temps reel apres creation de guilde
-                com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, sender.getPlayerRef());
+                com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, Players.ref(sender));
 
-                sender.getPlayerRef().sendMessage(Message.raw("Guilde " + guild.getFormattedName() + " " + guild.getFormattedTag() + " creee !"));
-                sender.getPlayerRef().sendMessage(Message.raw("Vous etes le Chef. -150,000 or."));
-                sender.getPlayerRef().sendMessage(Message.raw("Invitez des membres avec /es guild invite <joueur>"));
+                Players.send(sender, Message.raw("Guilde " + guild.getFormattedName() + " " + guild.getFormattedTag() + " creee !"));
+                Players.send(sender, Message.raw("Vous etes le Chef. -150,000 or."));
+                Players.send(sender, Message.raw("Invitez des membres : touche F en regardant un joueur, ou onglet Guilde du menu."));
             } catch (Exception e) { e.printStackTrace(); }
         }, world);
     }
 
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return UUIDExtractor.getUUID(pRef);
-    }
 }

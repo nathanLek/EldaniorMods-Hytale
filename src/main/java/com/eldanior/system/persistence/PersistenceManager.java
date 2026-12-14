@@ -111,6 +111,7 @@ public class PersistenceManager {
                 members.append(uuid.toString());
             }
             props.setProperty(prefix + ".members", members.toString());
+            props.setProperty(prefix + ".roster", guild.rosterToString());          // fiches des membres (2026-12-03)
             count++;
         }
         props.setProperty("_count", String.valueOf(count));
@@ -243,8 +244,6 @@ public class PersistenceManager {
         }
     }
 
-    private static final String CURRENT_VERSION = "1";
-
     /**
      * Verifie la version d'un fichier .properties charge.
      * Logue un WARNING si absent (ancien fichier sans versioning).
@@ -315,6 +314,7 @@ public class PersistenceManager {
                     } catch (Exception e) { EldaniorLogger.error("PersistenceManager", e); }
                 }
             }
+            guild.rosterFromString(props.getProperty(guildId + ".roster", ""));
 
             System.out.println("[Persistence] Guilde restauree: " + name + " [" + tag + "] treasury=" + guild.getTreasury() + " contrib=" + guild.getContribution());
         }
@@ -437,7 +437,6 @@ public class PersistenceManager {
             int kills = Integer.parseInt(props.getProperty(orderId + ".totalKills", "0"));
             for (int k = 0; k < kills; k++) order.addKill();
 
-
             // Restore territory
             String territory = props.getProperty(orderId + ".territoryId");
             if (territory != null) order.setTerritoryId(territory);
@@ -544,6 +543,7 @@ public class PersistenceManager {
             props.setProperty(prefix + ".durability", String.valueOf(listing.getItem().getDurability()));
             props.setProperty(prefix + ".maxDurability", String.valueOf(listing.getItem().getMaxDurability()));
             props.setProperty(prefix + ".price", String.valueOf(listing.getPrice()));
+            props.setProperty(prefix + ".timestamp", String.valueOf(listing.getTimestamp()));   // anciennete affichee au marche
         }
 
         PersistenceUtils.writeAtomicWithBackup(dataDir.resolve(filename), props, "Market listings data");
@@ -605,17 +605,14 @@ public class PersistenceManager {
             double dur = Double.parseDouble(props.getProperty(prefix + ".durability", "0"));
             double maxDur = Double.parseDouble(props.getProperty(prefix + ".maxDurability", "0"));
             long price = Long.parseLong(props.getProperty(prefix + ".price", "0"));
+            long timestamp = Long.parseLong(props.getProperty(prefix + ".timestamp", "0"));
 
             if (sellerUUIDStr == null || itemId == null) continue;
             try {
                 UUID sellerUUID = UUID.fromString(sellerUUIDStr);
                 ItemStack item = maxDur > 0 ? new ItemStack(itemId, qty, dur, maxDur, null) : new ItemStack(itemId, qty);
 
-                if (blackMarket) {
-                    ShopManager.addBlackMarketListing(sellerUUID, sellerName != null ? sellerName : "?", item, price);
-                } else {
-                    ShopManager.addListing(sellerUUID, sellerName != null ? sellerName : "?", item, price);
-                }
+                ShopManager.loadListing(sellerUUID, sellerName != null ? sellerName : "?", item, price, timestamp, blackMarket);
             } catch (Exception e) {
                 System.out.println("[Persistence] " + filename + " item " + i + " skip: " + e.getMessage());
             }

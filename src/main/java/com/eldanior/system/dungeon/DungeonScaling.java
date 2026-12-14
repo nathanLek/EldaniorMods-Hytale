@@ -121,32 +121,4 @@ public final class DungeonScaling {
         }
         return "E";
     }
-
-    /**
-     * Retourne le tier du donjon (1-4) a partir du rang.
-     *   E/D = Tier 1, C/B = Tier 2, A = Tier 3, S = Tier 4
-     */
-    public static int getTierFromRank(String rank) {
-        if (rank == null) return 1;
-        return switch (rank.toUpperCase()) {
-            case "E", "D" -> 1;
-            case "C", "B" -> 2;
-            case "A" -> 3;
-            case "S" -> 4;
-            default -> 1;
-        };
-    }
-
-    /**
-     * Retourne l'ID de la loot table correspondant au tier du donjon.
-     */
-    public static String getLootTableIdForTier(int tier) {
-        return switch (tier) {
-            case 1 -> "donjon_tier1";
-            case 2 -> "donjon_tier2";
-            case 3 -> "donjon_tier3";
-            case 4 -> "donjon_tier4";
-            default -> "donjon_common";
-        };
-    }
 }

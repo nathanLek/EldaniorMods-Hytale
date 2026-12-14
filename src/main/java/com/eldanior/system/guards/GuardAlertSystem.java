@@ -8,7 +8,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.SystemGroup;
 import com.hypixel.hytale.component.query.Query;
-import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
@@ -17,6 +16,8 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 
 /**
  * PvP pres des gardes : un joueur qui frappe un autre joueur (ou un PNJ de poste : garde, villageois...) devient recherche, et les gardes proches
@@ -43,12 +44,12 @@ public class GuardAlertSystem extends DamageEventSystem {
         if (attackerIsPlayer) com.eldanior.system.familiers.FamilierManager.onOwnerFight(attacker, victim, store);   // familier : ce que son maitre frappe
         if (victimIsPlayer) com.eldanior.system.familiers.FamilierManager.onOwnerFight(victim, attacker, store);     // ... et ce qui frappe son maitre
         if (!attackerIsPlayer) return;
-        UUID a = uuid(attacker, store);
+        UUID a = Players.entityUuid(attacker, store);
         if (!victimIsPlayer) Criminals.provoke(victim, a, store);                         // un PK qui frappe une bande la met en colere
         if (a == null || DuelManager.isInDuel(a) || ArenaManager.isInArena(a)) return;
 
         if (victimIsPlayer) {
-            UUID v = uuid(victim, store);
+            UUID v = Players.entityUuid(victim, store);
             if (v == null || damage.getAmount() <= 0 || GuardManager.isWanted(v)) return;   // legitime defense
             GuardManager.markWanted(a, attacker, store);
         } else if (GuardManager.isProtected(victim, store)) {                           // garde, villageois, aventurier libre...
@@ -56,26 +57,10 @@ public class GuardAlertSystem extends DamageEventSystem {
         }
     }
 
-    private static UUID uuid(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());
-        return u != null ? u.getUuid() : null;
-    }
-
-    private static SystemGroup<EntityStore> inspectGroup = null;
-
     @Nullable
     @Override
-    @SuppressWarnings("unchecked")
     public SystemGroup<EntityStore> getGroup() {
-        if (inspectGroup != null) return inspectGroup;
-        try {
-            Class<?> mod = Class.forName("com.hypixel.hytale.server.core.modules.entity.damage.DamageModule");
-            Object inst = mod.getMethod("get").invoke(null);
-            inspectGroup = (SystemGroup<EntityStore>) mod.getMethod("getInspectDamageGroup").invoke(inst);
-            return inspectGroup;
-        } catch (Throwable e) {
-            return null;
-        }
+        return DamageModule.get().getInspectDamageGroup();
     }
 
     @Nonnull

@@ -6,7 +6,6 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -17,7 +16,6 @@ import org.joml.Vector3i;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Rune de la Ceinture d'Asteroides (Spatial, Epic, rune de predilection du Mystique Superieur) : la gravite arrache
@@ -53,11 +51,6 @@ public final class CeintureAsteroides implements RuneSpell {
         SpellFx.fx(FX_DUST, pos, 2.5f, store, cb);
         SpellFx.sound(SFX_RIP, pos, cb);
         return belt;
-    }
-
-    private static boolean solid(World world, int x, int y, int z) {
-        BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-        return t != null && t.getMaterial() == BlockMaterial.Solid;
     }
 
     /** Bloc en orbite (from : case d'origine, pour la montee). */
@@ -103,7 +96,7 @@ public final class CeintureAsteroides implements RuneSpell {
                 if (d < PICK_MIN || d > PICK_MAX) continue;
                 for (int y = py + 1; y >= py - 3; y--) {
                     int x = px + dx, z = pz + dz;
-                    if (!solid(world, x, y, z) || solid(world, x, y + 1, z)) continue;
+                    if (!WorldBlockUtil.isSolid(world, x, y, z) || WorldBlockUtil.isSolid(world, x, y + 1, z)) continue;
                     BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
                     String id = t.getId();
                     if (id.startsWith("Plant_") || TerrainRestore.isKept(world, id, x, y, z) || TerrainRestore.isProtectedArea(world.getName(), x, y, z)
@@ -213,7 +206,7 @@ public final class CeintureAsteroides implements RuneSpell {
                     Vector3d p = SpellFx.position(e, store);
                     if (p != null && new Vector3d(p).add(0, 1, 0).distance(next) <= HIT_RADIUS + 0.5) { hit = e; break; }
                 }
-                boolean wall = solid(world, (int) Math.floor(next.x), (int) Math.floor(next.y), (int) Math.floor(next.z));
+                boolean wall = WorldBlockUtil.isSolid(world, (int) Math.floor(next.x), (int) Math.floor(next.y), (int) Math.floor(next.z));
                 if (hit != null || wall || now - s.at >= SHOT_MAX_MS) {
                     impact(hit, next, s, store, cb);
                     it.remove();

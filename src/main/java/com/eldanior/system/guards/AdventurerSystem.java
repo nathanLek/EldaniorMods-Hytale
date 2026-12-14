@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
@@ -57,7 +57,7 @@ public class AdventurerSystem extends EntityTickingSystem<EntityStore> {
                      @Nonnull CommandBuffer<EntityStore> cb) {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (ref == null || !ref.isValid()) return;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || !GuardType.isRecruitRole(npc.getRoleName())) return;
         StateSupport st = StateSupport.get(ref, store);
         String state = st != null ? st.getStateName() : null;
@@ -136,7 +136,7 @@ public class AdventurerSystem extends EntityTickingSystem<EntityStore> {
      * second ; le role y marche ou court avec la recherche de chemin) ; trop loin (teleportation...), il le rejoint. Il
      * guette les dangers (monstres pres de son joueur ou de lui) et rejoint le groupe de son joueur.
      */
-    static void follow(GuardManager.Post p, Ref<EntityStore> ref, NPCEntity npc, Vector3d at, World world, Store<EntityStore> store) {
+    static void follow(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Vector3d at, World world, Store<EntityStore> store) {
         limitRegen(p, ref, store);
         p.hpRatio = hpRatio(ref, store);
         syncParty(p);
@@ -170,7 +170,7 @@ public class AdventurerSystem extends EntityTickingSystem<EntityStore> {
         double bestD = Double.MAX_VALUE;
         for (Vector3d center : new Vector3d[]{ownerPos, at})
             for (Ref<EntityStore> e : new java.util.ArrayList<>(com.hypixel.hytale.server.core.util.TargetUtil.getAllEntitiesInSphere(center, DANGER_RANGE, store))) {
-                NPCEntity n = e != null && e.isValid() ? store.getComponent(e, NPCEntity.getComponentType()) : null;
+                NPCComponent n = e != null && e.isValid() ? store.getComponent(e, NPCComponent.getComponentType()) : null;
                 if (n == null || GuardType.isAlly(n.getRoleName())) continue;                   // criminels : ennemis
                 com.hypixel.hytale.server.npc.role.support.WorldSupport ws = com.hypixel.hytale.server.npc.role.support.WorldSupport.get(e, store);
                 if (!GuardType.isOutlaw(n.getRoleName())
@@ -270,6 +270,13 @@ public class AdventurerSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
+    /** Fin du contrat sans retour au poste (joueur fictif retire : son poste est supprime juste apres). */
+    static void dismiss(GuardManager.Post p) {
+        leaveParty(p);
+        p.owner = null;
+        p.contractEnd = 0;
+    }
+
     /** Le compagnon est mort : fin du contrat (GuardManager le fera reapparaitre a son poste). */
     static void onCompanionDeath(GuardManager.Post p) {
         leaveParty(p);
@@ -294,6 +301,6 @@ public class AdventurerSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 }

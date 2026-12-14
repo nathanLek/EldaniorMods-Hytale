@@ -11,7 +11,7 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
 
 /**
- * Un joueur marche dans une faille (CollisionEnter des blocs Eldanior_Faille_<Rang>, scripts/failles/gen_failles.py) :
+ * Un joueur marche dans une faille (CollisionEnter des blocs Eldanior_Faille_&lt;Rang>, scripts/failles/gen_failles.py) :
  * FailleManager decide s'il entre (une fois par joueur, place libre, groupe du chef) et cree le donjon au premier.
  */
 public class EntrerFailleInteraction extends SimpleInteraction {

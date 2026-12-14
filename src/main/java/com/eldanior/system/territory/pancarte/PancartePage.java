@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Fenetre d'une pancarte de propriete (Territoire/Pancarte.ui, scripts/territoire/gen_pancarte.py), style du recrutement
@@ -90,7 +91,7 @@ public class PancartePage extends InteractiveCustomUIPage<PancartePage.Data> {
     }
 
     private void fill(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store, ParcelData p) {
-        UUID me = Pancartes.uuid(playerRef);
+        UUID me = Players.uuid(playerRef);
         boolean owner = me != null && p.isOwner(me);
         boolean renter = me != null && p.isRented() && me.equals(p.getRenterUUID());
         boolean rented = p.isRented() && p.getRenterUUID() != null;
@@ -289,7 +290,7 @@ public class PancartePage extends InteractiveCustomUIPage<PancartePage.Data> {
                 }
                 case "evict" -> {
                     if (!manage) return;
-                    UUID me = Pancartes.uuid(playerRef);
+                    UUID me = Players.uuid(playerRef);
                     if (me != null && p.isOwner(me)) {                         // proprietaire : preavis de 2 jours
                         boolean cancel = p.getEvictionAt() > 0;
                         err = cancel ? Pancartes.cancelNotice(p) : Pancartes.notice(p);

@@ -2,7 +2,6 @@ package com.eldanior.system.gui.tabs;
 
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
@@ -25,6 +24,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 public class FamilleTab {
 
@@ -60,7 +60,7 @@ public class FamilleTab {
      */
     public static final java.util.Set<UUID> STEWARD = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
-    /** Actions de gestion, reservees a la fenetre de l'intendant. */
+    /* Actions de gestion, reservees a la fenetre de l'intendant. */
     /** Categorie ouverte dans la fenetre de l'intendant, par joueur (LISTES par defaut). */
     private static final ConcurrentHashMap<UUID, String> STEWARD_CAT = new ConcurrentHashMap<>();
     public static final String CAT_LISTES = "listes", CAT_ORDRES = "ordres", CAT_GESTION = "gestion", CAT_ACHATS = "achats";
@@ -86,7 +86,7 @@ public class FamilleTab {
         PlayerLevelData data = store.getComponent(ref, type);
         if (data == null) return;
 
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
 
         String rankStr = data.getNobilityRank();
         boolean isNoble = rankStr != null && !"ROTURIER".equals(rankStr) && !"".equals(rankStr);
@@ -324,7 +324,7 @@ public class FamilleTab {
                 if (mData == null) continue;
                 if (!familyId.equals(mData.getNobleFamilyId())) continue;
 
-                UUID memberUUID = extractUUID(pRef);
+                UUID memberUUID = Players.uuid(pRef);
                 if (memberUUID == null) continue;
                 FamilyRole role = mData.getFamilyRole();
                 roles.put(memberUUID, role != null ? role : FamilyRole.MEMBER);
@@ -470,7 +470,6 @@ public class FamilleTab {
         ordreMemberPages.put(viewerUUID, currentPage);
 
         int startIdx = currentPage * MAX_ORDRE_MEMBER_SLOTS;
-
 
         boolean isCapitaine = order.isCapitaine(viewerUUID);
 
@@ -699,7 +698,7 @@ public class FamilleTab {
     private static boolean changeRole(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store, boolean up) {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         List<UUID> cached = playerCachedMembers.getOrDefault(myUUID, new ArrayList<>());
         int memberIdx = memberPages.getOrDefault(myUUID, 0) * MAX_MEMBER_SLOTS + idx;
         if (memberIdx < 0 || memberIdx >= cached.size()) return false;
@@ -715,7 +714,7 @@ public class FamilleTab {
     /** Envoie le message d'une action au joueur (menu systeme) ; true si elle a reussi. */
     private static boolean tell(Ref<EntityStore> ref, Store<EntityStore> store, Outcome o) {
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null && o.message() != null) player.getPlayerRef().sendMessage(Message.raw(o.message()));
+        if (player != null && o.message() != null) Players.send(player, Message.raw(o.message()));
         return o.ok();
     }
 
@@ -733,7 +732,7 @@ public class FamilleTab {
                 if (eRef == null) continue;
                 PlayerLevelData m = eRef.getStore().getComponent(eRef, type);
                 if (m == null || !familyId.equals(FamilyManager.migrateId(m.getNobleFamilyId()))) continue;
-                UUID id = extractUUID(pRef);
+                UUID id = Players.uuid(pRef);
                 if (id == null) continue;
                 FamilyRole r = m.getFamilyRole() != null ? m.getFamilyRole() : FamilyRole.MEMBER;
                 out.add(new Member(id, pRef.getUsername(), r, m.getLevel(), m.getPlayerClassId()));
@@ -769,7 +768,7 @@ public class FamilleTab {
     public static Outcome changeRoleOf(UUID targetUUID, boolean up, Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
         if (data == null || data.getFamilyRole() == null) return Outcome.no("Vous n'avez pas de rang dans cette famille.");
-        return changeRoleOf(data.getNobleFamilyId(), data.getFamilyRole(), getPlayerUUID(ref, store), targetUUID, up);
+        return changeRoleOf(data.getNobleFamilyId(), data.getFamilyRole(), Players.uuid(ref, store), targetUUID, up);
     }
 
     /** Meme chose pour la famille famId et un auteur de rang actor (intendant : un admin agit en Patriarche). */
@@ -830,7 +829,7 @@ public class FamilleTab {
     public static boolean handleKick(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         List<UUID> cached = playerCachedMembers.getOrDefault(myUUID, new ArrayList<>());
         int memberIdx = memberPages.getOrDefault(myUUID, 0) * MAX_MEMBER_SLOTS + idx;
         if (memberIdx < 0 || memberIdx >= cached.size()) return false;
@@ -841,7 +840,7 @@ public class FamilleTab {
     public static Outcome kickMember(UUID targetUUID, Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
         if (data == null || !data.isPatriarch()) return Outcome.no("Seul le Patriarche peut exclure un membre.");
-        return kickMember(data.getNobleFamilyId(), FamilyRole.PATRIARCH, getPlayerUUID(ref, store), targetUUID, null);
+        return kickMember(data.getNobleFamilyId(), FamilyRole.PATRIARCH, Players.uuid(ref, store), targetUUID, null);
     }
 
     /** Exclusion d'un membre de famId ; absent : appliquee a sa prochaine connexion (FamilyRegistry.kickLater). */
@@ -881,7 +880,7 @@ public class FamilleTab {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
 
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         String orderId = viewingOrderId.get(myUUID);
         if (orderId == null) return false;
 
@@ -907,7 +906,7 @@ public class FamilleTab {
         }
 
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw(targetName + " promu Lieutenant."));
+        if (player != null) Players.send(player, Message.raw(targetName + " promu Lieutenant."));
         return true;
     }
 
@@ -915,7 +914,7 @@ public class FamilleTab {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
 
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         String orderId = viewingOrderId.get(myUUID);
         if (orderId == null) return false;
 
@@ -940,7 +939,7 @@ public class FamilleTab {
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null) {
             String targetName = targetRef != null ? targetRef.getUsername() : "Joueur";
-            player.getPlayerRef().sendMessage(Message.raw(targetName + " retrograde a Membre de l'Ordre."));
+            Players.send(player, Message.raw(targetName + " retrograde a Membre de l'Ordre."));
         }
         return true;
     }
@@ -949,7 +948,7 @@ public class FamilleTab {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
 
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         String orderId = viewingOrderId.get(myUUID);
         if (orderId == null) return false;
 
@@ -975,7 +974,7 @@ public class FamilleTab {
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null) {
             String targetName = targetRef != null ? targetRef.getUsername() : "Joueur";
-            player.getPlayerRef().sendMessage(Message.raw(targetName + " expulse de l'Ordre."));
+            Players.send(player, Message.raw(targetName + " expulse de l'Ordre."));
         }
         return true;
     }
@@ -983,7 +982,7 @@ public class FamilleTab {
     // ==================== ORDER MANAGEMENT ====================
 
     public static boolean handleOrdreDisband(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         String orderId = viewingOrderId.get(myUUID);
         if (orderId == null) return false;
 
@@ -1008,14 +1007,14 @@ public class FamilleTab {
         viewingOrderId.remove(myUUID);
 
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw("L'Ordre " + orderName + " a ete dissous."));
+        if (player != null) Players.send(player, Message.raw("L'Ordre " + orderName + " a ete dissous."));
         return true;
     }
 
     // ==================== JOIN ORDER ====================
 
     public static boolean handleOrdreJoin(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID myUUID = getPlayerUUID(ref, store);
+        UUID myUUID = Players.uuid(ref, store);
         String orderId = viewingOrderId.get(myUUID);
         if (orderId == null) return false;
 
@@ -1025,7 +1024,7 @@ public class FamilleTab {
         // Check player is not already in an order
         if (KnightOrderManager.getPlayerOrder(myUUID) != null) {
             Player player = store.getComponent(ref, Player.getComponentType());
-            if (player != null) player.getPlayerRef().sendMessage(Message.raw("Vous etes deja dans un ordre."));
+            if (player != null) Players.send(player, Message.raw("Vous etes deja dans un ordre."));
             return false;
         }
 
@@ -1037,23 +1036,23 @@ public class FamilleTab {
         NobilityRank rank = NobilityRank.fromString(data.getNobilityRank());
         if (rank == null || rank.ordinal() < NobilityRank.CHEVALIER.ordinal()) {
             Player player = store.getComponent(ref, Player.getComponentType());
-            if (player != null) player.getPlayerRef().sendMessage(Message.raw("Rang minimum requis : Chevalier."));
+            if (player != null) Players.send(player, Message.raw("Rang minimum requis : Chevalier."));
             return false;
         }
 
         if (!KnightOrderManager.joinOrder(myUUID, order)) {
             Player player = store.getComponent(ref, Player.getComponentType());
-            if (player != null) player.getPlayerRef().sendMessage(Message.raw("L'ordre est plein (10 membres max)."));
+            if (player != null) Players.send(player, Message.raw("L'ordre est plein (10 membres max)."));
             return false;
         }
 
         Player player = store.getComponent(ref, Player.getComponentType());
-        if (player != null) player.getPlayerRef().sendMessage(Message.raw("Vous avez rejoint l'Ordre " + order.getName() + " !"));
+        if (player != null) Players.send(player, Message.raw("Vous avez rejoint l'Ordre " + order.getName() + " !"));
 
         // Notify captain
         PlayerRef capRef = Universe.get().getPlayer(order.getCapitaineUUID());
         if (capRef != null) {
-            String playerName = player != null ? player.getPlayerRef().getUsername() : "Un chevalier";
+            String playerName = player != null ? Players.name(player) : "Un chevalier";
             capRef.sendMessage(Message.raw(playerName + " a rejoint votre Ordre !"));
         }
 
@@ -1120,7 +1119,7 @@ public class FamilleTab {
                     FamilyRole r = mData.getFamilyRole();
                     if ((r == FamilyRole.ELDER || r == FamilyRole.VICE) && (heirRole == null || r.ordinal() > heirRole.ordinal())) {
                         viceRef = pRef;
-                        viceUUID = UUIDExtractor.getUUID(pRef);
+                        viceUUID = pRef.getUuid();
                         heirRole = r;
                     }
                 } catch (Exception e) { /* skip */ }
@@ -1170,7 +1169,7 @@ public class FamilleTab {
             }
         } else {
             // Membre simple -> juste quitter
-            FamilyManager.removeElder(famId, getPlayerUUID(ref, store));
+            FamilyManager.removeElder(famId, Players.uuid(ref, store));
             PlayerLevelData simpleCopy = (PlayerLevelData) data.clone();
             if (simpleCopy != null) { simpleCopy.setNobleFamilyId(""); simpleCopy.setStatus(""); store.putComponent(ref, type, simpleCopy); }
         }
@@ -1218,7 +1217,7 @@ public class FamilleTab {
     public static boolean handleInviteByIndex(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         List<String> cachedInviteNames = playerCachedInviteNames.getOrDefault(uuid, new ArrayList<>());
         if (idx < 0 || idx >= cachedInviteNames.size()) return false;
         return tell(ref, store, inviteByName(cachedInviteNames.get(idx), ref, store));
@@ -1251,7 +1250,7 @@ public class FamilleTab {
         tCopy.setStatus(FamilyRole.MEMBER.code());
         tStore.putComponent(tRef, type, tCopy);
         targetRef.sendMessage(Message.raw("Vous avez rejoint la famille " + family.getDisplayName() + " !"));
-        UUID tu = extractUUID(targetRef);
+        UUID tu = Players.uuid(targetRef);
         com.eldanior.system.titles.nobility.family.FamilyRegistry.touch(family.getId(), tu, targetName, FamilyRole.MEMBER.code(),
                 tData.getLevel(), tData.getPlayerClassId());
         com.eldanior.system.titles.nobility.family.FamilyRegistry.log(family.getId(), targetName + " entre dans la maison");
@@ -1318,7 +1317,7 @@ public class FamilleTab {
     public static boolean handleChoose(String slotIndex, Ref<EntityStore> ref, Store<EntityStore> store) {
         int idx;
         try { idx = Integer.parseInt(slotIndex); } catch (NumberFormatException e) { return false; }
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         List<String> cachedFamilyIds = playerCachedFamilyIds.getOrDefault(uuid, new ArrayList<>());
         if (idx < 0 || idx >= cachedFamilyIds.size()) return false;
 
@@ -1356,7 +1355,7 @@ public class FamilleTab {
         try {
             PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
             if (pRef != null) {
-                UUID playerUUID = UUIDExtractor.getUUID(pRef);
+                UUID playerUUID = pRef.getUuid();
                 if (playerUUID != null)
                     com.eldanior.system.territory.ParcelManager.transferFamilyParcelsOwnership(chosenId, playerUUID, pRef.getUsername());
             }
@@ -1376,16 +1375,6 @@ public class FamilleTab {
         if (pRef == null || pRef.getReference() == null) return null;
         PlayerLevelData d = pRef.getReference().getStore().getComponent(pRef.getReference(), type);
         return d == null ? null : d.getFamilyRole();
-    }
-
-    private static UUID getPlayerUUID(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        return extractUUID(pRef);
-    }
-
-    private static UUID extractUUID(PlayerRef playerRef) {
-        if (playerRef == null) return null;
-        try { return UUIDExtractor.getUUID(playerRef); } catch (Exception e) { return null; }
     }
 
     private static String formatPrice(long price) {

@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.item.ItemModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public final class MonsterLoot {
     }
 
     public static void drop(Ref<EntityStore> victim, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
-        NPCEntity npc = store.getComponent(victim, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victim, NPCComponent.getComponentType());
         if (npc == null) return;
         String list = MonsterLootTable.listFor(npc.getNPCTypeId());
         if (list == null) return;

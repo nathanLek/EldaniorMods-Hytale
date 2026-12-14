@@ -1,13 +1,11 @@
 package com.eldanior.system.presentoir;
 
 import com.eldanior.system.config.EldaniorLogger;
-import com.eldanior.system.config.Player.PlayerPositionTracker;
 import com.eldanior.system.presentoir.Presentoir.Slot;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelPermission;
 import com.eldanior.system.util.WorldBlockUtil;
-import com.hypixel.hytale.codec.EmptyExtraInfo;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
@@ -25,7 +23,6 @@ import com.hypixel.hytale.server.core.asset.type.model.config.ModelAttachment;
 import com.hypixel.hytale.server.core.codec.ProtocolCodecs;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.Inventory;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.component.DynamicLight;
@@ -39,7 +36,6 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.BsonUtil;
-import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 import org.bson.BsonArray;
 import org.bson.BsonDocument;
 import org.bson.BsonDouble;
@@ -58,6 +54,9 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
+import com.hypixel.hytale.codec.ExtraInfo;
 
 /**
  * Presentoirs : touche d'interaction avec un objet en main = l'exposer ; main vide = reprendre le dernier objet pose. Tout objet
@@ -100,13 +99,6 @@ public final class PresentoirManager {
 
     static boolean isStand(BlockType type) { return type != null && type.getId() != null && type.getId().startsWith(BLOCK_ID); }
 
-    /** Bloc de base d'un presentoir vise sur l'une de ses cases de remplissage (le presentoir de famille en compte 26). */
-    static Vector3i base(World world, Vector3i at) {
-        int filler = WorldBlockUtil.getFiller(world, at.x(), at.y(), at.z());
-        if (filler <= 0) return new Vector3i(at.x(), at.y(), at.z());
-        return new Vector3i(at.x() - FillerBlockUtil.unpackX(filler), at.y() - FillerBlockUtil.unpackY(filler), at.z() - FillerBlockUtil.unpackZ(filler));
-    }
-
     private static void tick() {
         Map<String, List<Presentoir>> byWorld = new java.util.HashMap<>();
         for (Presentoir p : STANDS.values()) byWorld.computeIfAbsent(p.world, w -> new ArrayList<>()).add(p);
@@ -139,7 +131,7 @@ public final class PresentoirManager {
             pr.sendMessage(Message.raw("Ce présentoir appartient à " + p.ownerName + ".").color("#e8c060"));
             return;
         }
-        Inventory inv = player.getInventory();
+        Inv inv = Inv.of(player);
         ItemStack hand = inv.getActiveHotbarItem();
         if (hand == null || hand.isEmpty()) {
             if (p != null) takeLast(world, p, ref, inv, pr);
@@ -186,7 +178,7 @@ public final class PresentoirManager {
         return object == null || ItemShape.of(model(object)).attached();
     }
 
-    private static void takeLast(World world, Presentoir p, Ref<EntityStore> ref, Inventory inv, PlayerRef pr) {
+    private static void takeLast(World world, Presentoir p, Ref<EntityStore> ref, Inv inv, PlayerRef pr) {
         Slot last = null;
         for (Slot s : p.items.keySet()) last = s;
         if (last == null) return;
@@ -231,7 +223,7 @@ public final class PresentoirManager {
         save();
     }
 
-    private static void give(World world, ItemStack stack, Ref<EntityStore> ref, Inventory inv) {
+    private static void give(World world, ItemStack stack, Ref<EntityStore> ref, Inv inv) {
         var result = inv.getCombinedHotbarFirst().addItemStack(stack);
         ItemStack rest = result.getRemainder();
         if (rest == null || rest.isEmpty()) return;
@@ -272,7 +264,7 @@ public final class PresentoirManager {
             hide(p);
         }
         Vector3d center = new Vector3d(p.x + 0.5, p.y, p.z + 0.5);
-        if (p.items.isEmpty() || !playerNear(p.world, center)) return;
+        if (p.items.isEmpty() || !Players.playerNear(p.world, center, SHOW_RANGE)) return;
         try {
             StandKind kind = StandKind.of(WorldBlockUtil.getBlockType(world, p.x, p.y, p.z));
             Vector3d pos = new Vector3d(center);
@@ -310,7 +302,7 @@ public final class PresentoirManager {
         BsonDocument light = new BsonDocument("Color", new BsonString(hex));
         light.put("Radius", new BsonInt32(4));
         try {
-            return ProtocolCodecs.COLOR_LIGHT.decode(light, EmptyExtraInfo.EMPTY);
+            return ProtocolCodecs.COLOR_LIGHT.decode(light, new ExtraInfo());
         } catch (Exception e) {                                                         // la lueur ne doit jamais empecher l'affichage
             EldaniorLogger.error("[Presentoir] lumiere " + hex, e);
             return null;
@@ -373,18 +365,8 @@ public final class PresentoirManager {
         Model m = Model.createUnitScaleModel(asset);
         return new Model(m.getModelAssetId(), scale, m.getRandomAttachmentIds(), attachments, box, model != null ? model : m.getModel(), texture != null ? texture : m.getTexture(),
                 m.getGradientSet(), m.getGradientId(), m.getEyeHeight(), m.getCrouchOffset(), m.getSittingOffset(), m.getSleepingOffset(),
-                m.getAnimationSetMap(), m.getCamera(), m.getLight(), m.getParticles(), m.getTrails(), m.getPhysicsValues(),
+                m.getAnimationSetMap(), m.getCamera(), m.getLight(), m.getParticles(), m.getTrails(), m.getBlockCollisionEffects(), m.getPhysicsValues(),
                 m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
-    }
-
-    private static boolean playerNear(String world, Vector3d at) {
-        for (PlayerRef pr : Universe.get().getPlayers()) {
-            Ref<EntityStore> ref = pr.getReference();
-            World w = ref != null && ref.isValid() ? ref.getStore().getExternalData().getWorld() : null;
-            Vector3d pos = w != null && w.getName().equals(world) ? PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid()) : null;
-            if (pos != null && pos.distanceSquared(at) <= SHOW_RANGE * SHOW_RANGE) return true;
-        }
-        return false;
     }
 
     // ===== Sauvegarde =====
@@ -401,7 +383,7 @@ public final class PresentoirManager {
             d.put("OwnerName", new BsonString(p.ownerName != null ? p.ownerName : ""));
             d.put("Yaw", new BsonDouble(p.yaw));
             BsonDocument items = new BsonDocument();                                    // l'ordre de depot est conserve
-            p.items.forEach((slot, stack) -> items.put(slot.name(), ItemStack.CODEC.encode(stack, EmptyExtraInfo.EMPTY)));
+            p.items.forEach((slot, stack) -> items.put(slot.name(), ItemStack.CODEC.encode(stack, new ExtraInfo())));
             d.put("Items", items);
             all.add(d);
         }
@@ -428,7 +410,7 @@ public final class PresentoirManager {
                 p.ownerName = d.getString("OwnerName").getValue();
                 p.yaw = (float) d.getDouble("Yaw").getValue();
                 d.getDocument("Items").forEach((slot, stack) ->
-                        p.items.put(Slot.valueOf(slot), ItemStack.CODEC.decode(stack, EmptyExtraInfo.EMPTY)));
+                        p.items.put(Slot.valueOf(slot), ItemStack.CODEC.decode(stack, new ExtraInfo())));
                 if (!p.items.isEmpty()) STANDS.put(p.key(), p);
             }
         } catch (Exception e) {

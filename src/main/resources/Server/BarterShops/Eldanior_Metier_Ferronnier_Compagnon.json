@@ -1,0 +1,251 @@
+{
+  "DisplayNameKey": "Ferronnier — Compagnon",
+  "RefreshInterval": {
+    "Days": 2
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Etabli_Ferronnerie",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Diamond_Coins",
+            "Quantity": 4
+          }
+        ],
+        "Stock": 2
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Banniere_Metier_Forge",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 4
+      }
+    },
+    {
+      "Type": "Pool",
+      "SlotCount": 12,
+      "Trades": [
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Cobalt",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Gold",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Silver",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Ingredient_Bar_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Zinc_Roof",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Bronze_Fence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Bronze_Half",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Bronze_Stairs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Copper_Fence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Copper_Half",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Copper_Stairs",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Metal_Iron_Fence",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 11
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        }
+      ]
+    }
+  ]
+}

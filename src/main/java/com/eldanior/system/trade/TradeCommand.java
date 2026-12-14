@@ -1,6 +1,5 @@
 package com.eldanior.system.trade;
 
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -17,17 +16,18 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class TradeCommand extends AbstractAsyncCommand {
+public final class TradeCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> actionArg;
 
     public TradeCommand() {
         super("trade", "Echange (accept/decline/cancel)");
-        requireNoPermission();                                   // commande joueur : ouverte a tous
+        // 2026-12-03 : reservee aux admins (permission generee). Les joueurs passent par la touche F sur un joueur, le menu
+        // (touche d'inventaire) et sa cloche (NotificationsTab, qui appelle les methodes statiques de cette commande).
         this.actionArg = this.withRequiredArg("action", "accept|decline|cancel", ArgTypes.STRING);
     }
-
 
     @Nonnull
     @Override
@@ -36,7 +36,7 @@ public class TradeCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -47,7 +47,7 @@ public class TradeCommand extends AbstractAsyncCommand {
                 Player sender = store.getComponent(ref, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
 
                 switch (action.toLowerCase()) {
@@ -62,14 +62,15 @@ public class TradeCommand extends AbstractAsyncCommand {
         }, world);
     }
 
-    private void handleAccept(Player sender, UUID senderUUID) {
+    /** Aussi appele par les notifications du menu systeme (gui/tabs/NotificationsTab, 2026-11-30). */
+    public static void handleAccept(Player sender, UUID senderUUID) {
         if (!TradeManager.hasPendingInvite(senderUUID)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Aucune demande d'echange en attente."));
+            Players.send(sender, Message.raw("Aucune demande d'echange en attente."));
             return;
         }
 
         if (TradeManager.isInTrade(senderUUID)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Vous etes deja en echange."));
+            Players.send(sender, Message.raw("Vous etes deja en echange."));
             TradeManager.clearInvite(senderUUID);
             return;
         }
@@ -79,13 +80,13 @@ public class TradeCommand extends AbstractAsyncCommand {
 
         PlayerRef inviterRef = Universe.get().getPlayer(inviterUUID);
         if (inviterRef == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Le marchand n'est plus connecte."));
+            Players.send(sender, Message.raw("Le marchand n'est plus connecte."));
             TradeManager.clearInvite(senderUUID);
             return;
         }
 
         if (TradeManager.isInTrade(inviterUUID)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Le marchand est deja en echange."));
+            Players.send(sender, Message.raw("Le marchand est deja en echange."));
             TradeManager.clearInvite(senderUUID);
             return;
         }
@@ -93,7 +94,7 @@ public class TradeCommand extends AbstractAsyncCommand {
         // Demarrer l'echange
         TradeSession session = TradeManager.startTrade(inviterUUID, senderUUID);
         if (session == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Impossible de demarrer l'echange."));
+            Players.send(sender, Message.raw("Impossible de demarrer l'echange."));
             TradeManager.clearInvite(senderUUID);
             return;
         }
@@ -102,25 +103,26 @@ public class TradeCommand extends AbstractAsyncCommand {
         openTradeScreen(sender, senderUUID, session);
         openTradeScreenForRef(inviterRef, inviterUUID, session);
 
-        sender.getPlayerRef().sendMessage(Message.raw("Echange commence !"));
-        inviterRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a accepte l'echange !"));
+        Players.send(sender, Message.raw("Echange commence !"));
+        inviterRef.sendMessage(Message.raw("" + Players.name(sender) + " a accepte l'echange !"));
     }
 
-    private void handleDecline(Player sender, UUID senderUUID) {
+    /** Aussi appele par les notifications du menu systeme (gui/tabs/NotificationsTab, 2026-11-30). */
+    public static void handleDecline(Player sender, UUID senderUUID) {
         if (!TradeManager.hasPendingInvite(senderUUID)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Aucune demande d'echange en attente."));
+            Players.send(sender, Message.raw("Aucune demande d'echange en attente."));
             return;
         }
 
         UUID inviterUUID = TradeManager.getPendingInviter(senderUUID);
         TradeManager.clearInvite(senderUUID);
 
-        sender.getPlayerRef().sendMessage(Message.raw("Demande d'echange refusee."));
+        Players.send(sender, Message.raw("Demande d'echange refusee."));
 
         if (inviterUUID != null) {
             PlayerRef inviterRef = Universe.get().getPlayer(inviterUUID);
             if (inviterRef != null) {
-                inviterRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a refuse votre demande d'echange."));
+                inviterRef.sendMessage(Message.raw("" + Players.name(sender) + " a refuse votre demande d'echange."));
             }
         }
     }
@@ -135,17 +137,17 @@ public class TradeCommand extends AbstractAsyncCommand {
             UUID otherUUID = session.getOther(senderUUID);
             TradeManager.endTrade(session, false);
 
-            sender.getPlayerRef().sendMessage(Message.raw("Echange annule."));
+            Players.send(sender, Message.raw("Echange annule."));
             PlayerRef otherRef = Universe.get().getPlayer(otherUUID);
             if (otherRef != null) {
-                otherRef.sendMessage(Message.raw("" + sender.getPlayerRef().getUsername() + " a annule l'echange."));
+                otherRef.sendMessage(Message.raw("" + Players.name(sender) + " a annule l'echange."));
             }
         } else {
-            sender.getPlayerRef().sendMessage(Message.raw("Invitation annulee."));
+            Players.send(sender, Message.raw("Invitation annulee."));
         }
     }
 
-    private void openTradeScreen(Player player, UUID playerUUID, TradeSession session) {
+    private static void openTradeScreen(Player player, UUID playerUUID, TradeSession session) {
         try {
             var ref = player.getReference();
             if (ref == null) return;
@@ -160,7 +162,7 @@ public class TradeCommand extends AbstractAsyncCommand {
         }
     }
 
-    private void openTradeScreenForRef(PlayerRef targetRef, UUID targetUUID, TradeSession session) {
+    private static void openTradeScreenForRef(PlayerRef targetRef, UUID targetUUID, TradeSession session) {
         try {
             var ref = targetRef.getReference();
             if (ref == null) return;
@@ -175,12 +177,4 @@ public class TradeCommand extends AbstractAsyncCommand {
         }
     }
 
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return UUIDExtractor.getUUID(pRef);
-    }
 }

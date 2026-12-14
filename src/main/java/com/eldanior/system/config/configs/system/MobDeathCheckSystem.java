@@ -4,7 +4,7 @@ import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
@@ -39,7 +39,7 @@ public class MobDeathCheckSystem extends EntityTickingSystem<EntityStore> {
         Ref<EntityStore> mobRef = chunk.getReferenceTo(index);
         if (!mobRef.isValid()) return;
 
-        NPCEntity npc = store.getComponent(mobRef, Objects.requireNonNull(NPCEntity.getComponentType()));
+        NPCComponent npc = store.getComponent(mobRef, Objects.requireNonNull(NPCComponent.getComponentType()));
         if (npc == null) return;
 
         EntityStatMap statMap = store.getComponent(mobRef,
@@ -70,7 +70,7 @@ public class MobDeathCheckSystem extends EntityTickingSystem<EntityStore> {
         }
 
         if (currentHP <= 0) {
-            System.out.println("💀 [DeathCheck] Mob invulnérable détecté ! Type: " + npc.getNPCTypeId() + " HP: " + currentHP + "/" + maxHPFromGetMax + " - KILL forcé");
+            if (com.eldanior.system.config.EldaniorLogger.isDebugMode()) com.eldanior.system.config.EldaniorLogger.debug("[DeathCheck] Mob invulnérable détecté ! Type: " + npc.getNPCTypeId() + " HP: " + currentHP + "/" + maxHPFromGetMax + " - KILL forcé");
             commandBuffer.removeEntity(mobRef, RemoveReason.REMOVE);
             return;
         }
@@ -87,6 +87,6 @@ public class MobDeathCheckSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Objects.requireNonNull(NPCEntity.getComponentType());
+        return Objects.requireNonNull(NPCComponent.getComponentType());
     }
 }

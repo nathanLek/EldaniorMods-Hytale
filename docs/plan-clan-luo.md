@@ -621,6 +621,11 @@ Tenryūmaru et Kinryū-Ō seulement, ou aussi ceux rangés dans les clans (Hien,
 
 ### Proposition — Incarnation de l'Âme et Domaine Divin du Clan Luo (à valider avant de coder)
 
+**Décision du 2026-11-29 : paliers inversés.** Le **Domaine Divin** est la technique du **Maître Suprême**, l'**Incarnation de
+l'Âme** celle du **Dieu Martial** (classe attribuée par commande). Fait dans le code (fiches des runes, `RuneManager`,
+`VoieMartiale`, manuels, PNJ martiaux) : l'Incarnation donne toujours sa version complète (2 doubles, 30 s). Dans la
+proposition ci-dessous, lire « Dieu Martial » pour l'Incarnation et « Maître Suprême » pour le Domaine.
+
 **Incarnation de l'Âme — « Âme du Dragon d'Or »** (Maître Suprême ; Dieu Martial entre parenthèses)
 - Au lancement : le lanceur s'élève de 0,5 bloc, une colonne d'or le traverse, un rugissement ; son double spirituel (le double
   actuel, mais **doré**, tenue et katana compris) se détache de lui **et un dragon d'or translucide** (chaîne de faisceaux, comme

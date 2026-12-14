@@ -42,35 +42,35 @@ public final class Kinryu {
 
     /** Corps de dragon : faisceaux d'or entre des points successifs, de la tete (gros) a la queue (fin). */
     private static final class Body {
-        final Ref<EntityStore>[] beams;
+        final java.util.List<Ref<EntityStore>> beams;
         final float head, tail;
 
         @SuppressWarnings("unchecked")
         Body(int segments, float head, float tail) {
-            this.beams = new Ref[segments];
+            this.beams = new java.util.ArrayList<>(java.util.Collections.nCopies(segments, (Ref<EntityStore>) null));
             this.head = head;
             this.tail = tail;
         }
 
         void draw(List<Vector3d> points, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
-            for (int i = 0; i < beams.length; i++) {
+            for (int i = 0; i < beams.size(); i++) {
                 if (i + 1 >= points.size()) { hide(i, cb); continue; }
                 Vector3d a = points.get(i), b = points.get(i + 1);
-                float scale = head + (tail - head) * i / Math.max(1, beams.length - 1);
-                if (beams[i] == null || !beams[i].isValid()) {
-                    if (beams[i] == null) beams[i] = SpellFx.spawnBeam(BEAM, a, b, scale, 8_000, store, cb);   // valide au tick suivant
+                float scale = head + (tail - head) * i / Math.max(1, beams.size() - 1);
+                if (beams.get(i) == null || !beams.get(i).isValid()) {
+                    if (beams.get(i) == null) beams.set(i, SpellFx.spawnBeam(BEAM, a, b, scale, 8_000, store, cb));   // valide au tick suivant
                 } else {
-                    SpellFx.beam(beams[i], BEAM, a, b, scale, store);
+                    SpellFx.beam(beams.get(i), BEAM, a, b, scale, store);
                 }
             }
         }
 
         private void hide(int i, CommandBuffer<EntityStore> cb) {
-            if (beams[i] != null) { SpellFx.remove(beams[i], cb); beams[i] = null; }
+            if (beams.get(i) != null) { SpellFx.remove(beams.get(i), cb); beams.set(i, null); }
         }
 
         void clear(CommandBuffer<EntityStore> cb) {
-            for (int i = 0; i < beams.length; i++) hide(i, cb);
+            for (int i = 0; i < beams.size(); i++) hide(i, cb);
         }
 
         void abort() {

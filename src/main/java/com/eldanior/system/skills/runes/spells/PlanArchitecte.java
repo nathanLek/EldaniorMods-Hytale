@@ -5,8 +5,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
@@ -54,21 +52,12 @@ public final class PlanArchitecte implements RuneSpell {
             int x = (int) Math.floor(pos.x + dir.x * d), z = (int) Math.floor(pos.z + dir.z * d);
             int[] last = columns.isEmpty() ? null : columns.get(columns.size() - 1);
             if (last != null && last[0] == x && last[2] == z) continue;
-            int y = floor(world, x, last != null ? last[1] : cy, z);
+            int y = WorldBlockUtil.surfaceY(world, x, last != null ? last[1] : cy, z);
             columns.add(new int[]{x, y, z});
             SpellFx.fx(FX_PLAN, new Vector3d(x + 0.5, y + 0.2, z + 0.5), 0.4f, store, cb);
         }
         long now = System.currentTimeMillis();
         return new Wall(world, dir, columns, TerrainRestore.open(world, now + DURATION_MS + 2_000), now);
-    }
-
-    /** Premiere case libre au-dessus du sol local (de 3 au-dessus a 4 en dessous), sinon la hauteur de depart. */
-    private static int floor(World world, int x, int y0, int z) {
-        for (int y = y0 + 3; y >= y0 - 4; y--) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z), above = WorldBlockUtil.getBlockType(world, x, y + 1, z);
-            if (t != null && t.getMaterial() == BlockMaterial.Solid && above != null && above.getMaterial() != BlockMaterial.Solid) return y + 1;
-        }
-        return y0;
     }
 
     private static final class Wall implements Instance {

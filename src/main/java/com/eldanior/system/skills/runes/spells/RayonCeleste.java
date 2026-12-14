@@ -5,7 +5,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import org.joml.Vector3d;
 
 /**
@@ -20,7 +19,6 @@ public final class RayonCeleste implements RuneSpell {
     private static final long DURATION_MS = 6_000, HIT_EVERY_MS = 250, HEAL_EVERY_MS = 500, PILLAR_EVERY_MS = 200, SOUND_EVERY_MS = 2_000;
     private static final double RANGE = 30.0, RADIUS = 2.5, FOLLOW_SPEED = 7.0, HEIGHT = 3.0;
     private static final float DAMAGE = 14f, UNDEAD_MULTIPLIER = 2f, HEAL = 0.01f;
-    private static final String[] UNDEAD = {"Skeleton", "Zombie", "Undead", "Ghoul", "Wraith", "Mummy", "Lich", "Ghost"};
 
     // ===== Assets =====
     private static final String FX_PILLAR = "Bifrost_Pillar", FX_GROUND = "Bifrost_Divine", FX_HEAL = "Apollo_Heal_Pulse";
@@ -34,14 +32,6 @@ public final class RayonCeleste implements RuneSpell {
         Vector3d at = SpellFx.targetPoint(caster, store, RANGE, RANGE);
         SpellFx.fx(FX_GROUND, new Vector3d(at).add(0, 0.5, 0), 2.0f, store, cb);
         return new Beam(at, System.currentTimeMillis());
-    }
-
-    private static boolean isUndead(Ref<EntityStore> e, Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
-        String type = npc != null ? npc.getNPCTypeId() : null;
-        if (type == null) return false;
-        for (String k : UNDEAD) if (type.contains(k)) return true;
-        return false;
     }
 
     private static final class Beam implements Instance {
@@ -77,7 +67,7 @@ public final class RayonCeleste implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, center, reach, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || SpellFx.horizontalDistance(p, at) > RADIUS || Math.abs(p.y - at.y) > HEIGHT) continue;
-                    SpellFx.damage(caster, e, "Elemental", isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, null, null, cb);
                 }
             }
             if (now - lastHeal >= HEAL_EVERY_MS) {

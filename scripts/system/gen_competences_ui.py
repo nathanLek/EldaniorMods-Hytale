@@ -22,8 +22,10 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 UI = os.path.join(ROOT, "src/main/resources/Common/UI/Custom/System/SystemPage.ui")
 
-CARDS = 20
-FILTERS = ["Tout", "Attaque", "Magie", "Défense", "Vie", "Endurance", "Agilité", "Chance", "Divin", "Métiers"]
+# 2026-12-03 (« je prefere un scroll qu'un changement de page ») : plus de pages, toutes les fiches dans la liste qui
+# defile : 50 passifs appris + passifs de classe tiennent dans 80 (= CompetencesTab.MAX_SKILL_SLOTS) ; plus de metiers (apercu).
+CARDS = 80
+FILTERS = ["Tout", "Attaque", "Magie", "Défense", "Vie", "Endurance", "Agilité", "Chance", "Divin"]
 
 
 def lbl(size, color, bold=False, upper=False, align=None, extra=""):
@@ -45,73 +47,80 @@ def button_style(size, color, hover="#ffffff"):
             f"Hovered: (LabelStyle: {lbl(size, hover, True, align='Center')}))")
 
 
+# 2026-12-03, v2 (« redesign ça ; enlever on/off ; pas de rang suivant, juste un compteur ; pas de bouton actif ; laisser la
+# description, la barre de maitrise et la rarete ») : fiche en tuile ApTile — liseré a la couleur de la rarete, icone du
+# theme dans une case (icones de caracteristiques du menu, une seule visible : #SkIc<i>T<k>, ordre THEMES) ; nom + compteur
+# de rang (#SkillRank<i>, « 3 / 6 ») ; rarete en couleur · theme (+ « Oublier » pour un passif appris) ; description ;
+# barre de maitrise en 10 segments + pourcentage. Filtres et compteurs : en-tete fixe #SkillPager (gen_pages_ui.py).
+THEMES = ["StatIconForce", "StatIconIntelligence", "StatIconDefense", "StatIconVitalite", "StatIconEndurance",
+          "StatIconAgilite", "StatIconChance", "StatIconDignite", "StatIconFoi"]   # = CompetencesTab.themeIcon
+
+
 def card(i):
-    pips = " ".join(f"Group #SkillPip{i}R{k} {{ Anchor: (Width: 16, Height: 6); Background: #2c3644; }} Group {{ Anchor: (Width: 3); }}"
-                    for k in range(6))
-    segs = " ".join(f"Group #SkillMa{i}S{k} {{ Anchor: (Width: 22, Height: 5); Background: #222a36; }} Group {{ Anchor: (Width: 2); }}"
-                    for k in range(10))
-    return (
-        f"Group #SkillCard{i} {{ Anchor: (Height: 132); Background: #10151d(0.82); LayoutMode: Left; Visible: false; "
-        f"Group #SkillBorder{i} {{ Anchor: (Width: 5); Background: #8899aa; }} "
-        f"Group #SkillActiveBar{i} {{ Anchor: (Width: 3); Background: #4caf50; Visible: false; }} "
-        # --- centre
-        f"Group {{ LayoutMode: Top; FlexWeight: 1; Padding: (Horizontal: 12, Vertical: 7); "
-        f"Group {{ LayoutMode: Left; Anchor: (Height: 22); "
-        f"Label #SkillName{i} {{ Text: \"\"; Style: {lbl(16, '#ffffff', True)}; }} "
-        f"Group {{ Anchor: (Width: 8); }} "
-        f"Label #SkillOrigin{i} {{ Text: \"\"; Visible: false; Style: {lbl(8, '#c8d4e0', True, True, 'Center')}; Anchor: (Height: 16); "
-        f"Background: #26303e(0.95); Padding: (Horizontal: 6, Vertical: 1); }} "
-        f"Group {{ Anchor: (Width: 6); }} "
-        f"Label #SkillStateBadge{i} {{ Text: \"\"; Visible: false; Style: {lbl(8, '#7ed47e', True, True, 'Center')}; Anchor: (Height: 16); "
-        f"Background: #1a3a1a(0.9); Padding: (Horizontal: 6, Vertical: 1); }} "
-        f"Group {{ FlexWeight: 1; }} "
-        f"Group #SkillPips{i} {{ LayoutMode: Left; Anchor: (Height: 22); Padding: (Top: 8); {pips} }} "
-        f"}} "
-        f"Label #SkillType{i} {{ Text: \"\"; Style: {lbl(10, '#c8a2c8', True, True)}; Anchor: (Height: 15); }} "
-        f"Label #SkillDesc{i} {{ Text: \"\"; Style: (FontSize: 14, TextColor: #d2dbe6, Wrap: true); FlexWeight: 1; }} "
-        f"Label #SkillNext{i} {{ Text: \"\"; Visible: false; Style: (FontSize: 11, TextColor: #7f8fa3, Wrap: true); Anchor: (Height: 16); }} "
-        f"Group {{ LayoutMode: Left; Anchor: (Height: 14); "
-        f"Label {{ Text: \"MAÎTRISE\"; Style: {lbl(8, '#7f8fa3', True)}; Anchor: (Width: 58); }} "
-        f"Group {{ LayoutMode: Left; Anchor: (Height: 14); Padding: (Top: 5); {segs} }} "
-        f"Group {{ Anchor: (Width: 6); }} "
-        f"Label #SkillMasteryVal{i} {{ Text: \"\"; Style: {lbl(10, '#7ed47e', True)}; }} "
-        f"Group {{ FlexWeight: 1; }} "
-        f"}} "
-        f"}} "
-        # --- colonne droite
-        f"Group #SkillToggleWrap{i} {{ Anchor: (Width: 64); LayoutMode: Top; Background: #1a3a1a(0.9); Padding: (Vertical: 6, Horizontal: 4); "
-        f"Group #SkillCd{i} {{ LayoutMode: Top; Visible: false; Background: #2a2410(0.9); Padding: (Vertical: 2); "
-        f"Label {{ Text: \"RECHARGE\"; Style: {lbl(7, '#ef9f27', True, True, 'Center')}; Anchor: (Height: 9); }} "
-        f"Label #SkillCdVal{i} {{ Text: \"\"; Style: {lbl(11, '#ef9f27', True, align='Center')}; Anchor: (Height: 14); }} }} "
-        f"Group {{ FlexWeight: 1; }} "
-        f"TextButton #SkillToggle{i} {{ Text: \"\"; Anchor: (Height: 24); Style: {button_style(13, '#7ed47e')}; }} "
-        f"Label #SkillCdTimer{i} {{ Text: \"\"; Visible: false; Anchor: (Height: 16); Style: {lbl(9, '#ef9f27', True, align='Center')}; }} "
-        f"Group {{ FlexWeight: 1; }} "
-        f"TextButton #SkillForget{i} {{ Text: \"OUBLIER\"; Visible: false; Anchor: (Height: 18); Style: {button_style(8, '#c06060', '#ff8080')}; }} "
-        f"}} "
-        f"}}"
-    )
+    segs = "\n".join(f"        Group #SkillMa{i}S{k} {{ Anchor: (Width: 19, Height: 6{', Left: 2' if k else ''}); Background: #222a36; }}" for k in range(10))
+    icons = "\n".join(f'      Group #SkIc{i}T{k} {{ Anchor: (Left: 9, Top: 9, Width: 34, Height: 34); Background: "{t}.png"; Visible: false; }}'
+                       for k, t in enumerate(THEMES))
+    return f'''Group #SkillCard{i} {{
+  Anchor: (Height: 122, Bottom: 6);
+  Visible: false;
+  Background: (TexturePath: "ApTile.png", Border: 8);
+  LayoutMode: Left;
+  Group #SkillBorder{i} {{ Anchor: (Width: 4); Background: #8899aa; }}
+  Group {{
+    Anchor: (Width: 64);
+    LayoutMode: Top;
+    Padding: (Left: 8, Top: 12);
+    Group {{
+      Anchor: (Width: 52, Height: 52);
+      Background: "ApSlot.png";
+{icons}
+    }}
+  }}
+  Group {{
+    FlexWeight: 1;
+    LayoutMode: Top;
+    Padding: (Left: 6, Right: 12, Top: 10, Bottom: 10);
+    Group {{
+      Anchor: (Height: 22);
+      LayoutMode: Left;
+      Label #SkillName{i} {{ FlexWeight: 1; Style: {lbl(15, '#ffffff', True, extra='ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9')}; }}
+      Group {{
+        Anchor: (Width: 70, Height: 20, Top: 1);
+        Background: (TexturePath: "NavButton.png", Border: 8);
+        Label #SkillRank{i} {{ Anchor: (Left: 0, Top: 0, Width: 70, Height: 20); Style: {lbl(10, '#f2c45e', True, align='Center', extra='ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7')}; }}
+      }}
+    }}
+    Group {{
+      Anchor: (Top: 2, Height: 18);
+      LayoutMode: Left;
+      Label #SkillType{i} {{ FlexWeight: 1; Style: {lbl(10, '#c8a2c8', True, True, extra='LetterSpacing: 1, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7')}; }}
+      TextButton #SkillForget{i} {{ Anchor: (Width: 70, Height: 18); Text: "OUBLIER"; Visible: false; Style: {button_style(8, '#c06060', '#ff8080')}; }}
+    }}
+    Label #SkillDesc{i} {{ Anchor: (Top: 4); FlexWeight: 1; Style: (FontSize: 12, TextColor: #d2dbe6, Wrap: true); }}
+    Group {{
+      Anchor: (Top: 4, Height: 14);
+      LayoutMode: Left;
+      Label {{ Anchor: (Width: 64); Text: "MAÎTRISE"; Style: {lbl(8, '#7f8fa3', True, extra='LetterSpacing: 1')}; }}
+      Group {{
+        FlexWeight: 1;
+        LayoutMode: Left;
+        Padding: (Top: 4);
+{segs}
+      }}
+      Label #SkillMasteryVal{i} {{ Anchor: (Width: 66); Style: {lbl(9, '#7ed47e', True, align='End')}; }}
+    }}
+  }}
+}}'''
 
 
 def block():
     ind = "            "
     out = [f"{ind}// @competences-debut (scripts/system/gen_competences_ui.py : ne pas modifier a la main)"]
-    # filtres par theme
-    out.append(f"{ind}Group #SkillFilters {{ LayoutMode: Left; Anchor: (Height: 26); Visible: false; "
-               + " ".join(f"TextButton #SkillFilter{k} {{ Text: \"{name}\"; FlexWeight: 1; Anchor: (Height: 24); "
-                          f"Style: {button_style(10, '#aab6c4', '#FFD700')}; Background: #141a24(0.85); }} Group {{ Anchor: (Width: 3); }}"
-                          for k, name in enumerate(FILTERS))
-               + " }")
-    out.append(f"{ind}Group {{ Anchor: (Height: 4); }}")
-    out.append(f"{ind}Label #SkillSummary {{ Text: \"\"; Visible: false; Anchor: (Height: 18); "
-               f"Style: {lbl(11, '#9fb0c2', align='Center')}; }}")
-    out.append(f"{ind}Group {{ Anchor: (Height: 4); }}")
-    out.append(f"{ind}// Fiches des passifs, cachees dans la vue Runes actives (sinon leurs intercalaires font defiler la page)")
+    out.append(f"{ind}// Fiches des passifs (la liste qui defile ; filtres et compteurs dans l'en-tete #SkillPager)")
     out.append(f"{ind}Group #SkillCardList {{")
     out.append(f"{ind}LayoutMode: Top;")
     for i in range(CARDS):
-        out.append(ind + card(i))
-        out.append(f"{ind}Group {{ Anchor: (Height: 5); }}")
+        out.append(ind + " ".join(l.strip() for l in card(i).split("\n") if l.strip()))   # une ligne par fiche (taille du .ui)
     out.append(f"{ind}}}")
     out.append(f"{ind}// @competences-fin")
     return "\n".join(out)
@@ -129,4 +138,7 @@ else:
     b = m.end() - 1
 s = s[:a] + block() + s[b:]
 open(UI, "w", encoding="utf-8").write(s)
-print("Onglet Competences ecrit :", CARDS, "cartes,", len(FILTERS), "filtres")
+import importlib.util as _ilu  # polices grossies (scripts/system/ui_textes.py, 2026-12-01)
+_spec = _ilu.spec_from_file_location("ui_textes", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui_textes.py"))
+_ut = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_ut); _ut.apply(UI)
+print("Fiches de passifs ecrites :", CARDS, "cartes")

@@ -20,7 +20,7 @@ import java.util.List;
  *
  * Toutes ces quetes sont dans la bibliotheque : un admin les ajoute aux civils qu'il a poses (carte « + »), les temoins a plus
  * de 5 000 blocs les uns des autres (reponse A de l'utilisateur). Les textes disent pres de quel lieu vit le suivant
- * ({lieu:<chaine>}, ChapterQuests.withPlaces), sans distance ni direction.
+ * ({lieu:&lt;chaine>}, ChapterQuests.withPlaces), sans distance ni direction.
  * Rangs : niveau 250 = rang B pour l'utilisateur, d'ou B et C (pas D).
  */
 final class QueteRoi {

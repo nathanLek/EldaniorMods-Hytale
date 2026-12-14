@@ -5,8 +5,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
@@ -57,15 +55,6 @@ public final class SculpteurDeGlace implements RuneSpell {
         Sculpture(List<List<int[]>> layers, Vector3d center) { this.layers = layers; this.center = center; }
     }
 
-    /** Premiere case libre au-dessus du sol local (de 3 au-dessus a 4 en dessous), sinon la hauteur visee. */
-    private static int floor(World world, int x, int y0, int z) {
-        for (int y = y0 + 3; y >= y0 - 4; y--) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z), above = WorldBlockUtil.getBlockType(world, x, y + 1, z);
-            if (t != null && t.getMaterial() == BlockMaterial.Solid && above != null && above.getMaterial() != BlockMaterial.Solid) return y + 1;
-        }
-        return y0;
-    }
-
     private static final class Workshop implements Instance {
         final World world;
         final TerrainRestore.Restore batch;
@@ -108,14 +97,14 @@ public final class SculpteurDeGlace implements RuneSpell {
             int fx = 0, fz = 0;                                                   // direction cardinale du regard
             if (Math.abs(fwd.x) >= Math.abs(fwd.z)) fx = fwd.x >= 0 ? 1 : -1; else fz = fwd.z >= 0 ? 1 : -1;
             int sx = -fz, sz = fx;                                                // axe en travers
-            int ax = (int) Math.floor(aim.x), az = (int) Math.floor(aim.z), base = floor(world, ax, (int) Math.floor(aim.y), az);
+            int ax = (int) Math.floor(aim.x), az = (int) Math.floor(aim.z), base = WorldBlockUtil.surfaceY(world, ax, (int) Math.floor(aim.y), az);
             List<List<int[]>> layers = new ArrayList<>();
             int height = wall ? WALL_HEIGHT : RAMP_STEPS;
             for (int k = 0; k < height; k++) layers.add(new ArrayList<>());
             for (int w = 0; w < WIDTH; w++) {
                 int off = w - WIDTH / 2;
                 if (wall) {
-                    int x = ax + sx * off, z = az + sz * off, y0 = floor(world, x, base, z);
+                    int x = ax + sx * off, z = az + sz * off, y0 = WorldBlockUtil.surfaceY(world, x, base, z);
                     for (int k = 0; k < WALL_HEIGHT; k++) layers.get(k).add(new int[]{x, y0 + k, z});
                 } else {
                     for (int step = 0; step < RAMP_STEPS; step++) {

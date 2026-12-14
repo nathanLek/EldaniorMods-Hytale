@@ -2,7 +2,7 @@ package com.eldanior.system.titles.nobility.family;
 
 /**
  * Hierarchie d'une famille noble, du bas vers le haut (2026-11-18, decision de l'utilisateur) :
- * Recrue < Chevalier < Chevalier Royal < Noble (Comte, Baron) < Seigneur < Doyen < Patriarche.
+ * Recrue &lt; Chevalier &lt; Chevalier Royal &lt; Noble (Comte, Baron) &lt; Seigneur &lt; Doyen &lt; Patriarche.
  * Seuls les Chevaliers ou plus demandent la creation d'un ordre de chevalerie (le demandeur en devient le Capitaine).
  * Le code enregistre dans PlayerLevelData.status ne change pas pour les anciens rangs : VICE (ex-Vice-Patriarche) s'affiche Seigneur.
  *

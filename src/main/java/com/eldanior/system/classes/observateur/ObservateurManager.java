@@ -33,7 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * son predecesseur et peut le revoquer. Le changement de classe garde tout (niveau, caracteristiques, runes) ; la classe
  * d'avant est notee pour lui etre rendue a la revocation ou a la renonciation.
  *
- * Fichier : <dataDir>/classes/observateur_domini.json ({"holders": {ROI: {...}}, "pending": {uuid: classe a rendre},
+ * Fichier : &lt;dataDir>/classes/observateur_domini.json ({"holders": {ROI: {...}}, "pending": {uuid: classe a rendre},
  * "aliases": {uuid: nom d'emprunt}}).
  */
 public final class ObservateurManager {

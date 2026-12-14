@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
 
@@ -58,7 +58,7 @@ final class DojoTraining {
     }
 
     /** Thread du monde. Renvoie false quand il est a son poste sans rien a faire (le poste reprend la main). */
-    static boolean tick(GuardManager.Post p, Ref<EntityStore> ref, NPCEntity npc, Vector3d at, World world, Store<EntityStore> store) {
+    static boolean tick(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Vector3d at, World world, Store<EntityStore> store) {
         State s = STATES.computeIfAbsent(p.id, k -> new State());
         long now = System.currentTimeMillis();
         try {
@@ -162,7 +162,7 @@ final class DojoTraining {
         return false;
     }
 
-    private static void back(GuardManager.Post p, State s, NPCEntity npc, long now) {
+    private static void back(GuardManager.Post p, State s, NPCComponent npc, long now) {
         release(p, s);
         s.mode = Mode.RETURN;
         s.since = now;

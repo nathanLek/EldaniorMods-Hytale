@@ -11,11 +11,12 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import org.joml.Vector3d;
 
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Inv;
 
 /**
  * Effets passifs des armes-artefacts qu'on ne peut pas exprimer en JSON, appliques par CombatStatsSystem aux degats d'un
@@ -69,7 +70,7 @@ public final class ArtefactWeapons {
     /** Identifiant de l'arme tenue par un joueur, sinon null. */
     static String held(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        var inv = player != null ? player.getInventory() : null;
+        var inv = player != null ? Inv.of(player) : null;
         ItemStack item = inv != null ? inv.getActiveHotbarItem() : null;
         return item != null && !item.isEmpty() ? item.getItemId() : null;
     }
@@ -154,7 +155,7 @@ public final class ArtefactWeapons {
         }
     }
 
-    static boolean isBehindPublic(Ref<EntityStore> attacker, Ref<EntityStore> victim, Store<EntityStore> store) {
+    public static boolean isBehindPublic(Ref<EntityStore> attacker, Ref<EntityStore> victim, Store<EntityStore> store) {
         return isBehind(attacker, victim, store);
     }
 
@@ -183,7 +184,7 @@ public final class ArtefactWeapons {
     }
 
     static boolean isDragon(Ref<EntityStore> e, Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
         String type = npc != null ? npc.getNPCTypeId() : null;
         return type != null && !type.contains("Snapdragon") && roleContains(e, store, DRAGONS);
     }
@@ -201,7 +202,7 @@ public final class ArtefactWeapons {
     }
 
     private static boolean roleContains(Ref<EntityStore> e, Store<EntityStore> store, String[] keys) {
-        NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
         String type = npc != null ? npc.getNPCTypeId() : null;
         if (type == null) return false;
         for (String k : keys) if (type.contains(k)) return true;

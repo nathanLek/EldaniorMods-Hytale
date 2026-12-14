@@ -18,8 +18,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class HologramCommand extends AbstractAsyncCommand {
+public final class HologramCommand extends AbstractAsyncCommand {
 
     // === PRESETS ===
 
@@ -34,7 +35,7 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Guerriers, Mages, Archers, Assassins, Marchands, Dragons ou meme Dieu",
             "Choisissez votre voie et ecrivez votre legende.",
             "",
-            "Tapez /es system pour commencer votre aventure !"
+            "Touche d'inventaire : le menu de votre aventure !"
     };
 
     private static final String[] CLASSES_LINES = {
@@ -59,9 +60,9 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Creez votre guilde ou rejoignez-en une",
             "pour partager tresorerie et gloire.",
             "",
-            "/es guildcreate <nom> <tag> - Creer",
-            "/es guild invite <joueur> - Inviter",
-            "/es system > Guilde pour gerer"
+            "Maitre de guilde - Fonder ou rejoindre",
+            "Touche F sur un joueur - Inviter",
+            "Menu > Guilde pour gerer"
     };
 
     private static final String[] NOBLESSE_LINES = {
@@ -74,7 +75,7 @@ public class HologramCommand extends AbstractAsyncCommand {
             "collectent les impots et emettent des decrets.",
             "",
             "Gagnez en dignite pour gravir les echelons.",
-            "/es system > Territoires"
+            "Menu > Territoires"
     };
 
     private static final String[] EGLISE_LINES = {
@@ -86,7 +87,7 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Accumulez la Foi pour monter en rang",
             "et debloquer les benedictions divines.",
             "",
-            "/es system > Titres pour voir votre rang"
+            "Menu > Titres pour voir votre rang"
     };
 
     private static final String[] MARCHE_LINES = {
@@ -96,8 +97,8 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Le Marche Noir accueille les criminels PK.",
             "",
             "/es sell <prix> - Vendre l'objet en main",
-            "/es system > Shop pour parcourir",
-            "/es system > Marche Noir (PK uniquement)",
+            "Menu > Marche pour parcourir",
+            "Menu > Marche Noir (PK uniquement)",
             "",
             "Différents PNJ Marchant existe dans le monde.",
             "afin d'assurer un commerce minimal pour les joueurs!",
@@ -111,8 +112,8 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Defiez d'autres aventuriers en duel !",
             "Le perdant cede 10% de son XP au vainqueur.",
             "",
-            "/es duel <joueur> - Defier un joueur",
-            "/es duel accept - Accepter un defi",
+            "Touche F sur un joueur - Defier en duel",
+            "Cloche du menu - Accepter un defi",
             "",
             "Attention aux zones PvP : la mort y est reelle.",
             "Les criminels PK sont marques et traques."
@@ -128,7 +129,7 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Quetes Secondaires : suivez différentes missions sur Eldanior",
             "Quetes journalieres : renouvellees chaque jour",
             "",
-            "/es system > Quetes pour consulter",
+            "Menu > Quetes pour consulter",
             "Parlez aux PNJ pour decouvrir des missions."
     };
 
@@ -142,7 +143,7 @@ public class HologramCommand extends AbstractAsyncCommand {
             "Actives : donnent un objet a utiliser",
             "",
             "Les competences evoluent en fonction de vous.",
-            "/es system > Competences pour gerer"
+            "Menu > Classes pour gerer"
     };
 
     private static final String[] DONJON_LINES = {
@@ -152,7 +153,7 @@ public class HologramCommand extends AbstractAsyncCommand {
             "redoutables et des tresors inestimables.",
             "",
             "Formez un groupe avant d'entrer !",
-            "/es system > Groupe",
+            "Menu > Groupe",
             "",
             "Il existe 3 types de Donjons:",
             "- Donjon Naturel",
@@ -181,7 +182,7 @@ public class HologramCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String action = this.actionArg.get(ctx);
@@ -223,7 +224,7 @@ public class HologramCommand extends AbstractAsyncCommand {
 
     private void handleCreate(Player sender, String text) {
         if (text == null || text.isEmpty() || "_".equals(text)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage: /es hologram create <texte> (utilisez _ pour les espaces)"));
+            Players.send(sender, Message.raw("Usage: /es hologram create <texte> (utilisez _ pour les espaces)"));
             return;
         }
         // _ = espace, | = nouvelle ligne
@@ -235,7 +236,7 @@ public class HologramCommand extends AbstractAsyncCommand {
 
         var transform = store.getComponent(ref, TransformComponent.getComponentType());
         if (transform == null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Position introuvable."));
+            Players.send(sender, Message.raw("Position introuvable."));
             return;
         }
 
@@ -255,7 +256,7 @@ public class HologramCommand extends AbstractAsyncCommand {
         HologramData data = HologramManager.create(text, x, y, z, worldName);
         HologramManager.spawnHologram(data);
 
-        sender.getPlayerRef().sendMessage(Message.raw("Hologramme cree ! ID: " + data.getId() + " | " + data.getLocationString()));
+        Players.send(sender, Message.raw("Hologramme cree ! ID: " + data.getId() + " | " + data.getLocationString()));
     }
 
     private void handlePresetMultiline(Player sender, String[] lines) {
@@ -282,32 +283,32 @@ public class HologramCommand extends AbstractAsyncCommand {
         HologramData data = HologramManager.create(java.util.List.of(lines), x, y, z, worldName);
         HologramManager.spawnHologram(data);
 
-        sender.getPlayerRef().sendMessage(Message.raw("Hologramme cree ! ID: " + data.getId() + " (" + lines.length + " lignes)"));
+        Players.send(sender, Message.raw("Hologramme cree ! ID: " + data.getId() + " (" + lines.length + " lignes)"));
     }
 
     private void handleDelete(Player sender, String id) {
         if (id == null || id.isEmpty() || "_".equals(id)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Usage: /es hologram delete <id>"));
+            Players.send(sender, Message.raw("Usage: /es hologram delete <id>"));
             return;
         }
 
         if (HologramManager.delete(id)) {
-            sender.getPlayerRef().sendMessage(Message.raw("Hologramme " + id + " supprime ! (restart pour despawn)"));
+            Players.send(sender, Message.raw("Hologramme " + id + " supprime ! (restart pour despawn)"));
         } else {
-            sender.getPlayerRef().sendMessage(Message.raw("Hologramme introuvable: " + id));
+            Players.send(sender, Message.raw("Hologramme introuvable: " + id));
         }
     }
 
     private void handleList(Player sender) {
         var all = HologramManager.getAll();
         if (all.isEmpty()) {
-            sender.getPlayerRef().sendMessage(Message.raw("Aucun hologramme."));
+            Players.send(sender, Message.raw("Aucun hologramme."));
             return;
         }
 
-        sender.getPlayerRef().sendMessage(Message.raw("=== Hologrammes (" + all.size() + ") ==="));
+        Players.send(sender, Message.raw("=== Hologrammes (" + all.size() + ") ==="));
         for (HologramData h : all) {
-            sender.getPlayerRef().sendMessage(Message.raw("" + h.getId() + " | " + h.getText() + " | " + h.getLocationString()));
+            Players.send(sender, Message.raw("" + h.getId() + " | " + h.getText() + " | " + h.getLocationString()));
         }
     }
 
@@ -326,7 +327,7 @@ public class HologramCommand extends AbstractAsyncCommand {
                 worldName, pos.x, pos.y, pos.z);
 
         if (arena == null || arena.getType() != com.eldanior.system.territory.ParcelType.ARENA) {
-            sender.getPlayerRef().sendMessage(Message.raw("Vous devez etre dans une arene !"));
+            Players.send(sender, Message.raw("Vous devez etre dans une arene !"));
             return;
         }
 
@@ -334,30 +335,30 @@ public class HologramCommand extends AbstractAsyncCommand {
                 arena.getId(), pos.x, pos.y + 2.0, pos.z, worldName);
 
         if (holoId != null) {
-            sender.getPlayerRef().sendMessage(Message.raw("Hologramme d'arene cree ! (" + holoId + ")"));
-            sender.getPlayerRef().sendMessage(Message.raw("Classement top 5 de " + arena.getName().replace('_', ' ')));
-            sender.getPlayerRef().sendMessage(Message.raw("Mise a jour automatique toutes les 60 secondes."));
+            Players.send(sender, Message.raw("Hologramme d'arene cree ! (" + holoId + ")"));
+            Players.send(sender, Message.raw("Classement top 5 de " + arena.getName().replace('_', ' ')));
+            Players.send(sender, Message.raw("Mise a jour automatique toutes les 60 secondes."));
         } else {
-            sender.getPlayerRef().sendMessage(Message.raw("Erreur lors de la creation de l'hologramme."));
+            Players.send(sender, Message.raw("Erreur lors de la creation de l'hologramme."));
         }
     }
 
     private void sendHelp(Player sender) {
-        sender.getPlayerRef().sendMessage(Message.raw("=== Hologrammes ==="));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram create <texte> — Cree (_ = espace, | = ligne)"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram delete <id> — Supprime"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram list — Liste"));
-        sender.getPlayerRef().sendMessage(Message.raw("--- Presets ---"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram welcome — Bienvenue"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram classes — Maitre des Classes"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram guilde — Hall des Guildes"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram noblesse — Palais Royal"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram eglise — Cathedrale Sacree"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram marche — Place du Marche"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram combat — Arene de Combat"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram quetes — Panneau des Quetes"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram competences — Tour des Competences"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram famille — Manoir des Familles"));
-        sender.getPlayerRef().sendMessage(Message.raw("/es hologram donjon — Portail de Donjon"));
+        Players.send(sender, Message.raw("=== Hologrammes ==="));
+        Players.send(sender, Message.raw("/es hologram create <texte> — Cree (_ = espace, | = ligne)"));
+        Players.send(sender, Message.raw("/es hologram delete <id> — Supprime"));
+        Players.send(sender, Message.raw("/es hologram list — Liste"));
+        Players.send(sender, Message.raw("--- Presets ---"));
+        Players.send(sender, Message.raw("/es hologram welcome — Bienvenue"));
+        Players.send(sender, Message.raw("/es hologram classes — Maitre des Classes"));
+        Players.send(sender, Message.raw("/es hologram guilde — Hall des Guildes"));
+        Players.send(sender, Message.raw("/es hologram noblesse — Palais Royal"));
+        Players.send(sender, Message.raw("/es hologram eglise — Cathedrale Sacree"));
+        Players.send(sender, Message.raw("/es hologram marche — Place du Marche"));
+        Players.send(sender, Message.raw("/es hologram combat — Arene de Combat"));
+        Players.send(sender, Message.raw("/es hologram quetes — Panneau des Quetes"));
+        Players.send(sender, Message.raw("/es hologram competences — Tour des Competences"));
+        Players.send(sender, Message.raw("/es hologram famille — Manoir des Familles"));
+        Players.send(sender, Message.raw("/es hologram donjon — Portail de Donjon"));
     }
 }

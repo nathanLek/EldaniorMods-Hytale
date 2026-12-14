@@ -3,7 +3,6 @@ package com.eldanior.system.territory.pancarte;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.gui.tabs.ProprietesTab;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelEconomyManager;
@@ -21,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Pancarte de propriete (demande du 2026-11-12) : un panneau pose pres d'un bien et lie a sa zone. F dessus ouvre une fenetre
@@ -213,14 +213,10 @@ public final class Pancartes {
         return pr != null && pr.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
     }
 
-    static UUID uuid(PlayerRef pr) {
-        try { return pr != null ? UUIDExtractor.getUUID(pr) : null; } catch (Exception e) { return null; }
-    }
-
     /** Proprietaire (joueur) de la zone, ou admin : voit la carte de gestion. */
     public static boolean manages(ParcelData p, PlayerRef pr) {
         if (p == null || pr == null) return false;
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         return admin(pr) || (u != null && p.isOwner(u));
     }
 
@@ -236,7 +232,7 @@ public final class Pancartes {
         int[] c = coords(key);
         String world = world(key);
         boolean admin = admin(pr);
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         List<ParcelData> out = new ArrayList<>();
         for (ParcelData p : ParcelManager.getAll()) {
             if (!world.equals(p.getWorld()) || !LINKABLE.contains(p.getType())) continue;
@@ -287,7 +283,7 @@ public final class Pancartes {
     }
 
     public static String buy(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef pr, ParcelData p) {
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         if (u == null) return "Joueur introuvable.";
         if (!p.isForSale()) return "Ce bien n'est pas à vendre.";
         if (p.isOwner(u)) return "Ce bien est déjà à vous.";
@@ -310,7 +306,7 @@ public final class Pancartes {
     }
 
     public static String rent(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef pr, ParcelData p) {
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         if (u == null) return "Joueur introuvable.";
         if (!p.isForRent() || p.getRenterUUID() != null) return "Ce bien n'est pas à louer.";
         if (p.isOwner(u)) return "Vous êtes le propriétaire de ce bien.";
@@ -320,7 +316,7 @@ public final class Pancartes {
     }
 
     public static String renew(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef pr, ParcelData p) {
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         if (u == null || !p.isRented() || !u.equals(p.getRenterUUID())) return "Vous ne louez pas ce bien.";
         if (p.getRentPrice() <= 0) return "Ce bien n'a pas de loyer.";
         if (p.getEvictionAt() > 0) return "Le propriétaire vous a donné congé : le bail ne peut plus être prolongé.";
@@ -331,7 +327,7 @@ public final class Pancartes {
     }
 
     public static String quit(PlayerRef pr, ParcelData p) {
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         if (u == null || !p.isRented() || !u.equals(p.getRenterUUID())) return "Vous ne louez pas ce bien.";
         ParcelManager.quitRental(p.getId());
         return null;
@@ -407,7 +403,7 @@ public final class Pancartes {
      * est loue n'invite personne : il peut seulement donner congé). Les admins toujours.
      */
     public static boolean managesAccess(ParcelData p, PlayerRef pr) {
-        UUID u = uuid(pr);
+        UUID u = Players.uuid(pr);
         if (isRenter(p, u)) return true;
         if (admin(pr)) return true;
         return u != null && p.isOwner(u) && !rented(p);
@@ -416,7 +412,7 @@ public final class Pancartes {
     static String invite(ParcelData p, String name) {
         if (name == null || name.isBlank()) return "Indiquez le nom d'un joueur connecté.";
         PlayerRef target = Universe.get().getPlayerByUsername(name.trim(), com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
-        UUID t = uuid(target);
+        UUID t = Players.uuid(target);
         if (t == null) return "Aucun joueur connecté ne s'appelle « " + name.trim() + " ».";
         if (p.isMember(t)) return target.getUsername() + " a déjà accès à ce bien.";
         p.addMember(t, ParcelRole.MEMBER);

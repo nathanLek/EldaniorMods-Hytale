@@ -730,6 +730,9 @@ def build_sets(res, preview=None):
     # Percee (refaite le 2026-11-12) : animations composees dans percee_anims.py (fente, posture, gatotsu...)
     import percee_anims
     percee_anims.add_to_sets(vanilla, put, (drawn, sheathed), errors)
+    # Execution Celeste (refaite le 2026-11-29) : execution_anims.py (aussi lance seul : il ecrit aussi les trajectoires)
+    import execution_anims
+    execution_anims.add_to_sets(put, (drawn, sheathed))
 
     a, errors["GardeFourreau"] = garde_fourreau(vanilla)
     sheathed["Animations"]["Guard"] = {"ThirdPerson": put("Garde_Fourreau_Parade", a), "FirstPerson": fps_hidden,

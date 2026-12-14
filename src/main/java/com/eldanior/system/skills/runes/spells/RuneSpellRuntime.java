@@ -57,18 +57,67 @@ public final class RuneSpellRuntime {
         if (uuid != null) silencedUntil.merge(uuid, until, Math::max);
     }
 
-    /** Appele par l'interaction JSON : le sort part au prochain tick du lanceur. */
-    static void queue(Ref<EntityStore> caster, String spellId) {
-        RuneSpell spell = get(spellId);
-        if (spell == null) { EldaniorLogger.warn("[RuneSpell] Sort inconnu : " + spellId + " (enregistre-le dans RuneSpells)"); return; }
+    /** Runes lancees depuis leur objet en attente de leur tick : cout en mana cumule (passifs de rune, 2026-11-29). */
+    private static final Map<UUID, Float> runeCasts = new ConcurrentHashMap<>();
+    /** Sorts deja lances depuis un objet de rune (les autres : mousquets, armes, duel...). */
+    private static final Set<String> runeSpellIds = ConcurrentHashMap.newKeySet();
+    /** Instances nees d'une rune (Affinite Runique sur leurs degats). */
+    private static final Set<RuneSpell.Instance> runeInstances =
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+    private static final ThreadLocal<Boolean> RUNE_CONTEXT = ThreadLocal.withInitial(() -> false);
+
+    /** true pendant le lancement ou le tick d'un sort ne d'une rune (SpellFx.damage : Affinite Runique). */
+    static boolean inRune() { return RUNE_CONTEXT.get(); }
+
+    /** Lancement d'une rune depuis son objet (RuneSpellInteraction) : comme queue, plus les passifs de rune au depart. */
+    static void queue(Ref<EntityStore> caster, String spellId, boolean rune, float manaCost) {
+        if (rune && statutSilenced(caster)) return;                               // Malediction du Silence (2026-11-29)
+        if (!queue(caster, spellId) || !rune) return;
+        runeSpellIds.add(spellId);
         UUID uuid = SpellFx.uuid(caster, caster.getStore());
-        if (uuid == null) return;
+        if (uuid != null) runeCasts.merge(uuid, Math.max(0f, manaCost), Float::sum);
+    }
+
+    /** Malediction du Silence : la rune se dissipe (le joueur est prevenu, au plus une fois par seconde). */
+    private static final Map<UUID, Long> silenceNotice = new ConcurrentHashMap<>();
+
+    private static boolean statutSilenced(Ref<EntityStore> caster) {
+        try {
+            var store = caster.getStore();
+            var data = store.getComponent(caster, com.eldanior.system.EldaniorSystem.get().getPlayerLevelDataType());
+            if (!com.eldanior.system.statuts.Statuts.silenced(data)) return false;
+            UUID uuid = SpellFx.uuid(caster, store);
+            long now = System.currentTimeMillis();
+            Long last = uuid != null ? silenceNotice.get(uuid) : null;
+            if (uuid != null && (last == null || now - last > 1000)) {
+                silenceNotice.put(uuid, now);
+                var pr = store.getComponent(caster, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
+                if (pr != null) com.eldanior.system.Leveling.utils.NotificationHelper.sendWarning(pr, "Malédiction du Silence : la rune se dissipe.");
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Appele par l'interaction JSON : le sort part au prochain tick du lanceur. */
+    static boolean queue(Ref<EntityStore> caster, String spellId) {
+        RuneSpell spell = get(spellId);
+        if (spell == null) { EldaniorLogger.warn("[RuneSpell] Sort inconnu : " + spellId + " (enregistre-le dans RuneSpells)"); return false; }
+        UUID uuid = SpellFx.uuid(caster, caster.getStore());
+        if (uuid == null) return false;
         Long silenced = silencedUntil.get(uuid);
         if (silenced != null) {
-            if (System.currentTimeMillis() < silenced) return;                    // la rune se dissipe dans le silence
+            if (System.currentTimeMillis() < silenced) return false;              // la rune se dissipe dans le silence
             silencedUntil.remove(uuid, silenced);
         }
         pending.computeIfAbsent(uuid, k -> new ConcurrentLinkedQueue<>()).add(spell);
+        return true;
+    }
+
+    /** Fait avancer une instance hors rune (ex. dash de l'esquive automatique) avec les sorts du joueur, des son prochain tick. */
+    static void attach(UUID uuid, RuneSpell.Instance instance) {
+        if (uuid != null && instance != null) active.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(instance);
     }
 
     /** A appeler depuis Instance.abort() : l'entite sera retiree au prochain tick d'un joueur du meme monde. */
@@ -125,7 +174,8 @@ public final class RuneSpellRuntime {
     public static boolean isSummonRole(String npcTypeId) {
         return npcTypeId != null && (npcTypeId.startsWith("Eldanior_Clone_") || npcTypeId.startsWith("Eldanior_Summon_") || npcTypeId.equals("Eldanior_Doppel")
                 || npcTypeId.startsWith("Eldanior_Familier_")                       // familiers : PV, niveau et nom geres par FamilierManager
-                || npcTypeId.equals(com.eldanior.system.dojo.Mannequins.ID));       // mannequin du dojo : vie, plaque geres par Mannequins
+                || npcTypeId.equals(com.eldanior.system.dojo.Mannequins.ID)         // mannequin du dojo : vie, plaque geres par Mannequins
+                || npcTypeId.equals(com.eldanior.system.corps.CorpsManager.ROLE));  // corps laisse a la mort (2026-11-29)
     }
 
     static boolean isDying(Ref<EntityStore> summon) { return summon != null && dying.contains(summon); }
@@ -267,15 +317,37 @@ public final class RuneSpellRuntime {
         Queue<RuneSpell> queue = pending.get(uuid);
         if (queue != null) {
             for (RuneSpell spell; (spell = queue.poll()) != null; ) {
+                boolean rune = runeSpellIds.contains(spell.id());
+                RUNE_CONTEXT.set(rune);
                 try {
                     RuneSpell.Instance instance = spell.start(caster, store, cb);
                     com.eldanior.system.skills.runes.RuneStats.onCast(uuid, spell.id());   // statistiques admin
-                    if (instance != null) active.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(instance);
+                    if (instance != null) {
+                        if (rune) runeInstances.add(instance);
+                        active.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(instance);
+                    }
                 } catch (Exception e) {
                     EldaniorLogger.error("[RuneSpell] " + spell.id() + " : lancement", e);
+                } finally {
+                    RUNE_CONTEXT.set(false);
                 }
             }
             if (queue.isEmpty()) pending.remove(uuid);
+        }
+        Float runeCost = runeCasts.remove(uuid);
+        if (runeCost != null) {
+            try { com.eldanior.system.skills.skillsInteraction.PassiveHooks.onRuneCast(uuid, caster, store, runeCost); }
+            catch (Exception e) { EldaniorLogger.error("[RuneSpell] passifs de rune", e); }
+            try {                                                                    // Mana Fele : la rune coute plus (2026-11-29)
+                var data = store.getComponent(caster, com.eldanior.system.EldaniorSystem.get().getPlayerLevelDataType());
+                float extra = runeCost * com.eldanior.system.statuts.Statuts.runeCostExtra(data);
+                if (extra > 0f) {
+                    var map = store.getComponent(caster, com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType());
+                    int manaId = com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getMana();
+                    var mana = map != null ? map.get(manaId) : null;
+                    if (mana != null) map.setStatValue(manaId, Math.max(0f, mana.get() - extra));
+                }
+            } catch (Exception e) { EldaniorLogger.error("[RuneSpell] cout du Mana Fele", e); }
         }
         List<RuneSpell.Instance> list = active.get(uuid);
         Queue<Click> pendingClicks = clicks.remove(uuid);
@@ -292,17 +364,22 @@ public final class RuneSpellRuntime {
             last[b] = nowClick;
             for (RuneSpell.Instance instance : list) {
                 if (!instance.listensClicks()) continue;
+                RUNE_CONTEXT.set(runeInstances.contains(instance));
                 try { instance.onClick(c.left(), c.target(), caster, store, cb); } catch (Exception e) { EldaniorLogger.error("[RuneSpell] clic", e); }
+                finally { RUNE_CONTEXT.set(false); }
             }
         }
         long now = System.currentTimeMillis();
         for (RuneSpell.Instance instance : list) {
             boolean done;
+            RUNE_CONTEXT.set(runeInstances.contains(instance));
             try {
                 done = !caster.isValid() || instance.tick(caster, now, store, cb);
             } catch (Exception e) {
                 EldaniorLogger.error("[RuneSpell] sort interrompu sur erreur", e);
                 done = true;
+            } finally {
+                RUNE_CONTEXT.set(false);
             }
             if (!done) continue;
             try { instance.cleanup(cb); } catch (Exception e) { EldaniorLogger.error("[RuneSpell] nettoyage", e); }

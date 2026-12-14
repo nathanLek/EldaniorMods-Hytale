@@ -7,19 +7,18 @@ import com.eldanior.system.titles.nobility.NobilityManager;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.eldanior.system.titles.church.ChurchManager;
 import com.eldanior.system.titles.church.ChurchRank;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.*;
+import com.eldanior.system.util.Inv;
 
 public class AdminTab {
 
@@ -43,69 +42,6 @@ public class AdminTab {
         final List<String> cachedPlayerNames = new ArrayList<>();
         int selectedPlayer = -1;
         String pendingCommand = "";
-    }
-
-    public static void populate(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store) {
-        // Stats serveur
-        ui.set("#AdminStatMobs.Text", String.valueOf(com.eldanior.system.config.configs.MobXP.getTotalMobCount()));
-        ui.set("#AdminStatNpcs.Text", String.valueOf(com.eldanior.system.config.configs.MobXP.getTotalNpcCount()));
-        ui.set("#AdminStatClasses.Text", String.valueOf(com.eldanior.system.classes.ClassManager.getAll().size()));
-        ui.set("#AdminStatTitres.Text", String.valueOf(com.eldanior.system.titles.TitleManager.getAll().size()));
-        ui.set("#AdminStatSkills.Text", String.valueOf(com.eldanior.system.skills.skillsInteraction.PassiveSkill.values().length));
-        ui.set("#AdminStatQuetes.Text", String.valueOf(com.eldanior.system.quest.QuestManager.getAllQuests().size()));
-        ui.set("#AdminStatPlayers.Text", String.valueOf(Universe.get().getPlayers().size()));
-
-        AdminTabState st = getState();
-        st.cachedPlayerNames.clear();
-        for (PlayerRef pRef : Universe.get().getPlayers()) {
-            if (st.cachedPlayerNames.size() >= MAX_PLAYER_SLOTS) break;
-            st.cachedPlayerNames.add(pRef.getUsername());
-        }
-
-        // Player selector buttons
-        for (int i = 0; i < MAX_PLAYER_SLOTS; i++) {
-            if (i < st.cachedPlayerNames.size()) {
-                ui.set("#ASelPlayer" + i + ".Visible", true);
-                ui.set("#ASelPlayer" + i + ".Text", st.cachedPlayerNames.get(i));
-            } else {
-                ui.set("#ASelPlayer" + i + ".Visible", false);
-            }
-        }
-
-        // Show action panel if a player is selected
-        boolean hasSelection = st.selectedPlayer >= 0 && st.selectedPlayer < st.cachedPlayerNames.size();
-        ui.set("#AdminActionPanel.Visible", hasSelection);
-
-        if (hasSelection) {
-            String name = st.cachedPlayerNames.get(st.selectedPlayer);
-            ui.set("#AdminSelectedName.Text", "Joueur : " + name);
-
-            // Load target player info
-            PlayerRef targetRef = Universe.get().getPlayerByUsername(name, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
-            if (targetRef != null) {
-                try {
-                    var tRef = targetRef.getReference();
-                    if (tRef != null) {
-                        var tStore = tRef.getStore();
-                        PlayerLevelData tData = tStore.getComponent(tRef, EldaniorSystem.get().getPlayerLevelDataType());
-                        if (tData != null) {
-                            ui.set("#AdminTargetInfo.Text",
-                                "Lv." + tData.getLevel() + " | " + tData.getPlayerClass() +
-                                " | " + tData.getNobilityRank() + " | " + tData.getChurchRank() +
-                                " | " + tData.getMoney() + " Or" +
-                                (tData.isPK() ? " | PK" : ""));
-                        }
-                    }
-                } catch (Exception e) { EldaniorLogger.error("AdminTab", e); }
-            }
-        }
-
-    }
-
-    public static void selectPlayer(int index) {
-        AdminTabState st = getState();
-        st.selectedPlayer = index;
-        st.pendingCommand = "";
     }
 
     public static void selectPlayerByName(String name) {
@@ -132,126 +68,6 @@ public class AdminTab {
             st.selectedPlayer = MAX_PLAYER_SLOTS - 1;
         }
         st.pendingCommand = "";
-    }
-
-    public static void setPendingCommand(String template) {
-        AdminTabState st = getState();
-        String playerName = getSelectedPlayerName();
-        st.pendingCommand = template.replace("<player>", playerName != null ? playerName : "???");
-    }
-
-    public static String getPendingCommand() { return getState().pendingCommand; }
-
-    public static String getSelectedPlayerName() {
-        AdminTabState st = getState();
-        if (st.selectedPlayer < 0 || st.selectedPlayer >= st.cachedPlayerNames.size()) return null;
-        return st.cachedPlayerNames.get(st.selectedPlayer);
-    }
-
-    /**
-     * Execute la commande pendante directement cote serveur.
-     * Verifie la permission admin avant execution.
-     */
-    public static boolean executePendingCommand(Ref<EntityStore> ref, Store<EntityStore> store) {
-        AdminTabState st = getState();
-        String pendingCommand = st.pendingCommand;
-        if (pendingCommand == null || pendingCommand.isEmpty()) return false;
-
-        // Verification permission admin
-        Player adminCheck = store.getComponent(ref, Player.getComponentType());
-        if (adminCheck == null || !adminCheck.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)) {
-            return false;
-        }
-        if (pendingCommand.contains("<") || pendingCommand.contains(">")) return false; // Non rempli
-
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null) return false;
-
-        // Parser la commande et executer
-        String[] parts = pendingCommand.split("\\s+");
-        if (parts.length == 0) return false;
-
-        try {
-            switch (parts[0]) {
-                case "titleadmin" -> {
-                    if (parts.length >= 4) {
-                        String action = parts[1]; // grant/remove/reset
-                        String target = parts[2];
-                        String titleId = parts[3];
-                        PlayerRef targetRef = Universe.get().getPlayerByUsername(target, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
-                        if (targetRef == null) { player.getPlayerRef().sendMessage(Message.raw("Joueur introuvable: " + target)); return false; }
-
-                        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
-                            if ("grant".equals(action)) { data.addTitle(titleId); targetRef.sendMessage(Message.raw("Titre accorde: " + titleId)); }
-                            else if ("remove".equals(action)) { data.removeTitle(titleId); targetRef.sendMessage(Message.raw("Titre retire: " + titleId)); }
-                            else if ("reset".equals(action)) { data.resetTitles(); targetRef.sendMessage(Message.raw("Titres reinitialises")); }
-                        });
-                    }
-                }
-                case "familyset" -> {
-                    if (parts.length >= 3) {
-                        String target = parts[1];
-                        String familyId = parts[2];
-                        PlayerRef targetRef = Universe.get().getPlayerByUsername(target, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
-                        if (targetRef == null) { player.getPlayerRef().sendMessage(Message.raw("Joueur introuvable: " + target)); return false; }
-
-                        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
-                            data.setNobleFamilyId(familyId);
-                            data.setStatus("PATRIARCH");
-                            com.eldanior.system.titles.nobility.family.FamilyManager.claimFamily(familyId);
-                            targetRef.sendMessage(Message.raw("Famille assignee: " + familyId));
-                        });
-                    }
-                }
-                case "setlevel" -> {
-                    if (parts.length >= 3) {
-                        String target = parts[1];
-                        int level = Integer.parseInt(parts[2]);
-                        PlayerRef targetRef = Universe.get().getPlayerByUsername(target, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
-                        if (targetRef == null) return false;
-                        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
-                            int old = data.getLevel(); data.setLevel(level); data.setExperience(0);
-                            int gained = Math.max(0, level - old) * 3;
-                            if (gained > 0) data.setAttributePoints(data.getAttributePoints() + gained);
-                            targetRef.sendMessage(Message.raw("Niveau: " + level));
-                        });
-                    }
-                }
-                case "addxp" -> {
-                    if (parts.length >= 3) {
-                        String target = parts[1];
-                        int amount = Integer.parseInt(parts[2]);
-                        PlayerRef targetRef = Universe.get().getPlayerByUsername(target, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
-                        if (targetRef == null) return false;
-                        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
-                            data.addExperience(amount);
-                            targetRef.sendMessage(Message.raw("+" + amount + " XP"));
-                        });
-                    }
-                }
-                case "guildcreate" -> {
-                    if (parts.length >= 3) {
-                        player.getPlayerRef().sendMessage(Message.raw("Tapez dans le chat: /es guildcreate " + parts[1] + " " + parts[2]));
-                    }
-                }
-                case "guilddisband" -> {
-                    player.getPlayerRef().sendMessage(Message.raw("Tapez dans le chat: /es guilddisband"));
-                }
-                case "bankGive" -> {
-                    if (parts.length >= 2) {
-                        player.getPlayerRef().sendMessage(Message.raw("Tapez dans le chat: /es bankGive " + parts[1]));
-                    }
-                }
-                default -> {
-                    player.getPlayerRef().sendMessage(Message.raw("Commande inconnue: " + parts[0]));
-                    return false;
-                }
-            }
-        } catch (Exception e) {
-            player.getPlayerRef().sendMessage(Message.raw("Erreur: " + e.getMessage()));
-            return false;
-        }
-        return true;
     }
 
     // ==================== HANDLERS ====================
@@ -287,7 +103,7 @@ public class AdminTab {
             data.setQuestData("");
             data.setCooldownData("");
             try {
-                java.util.UUID resetUUID = UUIDExtractor.getUUID(targetRef);
+                java.util.UUID resetUUID = targetRef.getUuid();
                 com.eldanior.system.quest.QuestManager.getPlayerQuests(resetUUID).clear();
             } catch (Exception e) { EldaniorLogger.error("AdminTab", e); }
 
@@ -309,8 +125,8 @@ public class AdminTab {
                 if (eRef != null) {
                     var s = eRef.getStore();
                     com.hypixel.hytale.server.core.entity.entities.Player p = s.getComponent(eRef, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
-                    if (p != null && p.getInventory() != null) {
-                        var hotbar = p.getInventory().getHotbar();
+                    if (p != null && p.getReference() != null) {
+                        var hotbar = Inv.of(p).getHotbar();
                         if (hotbar != null) {
                             for (short i = 0; i < 9; i++) {
                                 if (hotbar.getItemStack(i) != null) {
@@ -330,7 +146,7 @@ public class AdminTab {
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
         return executeOnTarget(targetRef, (tRef, tStore, data) -> {
-            data.addExperience(amount);
+            data.addExperienceRaw(amount);
             targetRef.sendMessage(Message.raw("+" + amount + " XP !"));
         });
     }
@@ -361,7 +177,7 @@ public class AdminTab {
         if (targetRef == null) return false;
         return executeOnTarget(targetRef, (tRef, tStore, data) -> {
             data.setForcePK(!data.isForcePK());
-            java.util.UUID uuid = com.eldanior.system.config.UUIDExtractor.getUUID(targetRef);
+            java.util.UUID uuid = targetRef.getUuid();
             if (data.isForcePK()) {                                       // PK force : 1 000 or de prime, inscrit au tableau
                 data.addBounty(1_000);
                 com.eldanior.system.quest.QuestManager.registerBounty(uuid, targetRef.getUsername(), data.getLevel(), data.getBounty());

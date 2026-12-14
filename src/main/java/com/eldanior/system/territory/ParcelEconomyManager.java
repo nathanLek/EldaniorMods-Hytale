@@ -1,11 +1,7 @@
 package com.eldanior.system.territory;
 
 import com.eldanior.system.config.TaxConfig;
-import com.eldanior.system.guild.GuildManager;
-import com.eldanior.system.guild.Guild;
-import com.eldanior.system.titles.nobility.family.FamilyManager;
 
-import com.eldanior.system.economy.TransactionLogger;
 
 import java.util.*;
 
@@ -13,8 +9,6 @@ public class ParcelEconomyManager {
 
     public static final float TAX_RATE = TaxConfig.TRANSACTION_TAX_RATE;
     private static long lastTaxCollection = 0;
-    private static final long TAX_INTERVAL = 7L * 24 * 60 * 60 * 1000; // 7 jours
-
     public static void init() {
         lastTaxCollection = System.currentTimeMillis();
         System.out.println("[Eldanior] ParcelEconomyManager initialise. Taxe: " + (int)(TAX_RATE * 100) + "%");
@@ -106,162 +100,13 @@ public class ParcelEconomyManager {
 
     // ==================== IMPOTS HEBDOMADAIRES ====================
 
-    /**
-     * Collecte les impots hebdomadaires : chaque parcelle de type TERRITORY,
-     * GRAND_TERRITORY ou KINGDOM preleve un pourcentage (defini dans TaxConfig)
-     * de la tresorerie de ses enfants directs.
-     *
-     * Appele periodiquement par PersistenceManager (toutes les 5 minutes),
-     * mais ne s'execute reellement que si 7 jours se sont ecoules depuis
-     * la derniere collecte de chaque parcelle (via canCollectTax()).
-     */
-    public static void collectWeeklyTaxes() {
-        // Verifier les locations expirees avant de collecter les impots
-        evictExpiredRentals();
-
-        long now = System.currentTimeMillis();
-        boolean changed = false;
-
-        for (ParcelData collector : ParcelManager.getAll()) {
-            // Seuls TERRITORY, GRAND_TERRITORY, KINGDOM collectent
-            double rate = TaxConfig.getCollectionRate(collector.getType());
-            if (rate <= 0.0) continue;
-
-            // Cooldown de 7 jours par parcelle
-            if (!collector.canCollectTax()) continue;
-
-            // Collecter depuis les enfants directs
-            List<String> childrenIds = ParcelManager.getChildrenOf(collector.getId());
-            if (childrenIds.isEmpty()) continue;
-
-            long totalCollected = 0;
-
-            for (String childId : childrenIds) {
-                ParcelData child = ParcelManager.get(childId);
-                if (child == null) continue;
-
-                long childTreasury = child.getTreasury();
-                if (childTreasury <= 0) continue;
-
-                long amount = (long) (childTreasury * rate);
-                if (amount <= 0) continue;
-
-                child.addTreasury(-amount);
-                totalCollected += amount;
-
-                System.out.println("[Economy] Impot hebdo: " + amount + " Or preleve de "
-                        + child.getName() + " (" + child.getType().getLabel() + ")"
-                        + " -> " + collector.getName() + " (" + collector.getType().getLabel() + ")"
-                        + " [" + (int)(rate * 100) + "%]");
-                TransactionLogger.logTax(child.getName(), child.getType().getLabel(),
-                        amount, collector.getName());
-            }
-
-            if (totalCollected > 0) {
-                collector.addTreasury(totalCollected);
-                collector.setLastTaxCollection(now);
-                collector.setLastTaxAmount(totalCollected);
-                changed = true;
-
-                System.out.println("[Economy] " + collector.getName()
-                        + " a collecte " + totalCollected + " Or d'impots hebdomadaires");
-
-                // Redistribuer vers la famille/guilde associee si applicable
-                sendToFamilyOrGuild(collector, totalCollected);
-            } else {
-                // Marquer la collecte meme si rien a prelever (eviter retry inutile)
-                collector.setLastTaxCollection(now);
-                collector.setLastTaxAmount(0);
-                changed = true;
-            }
-        }
-
-        if (changed) {
-            ParcelManager.save();
-        }
-    }
-
-    /**
-     * Envoie les fonds de la parcelle a la famille ou guilde associee.
-     */
-    private static void sendToFamilyOrGuild(ParcelData parcel, long amount) {
-        if (amount <= 0) return;
-
-        // Guilde
-        String guildId = parcel.getGuildId();
-        if (guildId != null && !guildId.isEmpty()) {
-            try {
-                Guild guild = GuildManager.get(guildId);
-                if (guild != null) {
-                    guild.addTreasury(amount);
-                    parcel.addTreasury(-amount);
-                    System.out.println("[Economy] " + parcel.getName() + " -> " + amount + " Or -> Guilde " + guild.getName());
-                    TransactionLogger.logGuildTreasury(guild.getName(), amount, "recoit (impot de " + parcel.getName() + ")");
-                }
-            } catch (Exception e) {
-                System.err.println("[Economy] Erreur guilde: " + e.getMessage());
-            }
-            return;
-        }
-
-        // Famille noble
-        String familyId = parcel.getFamilyId();
-        if (familyId != null && !familyId.isEmpty()) {
-            try {
-                var runtimeData = FamilyManager.getRuntimeData(familyId);
-                if (runtimeData != null) {
-                    runtimeData.addTreasury(amount);
-                    parcel.addTreasury(-amount);
-                    System.out.println("[Economy] " + parcel.getName() + " -> " + amount + " Or -> Famille " + familyId);
-                    TransactionLogger.logFamilyTreasury(familyId, amount, parcel.getName());
-                }
-            } catch (Exception e) {
-                System.err.println("[Economy] Erreur famille: " + e.getMessage());
-            }
-        }
-    }
-
-    /**
+    /*
      * Remonte la hierarchie en distribuant l'argent.
      * Chaque niveau garde 70% et envoie 30% au parent.
      * Si le parent est un Royaume, il recoit tout le reste.
      */
 
     // ==================== EVICTION LOCATIONS EXPIREES ====================
-
-    /**
-     * Parcourt toutes les parcelles louees et evince les locataires
-     * dont la location a expire ET dont la periode de grace (24h) est terminee.
-     * Appele automatiquement par collectWeeklyTaxes() toutes les 5 minutes.
-     */
-    public static void evictExpiredRentals() {
-        boolean changed = false;
-
-        for (ParcelData parcel : ParcelManager.getAll()) {
-            // Seulement les parcelles actuellement louees et expirees
-            if (!parcel.isRentExpired()) continue;
-
-            // Respecter la periode de grace de 24h
-            if (parcel.isInGracePeriod()) continue;
-
-            // Grace period ecoulee -> eviction
-            String parcelName = parcel.getName();
-            String parcelId = parcel.getId();
-            System.out.println("[Economy] Location expiree: eviction de la parcelle "
-                    + parcelName + " (id=" + parcelId + ")");
-            TransactionLogger.logRentEviction(parcelName, parcelId);
-
-            // 2026-11-17 : fin de location seulement (evict effacait aussi le proprietaire du bien)
-            ParcelManager.quitRental(parcelId);
-            changed = true;
-        }
-
-        if (changed) {
-            // evict() appelle deja save() individuellement,
-            // pas besoin d'un save supplementaire
-            System.out.println("[Economy] Evictions de locations expirees terminees.");
-        }
-    }
 
     // ==================== TAXE DU COMMERCE (demande du 2026-11-11) ====================
 

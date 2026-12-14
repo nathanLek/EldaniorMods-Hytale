@@ -45,7 +45,7 @@ public final class PilierDuMonde implements RuneSpell {
         World world = SpellFx.world(store);
         if (SpellFx.position(caster, store) == null || world == null) return null;
         Vector3d aim = SpellFx.targetPoint(caster, store, RANGE, RANGE);
-        int bx = (int) Math.floor(aim.x), bz = (int) Math.floor(aim.z), by = floor(world, bx, (int) Math.floor(aim.y), bz);
+        int bx = (int) Math.floor(aim.x), bz = (int) Math.floor(aim.z), by = WorldBlockUtil.surfaceY(world, bx, (int) Math.floor(aim.y), bz);
         Vector3d base = new Vector3d(bx + 0.5, by, bz + 0.5);
         for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, base, LAUNCH_RADIUS + GROUND_TOLERANCE, store)) {   // projetes par la sortie
             Vector3d p = SpellFx.position(e, store);
@@ -61,15 +61,6 @@ public final class PilierDuMonde implements RuneSpell {
         SpellFx.sound(SFX_RISE, base, cb);
         SpellFx.shake(base, 25, "Impact_Strong", store);
         return new Pillar(world, base, by, columns, TerrainRestore.open(world, now + DURATION_MS), now);
-    }
-
-    /** Premiere case libre au-dessus du sol local (de 3 au-dessus a 4 en dessous), sinon la hauteur visee. */
-    private static int floor(World world, int x, int y0, int z) {
-        for (int y = y0 + 3; y >= y0 - 4; y--) {
-            BlockType t = WorldBlockUtil.getBlockType(world, x, y, z), above = WorldBlockUtil.getBlockType(world, x, y + 1, z);
-            if (t != null && t.getMaterial() == BlockMaterial.Solid && above != null && above.getMaterial() != BlockMaterial.Solid) return y + 1;
-        }
-        return y0;
     }
 
     /** Une onde sismique en cours. */

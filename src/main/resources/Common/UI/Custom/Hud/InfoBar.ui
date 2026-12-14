@@ -1,0 +1,40 @@
+// Bandeau d'infos en haut a droite (v3, 2026-11-30 ; v4 2026-12-01 : colle au bord, fond en degrade vers la gauche) : pieces portees (or, argent, cuivre), banque, notifications, heure.
+// Rempli par hud/ProfileHud.java. Genere par scripts/system/gen_hud_ui.py.
+Group {
+  // 2026-12-08 : largeur 900 -> 700 (demande de l utilisateur)
+  Anchor: (Right: 0, Top: 0, Width: 700, Height: 74);
+  LayoutMode: Top;
+
+  Group {
+    Anchor: (Height: 44);
+    LayoutMode: Left;
+    Background: "HudInfoBar.png";
+    Padding: (Right: 20, Top: 2);
+    Group { FlexWeight: 1; }
+
+    ItemIcon #IbIconGold { Anchor: (Width: 26, Height: 26, Top: 7); }
+    Label #IbGold { Anchor: (Width: 54, Left: 4); Style: (FontSize: 17, RenderBold: true, TextColor: #ffd66b, VerticalAlignment: Center); }
+    ItemIcon #IbIconSilver { Anchor: (Width: 26, Height: 26, Top: 7); }
+    Label #IbSilver { Anchor: (Width: 54, Left: 4); Style: (FontSize: 17, RenderBold: true, TextColor: #e8eef5, VerticalAlignment: Center); }
+    ItemIcon #IbIconCopper { Anchor: (Width: 26, Height: 26, Top: 7); }
+    Label #IbCopper { Anchor: (Width: 54, Left: 4); Style: (FontSize: 17, RenderBold: true, TextColor: #f5bd92, VerticalAlignment: Center); }
+    Group { Anchor: (Width: 2, Height: 22, Top: 9, Left: 6); Background: #ffffff(0.2); }
+    Label { Anchor: (Width: 74, Left: 10); Text: "Banque"; Style: (FontSize: 13, RenderBold: true, TextColor: #9aa4b8, RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center); }
+    Label #IbBank { Anchor: (Width: 110); Style: (FontSize: 17, RenderBold: true, TextColor: #f2c45e, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11); }
+    Group { Anchor: (Width: 2, Height: 22, Top: 9, Left: 6); Background: #ffffff(0.2); }
+    Group #IbNotif {
+      Anchor: (Width: 44, Height: 40, Left: 6);
+      Visible: false;
+      Group { Anchor: (Left: 6, Top: 7, Width: 26, Height: 26); Background: "HudIconBell.png"; }
+      Group {
+        Anchor: (Left: 22, Top: 1, Width: 20, Height: 20);
+        Background: "HudBadgeRed.png";
+        Label #IbNotifCount { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Style: (FontSize: 12, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 8); }
+      }
+    }
+    Label #IbTime { Anchor: (Width: 70, Left: 4); Style: (FontSize: 17, RenderBold: true, TextColor: #ffe08a, HorizontalAlignment: End, VerticalAlignment: Center); }
+  }
+
+  // 2026-12-08 : plus de pieces imperiales ni de compteur de joueurs en ligne, a la demande de l utilisateur
+  // 2026-12-02 : plus de nom du monde sous le bandeau (il affichait « default »), a la demande de l utilisateur
+}

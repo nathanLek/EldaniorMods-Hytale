@@ -14,12 +14,11 @@ import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.io.InputStream;
@@ -107,7 +106,7 @@ public final class MonsterContracts {
         return switch (stars) { case 2 -> 1.5; case 3 -> 2.0; default -> ELITE; };
     }
 
-    /** « ★★ » */
+    /* « ★★ » */
     /**
      * « 2 étoiles » (2026-11-16 : le jeu n'affiche pas le symbole etoile dans les noms ni dans les fenetres, d'ou le texte).
      */
@@ -186,10 +185,11 @@ public final class MonsterContracts {
         /** Cle de son avis au tableau de prime (quest.chapitres.Primes). */
         public String key() { return "contrat:" + zoneId; }
         public String getSpecies() { return species; }
+        /** Role du monstre (fleche de suivi : zone de chasse d'un objectif KILL, 2026-12-02). */
+        public String getRole() { return role; }
         public int getLevel() { return level; }
         public long getReward() { return reward; }
         public String getClaimedBy() { return claimedBy; }
-        public long getClaimedAt() { return claimedAt; }
         public Zone zone() { return zones.get(zoneId); }
     }
 
@@ -403,7 +403,7 @@ public final class MonsterContracts {
             world.execute(() -> {
                 if (!ref.isValid()) { c.bar.hide(); return; }
                 Store<EntityStore> store = ref.getStore();
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
                 if (npc != null && t != null) npc.setLeashPoint(new Vector3d(t.getPosition()));
                 name(c, ref, store);                                                  // garde la barre de vie du jeu affichee
@@ -461,26 +461,16 @@ public final class MonsterContracts {
                     atts.toArray(new com.hypixel.hytale.server.core.asset.type.model.config.ModelAttachment[0]), m.getBoundingBox(),
                     m.getModel(), m.getTexture(), m.getGradientSet(), m.getGradientId(), m.getEyeHeight(), m.getCrouchOffset(),
                     m.getSittingOffset(), m.getSleepingOffset(), m.getAnimationSetMap(), m.getCamera(), m.getLight(), m.getParticles(),
-                    m.getTrails(), m.getPhysicsValues(), m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
+                    m.getTrails(), m.getBlockCollisionEffects(), m.getPhysicsValues(), m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
         }
         store.putComponent(ref, ModelComponent.getComponentType(), new ModelComponent(m));
     }
 
     /** Un joueur dans le monde de la zone a moins de range blocs du point (positions relevees par PlayerPositionTracker). */
     private static boolean playerNear(Zone z, double range) {
-        return playerNear(z.world(), z.pos(), range);
+        return com.eldanior.system.util.Players.playerNear(z.world(), z.pos(), range);
     }
 
-    public static boolean playerNear(String world, Vector3d pos, double range) {
-        for (PlayerRef pr : Universe.get().getPlayers()) {
-            Ref<EntityStore> ref = pr.getReference();
-            World w = ref != null && ref.isValid() ? ref.getStore().getExternalData().getWorld() : null;
-            Vector3d at = w != null && w.getName().equals(world)
-                          ? com.eldanior.system.config.Player.PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid()) : null;
-            if (at != null && at.distanceSquared(pos) <= range * range) return true;
-        }
-        return false;
-    }
 
     private static void spawn(Contract c, Zone z, Store<EntityStore> store) {
         c.spawning = true;
@@ -530,7 +520,7 @@ public final class MonsterContracts {
         return c.name + " · " + c.species + " d'élite Lv." + c.level + rank;
     }
 
-    /** Monstre abattu par un joueur (DeathXPSystem) : la recompense si c'est un contrat en cours (0 sinon), annonce. */
+    /* Monstre abattu par un joueur (DeathXPSystem) : la recompense si c'est un contrat en cours (0 sinon), annonce. */
     /** Cle de l'avis du contrat dont ce monstre est la cible (Primes), null si ce n'en est pas un. */
     public static String keyOf(UUID mob) {
         if (mob == null) return null;

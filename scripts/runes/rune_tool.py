@@ -195,6 +195,50 @@ def _build_cast(spec):
     if c['releaseSound']: release['Effects']['WorldSoundEventId'] = c['releaseSound']
     cooldown = {"Type": "TriggerCooldown", "UseAbilityCooldown": True}
     stat = {"Type": "ChangeStat", "UseAbilityCost": True}
+
+    def expand(o):
+        """Etapes brutes d'une fiche (cast.steps, hold.start, hold.levels[].steps) : "$spell" = noeud RuneSpell du sort de la
+        fiche, {"$spell": "Id"} = noeud RuneSpell d'un autre sort (phase d'une meme rune) ; le reste est recopie tel quel."""
+        if o == "$spell": return dict(spell)
+        if isinstance(o, dict):
+            if set(o) == {"$spell"}: return {"Type": "RuneSpell", "RunTime": 0.05, "Spell": o["$spell"]}
+            return {k: expand(v) for k, v in o.items()}
+        if isinstance(o, list): return [expand(x) for x in o]
+        return o
+
+    if c.get('hold') and c['hold'].get('levels'):
+        # Charge a paliers (modele : signature Volley de l'arc court vanilla) : chaque palier [time] lance ses propres etapes ;
+        # tous coutent le mana. Un palier > 0 en premier laisse "0.0" a la petite recharge (relache trop tot).
+        h = c['hold']
+        early = {"Type": "TriggerCooldown", "Cooldown": {"Id": f"Root_Ability_{spec['spell']}", "Cooldown": h.get('earlyCooldown', 0.5)}}
+        charge = {"Type": "Charging", "AllowIndefiniteHold": True, "DisplayProgress": True, "CancelOnOtherClick": False,
+                  "HorizontalSpeedMultiplier": c['moveSpeed'],
+                  "Effects": {"ItemPlayerAnimationsId": c['animationSet'], "ItemAnimationId": c['charging'],
+                              "ClearAnimationOnFinish": True, "ClearSoundEventOnFinish": True}}
+        if c['sound']: charge['Effects']['WorldSoundEventId'] = c['sound']
+        if h.get('localSound'): charge['Effects']['LocalSoundEventId'] = h['localSound']
+        if h.get('particles'): charge['Effects']['Particles'] = h['particles']
+        nxt = {}
+        for lv in h['levels']:
+            nxt[f"{float(lv['time'])}"] = {"Type": "StatsCondition", "UseAbilityCost": True, "Failed": early,
+                                           "Next": {"Type": "Parallel", "Interactions": [
+                                               {"Interactions": expand(lv['steps'])}, {"Interactions": [cooldown]}, {"Interactions": [stat]}]}}
+        if "0.0" not in nxt: nxt = {"0.0": early, **nxt}
+        charge['Next'] = nxt
+        body = {"Type": "Serial", "Interactions": expand(h['start']) + [charge]} if h.get('start') else charge
+        return {"$Comment": f"{spec['name']} : maintenir pour charger, paliers {', '.join(str(lv['time']) for lv in h['levels'])} s, "
+                            f"relacher pour lancer. Genere par rune_tool.py (cast.hold.levels), cout au relachement.",
+                "Type": "StatsCondition", "UseAbilityCost": True, "Failed": "Ability_Cast_Fail", "Next": body}
+    if c.get('steps'):
+        # Incantation en plusieurs etapes (signatures d'armes : tournoiement puis estoc, saut puis frappe au sol...) : les etapes
+        # brutes de la fiche, avec un ou plusieurs noeuds RuneSpell ("$spell" ou {"$spell": "Id"}) aux instants des coups.
+        steps = expand(c['steps'])
+        if c['costMoment'] == 'release': branches = [{"Interactions": [stat, cooldown] + steps}]
+        else: branches = [{"Interactions": steps}, {"Interactions": [cooldown]}, {"Interactions": [stat]}]
+        return {"$Comment": f"{spec['name']} : incantation en etapes (cast.steps), sort(s) Java RuneSpell aux instants des coups. "
+                            f"Genere par rune_tool.py, cout : {c['costMoment']}.",
+                "Type": "StatsCondition", "UseAbilityCost": True, "Failed": "Ability_Cast_Fail",
+                "Next": {"Type": "Parallel", "Interactions": branches}}
     if c.get('hold'):                      # maintenir la touche pour charger, relacher pour lancer (modele : Ability_ChargedShot vanilla)
         h = c['hold']
         early = {"Type": "TriggerCooldown", "Cooldown": {"Id": f"Root_Ability_{spec['spell']}", "Cooldown": h.get('earlyCooldown', 0.5)}}

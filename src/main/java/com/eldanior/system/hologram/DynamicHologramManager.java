@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
  * Gere les hologrammes dynamiques qui se mettent a jour automatiquement.
  * Utilise pour afficher les classements d'arene en temps reel.
  *
- * Usage : /es hologram create arena_<arenaName>
+ * Usage : /es hologram create arena_&lt;arenaName>
  * Cela cree un hologramme dynamique qui affiche le top 5 de l'arene.
  */
 public class DynamicHologramManager {
@@ -148,27 +148,5 @@ public class DynamicHologramManager {
         }, 60, 60, TimeUnit.SECONDS);
 
         EldaniorLogger.info("[DynamicHolo] Timer de mise a jour demarre (60s)");
-    }
-
-    /**
-     * Cree automatiquement un hologramme pour chaque arene existante.
-     * Appele au demarrage si besoin.
-     */
-    public static void autoCreateForAllArenas() {
-        for (ParcelData p : ParcelManager.getAll()) {
-            if (p.getType() != ParcelType.ARENA) continue;
-            if (arenaHolograms.containsKey(p.getId())) continue;
-
-            // Positionner l'hologramme au centre de l'arene, 3 blocs au-dessus
-            double cx = (p.getMinX() + p.getMaxX()) / 2.0;
-            double cy = p.getMaxY() + 3;
-            double cz = (p.getMinZ() + p.getMaxZ()) / 2.0;
-
-            createArenaHologram(p.getId(), cx, cy, cz, p.getWorld());
-        }
-    }
-
-    public static int getCount() {
-        return arenaHolograms.size();
     }
 }

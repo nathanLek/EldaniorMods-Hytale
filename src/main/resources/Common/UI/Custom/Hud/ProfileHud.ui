@@ -1,0 +1,102 @@
+// Profil en haut a gauche (v4, 2026-12-01, d'apres la capture de reference) : TETE DU JOUEUR (PlayerPortrait du
+// client, rempli par #PfPortrait.PlayerUuid) dans un cercle d'acier pose sur un losange, losange du niveau a la pointe
+// basse ; cartouche bleu nuit translucide a grecques d'or : nom + blason du rang, trait, classe, XP ; dessous, les
+// autres membres du groupe. Si le portrait est coupe (eldanior/hud_sans_portrait.txt), #PfIcon montre l'icone de la
+// classe a sa place. Genere par scripts/system/gen_hud_ui.py.
+Group {
+  Anchor: (Left: 16, Top: 12, Width: 430, Height: 380);
+
+  Group { Anchor: (Left: 70, Top: 19, Width: 290, Height: 84); Background: "HudNameplate.png"; }
+
+  Group {
+    Anchor: (Left: 0, Top: 4, Width: 112, Height: 112);
+    Group { Anchor: (Left: 18, Top: 18, Width: 76, Height: 76); Background: "HudPortraitBack.png"; }
+    ItemIcon #PfIcon { Anchor: (Left: 30, Top: 30, Width: 52, Height: 52); Visible: false; }
+    Group #PfPortraitSlot { Anchor: (Left: 26, Top: 26, Width: 60, Height: 60); }
+    Group { Anchor: (Left: 0, Top: 0, Width: 112, Height: 112); Background: "HudMedallion.png"; }
+  }
+
+  Group {
+    Anchor: (Left: 39, Top: 83, Width: 34, Height: 34);
+    Background: "HudLevelBadge.png";
+    Label #PfLevel { Anchor: (Left: 0, Top: 0, Width: 34, Height: 34); Text: "1"; Style: (FontSize: 15, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9); }
+  }
+
+  Label #PfName { Anchor: (Left: 114, Top: 22, Width: 196, Height: 30); Style: (FontSize: 22, RenderBold: true, TextColor: #f2c45e, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 14); }
+  Group {
+    Anchor: (Left: 314, Top: 21, Width: 32, Height: 32);
+      Group #PfRankBadgeF { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankF.png"; Visible: false; }
+      Group #PfRankBadgeE { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankE.png"; Visible: false; }
+      Group #PfRankBadgeD { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankD.png"; Visible: false; }
+      Group #PfRankBadgeC { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankC.png"; Visible: false; }
+      Group #PfRankBadgeB { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankB.png"; Visible: false; }
+      Group #PfRankBadgeA { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankA.png"; Visible: false; }
+      Group #PfRankBadgeS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankS.png"; Visible: false; }
+      Group #PfRankBadgeSS { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankSS.png"; Visible: false; }
+      Group #PfRankBadgeEX { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Background: "../Quest/QTrackRankEX.png"; Visible: false; }
+    Label #PfRank { Anchor: (Left: 0, Top: 0, Width: 32, Height: 32); Text: "F"; Style: (FontSize: 15, RenderBold: true, TextColor: #fff3c4, FontName: "Secondary", HorizontalAlignment: Center, VerticalAlignment: Center); }
+  }
+
+  Label #PfClass { Anchor: (Left: 114, Top: 58, Width: 124, Height: 18); Style: (FontSize: 13, RenderBold: true, TextColor: #c9d3e6, RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10); }
+  Label #PfXpText { Anchor: (Left: 232, Top: 58, Width: 114, Height: 18); Style: (FontSize: 13, RenderBold: true, TextColor: #e4e9f2, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10); }
+  Group {
+    Anchor: (Left: 114, Top: 80, Width: 232, Height: 8);
+    Background: #05070b(0.85);
+    ProgressBar #PfXpBar { Anchor: (Left: 1, Top: 1, Width: 230, Height: 6); BarTexturePath: "../Status/XPFill.png"; Value: 0.0; }
+  }
+
+  Group #PfParty {
+    Anchor: (Left: 8, Top: 132, Width: 300, Height: 220);
+    LayoutMode: Top;
+    Visible: false;
+    Label #PfPartyTitle { Anchor: (Height: 22); Text: "Groupe"; Style: (FontSize: 14, RenderBold: true, TextColor: #e8b34f, RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center); }
+    Group #PfMember0 {
+      Anchor: (Width: 290, Height: 46, Top: 4);
+      Background: "HudPartyRow.png";
+      Visible: false;
+      Label #PfMemberLvl0 { Anchor: (Left: 8, Top: 0, Width: 38, Height: 46); Style: (FontSize: 16, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      Label #PfMemberName0 { Anchor: (Left: 52, Top: 4, Width: 226, Height: 20); Style: (FontSize: 16, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12); }
+      Group {
+        Anchor: (Left: 52, Top: 28, Width: 222, Height: 10);
+        Background: #05070b(0.9);
+        ProgressBar #PfMemberHp0 { Anchor: (Left: 1, Top: 1, Width: 220, Height: 8); BarTexturePath: "HudHpFill.png"; Value: 1.0; }
+      }
+    }
+    Group #PfMember1 {
+      Anchor: (Width: 290, Height: 46, Top: 4);
+      Background: "HudPartyRow.png";
+      Visible: false;
+      Label #PfMemberLvl1 { Anchor: (Left: 8, Top: 0, Width: 38, Height: 46); Style: (FontSize: 16, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      Label #PfMemberName1 { Anchor: (Left: 52, Top: 4, Width: 226, Height: 20); Style: (FontSize: 16, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12); }
+      Group {
+        Anchor: (Left: 52, Top: 28, Width: 222, Height: 10);
+        Background: #05070b(0.9);
+        ProgressBar #PfMemberHp1 { Anchor: (Left: 1, Top: 1, Width: 220, Height: 8); BarTexturePath: "HudHpFill.png"; Value: 1.0; }
+      }
+    }
+    Group #PfMember2 {
+      Anchor: (Width: 290, Height: 46, Top: 4);
+      Background: "HudPartyRow.png";
+      Visible: false;
+      Label #PfMemberLvl2 { Anchor: (Left: 8, Top: 0, Width: 38, Height: 46); Style: (FontSize: 16, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      Label #PfMemberName2 { Anchor: (Left: 52, Top: 4, Width: 226, Height: 20); Style: (FontSize: 16, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12); }
+      Group {
+        Anchor: (Left: 52, Top: 28, Width: 222, Height: 10);
+        Background: #05070b(0.9);
+        ProgressBar #PfMemberHp2 { Anchor: (Left: 1, Top: 1, Width: 220, Height: 8); BarTexturePath: "HudHpFill.png"; Value: 1.0; }
+      }
+    }
+    Group #PfMember3 {
+      Anchor: (Width: 290, Height: 46, Top: 4);
+      Background: "HudPartyRow.png";
+      Visible: false;
+      Label #PfMemberLvl3 { Anchor: (Left: 8, Top: 0, Width: 38, Height: 46); Style: (FontSize: 16, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      Label #PfMemberName3 { Anchor: (Left: 52, Top: 4, Width: 226, Height: 20); Style: (FontSize: 16, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12); }
+      Group {
+        Anchor: (Left: 52, Top: 28, Width: 222, Height: 10);
+        Background: #05070b(0.9);
+        ProgressBar #PfMemberHp3 { Anchor: (Left: 1, Top: 1, Width: 220, Height: 8); BarTexturePath: "HudHpFill.png"; Value: 1.0; }
+      }
+    }
+  }
+}

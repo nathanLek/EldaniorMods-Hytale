@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
  * /es familier info : etat de son familier et du malus de deuil, ou qu'on soit (son oeuf peut etre loin).
  * Tout le reste se gere depuis l'oeuf (FamilierPage, 2026-11-13 : demande de l'utilisateur, pas de commandes).
  */
-public class FamilierCommand extends AbstractCommandCollection {
+public final class FamilierCommand extends AbstractCommandCollection {
 
     public FamilierCommand() {
         super("familier", "Votre familier : info");
@@ -46,7 +46,7 @@ public class FamilierCommand extends AbstractCommandCollection {
                     else {
                         FamilierManager.say(pr, FamilierManager.status(f, now), "#bfe8ff");
                         FamilierManager.say(pr, FamilierManager.whereabouts(f, now)
-                                + (f.hasEgg() ? " · œuf en " + f.eggCoords() + " (" + f.eggWorld + ")" : "") + ". Gérez-le depuis son œuf.", "#a9b8c8");
+                                + (f.hasEgg() ? " · œuf en " + f.eggCoords() + " (" + f.eggWorld + ")" : "") + ". Gérez-le depuis le menu Système (zone Familier).", "#a9b8c8");
                     }
                     long malus = FamilierManager.malusUntil(pr.getUuid());
                     if (malus > now && !FamilierManager.isAdmin(pr.getUuid()))

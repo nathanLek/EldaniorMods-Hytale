@@ -1,0 +1,17 @@
+{
+  "$Comment": "Désarmé : L'attaque principale est bloquée. Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 3,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#202020",
+    "EntityTopTint": "#a0a0a0",
+    "AbilityEffects": {
+      "Disabled": [
+        "Primary"
+      ]
+    }
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_Desarme.png"
+}

@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
@@ -112,6 +112,7 @@ public final class GuardManager {
         String lines;                                                       // discussion : repliques, une par ligne (NpcServices)
         String quest;                                                       // quetes : identifiant de donneur (QuestModel.npcGiverId)
         String allegiance;                                                  // famille du PNJ : null = celle du territoire, "neutre", ou un id de famille
+        String bench;                                                       // essai annule : case d'un etabli pose automatiquement, a retirer (ArtisanBenches)
         String statut;                                                      // statut commun (NpcStatut) des PNJ sans systeme de rang : maitre de guilde, forgeron legendaire
         final List<UUID> allies = new java.util.concurrent.CopyOnWriteArrayList<>();   // criminel : ses complices (Criminals)
         transient String leader;                                            // complice : poste de son chef
@@ -159,6 +160,12 @@ public final class GuardManager {
         public int getLevel() { return level; }
         public long getSkinSeed() { return skinSeed; }
         public UUID getOwner() { return owner; }
+        /** PNJ actuellement apparu a ce poste (null : pas encore, ou mort). Fleche de suivi (tracking, 2026-12-02). */
+        public UUID getGuard() { return guard; }
+        /** Donneur de quetes classiques du poste (QuestModel.npcGiverId), null sinon. */
+        public String getQuestGiver() { return quest; }
+        /** Nom affiche au-dessus du PNJ (« Kaito Luo - Sensei, Saint Martial »). */
+        public String displayName() { return nameplate(this); }
         /** Poste sur le territoire du Clan Luo (tenue et comportement du clan). */
         public boolean isLuo() { return luo; }
     }
@@ -240,6 +247,19 @@ public final class GuardManager {
     public static Post place(GuardType type, World world, Vector3d pos, float yaw,
                              AdventurerType wantType, AdventurerTier wantTier, int level,
                              LuoMerchants.Shop shop, LuoMerchants.Rank rank, NpcTrades.Metier metier, String presetShop, String statut) {
+        if (type == GuardType.COMMERCANT) {                                               // 2026-12-06 : metier -> artisan
+            NpcTrades.Metier m = metier != null ? metier : NpcTrades.of(presetShop);
+            if (m == null) m = NpcTrades.Metier.values()[new java.util.Random().nextInt(NpcTrades.Metier.RANDOM)];
+            com.eldanior.system.ateliers.Atelier a = ArtisanShops.atelierFor(m);
+            if (a != null) {
+                NpcTrades.Rang r = null;
+                String[] parts = presetShop != null ? presetShop.split(":") : new String[0];
+                if (parts.length > 2) try { r = NpcTrades.Rang.valueOf(parts[2]); } catch (IllegalArgumentException ignored) { }
+                type = GuardType.ARTISAN;
+                presetShop = ArtisanShops.value(a, r);
+                metier = null;
+            } else metier = m;
+        }
         Post p = new Post("garde_" + nextId.getAndIncrement(), type, world.getName(), pos.x, pos.y, pos.z, yaw);
         java.util.Random rng = new java.util.Random();
         p.skinSeed = rng.nextLong();
@@ -263,6 +283,8 @@ public final class GuardManager {
         }
         if (MartialRanks.applies(type) && level > 0) p.level = Math.clamp(level, 1, 999);   // niveau martial regle au poste
         if (type == GuardType.SENSEI && level > 0) p.level = Math.clamp(level, MartialRanks.SENSEI_MIN, MartialRanks.SENSEI_MAX);
+        if (type == GuardType.ARTISAN && (presetShop == null || com.eldanior.system.ateliers.Atelier.of(presetShop) == null))
+            p.shop = com.eldanior.system.ateliers.Atelier.artisans().get(rng.nextInt(com.eldanior.system.ateliers.Atelier.artisans().size())).value();
         if (presetShop != null) p.shop = presetShop;
         p.statut = statut;
         posts.put(p.id, p);
@@ -289,6 +311,7 @@ public final class GuardManager {
         Post best = id != null ? posts.remove(id) : null;
         if (best == null) return null;
         DojoTraining.forget(best.id);                                                     // libere son mannequin
+        if (best.type == GuardType.ARTISAN) ArtisanBenches.removeLegacy(best, world);      // etabli pose par l'essai annule du 2026-12-07
         if (best.type == GuardType.CRIMINEL) Criminals.removeAllies(best, world);
         UUID g = best.guard;
         if (g != null) {
@@ -327,7 +350,7 @@ public final class GuardManager {
                 if (posts.containsKey(p.id)) p.respawnAt = System.currentTimeMillis() + SPAWN_RETRY_MS;
                 return null;
             }
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc != null) npc.saveLeashInformation(p.position(), rot);
             if (p.level > 0)                                                                    // niveau du poste (avant le tirage du mod)
                 store.putComponent(ref, EldaniorSystem.get().getMobLevelDataType(), new MobLevelData(p.level, roleId, true));
@@ -350,12 +373,12 @@ public final class GuardManager {
     private static void dress(Post p, Ref<EntityStore> ref, String roleId, Store<EntityStore> store) {
         if (randomSkin(p)) applySkin(p, ref, store);
         SKINNED.add(ref);                                                      // habille pour cette session (voir SKINNED)
-        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(nameplate(p)));
+        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(plate(p)));
         AdventurerType adv = p.type == GuardType.AVENTURIER || p.type == GuardType.CHASSEUR_PRIME || p.type == GuardType.CRIMINEL
                              ? AdventurerType.of(p.skinSeed) : null;
         List<String> armor = armorOf(p);
-        NPCEntity npc = store.getComponent(ref, Objects.requireNonNull(NPCEntity.getComponentType()));
-        var inv = npc != null ? npc.getInventory() : null;
+        NPCComponent npc = store.getComponent(ref, Objects.requireNonNull(NPCComponent.getComponentType()));
+        var inv = npc != null ? com.eldanior.system.npc.NpcInventory.of(ref, store) : null;
         if (inv == null) return;
         if (p.type == GuardType.LEGENDAIRE && inv.getHotbar() != null) {                 // forgeron legendaire : marteau en main droite
             inv.getHotbar().setItemStackForSlot((short) 0, new ItemStack(SmithBehavior.HAMMER, 1));
@@ -388,15 +411,28 @@ public final class GuardManager {
      * chasseur de prime (rang). Villageois : un prenom.
      */
     static String nameplate(Post p) {
+        String fake = FakePlayers.pseudo(p);                                          // joueur fictif : son pseudo seul
+        if (fake != null) return fake;
         if (p.type == GuardType.MARCHAND || p.type == GuardType.AMBULANT) return LuoMerchants.nameplate(p);
         if (p.type == GuardType.LEGENDAIRE) return LegendarySmiths.nameplate(p);
         if (p.type == GuardType.CRIMINEL) return Criminals.nameplate(p);
-        String name = p.family != null ? givenName(p) + " " + p.family : givenName(p);   // « Kaito Luo »
+        return personName(p) + " - " + roleLabel(p);
+    }
+
+    /** « Kaito Luo » : prenom, puis famille s'il en a une. */
+    static String personName(Post p) {
+        return p.family != null ? givenName(p) + " " + p.family : givenName(p);
+    }
+
+    /** Role complet affiche apres le nom : rang martial, rang d'aventurier, statut (« Maitre de guilde · Expert »). */
+    static String roleLabel(Post p) {
         String role = roleName(p);
-        String rank = MartialRanks.rankName(p);                                       // rang martial (gardes, chevaliers...)
+        // rang martial (gardes, chevaliers...) : seulement pour les PNJ de l'Empire Luo (2026-11-29) ; ailleurs le role reste
+        // affiche (« Garde », « Patrouilleur », « Chevalier »). Disciples et Sensei (dojo) le gardent partout.
+        String rank = MartialRanks.practices(p) ? MartialRanks.rankName(p) : null;
         if (rank != null) role = p.type == GuardType.SENSEI ? "Sensei, " + rank : rank;   // « Sensei, Saint Martial »
         if (p.type == GuardType.AVENTURIER || p.type == GuardType.CHASSEUR_PRIME) role += " [" + getAdventureRank(p.level) + "]";
-        return name + " - " + role + NpcStatut.suffix(p);                             // « Maitre de guilde · Expert » (2026-11-16)
+        return role + NpcStatut.suffix(p);                                           // « Maitre de guilde · Expert » (2026-11-16)
     }
 
     /** Role court affiche apres le nom : « Garde », « Pelerin », « Ombre » (assassin du Clan Luo)... */
@@ -411,6 +447,7 @@ public final class GuardManager {
             case DISCIPLE -> "Disciple";
             case VILLAGEOIS -> "Habitant";
             case COMMERCANT -> NpcTrades.title(p);
+            case ARTISAN -> ArtisanShops.title(p);                                     // « Maitre armurier » (2026-12-06)
             case CHEVALIER_ERRANT -> "Chevalier errant";
             case MAITRE_GUILDE -> "Maître de guilde";
             case AVENTURIER -> "Aventurier";
@@ -423,7 +460,7 @@ public final class GuardManager {
         return p.luo ? LuoNpcs.givenName(p) : firstName(p);
     }
 
-    /** Nom de la famille noble du territoire du poste (parcelle de famille), null hors des terres de famille. */
+    /* Nom de la famille noble du territoire du poste (parcelle de famille), null hors des terres de famille. */
     /** Famille du PNJ (reglage du poste) : celle du territoire, aucune (neutre) ou une famille choisie ; tenue Luo si c'est le Clan Luo. */
     static void allegiance(Post p, World world) {
         String a = p.allegiance;
@@ -475,7 +512,7 @@ public final class GuardManager {
 
     private static boolean civilian(Post p) {
         return p.type == GuardType.VILLAGEOIS || p.type == GuardType.COMMERCANT || p.type == GuardType.AMBULANT
-                || p.type == GuardType.MARCHAND;
+                || p.type == GuardType.MARCHAND || p.type == GuardType.ARTISAN;
     }
 
     /** Fait reapparaitre le PNJ du poste (famille changee : role, tenue et nom suivent). Thread du monde. */
@@ -529,6 +566,8 @@ public final class GuardManager {
             List<String> family = KNIGHT_ARMOR.get(familyIdOf(p) == null ? "" : familyIdOf(p));
             if (family != null) return family;
         }
+        if (p.type == GuardType.ARTISAN && com.eldanior.system.ateliers.Atelier.of(p.shop) != null)   // tenue de l'atelier
+            return com.eldanior.system.ateliers.Atelier.of(p.shop).armor();
         NpcTrades.Metier m = p.type == GuardType.COMMERCANT ? NpcTrades.metier(p) : null;
         return m != null ? m.armor() : p.type.getArmor();
     }
@@ -633,10 +672,13 @@ public final class GuardManager {
         return null;
     }
 
-    /** Poste d'un aventurier recrute (pour sa magie, AdventurerMagic), null sinon. */
-    public static Post companionPost(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
+    /**
+     * Nom d'un PNJ de poste pour les messages et les listes (« Kaito Luo - Forgeron »), null si ce n'est pas un PNJ de poste.
+     * A lire a la place du Nameplate, vide quand la plaque de nom 3D le remplace (NpcNameplate, AdventurerNameplate).
+     */
+    public static String postName(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         Post p = postOf(ref, store);
-        return p != null && p.type == GuardType.AVENTURIER && p.owner != null ? p : null;
+        return p != null ? nameplate(p) : null;
     }
 
     /** Poste d'un aventurier, libre ou recrute (pour son aura, AdventurerMagic), null sinon. */
@@ -852,7 +894,7 @@ public final class GuardManager {
     }
 
     private static GuardType typeOf(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
-        NPCEntity npc = ref != null && ref.isValid() ? store.getComponent(ref, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = ref != null && ref.isValid() ? store.getComponent(ref, NPCComponent.getComponentType()) : null;
         return npc != null ? GuardType.fromRole(npc.getRoleName()) : null;
     }
 
@@ -886,20 +928,25 @@ public final class GuardManager {
                     if (slow) {
                         if (needsSkin(p, ref)) dress(p, ref, null, store);
                         Nameplate np = store.getComponent(ref, Nameplate.getComponentType());
-                        String name = nameplate(p);
+                        String name = plate(p);
                         if (np == null || !name.equals(np.getText())) store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(name));
+                        if (p.type == GuardType.AVENTURIER) AdventurerNameplate.show(p, ref, store);   // plaque 3D (test du 2026-12-07)
+                        else NpcNameplate.show(p, ref, store);                                        // icones, nom, metier (2026-12-08)
+                        if (p.bench != null) ArtisanBenches.removeLegacy(p, world);   // etabli pose automatiquement (essai annule le 2026-12-09)
                     }
-                    NPCEntity npc = store.getComponent(ref, Objects.requireNonNull(NPCEntity.getComponentType()));
+                    NPCComponent npc = store.getComponent(ref, Objects.requireNonNull(NPCComponent.getComponentType()));
                     TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
                     if (npc == null || t == null) return;
-                    if (slow && !companion && p.type == GuardType.AVENTURIER
-                            && !AdventurerType.of(p.skinSeed).getRecruitRole().equals(npc.getRoleName())) {
+                    if (slow && !companion && (p.type == GuardType.AVENTURIER
+                            && !AdventurerType.of(p.skinSeed).getRecruitRole().equals(npc.getRoleName())
+                            || p.type == GuardType.ARTISAN && !p.type.getRoleId().equals(npc.getRoleName()))) {   // artisan converti
                         store.removeEntity(ref, RemoveReason.REMOVE);                    // role de son type
                         p.guard = null;
                         spawn(p, world);
                         save();
                         return;
                     }
+                    if (FakePlayers.isFakePost(p)) { FakePlayers.hold(p, ref, store); return; }   // joueur fictif : fige (2026-12-01)
                     Vector3d at = new Vector3d(t.getPosition());
                     if (p.luo) LuoNpcs.sheathTick(p, ref, npc, store);                         // rengaine au repos, degaine en combat
                     if (LuoNpcs.animates(p)) {                                                  // gestes ; immobile pendant un geste
@@ -934,8 +981,16 @@ public final class GuardManager {
     static void refreshLook(Post p, Ref<EntityStore> ref, Store<EntityStore> store) {
         if (needsSkin(p, ref)) dress(p, ref, null, store);
         Nameplate np = store.getComponent(ref, Nameplate.getComponentType());
-        String name = nameplate(p);
+        String name = plate(p);
         if (np == null || !name.equals(np.getText())) store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(name));
+    }
+
+    /**
+     * Texte du Nameplate pose au-dessus du PNJ. Aventuriers et PNJ de poste : vide, la plaque de nom 3D le remplace
+     * (AdventurerNameplate, test du 2026-12-07 ; NpcNameplate, 2026-12-08) ; nameplate(p) reste le nom court des fenetres et des messages.
+     */
+    static String plate(Post p) {
+        return AdventurerNameplate.applies(p) || NpcNameplate.applies(p) ? "" : nameplate(p);
     }
 
     /**
@@ -971,7 +1026,7 @@ public final class GuardManager {
         Ref<EntityStore> best = null;
         double bestD = Double.MAX_VALUE;
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(at, PATROL_SIGHT, store))) {
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
             if (npc == null || isGuard(e, store)) continue;
             WorldSupport ws = WorldSupport.get(e, store);
             if (!GuardType.isOutlaw(npc.getRoleName()) && (ws == null || ws.getDefaultPlayerAttitude() != Attitude.HOSTILE)) continue;
@@ -1006,7 +1061,7 @@ public final class GuardManager {
 
     /** PNJ de poste protege par les gardes (tout sauf l'aventurier recrute, qui suit son joueur, et le criminel). */
     static boolean isProtected(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
-        NPCEntity npc = ref != null && ref.isValid() ? store.getComponent(ref, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = ref != null && ref.isValid() ? store.getComponent(ref, NPCComponent.getComponentType()) : null;
         return npc != null && GuardType.isAlly(npc.getRoleName()) && !GuardType.isCompanionRole(npc.getRoleName());
     }
     // ===== Persistance =====
@@ -1034,6 +1089,7 @@ public final class GuardManager {
                 if (p.quest != null && !p.quest.isBlank()) props.setProperty(k + "quest", p.quest);
                 if (p.allegiance != null && !p.allegiance.isBlank()) props.setProperty(k + "allegiance", p.allegiance);
                 if (p.statut != null && !p.statut.isBlank()) props.setProperty(k + "statut", p.statut);
+                if (p.bench != null) props.setProperty(k + "bench", p.bench);
                 if (!p.allies.isEmpty()) props.setProperty(k + "allies", String.join(",", p.allies.stream().map(UUID::toString).toList()));
             }
             PersistenceUtils.writeAtomicWithBackup(file, props, "Eldanior - postes de garde");
@@ -1049,6 +1105,7 @@ public final class GuardManager {
             Properties props = new Properties();
             try (InputStream in = Files.newInputStream(file)) { props.load(in); }
             nextId.set(Integer.parseInt(props.getProperty("nextId", "1")));
+            int converted = 0;
             for (String key : props.stringPropertyNames()) {
                 if (!key.startsWith("post.") || !key.endsWith(".type")) continue;
                 String id = key.substring(5, key.length() - 5), k = "post." + id + ".";
@@ -1056,6 +1113,15 @@ public final class GuardManager {
                 try { type = "PELERIN".equals(props.getProperty(key)) ? GuardType.VILLAGEOIS : GuardType.valueOf(props.getProperty(key)); }
                 catch (IllegalArgumentException unknown) { EldaniorLogger.warn("[Guards] type de poste inconnu ignore : " + props.getProperty(key)); continue; }
                 String[] c = props.getProperty(k + "pos", "0,0,0,0").split(",");
+                // 2026-12-06 : les commercants « metier » deviennent des artisans (qui sont aussi commercants), meme rang
+                String[] conv = ArtisanShops.convert(type, props.getProperty(k + "shop"),
+                        Long.parseLong(props.getProperty(k + "skin", String.valueOf(id.hashCode()))));
+                if (conv != null) {
+                    EldaniorLogger.info("[Guards] " + id + " : commercant " + props.getProperty(k + "shop") + " -> artisan " + conv[1]);
+                    type = GuardType.ARTISAN;
+                    props.setProperty(k + "shop", conv[1]);
+                    converted++;
+                }
                 Post p = new Post(id, type, props.getProperty(k + "world", "default"), Double.parseDouble(c[0]),
                         Double.parseDouble(c[1]), Double.parseDouble(c[2]), Float.parseFloat(c[3]));
                 String g = props.getProperty(k + "guard");
@@ -1069,6 +1135,7 @@ public final class GuardManager {
                 p.quest = props.getProperty(k + "quest");
                 p.allegiance = props.getProperty(k + "allegiance");
                 p.statut = props.getProperty(k + "statut");
+                p.bench = props.getProperty(k + "bench");
                 if (type == GuardType.MARCHAND && p.shop == null) p.shop = LuoMerchants.draw(null, null, new java.util.Random(p.skinSeed));
                 for (String a : props.getProperty(k + "allies", "").split(",")) if (!a.isBlank()) p.allies.add(UUID.fromString(a.trim()));
                 if ((type == GuardType.AVENTURIER || type == GuardType.CHASSEUR_PRIME || type == GuardType.CRIMINEL) && p.level <= 0)
@@ -1077,6 +1144,7 @@ public final class GuardManager {
                 if (props.getProperty(k + "owner") != null) p.respawnAt = System.currentTimeMillis() + 10_000;
                 posts.put(id, p);
             }
+            if (converted > 0) saveLater();                                             // conversion ecrite une fois
         } catch (Exception e) {
             EldaniorLogger.error("[Guards] chargement", e);
         }

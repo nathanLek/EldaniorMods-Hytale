@@ -1,0 +1,51 @@
+{
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.Idle",
+  "Parameters": {
+    "WanderRadius": {
+      "Value": 2,
+      "Description": "Non utilise : exige par l'interface du gabarit."
+    }
+  },
+  "Content": {
+    "Weight": 100,
+    "Instructions": [
+      {
+        "$Comment": "Au sol (Walk) : il decolle.",
+        "Sensor": {
+          "Type": "MotionController",
+          "MotionController": "Walk"
+        },
+        "BodyMotion": {
+          "Type": "TakeOff",
+          "JumpSpeed": 5
+        }
+      },
+      {
+        "$Comment": "Loin de son point de laisse : il le rejoint en volant.",
+        "Sensor": {
+          "Type": "Leash",
+          "Range": 2.5
+        },
+        "BodyMotion": {
+          "Type": "Seek",
+          "SlowDownDistance": 4,
+          "StopDistance": 1.5,
+          "RelativeSpeed": 1.0,
+          "HeightDifference": [
+            -8,
+            8
+          ]
+        }
+      },
+      {
+        "BodyMotion": {
+          "Type": "WanderInCircle",
+          "Radius": 2,
+          "RelativeSpeed": 0.35
+        }
+      }
+    ]
+  }
+}

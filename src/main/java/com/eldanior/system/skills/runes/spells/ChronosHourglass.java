@@ -303,7 +303,7 @@ public final class ChronosHourglass {
             }
         }
         if (s.broken && now - s.brokenAt >= LINGER_MS) {
-            for (Ref<EntityStore> m : new Ref[]{s.clock, s.hands, s.hourglass}) {
+            for (Ref<EntityStore> m : java.util.Arrays.asList(s.clock, s.hands, s.hourglass)) {
                 Vector3d p = SpellFx.position(m, store);
                 if (p != null) SpellFx.fx(FX_GEAR, p, 4.0f, store, cb);
                 SpellFx.remove(m, cb);

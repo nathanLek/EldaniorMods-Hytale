@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.StatCalculator;
 import com.eldanior.system.classement.ClassementManager;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.ComponentType;
@@ -24,6 +23,7 @@ import javax.annotation.Nonnull;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
 
@@ -52,7 +52,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
         PlayerRef pRef = store.getComponent(playerRef, PlayerRef.getComponentType());
         if (pRef == null) return;
         UUID uuid;
-        try { uuid = UUIDExtractor.getUUID(pRef); }
+        try { uuid = pRef.getUuid(); }
         catch (Exception e) { return; }
         if (uuid == null) return;
 
@@ -70,6 +70,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
             data = new PlayerLevelData();
             data.setMoney(1000); // Or de depart pour les nouveaux joueurs
             data.setOnboardingDone(false); // fenetre d'accueil a la premiere connexion (accueil.Welcome, 2026-11-25)
+            data.setHubDone(false);        // enferme dans le Hub jusqu'a son portail (territory/hub, 2026-12-08)
             commandBuffer.putComponent(playerRef, type, data);
             LOGGER.atInfo().log("[PlayerLogin] Nouveau joueur initialisé : " + uuid + " (+1000 Or)");
         }
@@ -77,7 +78,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
         final PlayerLevelData finalData = data;
 
         commandBuffer.run(deferredStore -> {
-            LOGGER.atInfo().log("[PlayerLogin] Mana avant update : " +
+            LOGGER.atFine().log("[PlayerLogin] Mana avant update : " +
                     statMap.get(DefaultEntityStatTypes.getMana()).get() +
                     " / " + statMap.get(DefaultEntityStatTypes.getMana()).getMax());
 
@@ -86,21 +87,21 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
             // Synchroniser le mana interne avec le vrai max mana du système de stats Hytale
             float realMaxMana = statMap.get(DefaultEntityStatTypes.getMana()).getMax();
             int realMax = (int) realMaxMana;
-            LOGGER.atInfo().log("[PlayerLogin] Mana sync: interne=" + finalData.getCurrentMana() + " | realMax=" + realMax + " | getMaxMana()=" + finalData.getMaxMana());
+            LOGGER.atFine().log("[PlayerLogin] Mana sync: interne=" + finalData.getCurrentMana() + " | realMax=" + realMax + " | getMaxMana()=" + finalData.getMaxMana());
             finalData.setCurrentMana(realMax);
             deferredStore.putComponent(playerRef, EldaniorSystem.get().getPlayerLevelDataType(), finalData);
 
-            LOGGER.atInfo().log("[PlayerLogin] Mana après update : " +
+            LOGGER.atFine().log("[PlayerLogin] Mana après update : " +
                     statMap.get(DefaultEntityStatTypes.getMana()).get() +
                     " / " + statMap.get(DefaultEntityStatTypes.getMana()).getMax() +
                     " | Mana interne: " + finalData.getCurrentMana());
             LOGGER.atInfo().log("[PlayerLogin] Stats appliquées pour : " + uuid + " Lv." + finalData.getLevel());
         });
 
-        // Nettoyer guilde dissoute : si le joueur a une guilde qui n'existe plus
+        // Nettoyer guilde dissoute, ou guilde dont le joueur a ete exclu pendant son absence (liste des membres, 2026-12-03)
         if (data.hasGuild()) {
             com.eldanior.system.guild.Guild loginGuild = com.eldanior.system.guild.GuildManager.get(data.getGuildId());
-            if (loginGuild == null) {
+            if (loginGuild == null || !loginGuild.hasMember(uuid)) {
                 final PlayerLevelData guildCleanData = data;
                 commandBuffer.run(deferredStore -> {
                     guildCleanData.setGuildId("");
@@ -235,7 +236,6 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
             }
         }
 
-
         // Collecter les gains du shop en attente
         long pendingGold = com.eldanior.system.shop.ShopManager.collectPendingEarnings(uuid);
         if (pendingGold > 0) {
@@ -289,7 +289,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
         com.eldanior.system.quest.QuestManager.checkDailyReset();
 
         // Charger les scores dans le classement persistant
-        String playerName = player.getPlayerRef().getUsername();
+        String playerName = Players.name(player);
         ClassementManager.updateMobKills(playerName, data.getTotalMobKills());
         ClassementManager.updatePvPKills(playerName, data.getPlayerKills());
         ClassementManager.updateDuelWins(playerName, data.getDuelWins());
@@ -336,39 +336,6 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
 
     public void invalidate(UUID uuid) {
         initializedPlayers.remove(uuid);
-    }
-
-    @Nonnull
-    private static void removeDuplicateCatalyst(com.hypixel.hytale.server.core.entity.entities.Player player, String catalystId) {
-        try {
-            var inv = player.getInventory();
-            int count = 0;
-
-            // Compter dans la hotbar
-            for (short i = 0; i < 9; i++) {
-                var item = inv.getHotbar().getItemStack(i);
-                if (item != null && !item.isEmpty() && catalystId.equals(item.getItemId())) {
-                    count++;
-                    if (count > 1) inv.getHotbar().removeItemStackFromSlot(i);
-                }
-            }
-            // Compter dans le storage
-            for (short i = 0; i < 27; i++) {
-                var item = inv.getStorage().getItemStack(i);
-                if (item != null && !item.isEmpty() && catalystId.equals(item.getItemId())) {
-                    count++;
-                    if (count > 1) inv.getStorage().removeItemStackFromSlot(i);
-                }
-            }
-            // Compter dans le backpack
-            for (short i = 0; i < 8; i++) {
-                var item = inv.getBackpack().getItemStack(i);
-                if (item != null && !item.isEmpty() && catalystId.equals(item.getItemId())) {
-                    count++;
-                    if (count > 1) inv.getBackpack().removeItemStackFromSlot(i);
-                }
-            }
-        } catch (Exception e) { /* skip */ }
     }
 
     @Override

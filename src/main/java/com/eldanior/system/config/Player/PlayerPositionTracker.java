@@ -1,7 +1,6 @@
 package com.eldanior.system.config.Player;
 
 import com.eldanior.system.EldaniorSystem;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
@@ -40,7 +39,7 @@ public class PlayerPositionTracker extends EntityTickingSystem<EntityStore> {
         PlayerRef pRef = store.getComponent(playerRef, PlayerRef.getComponentType());
         if (pRef == null) return;
         UUID playerUUID;
-        try { playerUUID = UUIDExtractor.getUUID(pRef); }
+        try { playerUUID = pRef.getUuid(); }
         catch (Exception e) { return; }
         if (playerUUID == null) return;
 

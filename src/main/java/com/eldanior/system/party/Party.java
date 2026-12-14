@@ -16,8 +16,6 @@ public class Party {
         this.members.put(captainUUID, captainName);
     }
 
-    public UUID getCaptainUUID() { return captainUUID; }
-    public String getCaptainName() { return captainName; }
     public boolean isCaptain(UUID uuid) { return captainUUID.equals(uuid); }
     public boolean isMember(UUID uuid) { return members.containsKey(uuid); }
     public boolean isFull() { return members.size() >= MAX_MEMBERS; }
@@ -65,9 +63,5 @@ public class Party {
         synchronized (members) {
             return new ArrayList<>(members.keySet());
         }
-    }
-
-    public String getMemberName(UUID uuid) {
-        return members.get(uuid);
     }
 }

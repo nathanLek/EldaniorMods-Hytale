@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 /**
- * Interaction JSON generique { "Type": "RuneSpell", "Spell": "<id>" } : lance le sort de rune enregistre sous cet id.
+ * Interaction JSON generique { "Type": "RuneSpell", "Spell": "&lt;id>" } : lance le sort de rune enregistre sous cet id.
  * Le cout, la recharge et l'animation restent declares en JSON (StatsCondition / ChangeStat / TriggerCooldown).
  */
 public class RuneSpellInteraction extends SimpleInteraction {
@@ -31,6 +31,25 @@ public class RuneSpellInteraction extends SimpleInteraction {
         if (!firstRun) return;
         var caster = context.getOwningEntity();
         if (caster == null || !caster.isValid()) return;
-        RuneSpellRuntime.queue(caster, spell);
+        // Rune lancee depuis son objet (capacite de l'objet) : passifs de rune ; cout en mana pour l'Economie Arcanique (2026-11-29)
+        float manaCost = 0f;
+        boolean rune = false;
+        try {
+            var ability = com.hypixel.hytale.server.core.modules.interaction.interaction.util.AbilityCastUtil.castAbility(context);
+            if (ability != null) {
+                rune = true;
+                if (ability.getCostType() == com.hypixel.hytale.protocol.AbilityCostType.Mana) manaCost = ability.getCost();
+                // barre de competences du HUD (2026-11-29) : recharge de ce lancer, soutiens compris (comme le moteur pour le cout)
+                float cd = ability.getCooldownS();
+                var mods = context.getMetaStore().getIfPresentMetaObject(
+                        com.hypixel.hytale.server.core.modules.projectile.component.ImpactModifiers.CAST_SNAPSHOT);
+                if (mods != null) cd = mods.getAttribute(
+                        com.hypixel.hytale.server.core.modules.interaction.interaction.util.AbilityCastUtil.COOLDOWN_ATTRIBUTE, cd);
+                var pr = context.getCommandBuffer().getComponent(caster,
+                        com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
+                if (pr != null) com.eldanior.system.hud.SkillBarHud.onCast(pr.getUuid(), type, cd);
+            }
+        } catch (Exception ignored) { }
+        RuneSpellRuntime.queue(caster, spell, rune, manaCost);
     }
 }

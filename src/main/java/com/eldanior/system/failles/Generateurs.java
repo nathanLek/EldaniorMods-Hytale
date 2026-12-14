@@ -31,6 +31,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 /**
  * Generateur de monstres (bloc Eldanior_Generateur_Monstres, demande de l'utilisateur, 2026-11-23) : bloc invisible et
@@ -190,7 +192,7 @@ public final class Generateurs {
         for (Map.Entry<String, List<String>> e : byWorld.entrySet()) {
             World w = Universe.get().getWorld(e.getKey());
             if (w == null || FailleManager.isEditWorld(w.getName())) continue;
-            List<PlayerRef> players = playersIn(w);
+            List<PlayerRef> players = Players.playersIn(w);
             if (players.isEmpty()) continue;
             for (String k : e.getValue()) {
                 Config c = ACTIVE.get(k);
@@ -239,15 +241,6 @@ public final class Generateurs {
         return new Vector3d(Integer.parseInt(p[1]) + 0.5, Integer.parseInt(p[2]) + 0.05, Integer.parseInt(p[3]) + 0.5);
     }
 
-    private static List<PlayerRef> playersIn(World w) {
-        List<PlayerRef> out = new ArrayList<>();
-        for (PlayerRef pr : Universe.get().getPlayers()) {
-            Ref<EntityStore> r = pr.getReference();
-            if (r != null && r.isValid() && r.getStore().getExternalData().getWorld() == w) out.add(pr);
-        }
-        return out;
-    }
-
     /** Marque au sol des generateurs (bloc invisible) pour les admins qui tiennent le bloc en main, comme le poste de PNJ. */
     private static void markers() {
         for (PlayerRef pr : Universe.get().getPlayers()) {
@@ -274,7 +267,7 @@ public final class Generateurs {
                 if (!r.isValid()) return;
                 Store<EntityStore> store = r.getStore();
                 Player player = store.getComponent(r, Player.getComponentType());
-                var hand = player != null ? player.getInventory().getActiveHotbarItem() : null;
+                var hand = player != null ? Inv.of(player).getActiveHotbarItem() : null;
                 if (hand == null || hand.isEmpty() || !ITEM.equals(hand.getItemId())) return;
                 for (Vector3d v : spots) {
                     try { ParticleUtil.spawnParticleEffect(MARKER, v.x, v.y, v.z, 0f, 0f, 0f, 1f, null, null, List.of(r), store, 1.6f); }

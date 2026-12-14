@@ -2,7 +2,6 @@ package com.eldanior.system.poche;
 
 import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.config.EldaniorLogger;
-import com.hypixel.hytale.codec.EmptyExtraInfo;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -28,6 +27,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
+import com.hypixel.hytale.codec.ExtraInfo;
 
 /**
  * Poche dimensionnelle (2026-11-16) : un rangement de 4 rangees de 9 (CAPACITY) propre a chaque joueur, HORS de son inventaire.
@@ -41,7 +42,7 @@ import java.util.concurrent.TimeUnit;
  *  - un clic sur cette case remplace le panneau du menu par la poche (PocheTab : grille de la poche + inventaire), sans
  *    quitter le menu.
  * A l'arrivee, le sac a dos du jeu est debloque au niveau 1 (9 cases, comme Upgrade_Backpack_1) ; /es setlevel 1 le ramene a
- * ce niveau (resetBackpack). Contenu : eldanior_data/poches/<uuid>.bson, ecrit 2 s apres chaque changement.
+ * ce niveau (resetBackpack). Contenu : eldanior_data/poches/&lt;uuid>.bson, ecrit 2 s apres chaque changement.
  * Objet et textures : scripts/poche/gen_poche.py.
  */
 public final class PocheDimensionnelle {
@@ -91,7 +92,7 @@ public final class PocheDimensionnelle {
                     p.equipped = root.containsKey("Equipped") && root.getBoolean("Equipped").getValue();
                     if (root.containsKey("Slots")) root.getDocument("Slots").forEach((slot, stack) -> {
                         short s = Short.parseShort(slot);
-                        if (s >= 0 && s < CAPACITY) p.items.setItemStackForSlot(s, ItemStack.CODEC.decode(stack, EmptyExtraInfo.EMPTY));
+                        if (s >= 0 && s < CAPACITY) p.items.setItemStackForSlot(s, ItemStack.CODEC.decode(stack, new ExtraInfo()));
                     });
                 }
             } catch (Exception e) {
@@ -115,7 +116,7 @@ public final class PocheDimensionnelle {
             BsonDocument slots = new BsonDocument();
             for (short s = 0; s < CAPACITY; s++) {
                 ItemStack stack = p.items.getItemStack(s);
-                if (stack != null && !stack.isEmpty()) slots.put(String.valueOf(s), ItemStack.CODEC.encode(stack, EmptyExtraInfo.EMPTY));
+                if (stack != null && !stack.isEmpty()) slots.put(String.valueOf(s), ItemStack.CODEC.encode(stack, new ExtraInfo()));
             }
             BsonDocument root = new BsonDocument("Equipped", new BsonBoolean(p.equipped));
             root.put("Slots", slots);
@@ -147,7 +148,7 @@ public final class PocheDimensionnelle {
         if (player == null || pr == null) return;
         Poche p = poche(pr.getUuid());
         if (!p.equipped) {
-            var hotbar = player.getInventory().getHotbar();
+            var hotbar = Inv.of(player).getHotbar();
             ItemStack held = heldSlot >= 0 && heldSlot < hotbar.getCapacity() ? hotbar.getItemStack((short) heldSlot) : null;
             if (held == null || held.isEmpty() || !ITEM_ID.equals(held.getItemId())) return;
             if (held.getQuantity() > 1) hotbar.setItemStackForSlot((short) heldSlot, held.withQuantity(held.getQuantity() - 1));
@@ -210,7 +211,7 @@ public final class PocheDimensionnelle {
             Player player = store.getComponent(ref, Player.getComponentType());
             PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
             if (player == null || pr == null) return;
-            var bag = player.getInventory().getCombinedBackpackStorageHotbar();
+            var bag = Inv.of(player).getCombinedBackpackStorageHotbar();
             int spare = 0;
             for (short s = 0; s < bag.getCapacity(); s++) {                              // poches non equipees de l'inventaire
                 ItemStack st = bag.getItemStack(s);
@@ -239,7 +240,7 @@ public final class PocheDimensionnelle {
     /** Objets rendus dans l'inventaire ; ce qui ne rentre pas tombe aux pieds du joueur. Thread du monde. */
     private static void giveOrDrop(Ref<EntityStore> ref, Store<EntityStore> store, Player player, List<ItemStack> stacks) {
         List<ItemStack> left = new ArrayList<>();
-        var bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        var bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (ItemStack st : stacks) {
             if (st == null || st.isEmpty()) continue;
             var tx = bag.addItemStack(st);

@@ -1,6 +1,5 @@
 package com.eldanior.system.shop;
 
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -20,8 +19,9 @@ import com.eldanior.system.persistence.PersistenceManager;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Inv;
 
-public class SellCommand extends AbstractAsyncCommand {
+public final class SellCommand extends AbstractAsyncCommand {
 
     private static final int MAX_SELL_PRICE = 10_000_000;
     private final RequiredArg<Integer> priceArg;
@@ -32,7 +32,6 @@ public class SellCommand extends AbstractAsyncCommand {
         this.priceArg = this.withRequiredArg("prix", "Prix en or", ArgTypes.INTEGER);
     }
 
-
     @Nonnull
     @Override
     @SuppressWarnings("removal")
@@ -41,7 +40,7 @@ public class SellCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         int price = this.priceArg.get(ctx);
@@ -63,7 +62,7 @@ public class SellCommand extends AbstractAsyncCommand {
                 }
 
                 // Recuperer l'item en main
-                var inventory = sender.getInventory();
+                var inventory = Inv.of(sender);
                 ItemStack item = inventory.getActiveHotbarItem();
 
                 if (item == null || item.isEmpty()) {
@@ -71,7 +70,7 @@ public class SellCommand extends AbstractAsyncCommand {
                     return;
                 }
 
-                UUID sellerUUID = UUIDExtractor.getUUID(senderRef);
+                UUID sellerUUID = senderRef.getUuid();
                 if (sellerUUID == null) return;
 
                 // Determiner si PK
@@ -116,7 +115,7 @@ public class SellCommand extends AbstractAsyncCommand {
                 try { PersistenceManager.saveShop(); } catch (Exception e2) { EldaniorLogger.error("SellCommand", e2); }
 
                 senderRef.sendMessage(Message.raw("" + itemName + " mis en vente pour " + price + " Or !"));
-                senderRef.sendMessage(Message.raw("Les joueurs peuvent l'acheter via /es system > Shop"));
+                senderRef.sendMessage(Message.raw("Les joueurs peuvent l'acheter au Marché du menu."));
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -124,12 +123,4 @@ public class SellCommand extends AbstractAsyncCommand {
         }, world);
     }
 
-    private UUID getSenderUUID(Player sender) throws Exception {
-        var ref = sender.getReference();
-        if (ref == null) return null;
-        Store<EntityStore> store = ref.getStore();
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return null;
-        return UUIDExtractor.getUUID(pRef);
-    }
 }

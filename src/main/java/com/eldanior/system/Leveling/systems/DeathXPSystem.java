@@ -27,7 +27,6 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import org.joml.Vector3d;
-import org.joml.Vector3f;
 import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
@@ -38,7 +37,7 @@ import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import javax.annotation.Nonnull;
 import java.util.Map;
@@ -140,7 +139,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                 victimLevel = (victimData != null) ? victimData.getLevel() : 1;
                 xpAmount = calculatePvPXP(killerLevel, victimLevel);
             } else {
-                NPCEntity npc = store.getComponent(victimRef, Objects.requireNonNull(NPCEntity.getComponentType()));
+                NPCComponent npc = store.getComponent(victimRef, Objects.requireNonNull(NPCComponent.getComponentType()));
                 if (npc != null) {
                     isMob = true;
                     String typeId = npc.getNPCTypeId().toLowerCase();
@@ -206,6 +205,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                 if (contractKey != null) com.eldanior.system.quest.chapitres.Primes.claim(killerUUID, contractKey, killerRefObj.getUsername());
                 long reward = (contract ? com.eldanior.system.guards.Criminals.claim(victimRef, store, killerRefObj.getUsername()) : 0)
                         + com.eldanior.system.boards.MonsterContracts.claim(victimUUID, killerRefObj.getUsername());
+                reward = com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(dataToWrite, reward);   // Fortune
                 if (reward > 0) {
                     dataToWrite.addMoney(reward);
                     QuestManager.onGoldGained(killerUUID, reward);
@@ -228,7 +228,11 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
             }
             xpAmount = com.eldanior.system.guild.GuildUpgrade.applyXp(killerUUID, xpAmount);   // Sagesse de sa guilde
             xpAmount = com.eldanior.system.familiers.FamilierManager.applyXp(killerUUID, xpAmount);   // deuil d'un familier : -20 %
+            xpAmount = com.eldanior.system.skills.skillsInteraction.PassiveHooks.mentorXp(killerEntityRef, killerStore, xpAmount);   // Mentor
             dataToWrite.addExperience(xpAmount);
+            // Passifs « ennemi tue » : Festin du Vainqueur, Elan du Chasseur (2026-11-29)
+            com.eldanior.system.skills.skillsInteraction.PassiveHooks.onKill(killerEntityRef, killerStore, dataToWrite,
+                    killerStore == store ? commandBuffer : null);
 
             // --- GUILD STATS TRACKING ---
             Guild killerGuild = GuildManager.getPlayerGuild(killerUUID);
@@ -269,7 +273,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                         && com.eldanior.system.quest.chapitres.Primes.claim(killerUUID, victimUUID.toString(), killerRefObj.getUsername())) {
                     long bountyReward = victimDataPK.getBounty();
                     long bonusXP = xpAmount * 2; // Double XP pour tuer un PK
-                    long bonusGold = Math.max(1000, bountyReward);
+                    long bonusGold = com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(dataToWrite, Math.max(1000, bountyReward));
 
                     dataToWrite.addExperience((int) bonusXP);
                     dataToWrite.addMoney(bonusGold);
@@ -305,7 +309,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
 
             // --- KILL TRACKING + TITLE CHECK ---
             if (isMob) {
-                NPCEntity npcForKill = store.getComponent(victimRef, NPCEntity.getComponentType());
+                NPCComponent npcForKill = store.getComponent(victimRef, NPCComponent.getComponentType());
                 if (npcForKill != null) {
                     String mobTypeId = npcForKill.getNPCTypeId().toLowerCase();
                     dataToWrite.addMobKill(mobTypeId);
@@ -390,7 +394,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                 if (com.eldanior.system.config.Effects.EffectsManager.hasEffect(killerEntityRef, "Eld_Effet_Fortune", killerStore)) {
                     com.eldanior.system.monsterloot.MonsterLoot.drop(victimRef, store, commandBuffer);   // Potion de Fortune : second tirage
                 }
-                NPCEntity npcComp = store.getComponent(victimRef, NPCEntity.getComponentType());
+                NPCComponent npcComp = store.getComponent(victimRef, NPCComponent.getComponentType());
                 if (npcComp != null) {
                     double chanceStat = (killerDataRead != null) ? killerDataRead.getLuck() : 0.0;
                     double finalChance = Math.min(0.80, 0.30 + (chanceStat * 0.01));
@@ -477,7 +481,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
         return MobXP.getXpForId(typeId);
     }
 
-    /**
+    /*
      * Monstre tue par un aventurier recrute : son joueur recoit 10 % de l'XP qu'il aurait gagnee en le tuant lui-meme
      * (meme calcul : XP du monstre, ecart de niveau), comme le partage d'XP d'un groupe.
      */
@@ -487,7 +491,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
      */
     private void rewardCompanionKill(UUID ownerUUID, Ref<EntityStore> victimRef, Store<EntityStore> store,
                                      CommandBuffer<EntityStore> commandBuffer) {
-        NPCEntity npc = store.getComponent(victimRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
         if (npc == null) return;                                                    // les aventuriers ne donnent que l'XP des monstres
         int xpAmount = calculatePvEXP(npc.getNPCTypeId().toLowerCase());
         if (xpAmount <= 0) return;

@@ -67,12 +67,74 @@ java {
 }
 
 tasks.withType<JavaCompile> {
-    // Supprime les warnings pour les méthodes Hytale deprecated sans remplacement
-    // (getPlayerRef, getHotbar, getStorage, getActiveHotbarSlot)
-    options.compilerArgs.addAll(listOf("-Xlint:-removal", "-Xlint:-deprecation"))
+    // Tous les avertissements du compilateur sont affiches (2026-12-13 : 0 avertissement). Une API Hytale depreciee se
+    // remplace (util/Players, util/Inv, util/ItemMeta, util/Spawns, util/DamageCauses) au lieu d'etre masquee.
+    options.compilerArgs.addAll(listOf("-Xlint:all", "-Xmaxerrs", "2000", "-Xmaxwarns", "10000"))
 }
 
 // --- TÂCHES AUTOMATIQUES ---
+// --- MENU SYSTEME : ONGLETS LOURDS CHARGES A LA DEMANDE (2026-12-13) ---
+// SystemPage.ui fait ~2 Mo : le client le relit a chaque ouverture du menu. Dans le jar seulement (src/ reste entier, les
+// generateurs de scripts/system continuent de l'ecrire en un seul fichier), le contenu de ces groupes part dans
+// System/SystemPage_<Groupe>.ui ; SystemScreen l'ajoute (ui.append) a la premiere ouverture de l'onglet.
+val lazyMenuGroups = listOf("TabCompetences", "TlModal", "TabTitres", "TabGuilde", "TabCarteMonde")   // TabCarteMonde : 2026-12-13
+
+/** Coupe le groupe #name de la page : (page sans ses enfants, enfants seuls). Les proprietes du groupe restent en place. */
+fun splitLazyGroup(s: String, name: String): Pair<String, String> {
+    val m = Regex("Group #" + name + "\\b[^{]*\\{").find(s) ?: throw GradleException("SystemPage.ui : groupe #$name introuvable")
+    val prop = Regex("^(?:\\s|//[^\n]*\n)*[A-Z][A-Za-z]*\\s*:")
+    val props = StringBuilder()
+    val kids = StringBuilder()
+    var i = m.range.last + 1
+    var depth = 1
+    var start = i
+    while (true) {
+        if (i >= s.length) throw GradleException("SystemPage.ui : groupe #$name non ferme")
+        val c = s[i]
+        if (c == '"') {
+            i++
+            while (s[i] != '"') { if (s[i] == '\\') i++; i++ }
+            i++
+            continue
+        }
+        if (c == '/' && i + 1 < s.length && s[i + 1] == '/') {
+            while (i < s.length && s[i] != '\n') i++
+            continue
+        }
+        if (c == '{') depth++
+        else if (c == '}') {
+            depth--
+            if (depth == 0) break
+            if (depth == 1) { kids.append(s, start, i + 1); start = i + 1 }
+        } else if (c == ';' && depth == 1) {
+            val st = s.substring(start, i + 1)
+            if (prop.containsMatchIn(st)) props.append(st) else kids.append(st)
+            start = i + 1
+        }
+        i++
+    }
+    if (kids.isBlank()) throw GradleException("SystemPage.ui : groupe #$name deja vide")
+    val page = s.substring(0, m.range.last + 1) + props + "\n" + s.substring(start, i) + s.substring(i)
+    return Pair(page, kids.toString())
+}
+
+tasks.named<ProcessResources>("processResources") {
+    doLast {
+        val dir = destinationDir.resolve("Common/UI/Custom/System")
+        val page = dir.resolve("SystemPage.ui")
+        if (!page.exists()) return@doLast
+        var s = page.readText()
+        for (name in lazyMenuGroups) {
+            val (rest, kids) = splitLazyGroup(s, name)
+            s = rest
+            dir.resolve("SystemPage_$name.ui").writeText(
+                "\$C = \"../Common.ui\";\n// Genere par build.gradle.kts (processResources) depuis SystemPage.ui : ne pas modifier.\n$kids\n")
+        }
+        page.writeText(s)
+        println("Menu systeme : ${lazyMenuGroups.size} onglets a la demande, SystemPage.ui ${s.length / 1024} Ko")
+    }
+}
+
 tasks.withType<ProcessResources> {
     // AJOUT DE CETTE LIGNE POUR RÉGLER L'ERREUR DE DOUBLON
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
@@ -159,6 +221,7 @@ tasks.jar {
     destinationDirectory.set(file("/Users/nathanlecat/Library/Application Support/Hytale/UserData/Mods"))
     from("src/main/resources") {
         include("**/*")
+        exclude("Common/UI/Custom/System/SystemPage.ui")   // seule la version coupee (processResources) va dans le jar
     }
 }
 
@@ -169,6 +232,7 @@ tasks.withType<Jar> {
 tasks.withType<Javadoc> {
     options {
         (this as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
+        (this as StandardJavadocDocletOptions).addStringOption("Xmaxwarns", "10000")
     }
 }
 

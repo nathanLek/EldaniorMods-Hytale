@@ -17,7 +17,7 @@ import java.util.zip.ZipFile;
  * rangee dans un jar (« assetsImmutable ») : les modeles d'instance vivent donc dans un DOSSIER, Mods/EldaniorFailles (a cote du
  * jar du mod), enregistre comme pack d'assets au demarrage. Au premier lancement, le mod y copie les modeles livres dans le jar
  * (resources/failles-pack/Server/Instances/...) ; ensuite il n'y touche plus : les retouches faites en jeu (panneau admin ›
- * Failles › Editer, ou /instances edit load <nom>) y sont sauvegardees et servent a chaque faille ouverte.
+ * Failles › Editer, ou /instances edit load &lt;nom>) y sont sauvegardees et servent a chaque faille ouverte.
  * Pour livrer les retouches avec le mod : scripts/failles/sync_pack.sh (dossier -> resources/failles-pack).
  */
 public final class FaillePack {
@@ -26,8 +26,6 @@ public final class FaillePack {
 
     static final String PACK = "Eldanior:EldaniorFailles", JAR_DIR = "failles-pack/";
     private static Path root;
-
-    public static Path root() { return root; }
 
     /** Dossier du pack : Mods/EldaniorFailles (dossier du jar du mod), sinon le dossier de donnees du mod. */
     private static Path locate(Path dataDir) {
@@ -132,21 +130,9 @@ public final class FaillePack {
         } catch (Exception e) { EldaniorLogger.error("[Failles] boss du modele " + name, e); return false; }
     }
 
-    /** Le modele a recu les balises d'apparition du plan (fichier temoin .balises dans son dossier). */
-    /** Le modele a ete retouche dans l'editeur des failles (« Terminer l'edition ») : jamais remplace. */
-    static boolean edited(String name) {
-        Path dir = instanceDir(name);
-        return dir != null && Files.exists(dir.resolve(".retouche"));
-    }
-
     static void markEdited(String name) {
         try { Files.writeString(instanceDir(name).resolve(".retouche"), "retouche par l'admin"); }
         catch (Exception e) { EldaniorLogger.error("[Failles] temoin de retouche", e); }
-    }
-
-    static boolean hasMarkers(String name) {
-        Path dir = instanceDir(name);
-        return dir != null && Files.exists(dir.resolve(".balises"));
     }
 
     static void markMarkers(String name) {

@@ -15,7 +15,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * Rune de la Projection d'epee d'Aura (Luo, Epic, Grand Maitre Martial, voie martiale ; refaite le 2026-11-10 selon
  * l'utilisateur) : des epees 3D de Ki (katana vanilla recolore a la couleur de l'aura du palier, translucide, trainee et
- * fumee de Ki : modele Ki_Epee_Proj_T<n> + effet Ki_Epee_Corps_T<n>, gen_voie_martiale.py) volent dans le ciel autour du
+ * fumee de Ki : modele Ki_Epee_Proj_T&lt;n> + effet Ki_Epee_Corps_T&lt;n>, gen_voie_martiale.py) volent dans le ciel autour du
  * lanceur, chacune sur une trajectoire aleatoire, gracieuse et ondulee ; la pointe suit toujours le mouvement. (Les epees
  * de particules Ki_Epee_Holo_T, aimees de l'utilisateur, sont gardees pour d'autres competences.)
  * 1 / 3 / 6 / 12 epees (Grand Maitre, Saint, Maitre Supreme, Dieu Martial).

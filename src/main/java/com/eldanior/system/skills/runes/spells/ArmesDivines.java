@@ -22,10 +22,11 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import com.eldanior.system.util.Inv;
 
 /**
  * Armes divines, une par famille d'arme (modeles, items, interactions et assets : scripts/artefacts/gen_divines.py ;
- * passifs : ArtefactWeapons ; classes : MasterySystem). Chaque interaction Divin_<Arme>_Signature (ou _Hold pour une
+ * passifs : ArtefactWeapons ; classes : MasterySystem). Chaque interaction Divin_&lt;Arme>_Signature (ou _Hold pour une
  * attaque maintenue) lance le sort du meme nom. Les effets s'appuient sur des choses concretes : vrais blocs (failles,
  * glace, pierre, sol brule, fleurs : TerrainRestore, jamais en zone protegee, restaures et sauvegardes), vrais rochers
  * projetes (entites-blocs), vraies fleches et vraies armes en vol (modeles deplaces par le code, comme Gungnir).
@@ -853,7 +854,7 @@ public final class ArmesDivines {
         private void hideInHand(Store<EntityStore> store) {
             try {
                 Player p = store.getComponent(caster, Player.getComponentType());
-                var inv = p != null ? p.getInventory() : null;
+                var inv = p != null ? Inv.of(p) : null;
                 if (inv == null || inv.getHotbar() == null) return;
                 ItemStack held = inv.getActiveHotbarItem();
                 if (held == null || held.isEmpty() || !itemId.equals(held.getItemId())) return;
@@ -873,7 +874,7 @@ public final class ArmesDivines {
             hiddenSlot = -1;
             try {
                 Player p = caster.isValid() ? store.getComponent(caster, Player.getComponentType()) : null;
-                var inv = p != null ? p.getInventory() : null;
+                var inv = p != null ? Inv.of(p) : null;
                 if (inv == null || inv.getHotbar() == null) return;
                 ItemStack it = inv.getHotbar().getItemStack((short) slot);
                 if (it != null && !it.isEmpty() && itemId.equals(it.getItemId())) inv.setActiveHotbarSlot(caster, (byte) slot, store);

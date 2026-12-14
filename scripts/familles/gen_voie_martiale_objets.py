@@ -55,14 +55,14 @@ CRIMSON = (150, 26, 38)
 BOOKS = [
     ("KiEpee", "Ki de l'Épée", 1, "Rare", (30, 42, 82)),
     ("MeditationMartiale", "Méditation martiale", 1, "Rare", (58, 78, 56)),
-    # competences de palier de la voie martiale (2026-11-10)
+    # competences de palier de la voie martiale (2026-11-10 ; Domaine Divin et Incarnation echanges le 2026-11-29)
     ("RenforcementCorps", "Renforcement corporel", 2, "Uncommon", (150, 110, 50)),
     ("PasLeger", "Pas léger", 3, "Rare", (190, 200, 210)),
     ("SensMartial", "Sens martial", 4, "Rare", (40, 70, 110)),
     ("ProjectionEpeeAura", "Projection d'épée d'Aura", 5, "Epic", (90, 150, 190)),
     ("VolEpeeKi", "Vol sur épée de Ki", 6, "Unique", (60, 120, 170)),
-    ("IncarnationAme", "Incarnation de l'Âme", 7, "Legendary", (236, 232, 222)),
-    ("DomaineDivin", "Domaine Divin", 8, "Legendary", (200, 160, 60)),
+    ("IncarnationAme", "Incarnation de l'Âme", 8, "Legendary", (236, 232, 222)),
+    ("DomaineDivin", "Domaine Divin", 7, "Legendary", (200, 160, 60)),
     # techniques des clans de l'Empire Luo (anciennes runes de palier, LuoClans.TECHNIQUES)
     ("PaumeKi", "Paume de Ki", ("Sama", 20), "Common", (112, 66, 40)),
     ("FrappeMeridiens", "Frappe des Méridiens", ("Sama", 100), "Uncommon", (128, 30, 40)),
@@ -78,14 +78,19 @@ BOOKS = [
 # remis a l'entree dans la famille, les autres sont vendus par le Sensei selon le rang. A garder en accord avec
 # titles/nobility/family/FamilyMovements.java. Rangs du Clan Luo choisis par l'utilisateur : « gros mouvements en fin de voie ».
 LUO_TIERS = [1, 2, 3, 4, 5, 6, 6, 7, 7, 7, 8, 8]
-MOVEMENTS = {"Luo": [(i + 1, LUO_TIERS[i], "ExecutionCeleste" if i == 0 else None, "Exécution Céleste" if i == 0 else None)
-                     for i in range(12)]}
+# 2026-12-09 (demande de l'utilisateur) : on ne garde que le 1er Mouvement (Exécution Céleste) ; les manuels 2 a 12 sont retires.
+MOVEMENTS = {"Luo": [(1, LUO_TIERS[0], "ExecutionCeleste", "Exécution Céleste")]}
 MOVEMENT_QUALITY = {1: "Rare", 2: "Rare", 3: "Epic", 4: "Epic", 5: "Unique", 6: "Unique", 7: "Legendary", 8: "Legendary"}
 FAMILY_BOOK_MODEL = FOLDER + "/Manuel_Famille_Luo.blockymodel"
 # anciens fichiers retires (l'Execution Celeste est devenue le 1er Mouvement)
 OBSOLETE = ["Server/Item/Items/Eldanior/Luo/Eldanior_Manuel_Luo_ExecutionCeleste.json",
             "Common/" + FOLDER + "/Eldanior_Manuel_Luo_ExecutionCeleste_Texture.png",
             "Common/Icons/ItemsGenerated/Eldanior_Manuel_Luo_ExecutionCeleste.png"]
+# Mouvements 2 a 12 retires le 2026-12-09 (seul le 1er reste)
+for _n in range(2, 13):
+    _id = "Eldanior_Mouvement_Luo_%02d" % _n
+    OBSOLETE += ["Server/Item/Items/Eldanior/Luo/%s.json" % _id, "Common/" + FOLDER + "/%s_Texture.png" % _id,
+                 "Common/Icons/ItemsGenerated/%s.png" % _id]
 
 
 def ordinal(n):
@@ -692,7 +697,7 @@ def main():
             })
             if PREVIEW:
                 family_previews.append(icon(tree, tex, 256, -30, 24))
-                if n in (1, 12):
+                if n == 1:
                     family_previews.append(icon(tree, tex, 256, 150, -24))         # dos et plat inferieur
     # ----- rouleau -----
     tree, m = build_scroll()

@@ -8,6 +8,8 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import java.awt.Color;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 public class GiveRelicCommand extends CommandBase {
 
@@ -22,8 +24,8 @@ public class GiveRelicCommand extends CommandBase {
         if (!(context.sender() instanceof Player player)) return;
 
         // Vérification permission admin
-        if (!player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)) {
-            player.getPlayerRef().sendMessage(Message.raw("Vous n'avez pas la permission d'utiliser cette commande."));
+        if (!Players.can(player, EldaniorLogger.ADMIN_PERMISSION)) {
+            Players.send(player, Message.raw("Vous n'avez pas la permission d'utiliser cette commande."));
             return;
         }
 
@@ -35,14 +37,14 @@ public class GiveRelicCommand extends CommandBase {
             ItemStack relic = new ItemStack(fullId, 1);
 
             // Ajout à l'inventaire
-            if (player.getInventory().getHotbar().addItemStack(relic).succeeded()) {
-                player.getPlayerRef().sendMessage(Message.raw("Relique obtenue ! Testez le clic droit.").color(Color.GREEN));
+            if (Inv.of(player).getHotbar().addItemStack(relic).succeeded()) {
+                Players.send(player, Message.raw("Relique obtenue ! Testez le clic droit.").color(Color.GREEN));
             } else {
-                player.getPlayerRef().sendMessage(Message.raw("Votre inventaire est plein !").color(Color.RED));
+                Players.send(player, Message.raw("Votre inventaire est plein !").color(Color.RED));
             }
         } catch (Exception e) {
             // Message d'erreur si le JSON est mal chargé ou l'ID incorrect
-            player.getPlayerRef().sendMessage(Message.raw("ERREUR : Impossible de trouver l'item '" + fullId + "'").color(Color.RED));
+            Players.send(player, Message.raw("ERREUR : Impossible de trouver l'item '" + fullId + "'").color(Color.RED));
             // Affiche l'erreur dans la console pour debug
             e.printStackTrace();
         }

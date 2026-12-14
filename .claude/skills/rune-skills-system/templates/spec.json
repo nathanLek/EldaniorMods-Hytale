@@ -46,7 +46,9 @@
     "handParticlesScale": 0.6,
     "costMoment": "start",
     "hold": null,
-    "$Comment_cast": "Animations : rune_tool.py assets anims <jeu>. costMoment : start (mana des l'appui) | release (mana juste avant l'effet, rien si interrompu). hold : null = incantation automatique ; { \"minTime\": 0.6, \"earlyCooldown\": 0.5, \"localSound\": \"SFX_..._Local\", \"particles\": [ ... ] } = maintenir la touche pour charger (animation 'charging', son 'sound'), relacher pour lancer ; relache avant minTime = rien (ni mana ni recharge, petite recharge earlyCooldown). chargeTime et costMoment sont alors ignores."
+    "$Comment_cast": "Animations : rune_tool.py assets anims <jeu>. costMoment : start (mana des l'appui) | release (mana juste avant l'effet, rien si interrompu). hold : null = incantation automatique ; { \"minTime\": 0.6, \"earlyCooldown\": 0.5, \"localSound\": \"SFX_..._Local\", \"particles\": [ ... ] } = maintenir la touche pour charger (animation 'charging', son 'sound'), relacher pour lancer ; relache avant minTime = rien (ni mana ni recharge, petite recharge earlyCooldown). chargeTime et costMoment sont alors ignores.",
+    "steps": null,
+    "$Comment_steps": "Incantation en plusieurs etapes (2026-12-13, signatures d'armes) : liste d'interactions brutes jouees dans l'ordre, a la place de charging/release ; \"$spell\" = noeud RuneSpell du sort de la fiche, {\"$spell\": \"Autre\"} = noeud d'une autre phase (classe imbriquee enregistree a la main dans RuneSpells). Mettre ItemPlayerAnimationsId a cote de chaque ItemAnimationId. Les Parallel doivent avoir au moins 2 branches. hold.levels (avec hold) : [{\"time\": 0.0, \"steps\": [...]}, {\"time\": 0.75, ...}] = paliers de charge (chaque palier coute le mana) ; hold.start = etapes jouees avant le Charging. Exemples : Rune_FrappeVortex, Rune_Fracas, Rune_Volee."
   },
   "design": {
     "castTimeS": 0.4,

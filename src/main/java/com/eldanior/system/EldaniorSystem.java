@@ -13,7 +13,6 @@ import com.eldanior.system.classes.ClassManager;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.TitleManager;
 import com.eldanior.system.guild.GuildManager;
-import com.eldanior.system.party.PartyHudUpdateSystem;
 import com.eldanior.system.party.PartyManager;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.eldanior.system.titles.church.ChurchManager;
@@ -33,7 +32,6 @@ import com.eldanior.system.skills.system.DetectionSystem;
 import com.eldanior.system.skills.system.FlySystem;
 import com.eldanior.system.skills.system.MovementTrackingSystem;
 import com.eldanior.system.skills.system.MorphFlightSystem;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.ResourceType; // Nouveau
@@ -90,6 +88,8 @@ public class EldaniorSystem extends JavaPlugin {
         com.eldanior.system.boards.GuildBoard.save();
         com.eldanior.system.familiers.FamilierManager.shutdown();   // familiers : sauvegarde immediate
         com.eldanior.system.poche.PocheDimensionnelle.saveAll();    // poches dimensionnelles (2026-11-16)
+        com.eldanior.system.bijoux.Bijoux.saveAll();                // cases de bijoux (2026-12-01)
+        com.eldanior.system.corps.CorpsManager.save();              // corps laisses a la mort (2026-11-29)
 
         // Cleanup farm/mine regen
         com.eldanior.system.territory.systems.FarmRegenSystem.cleanup();
@@ -103,14 +103,25 @@ public class EldaniorSystem extends JavaPlugin {
     @Override
     protected void start() {
         com.eldanior.system.locks.DoorLockManager.init(this.getDataDirectory());   // portes a cle : refermer celles restees ouvertes
+        com.eldanior.system.skills.runes.Competences.injectAll();   // touche T sur les armes deja chargees (2026-12-01)
         com.eldanior.system.presentoir.PresentoirManager.init(this.getDataDirectory());   // apres le chargement des assets : decode des objets exposes
+        com.eldanior.system.boards.BoardNotices.init(this.getDataDirectory());   // affiches cloues sur les tableaux sur pieds (2026-12-07)
         com.eldanior.system.anchors.AnchorManager.init(this.getDataDirectory());
         com.eldanior.system.skills.runes.RuneStats.init(this.getDataDirectory());   // lancers de runes (stats admin, 2026-11-25)   // ancres (Cercles d'Ancrage) de la Porte des Mondes
         com.eldanior.system.familiers.FamilierManager.init(this.getDataDirectory());   // familiers (oeufs, Fenrir) : un par joueur
         com.eldanior.system.dojo.Mannequins.init(this.getDataDirectory());   // mannequins d'entrainement du dojo (socles poses)
         com.eldanior.system.classes.observateur.ObservateurManager.init(this.getDataDirectory());   // Observateur : une place par trone
+        com.eldanior.system.shop.Eclats.init(this.getDataDirectory());   // Éclats, monnaie de la Boutique (2026-12-03)
+        com.eldanior.system.accueil.Intro.init(this.getDataDirectory());   // point d'arrivee devant la statue des classes (2026-12-03)
+        com.eldanior.system.territory.hub.Hub.init(this.getDataDirectory());   // sortie du Hub de la premiere connexion (2026-12-08)
+        com.eldanior.system.territory.hub.HubWard.init(this.getDataDirectory());   // Hub sans apparitions (2026-12-09)
         com.eldanior.system.economy.PriceBook.init(this.getDataDirectory());   // bareme des prix (eldanior/economie.json + prix_jeu.json)
         com.eldanior.system.config.NoPocketCrafting.apply();   // fabrication rapide desactivee pour tous (2026-11-25)
+        com.eldanior.system.gui.InventoryKey.init(this.getDataDirectory());
+        com.eldanior.system.hud.ProfileHud.init(this.getDataDirectory());   // portrait du joueur coupable par fichier
+        com.eldanior.system.social.Amis.init(this.getDataDirectory());                 // amis (menu d'interaction, 2026-12-01)
+        com.eldanior.system.social.InteractionJoueurSystem.register();                 // touche F sur un joueur (paquets du client)
+        com.eldanior.system.guards.FakePlayers.init(this.getDataDirectory());   // joueurs fictifs (/es fictif, 2026-11-30)   // touche d'inventaire -> menu systeme (2026-11-29)
     }
 
     @Override
@@ -118,11 +129,9 @@ public class EldaniorSystem extends JavaPlugin {
     protected void setup() {
         LOGGER.atInfo().log(">>> ELDANIOR SYSTEM : DÉMARRAGE DU SETUP <<<");
 
-        // Générateur de la carte du continent (WorldGen "Eldanior", Server/World/Eldanior) : enregistré avant le
-        // chargement des mondes. Au-delà de la carte, il délègue au générateur normal de Hytale.
-        com.hypixel.hytale.server.core.universe.world.worldgen.provider.IWorldGenProvider.CODEC.register(
-                com.eldanior.system.carte.EldaniorWorldGen.ID, com.eldanior.system.carte.EldaniorWorldGen.Provider.class,
-                com.eldanior.system.carte.EldaniorWorldGen.Provider.CODEC);
+        // Competence 3 (touche T) : Ability4 posee sur les armes a chaque chargement d'objets (skills/runes/Competences)
+        try { com.eldanior.system.skills.runes.Competences.register(this); }
+        catch (Exception e) { LOGGER.atSevere().log("[Competences] touche T : " + e); }
 
         // 1. Enregistrement des MobData
         this.mobLevelDataType = this.getEntityStoreRegistry().registerComponent(
@@ -170,7 +179,10 @@ public class EldaniorSystem extends JavaPlugin {
             com.eldanior.system.failles.FailleManager.init(this, this.getDataDirectory());     // failles-donjons (2026-11-23)
             com.eldanior.system.failles.Generateurs.init(this.getDataDirectory());           // generateurs de monstres (2026-11-23)
             com.eldanior.system.territory.systems.KingdomMap.init(this.getDataDirectory());  // carte du royaume entier (2026-11-19)
+            com.eldanior.system.territory.systems.WorldMapExport.init(this.getDataDirectory());  // terrain de la carte peinte (2026-12-13)
             com.eldanior.system.poche.PocheDimensionnelle.init(this.getDataDirectory());  // poches dimensionnelles (2026-11-16)
+            com.eldanior.system.bijoux.Bijoux.init(this.getDataDirectory());            // cases de bijoux (2026-12-01)
+            com.eldanior.system.corps.CorpsManager.init(this.getDataDirectory());         // corps laisses a la mort (2026-11-29)
             com.eldanior.system.boards.GuildBoard.init(this.getDataDirectory());   // contrats de guilde, missions
             LOGGER.atInfo().log("[OK] Managers et Registres initialisés.");
         } catch (Exception e) {
@@ -266,11 +278,21 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.familiers.FamilierInteractEvent());   // F sur son familier
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.boards.BoardPlaceBlockEvent());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.boards.BoardBreakBlockEvent());
+            // Tableaux sur pieds : entite des affiches (BoardNotices, 2026-12-07)
+            com.eldanior.system.boards.BoardNoticeEntity.setType(this.getEntityStoreRegistry().registerComponent(
+                    com.eldanior.system.boards.BoardNoticeEntity.class, com.eldanior.system.boards.BoardNoticeEntity::new));
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.boards.BoardNoticeEntitySystem());
+            // Plaque de nom 3D au-dessus des joueurs et des aventuriers (2026-12-07) : entite decor qui suit sa cible
+            com.eldanior.system.social.plaque.PlaqueEntity.setType(this.getEntityStoreRegistry().registerComponent(
+                    com.eldanior.system.social.plaque.PlaqueEntity.class, com.eldanior.system.social.plaque.PlaqueEntity::new));
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.social.plaque.PlaqueSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.social.plaque.PlaqueHideOwn());
             // Presentoirs : exposer armes, artefacts et armures (touche d'interaction)
             com.eldanior.system.presentoir.PresentoirEntity.setType(this.getEntityStoreRegistry().registerComponent(
                     com.eldanior.system.presentoir.PresentoirEntity.class, com.eldanior.system.presentoir.PresentoirEntity::new));
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.presentoir.PresentoirEntitySystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.presentoir.PresentoirUseEvent());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.ateliers.EtabliEvents.Use());     // etablis dedies (2026-12-07)
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.failles.FailleNpcSystem());        // failles : PNJ des pieces collees retires
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.failles.FailleBlockEvents.Place()); // faille scellee posee
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.failles.GenerateurEvents.Place()); // generateur de monstres pose
@@ -303,6 +325,7 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.armors.ArmorVisualSystem());
             // Bonus de tenue complete : Dieu-Dragon d'Or (vitesse, sauts illimites par echange du hakama eveille)
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.armors.ArmorSetBonusSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.ateliers.CraftBonusSystem());   // bonus de l equipement fabrique (2026-12-06)
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.runes.spells.TenryumaruSystem()); // rengainage de Tenryumaru
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.classes.observateur.ObservateurLames()); // fourreaux dans le dos de l'Observateur
             // Cercles d'Ancrage : pose (limite d'ancres, nom), effacement (proprietaire), touche d'interaction (renommer)
@@ -320,6 +343,7 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.familiers.FamilierEvents.Break());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.familiers.FamilierEvents.Use());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.familiers.FamilierManager.Orphans());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.familiers.FamilierManager.VolPorte());   // vol porte (2026-12-09)
             // Mannequins d'entrainement du dojo : socle (pose, casse), coups recus (jamais de mort, plaque, energie de signature), doublons
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.dojo.MannequinEvents.Place());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.dojo.MannequinEvents.Break());
@@ -339,17 +363,20 @@ public class EldaniorSystem extends JavaPlugin {
                     com.eldanior.system.skills.runes.spells.RuneSpellRuntime::onMouseButton);
             this.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> {
                 try {
-                    java.util.UUID uuid = UUIDExtractor.getUUID(event.getPlayerRef());
+                    java.util.UUID uuid = event.getPlayerRef().getUuid();
                     PartyManager.handleDisconnect(uuid);
                     com.eldanior.system.duel.DuelManager.handleDisconnect(uuid);
                     com.eldanior.system.trade.TradeManager.handleDisconnect(uuid);
                     com.eldanior.system.territory.systems.ParcelRangeSystem.handleDisconnect(uuid);
+                    com.eldanior.system.territory.hub.HubSystem.forget(uuid);
+                    com.eldanior.system.tracking.TrackHud.forget(uuid);
+                    com.eldanior.system.hud.CombatState.forget(uuid);
                     com.eldanior.system.gui.tabs.QuestTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.GuildeTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.FamilleTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.DuelTab.cleanupPlayer(uuid);
-                    com.eldanior.system.gui.tabs.ShopTab.cleanupPlayer(uuid);
-                    com.eldanior.system.gui.tabs.BlackMarketTab.cleanupPlayer(uuid);
+                    com.eldanior.system.gui.tabs.MarketView.cleanupPlayer(uuid);
+                    com.eldanior.system.gui.tabs.BoutiqueTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.WikiTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.EchangesTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.TerritoiresTab.cleanupPlayer(uuid);
@@ -368,11 +395,16 @@ public class EldaniorSystem extends JavaPlugin {
                     // MovementTrackingSystem (10 maps: lastY, wasRising, jumpCounters, etc.)
                     var movementSystem = com.eldanior.system.skills.system.MovementTrackingSystem.getInstance();
                     if (movementSystem != null) movementSystem.removePlayer(uuid);
+                    com.eldanior.system.skills.skillsInteraction.PassiveHooks.forget(uuid);   // Flux Runique
+                    com.eldanior.system.skills.skillsInteraction.PassiveNotifier.forget(uuid); // notifications des passifs
+                    com.eldanior.system.guards.NpcDialogue.forget(uuid);             // dialogue PNJ en cours (camera, HUD)
+                    com.eldanior.system.hud.NotifHud.forget(uuid);                   // notifications en attente (haut a droite)
 
                     // PlayerLoginSystem (initializedPlayers — permet re-init au reconnect)
                     var loginSystem = PlayerLoginSystem.getInstance();
                     if (loginSystem != null) loginSystem.invalidate(uuid);
                     com.eldanior.system.poche.PocheDimensionnelle.unload(uuid);      // poche dimensionnelle : sauvee, dechargee
+                    com.eldanior.system.bijoux.Bijoux.unload(uuid);                  // bijoux : sauves, decharges
 
                     // GuildManager (pendingInvites)
                     GuildManager.handleDisconnect(uuid);
@@ -388,9 +420,11 @@ public class EldaniorSystem extends JavaPlugin {
 
                     // RuneAuraSystem (runeEmitters)
                     com.eldanior.system.titles.nobility.systems.RuneAuraSystem.handleDisconnect(uuid);
+                    com.eldanior.system.statuts.Statuts.forget(uuid);   // effets de statut : etat non sauvegarde
 
                     // RuneManager (cache Rune d'Aura)
                     com.eldanior.system.skills.runes.RuneManager.handleDisconnect(uuid);
+                    com.eldanior.system.skills.runes.Competences.forget(uuid);
                     com.eldanior.system.luo.LuoClans.forget(uuid);
                     com.eldanior.system.anchors.AnchorManager.handleDisconnect(uuid);
                     com.eldanior.system.familiers.FamilierManager.handleDisconnect(uuid);   // le familier rentre avec son maitre
@@ -422,9 +456,13 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new MasterySystem());
             this.getEntityStoreRegistry().registerSystem(new FlySystem());
             this.getEntityStoreRegistry().registerSystem(new MovementTrackingSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.system.PassiveTickSystem());     // Pas Leger, Esprit Calme
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.system.ProspectorBreakEvent());  // Prospecteur
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.system.GatherPassiveEvents.Break());  // Bucheron, Main Verte
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.system.GatherPassiveEvents.Use());    // Main Verte (F)
             this.getEntityStoreRegistry().registerSystem(new MorphFlightSystem());
             this.getEntityStoreRegistry().registerSystem(new PlayerNameplateSystem());
-            this.getEntityStoreRegistry().registerSystem(new PartyHudUpdateSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.social.InteractionJoueurSystem());   // F sur un joueur : menu d'interaction (2026-12-01)
             try {                                                               // doubles du Sens martial (vus du seul lanceur)
                 this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.runes.spells.PrivateVisibility());
             } catch (Exception e) {
@@ -432,11 +470,24 @@ public class EldaniorSystem extends JavaPlugin {
             }
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.duel.DuelProtectionSystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.quest.QuestHudUpdateSystem());
-            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.XpHud.UpdateSystem()); // barre d'XP en bas a gauche
-            com.eldanior.system.gui.InventoryOpenProbe.register();             // sonde : la touche Tab est-elle visible du serveur ?
+            // HUD facon MMO (2026-11-29) : profil + groupe en haut a gauche, barre de competences au centre
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.ProfileHud.UpdateSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.SkillBarHud.UpdateSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.runes.Competences.CastSystem());   // touche T
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.TargetHud.UpdateSystem());   // cadre de la cible (2026-12-01)
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.CombatState.DamageSystem());   // indicateur « en combat » (2026-12-06)
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.NotifHud.UpdateSystem());    // notifications en haut a droite (2026-12-06)
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.tracking.TrackHud.UpdateSystem());   // fleche de suivi (2026-12-02)
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.quest.QuestBlockBreakEvent());
             this.getEntityStoreRegistry().registerSystem(new DignityAuraSystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.titles.nobility.systems.RuneAuraSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.statuts.StatutTickSystem());   // effets de statut (2026-11-29)
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.titles.nobility.systems.AuraNpcSystem());   // aura de dignite sur les PNJ humains
+            // Corps laisse a la mort (2026-11-29) : objets perdus dans le corps, fouille (F), 30 min
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.corps.CorpsSystems.Death());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.corps.CorpsSystems.Use());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.corps.CorpsSystems.Tick());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.corps.CorpsSystems.Clock());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.system.RuneDropProtectionSystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.runes.RuneSystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.skills.runes.spells.MuspelheimWrathSystem());
@@ -451,6 +502,8 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.events.ParcelInteractEvent());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.systems.ParcelRangeSystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.systems.KingdomBarrierSystem()); // mur Barrier autour des royaumes
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.hub.HubSystem());   // Hub : enfermement + portail (2026-12-08)
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.hub.HubMobSweep()); // Hub sans monstres (2026-12-09)
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.systems.FarmRegenSystem());
 
             // Fabrication rapide desactivee (2026-11-25) : reappliquee au demarrage de chaque monde (ordre des plugins)
@@ -509,7 +562,6 @@ public class EldaniorSystem extends JavaPlugin {
     public static EldaniorSystem get() { return instance; }
 
     public ComponentType<EntityStore, PlayerLevelData> getPlayerLevelDataType() { return playerLevelDataType; }
-    public ComponentType<EntityStore, PlayerPersonalChestData> getPlayerPersonalChestDataType() { return playerPersonalChestDataType; }
     public ComponentType<EntityStore, MobLevelData> getMobLevelDataType() { return mobLevelDataType; }
     public ComponentType<EntityStore, PlayerChestData> getPlayerChestDataType() { return playerChestDataType; }
     public Map<UUID, UUID> getLastAttackers() { return lastAttackers; }

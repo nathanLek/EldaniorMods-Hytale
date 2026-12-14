@@ -1,16 +1,15 @@
 package com.eldanior.system.gui.tabs;
 
 import com.eldanior.system.config.EldaniorLogger;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 /**
  * Onglet Wiki : la page 0 liste les commandes joueur (seule page visible d'un joueur) ; les pages suivantes
@@ -29,19 +28,13 @@ public class WikiTab {
     private static int getPage(UUID uuid) { return playerPages.getOrDefault(uuid, 0); }
     private static void setPage(UUID uuid, int page) { playerPages.put(uuid, page); }
 
-    private static UUID getPlayerUUID(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pRef == null) return new UUID(0, 0);
-        try { return UUIDExtractor.getUUID(pRef); } catch (Exception e) { return new UUID(0, 0); }
-    }
-
     public static void populate(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID uuid = getPlayerUUID(ref, store);
+        UUID uuid = Players.uuidOrNil(ref, store);
 
         boolean isAdmin = false;
         try {
             Player player = store.getComponent(ref, Player.getComponentType());
-            isAdmin = player != null && player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION);
+            isAdmin = player != null && Players.can(player, EldaniorLogger.ADMIN_PERMISSION);
         } catch (Exception ignored) {}
 
         // Joueur : la page 0 (commandes joueur) seule, sans navigation. Admin : toutes les pages (2026-11-12).
@@ -68,10 +61,6 @@ public class WikiTab {
         return false;
     }
 
-    /** @deprecated Use handlePrev(uuid) */
-    public static boolean handlePrev() { return false; }
-    /** @deprecated Use handleNext(uuid) */
-    public static boolean handleNext() { return false; }
 
     /** Nettoyage memoire quand un joueur se deconnecte */
     public static void cleanupPlayer(java.util.UUID uuid) {

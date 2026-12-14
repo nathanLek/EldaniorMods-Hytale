@@ -4,7 +4,6 @@ import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.TaxConfig;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
-import com.eldanior.system.territory.ParcelType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -40,7 +39,7 @@ public class TaxAuditCommand extends AbstractAsyncCommand {
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         return CompletableFuture.runAsync(() -> {

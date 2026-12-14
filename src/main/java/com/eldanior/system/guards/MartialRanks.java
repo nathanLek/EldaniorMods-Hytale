@@ -15,8 +15,10 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
  * poste dans la fourchette de son type (disciple 20-60, garde et patrouilleur 60-180, garde royal 180-300, chevalier errant
  * 200-400, chevalier 280-450, assassin 300-500). Rang = classe de la voie martiale atteinte a ce niveau (Apprenti 40,
  * Disciple 100, Expert 180, Maitre 280, Grand Maitre 400, Saint 550, Maitre Supreme 750, Dieu Martial 999) ; il remplace le
- * role dans le nom affiche (« Haruki Luo - Expert Martial »). En dessous de 40 : pas de rang, le role reste affiche.
- * Le combat (aura de Ki, techniques du rang et du clan) est dans skills.runes.spells.MartialNpcs.
+ * role dans le nom affiche (« Haruki Luo - Expert Martial ») pour les PNJ de l'Empire Luo seulement (2026-11-29 ; ailleurs « Garde »,
+ * « Chevalier »...). En dessous de 40 : pas de rang, le role reste affiche.
+ * Le combat (aura de Ki, techniques du rang et du clan) est dans skills.runes.spells.MartialNpcs, lui aussi reserve a l'Empire
+ * Luo (practices).
  */
 public final class MartialRanks {
 
@@ -98,9 +100,17 @@ public final class MartialRanks {
         return p != null ? LuoClans.byName(p.family) : null;
     }
 
-    /** Poste du PNJ s'il a un rang martial (palier 1 ou plus), sinon null. */
+    /**
+     * true si ce PNJ pratique les arts martiaux : seulement dans l'Empire Luo (decision du 2026-11-29 ; un garde, un chevalier
+     * du royaume se bat sans Ki ni techniques et son nom garde le role), plus les disciples et le Sensei du dojo partout.
+     */
+    public static boolean practices(GuardManager.Post p) {
+        return p != null && (p.luo || p.type == GuardType.DISCIPLE || p.type == GuardType.SENSEI);
+    }
+
+    /** Poste du PNJ s'il a un rang martial (palier 1 ou plus) et pratique les arts martiaux, sinon null. */
     public static GuardManager.Post martialPost(Ref<EntityStore> ref, ComponentAccessor<EntityStore> store) {
         GuardManager.Post p = GuardManager.postOf(ref, store);
-        return p != null && tier(p) > 0 ? p : null;
+        return practices(p) && tier(p) > 0 ? p : null;
     }
 }

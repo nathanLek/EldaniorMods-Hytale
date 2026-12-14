@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
+import com.eldanior.system.util.WorldBlockUtil;
 
 /**
  * Touche d'interaction sur un Cercle d'Ancrage : son proprietaire le renomme ; un autre joueur lit a qui il appartient. Un cercle
@@ -34,7 +35,7 @@ public class AnchorUseEvent extends EntityEventSystem<EntityStore, UseBlockEvent
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
         World world = player != null ? player.getWorld() : null;
         if (pr == null || world == null) return;
-        Vector3i base = AnchorManager.base(world, event.getTargetBlock());
+        Vector3i base = WorldBlockUtil.baseBlock(world, event.getTargetBlock());
         world.execute(() -> {
             if (!ref.isValid()) return;
             AnchorManager.Anchor anchor = AnchorManager.at(world.getName(), base);

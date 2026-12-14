@@ -8,6 +8,7 @@ Les nouvelles quêtes se créent avec l'utilisateur. **Mettre ce fichier à jour
 
 | Quête | Type | Donneur | Étapes (rang, illustration) |
 |---|---|---|---|
+| Tutoriel | Exclusive, donnée d'office | Guide (puis seule) | 1. Le Guide des voyageurs (F, GUIDE) : parler au Guide · 2. Les Habitants du Hub (F, HABITANTS) : 3 PNJ différents du Hub · 3. Les Tableaux des Quêtes (F, TABLEAUX) : F sur un tableau · 4. La Mine du Hub (F, GALERIE) : lieu mine + 5 minerais de cuivre · 5. La Forêt du Hub (F, BOSQUET) : lieu forêt + 10 bûches · 6. L'Arène (F, CIRQUE) : lieu arène · 7. Le Gardien du Portail (F, PORTAIL) : parler au Gardien du portail du Hub → portail ouvert. Étapes rendues seules (TalkQuests / TutorielHub), objets gardés |
 | L'Épopée d'un Roi | Principale (niveau 250) | un civil, ajouté par un admin (carte « + ») | 1. Les Rumeurs du Roi Fou (B, RUMEURS) : rapporter les 3 indices des témoins. Étapes suivantes à concevoir |
 | Le Vieux Garde | Exclusive, si la principale est commencée | civil posé à > 5 000 blocs (carte « + ») | C, HAMEAU : 25 zombies + 3 cerveaux flétris → indice « Journal d'un garde du palais » |
 | La Servante de la Reine | Exclusive, si le Vieux Garde est commencé | civil (carte « + ») | C, AZUR : 12 fruits d'azur, 8 sèves, 20 bûches d'azur → indice « Lettre de la reine » |

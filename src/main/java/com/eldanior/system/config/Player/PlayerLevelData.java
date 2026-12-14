@@ -9,7 +9,6 @@ import com.eldanior.system.titles.models.TitleBonus;
 import com.eldanior.system.titles.models.TitleModel;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.FamilyRole;
-import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -36,10 +35,15 @@ public class PlayerLevelData implements Component<EntityStore> {
     // l'accueil n'a pas la cle, ces joueurs ne revoient pas la fenetre ; PlayerLoginSystem met false sur une fiche neuve,
     // le bouton admin « Premiere connexion » aussi.
     private boolean onboardingDone = true;
+    // Hub de la premiere connexion (2026-12-08, territory/hub) : sorti du Hub par son portail. Par defaut true (anciennes fiches) ;
+    // false sur une fiche neuve et apres « Premiere connexion » : le joueur reste enferme dans le Hub tant qu'il ne l'a pas pris.
+    private boolean hubDone = true;
     private String currentTitle = "";
     private List<String> unlockedTitles = new ArrayList<>();
     private String guildRank = "F";
     private String activeSkillId = "";
+    private String skillT = "";                    // competence 3 (touche T) : id de la rune, lancee depuis le sac (2026-12-01)
+    private String talents = "";                   // arbre de talents : "id:rang;id:rang" (classes/talents, 2026-12-02)
 
     // Noblesse
     private String nobilityRank = "ROTURIER";
@@ -93,6 +97,8 @@ public class PlayerLevelData implements Component<EntityStore> {
     private UUID lastVictimUUID;
     private int hauntingThrustStacks;
     private transient long lastDamageTakenTime = 0;
+    private transient long lastAttackTime = 0;
+    private transient long previousDamageTakenTime = 0;  // coup recu d'avant le dernier (Garde Preparee)          // dernier coup donne (Esprit Calme : hors combat)
     private transient boolean lastAttackWasCrit = false;
     private int currentMana = -1; // -1 = pas encore initialisé, sera mis à maxMana au premier accès
 
@@ -114,12 +120,26 @@ public class PlayerLevelData implements Component<EntityStore> {
     private transient float auraPhysicalBonus = 0f;
     /** Multiplicateur des caracteristiques (2 = x2 pendant la rune Arkies Domini de l'Observateur), 1 sinon. Non sauvegarde. */
     private transient float statMultiplier = 1f;
+    /** Effets de statut actifs (package statuts, 2026-11-29) : id -> {heure de fin en ms (temps reel), cumuls}. Sauvegarde (Statuts). */
+    private Map<String, long[]> statuts = new HashMap<>();
+    /** Bonus de domination (porteur de l'aura de dignite) et malus de soumission (joueur qui plie), 0 sinon. Non sauvegardes. */
+    private transient float auraDominationBonus = 0f;
+    private transient float auraSubmissionMalus = 0f;
+    /** Bonus de l'equipement fabrique porte (ateliers/CraftBonuses, index Kind.ordinal) et signature de cet equipement. Non sauvegardes. */
+    private transient float[] craftBonuses = null;
+    private transient String craftBonusKey = null;
 
     // Kill tracking par type de mob (ex: "goblin_scrapper" -> 150)
     private Map<String, Integer> mobKills = new HashMap<>();
 
     // Maitrise : nombre de declenchements par passif (ex: "INSTINCTIVE_STRIKE" -> 4523) ; aussi progression des metiers
     private Map<String, Integer> skillProcs = new HashMap<>();
+
+    // Ateliers des PNJ Artisans (2026-12-06, ateliers.*) : XP par metier (« FORGE » -> 1234), recettes deja fabriquees une fois
+    // (premier craft +50 % d'XP), file de fabrication des ateliers a temps (ateliers.AtelierJobs, texte)
+    private Map<String, Integer> professionXp = new HashMap<>();
+    private java.util.Set<String> firstCrafts = new java.util.HashSet<>();
+    private String atelierJobs = "";
 
     // Evolution de classe : choix sauvegardés + rerolls
     private String savedEvolutionChoices = ""; // IDs séparés par des virgules (ex: "templier,paladin,berserker")
@@ -138,7 +158,21 @@ public class PlayerLevelData implements Component<EntityStore> {
         return (int) (10 + 14.0 * (level - 1) + 0.5 * (level - 1) * (level - 1));
     }
 
+    /** XP gagnee (combat, quetes, recoltes...) : le passif Erudit l'augmente. Les transferts et l'admin passent par addExperienceRaw. */
     public void addExperience(int amount) {
+        if (amount > 0) {
+            amount = Math.round(amount * com.eldanior.system.statuts.Statuts.xpMultiplier(this));   // Malediction de l'Oubli
+            float bonus = com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(this, PassiveSkill.SCHOLAR);
+            if (bonus > 0) {
+                amount = Math.round(amount * (1f + bonus / 100f));
+                addSkillProc(PassiveSkill.SCHOLAR.name());
+            }
+        }
+        addExperienceRaw(amount);
+    }
+
+    /** XP sans bonus (commandes admin, XP prise en duel). */
+    public void addExperienceRaw(int amount) {
         if (this.level >= MAX_LEVEL) return;
         this.experience += amount;
         while (this.experience >= getRequiredExperience() && this.level < MAX_LEVEL) {
@@ -163,26 +197,8 @@ public class PlayerLevelData implements Component<EntityStore> {
         return currentMana;
     }
 
-    public int getRawCurrentMana() {
-        return currentMana;
-    }
-
     public void setCurrentMana(int mana) {
         this.currentMana = Math.max(0, mana);
-    }
-
-    public boolean hasEnoughMana(float amount) {
-        return getCurrentMana() >= (int) amount;
-    }
-
-    public void consumeMana(int amount) {
-        if (currentMana < 0) currentMana = getMaxMana();
-        currentMana = Math.max(0, currentMana - amount);
-    }
-
-    public void restoreMana(int amount) {
-        if (currentMana < 0) currentMana = getMaxMana();
-        currentMana = Math.min(getMaxMana(), currentMana + amount);
     }
 
     public boolean canCast(String skillId) {
@@ -195,16 +211,19 @@ public class PlayerLevelData implements Component<EntityStore> {
         cooldowns.put(skillId, readyTime);
     }
 
-    public long getRemainingCooldown(String skillId) {
-        if (!cooldowns.containsKey(skillId)) return 0;
-        return Math.max(0, cooldowns.get(skillId) - System.currentTimeMillis());
-    }
-
     // --- SKILL PROGRESSION (1 proc = 0.01%, 10000 procs = 100%) ---
     private static final int PROCS_TO_MASTER = 10000;
 
     public void addSkillProc(String skillId) {
         skillProcs.put(skillId, Math.min(PROCS_TO_MASTER, skillProcs.getOrDefault(skillId, 0) + 1));
+        // Apprenti Prodige (2026-11-29) : chance qu'un declenchement d'un passif compte double
+        if (!"FAST_LEARNER".equals(skillId) && PassiveSkill.fromName(skillId) != null) {
+            float chance = com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(this, PassiveSkill.FAST_LEARNER);
+            if (chance > 0 && java.util.concurrent.ThreadLocalRandom.current().nextFloat() * 100f < chance) {
+                skillProcs.put(skillId, Math.min(PROCS_TO_MASTER, skillProcs.getOrDefault(skillId, 0) + 1));
+                skillProcs.put("FAST_LEARNER", Math.min(PROCS_TO_MASTER, skillProcs.getOrDefault("FAST_LEARNER", 0) + 1));
+            }
+        }
     }
 
     public void setSkillProcs(String skillId, int procs) {
@@ -223,10 +242,6 @@ public class PlayerLevelData implements Component<EntityStore> {
         return getSkillProcs(skillId) >= PROCS_TO_MASTER;
     }
 
-    public com.eldanior.system.Leveling.CraftTier getCraftTier(String skillId) {
-        return com.eldanior.system.Leveling.CraftTier.fromProcs(getSkillProcs(skillId));
-    }
-
     // --- LE CODEC ---
     public static final BuilderCodec<PlayerLevelData> CODEC = BuilderCodec.builder(PlayerLevelData.class, PlayerLevelData::new)
             .append(new KeyedCodec<>("Level", Codec.INTEGER), (data, v) -> data.level = v, data -> data.level).add()
@@ -235,6 +250,7 @@ public class PlayerLevelData implements Component<EntityStore> {
             .append(new KeyedCodec<>("PlayerClass", Codec.STRING), (data, v) -> data.playerClass = v, data -> data.playerClass).add()
             .append(new KeyedCodec<>("ClassId", Codec.STRING), (data, v) -> data.classId = v, data -> data.classId).add()
             .append(new KeyedCodec<>("OnboardingDone", Codec.BOOLEAN), (data, v) -> data.onboardingDone = (v == null || v), data -> data.onboardingDone).add()
+            .append(new KeyedCodec<>("HubDone", Codec.BOOLEAN), (data, v) -> data.hubDone = (v == null || v), data -> data.hubDone).add()
             .append(new KeyedCodec<>("CurrentTitle", Codec.STRING), (data, v) -> data.currentTitle = v, data -> data.currentTitle).add()
             .append(new KeyedCodec<>("GuildRank", Codec.STRING), (data, v) -> data.guildRank = v, data -> data.guildRank).add()
             .append(new KeyedCodec<>("ActiveSkillId", Codec.STRING), (data, v) -> data.activeSkillId = (v != null ? v : ""), data -> (data.activeSkillId != null ? data.activeSkillId : "")).add()
@@ -279,13 +295,29 @@ public class PlayerLevelData implements Component<EntityStore> {
                     data.enabledSkills.addAll(Arrays.asList(value.split(",")));
                 }
             }, (data) -> String.join(",", data.enabledSkills)).add()
-            .append(new KeyedCodec<>("DisabledSkills", Codec.STRING), (data, value) -> {
-                data.disabledSkills = new HashSet<>();
-                if (value != null && !value.isEmpty()) {
-                    data.disabledSkills.addAll(Arrays.asList(value.split(",")));
-                }
-            }, (data) -> String.join(",", data.disabledSkills)).add()
+            // 2026-12-03 : plus d'interrupteur ON / OFF sur les passifs (« nous n'en avons pas besoin ») ; tous les passifs
+            // sont actifs, l'ancienne liste des passifs desactives est ignoree au chargement.
+            .append(new KeyedCodec<>("DisabledSkills", Codec.STRING), (data, value) -> data.disabledSkills = new HashSet<>(),
+                    (data) -> String.join(",", data.disabledSkills)).add()
             .append(new KeyedCodec<>("DivineSkill", Codec.STRING), (data, v) -> data.divineSkill = (v != null ? v : ""), data -> (data.divineSkill != null ? data.divineSkill : "")).add()
+            .append(new KeyedCodec<>("Statuts", Codec.STRING), (data, value) -> {
+                data.statuts = new HashMap<>();
+                if (value != null && !value.isEmpty()) {
+                    for (String entry : value.split(",")) {
+                        String[] parts = entry.split(":");
+                        if (parts.length != 3) continue;
+                        try { data.statuts.put(parts[0], new long[]{Long.parseLong(parts[1]), Long.parseLong(parts[2])}); }
+                        catch (NumberFormatException e) { /* ignore */ }
+                    }
+                }
+            }, (data) -> {
+                StringBuilder sb = new StringBuilder();
+                for (Map.Entry<String, long[]> e : data.statuts.entrySet()) {
+                    if (sb.length() > 0) sb.append(",");
+                    sb.append(e.getKey()).append(":").append(e.getValue()[0]).append(":").append(e.getValue()[1]);
+                }
+                return sb.toString();
+            }).add()
             .append(new KeyedCodec<>("SkillRanks", Codec.STRING), (data, value) -> {
                 data.skillRanks = new HashMap<>();
                 if (value != null && !value.isEmpty()) {
@@ -351,6 +383,27 @@ public class PlayerLevelData implements Component<EntityStore> {
                 return sb.toString();
             }).add()
             .append(new KeyedCodec<>("DuelWins", Codec.INTEGER), (data, v) -> data.duelWins = v, data -> data.duelWins).add()
+            .append(new KeyedCodec<>("ProfessionXp", Codec.STRING), (data, value) -> {
+                data.professionXp = new HashMap<>();
+                if (value != null && !value.isEmpty())
+                    for (String entry : value.split(",")) {
+                        String[] parts = entry.split(":");
+                        if (parts.length == 2) try { data.professionXp.put(parts[0], Integer.parseInt(parts[1])); } catch (NumberFormatException ignored) { }
+                    }
+            }, (data) -> {
+                StringBuilder sb = new StringBuilder();
+                for (Map.Entry<String, Integer> e : data.professionXp.entrySet()) {
+                    if (sb.length() > 0) sb.append(",");
+                    sb.append(e.getKey()).append(":").append(e.getValue());
+                }
+                return sb.toString();
+            }).add()
+            .append(new KeyedCodec<>("FirstCrafts", Codec.STRING), (data, value) -> {
+                data.firstCrafts = new java.util.HashSet<>();
+                if (value != null && !value.isEmpty()) for (String id : value.split(",")) if (!id.isBlank()) data.firstCrafts.add(id);
+            }, (data) -> String.join(",", data.firstCrafts)).add()
+            .append(new KeyedCodec<>("AtelierJobs", Codec.STRING), (data, v) -> data.atelierJobs = v != null ? v : "",
+                    data -> data.atelierJobs != null ? data.atelierJobs : "").add()
             .append(new KeyedCodec<>("DuelLosses", Codec.INTEGER), (data, v) -> data.duelLosses = v, data -> data.duelLosses).add()
             .append(new KeyedCodec<>("ForcePK", Codec.BOOLEAN), (data, v) -> data.forcePK = v, data -> data.forcePK).add()
             .append(new KeyedCodec<>("Bounty", Codec.LONG), (data, v) -> data.bounty = v, data -> data.bounty).add()
@@ -361,6 +414,8 @@ public class PlayerLevelData implements Component<EntityStore> {
             .append(new KeyedCodec<>("SavedEvolutionChoices", Codec.STRING), (data, v) -> data.savedEvolutionChoices = (v != null ? v : ""), data -> (data.savedEvolutionChoices != null ? data.savedEvolutionChoices : "")).add()
             .append(new KeyedCodec<>("EvolutionRerolls", Codec.INTEGER), (data, v) -> data.evolutionRerolls = (v != null ? v : 0), data -> data.evolutionRerolls).add()
             .append(new KeyedCodec<>("EvolutionPity", Codec.INTEGER), (data, v) -> data.evolutionPity = (v != null ? v : 0), data -> data.evolutionPity).add()
+            .append(new KeyedCodec<>("SkillT", Codec.STRING), (data, v) -> data.skillT = (v != null ? v : ""), data -> data.skillT != null ? data.skillT : "").add()
+            .append(new KeyedCodec<>("Talents", Codec.STRING), (data, v) -> data.talents = (v != null ? v : ""), data -> data.talents != null ? data.talents : "").add()
             .append(new KeyedCodec<>("DuelHistory", Codec.STRING), (data, v) -> { data.duelHistoryData = (v != null ? v : ""); data.deserializeDuelHistory(); }, data -> data.serializeDuelHistory()).add()
             .build();
 
@@ -375,9 +430,12 @@ public class PlayerLevelData implements Component<EntityStore> {
         copy.playerClass = this.playerClass;
         copy.classId = this.classId;
         copy.onboardingDone = this.onboardingDone;
+        copy.hubDone = this.hubDone;
         copy.currentTitle = this.currentTitle;
         copy.guildRank = this.guildRank;
         copy.activeSkillId = this.activeSkillId;
+        copy.skillT = this.skillT;
+        copy.talents = this.talents;
         copy.nobilityRank = this.nobilityRank;
         copy.nobleFamilyId = this.nobleFamilyId;
         copy.status = this.status;
@@ -414,9 +472,16 @@ public class PlayerLevelData implements Component<EntityStore> {
         copy.lastVictimUUID = this.lastVictimUUID;
         copy.hauntingThrustStacks = this.hauntingThrustStacks;
         copy.lastDamageTakenTime = this.lastDamageTakenTime;
+        copy.lastAttackTime = this.lastAttackTime;
+        copy.previousDamageTakenTime = this.previousDamageTakenTime;
         copy.auraPhysicalBonus = this.auraPhysicalBonus;
         copy.statMultiplier = this.statMultiplier;
-
+        copy.craftBonuses = this.craftBonuses;
+        copy.craftBonusKey = this.craftBonusKey;
+        copy.statuts = new HashMap<>();
+        for (Map.Entry<String, long[]> e : this.statuts.entrySet()) copy.statuts.put(e.getKey(), e.getValue().clone());
+        copy.auraDominationBonus = this.auraDominationBonus;
+        copy.auraSubmissionMalus = this.auraSubmissionMalus;
 
         copy.enabledSkills = new HashSet<>(this.enabledSkills);
         copy.disabledSkills = new HashSet<>(this.disabledSkills);
@@ -433,6 +498,9 @@ public class PlayerLevelData implements Component<EntityStore> {
         copy.cooldowns = new HashMap<>(this.cooldowns);
         copy.mobKills = new HashMap<>(this.mobKills);
         copy.skillProcs = new HashMap<>(this.skillProcs);
+        copy.professionXp = new HashMap<>(this.professionXp);
+        copy.firstCrafts = new java.util.HashSet<>(this.firstCrafts);
+        copy.atelierJobs = this.atelierJobs;
         copy.savedEvolutionChoices = this.savedEvolutionChoices;
         copy.evolutionRerolls = this.evolutionRerolls;
         copy.evolutionPity = this.evolutionPity;
@@ -454,8 +522,6 @@ public class PlayerLevelData implements Component<EntityStore> {
     public enum LearnResult { NEW, UPGRADED, ALREADY, LIMIT }
 
     public List<String> getUnlockedSkills() { migratePassives(); return unlockedSkills; }
-    public Set<String> getEnabledSkills() { migratePassives(); return enabledSkills; }
-    public Set<String> getDisabledSkills() { migratePassives(); return disabledSkills; }
     /** Rang appris de chaque passif de serie (copie en lecture). */
     public Map<String, Integer> getSkillRanks() { migratePassives(); return Collections.unmodifiableMap(skillRanks); }
 
@@ -520,13 +586,6 @@ public class PlayerLevelData implements Component<EntityStore> {
         migratePassives();
         enabledSkills.add(skillId.toUpperCase());
         disabledSkills.remove(skillId.toUpperCase());
-        invalidatePassives();
-    }
-
-    public void disableSkill(String skillId) {
-        migratePassives();
-        enabledSkills.remove(skillId.toUpperCase());
-        disabledSkills.add(skillId.toUpperCase());
         invalidatePassives();
     }
 
@@ -599,8 +658,13 @@ public class PlayerLevelData implements Component<EntityStore> {
         skillRanks.clear();
         invalidatePassives();
     }
-    public String getActiveSkillId() { return activeSkillId; }
     public void setActiveSkillId(String id) { this.activeSkillId = id; }
+    /** Competence 3 (touche T, onglet Classes) : id de la rune, "" si aucune. */
+    public String getSkillT() { return skillT != null ? skillT : ""; }
+    public void setSkillT(String id) { this.skillT = id != null ? id : ""; }
+    /** Talents appris (classes/talents/Talents) : "id:rang;id:rang". */
+    public String getTalents() { return talents != null ? talents : ""; }
+    public void setTalents(String t) { this.talents = t != null ? t : ""; }
     public String getDivineSkill() { return divineSkill; }
     public void setDivineSkill(String skill) { this.divineSkill = (skill != null ? skill : ""); }
     public boolean hasDivineSkill() { return divineSkill != null && !divineSkill.isEmpty(); }
@@ -622,7 +686,7 @@ public class PlayerLevelData implements Component<EntityStore> {
     /** Passifs actifs du joueur et leur rang : ceux de sa classe et ceux appris, sauf ceux qu'il a desactives. */
     public List<ActivePassive> getActivePassiveEntries() {
         migratePassives();
-        String key = classId + "|" + isPK() + "|" + churchRank;
+        String key = classId + "|" + isPK() + "|" + churchRank + "|" + getTalents();   // talents : passifs donnes (2026-12-02)
         List<ActivePassive> cached = activeCache;
         if (cached != null && key.equals(activeCacheKey)) return cached;
 
@@ -641,6 +705,13 @@ public class PlayerLevelData implements Component<EntityStore> {
             }
             int r = p.isDivine() ? PassiveSkill.DIVINE_RANK : skillRanks.getOrDefault(id, p.getMinRank());
             ranks.merge(p, r, Math::max);
+        }
+        // Arbre de talents (2026-12-02) : rangs de passifs AJOUTES a ceux de la classe et appris, plafonnes au rang maximal
+        for (Map.Entry<PassiveSkill, Integer> e : com.eldanior.system.classes.talents.Talents.passives(this, model).entrySet()) {
+            PassiveSkill p = e.getKey();
+            if (p.isDivine()) continue;
+            Integer cur = ranks.get(p);
+            ranks.put(p, p.clamp(cur == null ? e.getValue() : cur + e.getValue()));
         }
         List<ActivePassive> out = new ArrayList<>();
         List<PassiveSkill> skills = new ArrayList<>();
@@ -691,7 +762,6 @@ public class PlayerLevelData implements Component<EntityStore> {
     public void addChestDiscovered() { this.chestsDiscovered++; }
     public int getTerritoriesDiscovered() { return territoriesDiscovered; }
     public int getDungeonsDiscovered() { return dungeonsDiscovered; }
-    public Set<String> getDiscoveredParcelIds() { return discoveredParcelIds; }
     public boolean discoverParcel(String parcelId, boolean isDungeon) {
         if (discoveredParcelIds.add(parcelId)) {
             territoriesDiscovered++;
@@ -729,8 +799,39 @@ public class PlayerLevelData implements Component<EntityStore> {
 
     // Duel
     public int getDuelWins() { return duelWins; }
+
+    // --- Ateliers des PNJ Artisans (2026-12-06) ---
+    public int getProfessionXp(String profession) { migrateProfessions(); return professionXp.getOrDefault(profession, 0); }
+    public void setProfessionXp(String profession, int xp) { migrateProfessions(); professionXp.put(profession, Math.max(0, xp)); }
+
+    /**
+     * Conversion de l'ancienne maitrise d'artisanat (2026-12-06, le niveau de metier la remplace) : une seule fois, les procs
+     * CRAFT_* deviennent de l'XP du metier (x 1,1 : l'ancien Maitre, 10 000 procs, arrive vers le niveau 35) ; plusieurs anciens
+     * metiers d'un meme metier (Fonderie, Armurerie, Forge d'Armes -> Forge) : le meilleur compte. Marque « _MIGRE » sauvegardee.
+     */
+    private void migrateProfessions() {
+        if (!professionXp.containsKey("_MIGRE_FD")) {                     // Forge divine devenue un metier (2026-12-08) : une fois
+            Integer procs = skillProcs.get("CRAFT_FORGE_DIVINE");
+            if (procs != null && procs > 0 && professionXp.containsKey("_MIGRE"))
+                professionXp.merge("FORGE_DIVINE", (int) Math.round(procs * 1.1), Math::max);
+            professionXp.put("_MIGRE_FD", 1);
+        }
+        if (professionXp.containsKey("_MIGRE")) return;
+        Map<String, Integer> best = new HashMap<>();
+        for (Map.Entry<String, Integer> e : skillProcs.entrySet()) {
+            String prof = com.eldanior.system.ateliers.Profession.ofMetier(e.getKey());
+            if (prof == null || e.getValue() == null || e.getValue() <= 0) continue;
+            best.merge(prof, (int) Math.round(e.getValue() * 1.1), Math::max);
+        }
+        best.forEach((k, v) -> professionXp.merge(k, v, Integer::sum));
+        professionXp.put("_MIGRE", 1);
+    }
+    /** Premiere fabrication de cette recette (et la note) ? */
+    public boolean markFirstCraft(String recipeId) { return firstCrafts.add(recipeId); }
+    public boolean hasCrafted(String recipeId) { return firstCrafts.contains(recipeId); }
+    public String getAtelierJobs() { return atelierJobs != null ? atelierJobs : ""; }
+    public void setAtelierJobs(String jobs) { this.atelierJobs = jobs != null ? jobs : ""; }
     public int getDuelLosses() { return duelLosses; }
-    public int getDuelTotal() { return duelWins + duelLosses; }
     public int getDuelStreak() { return duelStreak; }
     public int getDuelBestStreak() { return duelBestStreak; }
     public void addDuelWin() {
@@ -788,7 +889,6 @@ public class PlayerLevelData implements Component<EntityStore> {
     public long getBounty() { return bounty; }
     public void addBounty(long amount) { this.bounty += amount; }
     public long collectBounty() { long b = bounty; bounty = 0; return b; }
-    public long getLastPvPKillTime() { return lastPvPKillTime; }
     public void setLastPvPKillTime(long t) { this.lastPvPKillTime = t; }
 
     public void addPlayerKill() {
@@ -832,7 +932,6 @@ public class PlayerLevelData implements Component<EntityStore> {
     public void setStatMultiplier(float m) { this.statMultiplier = m > 0 ? m : 1f; }
 
     public int getMaxMana() { return getTotalIntelligence() * 10; }
-    public int getMaxHealth() { return getTotalVitality() * 10; }
 
     // Utilitaires internes pour récupérer le bonus de classe
     private int getClassBonusStr() {
@@ -890,11 +989,24 @@ public class PlayerLevelData implements Component<EntityStore> {
     public UUID getLastVictimUUID() { return lastVictimUUID; }
     public float getAuraPhysicalBonus() { return auraPhysicalBonus; }
     public void setAuraPhysicalBonus(float auraPhysicalBonus) { this.auraPhysicalBonus = auraPhysicalBonus; }
+    public float[] getCraftBonuses() { return craftBonuses; }
+    public String getCraftBonusKey() { return craftBonusKey; }
+    public void setCraftBonuses(float[] bonuses, String key) { this.craftBonuses = bonuses; this.craftBonusKey = key; }
+    /** Statuts actifs (id -> {fin en ms, cumuls}) : modifie en place par le package statuts. */
+    public Map<String, long[]> getStatuts() { return statuts; }
+    public float getAuraDominationBonus() { return auraDominationBonus; }
+    public void setAuraDominationBonus(float v) { this.auraDominationBonus = v; }
+    public float getAuraSubmissionMalus() { return auraSubmissionMalus; }
+    public void setAuraSubmissionMalus(float v) { this.auraSubmissionMalus = v; }
     public void setLastVictimUUID(UUID lastVictimUUID) { this.lastVictimUUID = lastVictimUUID; }
     public int getHauntingThrustStacks() { return hauntingThrustStacks; }
     public void setHauntingThrustStacks(int stacks) { this.hauntingThrustStacks = stacks; }
     public long getLastDamageTakenTime() { return lastDamageTakenTime; }
-    public void setLastDamageTakenTime(long time) { this.lastDamageTakenTime = time; }
+    public void setLastDamageTakenTime(long time) { this.previousDamageTakenTime = this.lastDamageTakenTime; this.lastDamageTakenTime = time; }
+    /** Heure du coup recu precedent le dernier (pendant le calcul d'un coup : celui d'avant ce coup). */
+    public long getPreviousDamageTakenTime() { return previousDamageTakenTime; }
+    public long getLastAttackTime() { return lastAttackTime; }
+    public void setLastAttackTime(long time) { this.lastAttackTime = time; }
     public boolean wasLastAttackCrit() { return lastAttackWasCrit; }
     public void setLastAttackWasCrit(boolean crit) { this.lastAttackWasCrit = crit; }
 
@@ -908,6 +1020,10 @@ public class PlayerLevelData implements Component<EntityStore> {
     /** false : la fenetre d'accueil (accueil.WelcomePage) s'ouvre a la connexion. */
     public boolean isOnboardingDone() { return onboardingDone; }
     public void setOnboardingDone(boolean done) { this.onboardingDone = done; }
+
+    /** false : le joueur est enferme dans le Hub de la premiere connexion jusqu'a ce qu'il prenne son portail (territory/hub). */
+    public boolean isHubDone() { return hubDone; }
+    public void setHubDone(boolean done) { this.hubDone = done; }
 
     // --- Evolution de classe : sauvegarde des choix ---
     public List<String> getSavedEvolutionChoices() {
@@ -934,8 +1050,6 @@ public class PlayerLevelData implements Component<EntityStore> {
     public void setFaith(int faith) { this.faith = faith; }
 
     public boolean isPatriarch() { return "PATRIARCH".equals(status); }
-    public boolean isVicePatriarch() { return "VICE".equals(status); }
-    public boolean isElder() { return "ELDER".equals(status); }
     /** Rang dans la famille, null sans famille. */
     public FamilyRole getFamilyRole() {
         return FamilyRole.of(status);
@@ -993,9 +1107,6 @@ public class PlayerLevelData implements Component<EntityStore> {
         this.duelBestStreak = 0;
         this.bounty = 0;
     }
-
-    // ================= KILL TRACKING =================
-    public Map<String, Integer> getMobKills() { return mobKills; }
 
     public int getMobKillCount(String mobTypeId) {
         return mobKills.getOrDefault(mobTypeId.toLowerCase(), 0);

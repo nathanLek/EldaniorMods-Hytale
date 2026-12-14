@@ -11,15 +11,13 @@ import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.ui.ItemGridSlot;
-import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import com.eldanior.system.gui.GridSlots;
 
 /**
  * Runes actives du menu systeme (2026-11-12, remplace /es runes), sur le modele de la fenetre des runes du jeu.
@@ -36,7 +34,7 @@ import java.util.regex.Pattern;
  * applique les filtres du jeu ; les premieres versions retiraient d'abord et perdaient la rune refusee).
  * Les donnees des evenements de grille (cles du client : SlotIndex, DragSourceSlotId, DragItemStackId...) sont lues dans le
  * JSON brut que SystemScreen.handleDataEvent(String) recoit, et journalisees (« [Runes] evenement ») pour ajuster les cles.
- * (La sonde reseau InventoryOpenProbe ne voyait pas ces paquets : donnees nulles a l'essai du 2026-11-12.)
+ * (Une sonde reseau PacketAdapters ne voyait pas ces paquets : donnees nulles a l essai du 2026-11-12.)
  */
 public final class RunesTab {
 
@@ -44,30 +42,6 @@ public final class RunesTab {
 
     /** Joueur -> [grille du dernier depot ("slot"/"bag"), heure] : le client envoie un clic juste apres chaque depot. */
     private static final Map<PlayerRef, Object[]> LAST_DROP = Collections.synchronizedMap(new WeakHashMap<>());
-
-    public static void populate(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store) {
-        InventoryComponent.AbilitySlots slots = store.getComponent(ref, InventoryComponent.AbilitySlots.getComponentType());
-        InventoryComponent.RuneBag bag = store.getComponent(ref, InventoryComponent.RuneBag.getComponentType());
-        ItemContainer sc = slots != null ? slots.getInventory() : null, bc = bag != null ? bag.getInventory() : null;
-        ui.set("#RuneAbilityGrid.Slots", grid(sc));
-        ui.set("#RuneBagGrid.Slots", grid(bc));
-        int equipped = count(sc), inBag = count(bc);
-        ui.set("#SkillCount.Text", "RUNES ACTIVES  ·  " + equipped + " équipée" + (equipped > 1 ? "s" : "") + "  ·  " + inBag + " dans le sac");
-        ui.set("#RuneEquippedCount.Text", equipped + " / " + (sc != null ? sc.getCapacity() : 0));
-        ui.set("#RuneBagCount.Text", inBag == 0 ? "Vide : lisez un parchemin de rune pour en apprendre une"
-                : inBag + " / " + (bc != null ? bc.getCapacity() : 0) + " places");
-    }
-
-    private static ItemGridSlot[] grid(ItemContainer c) {
-        if (c == null) return new ItemGridSlot[0];
-        ItemGridSlot[] out = new ItemGridSlot[c.getCapacity()];
-        for (short s = 0; s < c.getCapacity(); s++) {
-            ItemStack st = c.getItemStack(s);
-            out[s] = ItemStack.isEmpty(st) ? new ItemGridSlot() : new ItemGridSlot(st);
-            out[s].setActivatable(true);       // IsActivatable vaut false par defaut : sans lui le client n'envoie aucun clic
-        }
-        return out;
-    }
 
     private static int count(ItemContainer c) {
         if (c == null) return 0;
@@ -95,9 +69,9 @@ public final class RunesTab {
             Object[] last = LAST_DROP.remove(pr);
             if (last != null && grid.equals(last[0]) && now - (Long) last[1] < 500) return;
         }
-        int slot = findInt(json, "SlotId", "SlotIndex", "Slot", "TargetSlotIndex", "Index");
-        int source = findInt(json, "DragSourceSlotId", "SourceSlotId", "SourceSlotIndex", "DragSlotIndex", "SourceSlot", "FromSlot");
-        String item = findString(json, "DragItemStackId", "ItemStackId", "ItemId");
+        int slot = GridSlots.findInt(json, "SlotId", "SlotIndex", "Slot", "TargetSlotIndex", "Index");
+        int source = GridSlots.findInt(json, "DragSourceSlotId", "SourceSlotId", "SourceSlotIndex", "DragSlotIndex", "SourceSlot", "FromSlot");
+        String item = GridSlots.findString(json, "DragItemStackId", "ItemStackId", "ItemId");
         ItemContainer bc = bag.getInventory(), sc = slots.getInventory();
         switch (action) {
             // clic simple (ou clic droit) sans depot juste avant : envoi rapide
@@ -106,26 +80,19 @@ public final class RunesTab {
             // Un clic sur une case arrive comme un depot sur la case de depart (SlotIndex = SourceSlotId, meme rune) :
             // envoi rapide. Sinon : glisser-deposer depuis l'autre grille, ou deplacement dans la meme grille.
             case "rune_slot_drop" -> {
-                if (source == slot && holds(sc, slot, item)) unequip(pr, slots, bag, slot, -1);
-                else if (holds(bc, source, item)) equip(pr, ref, store, slots, bag, source, slot);
-                else if (holds(sc, source, item)) moveAbility(pr, slots, source, slot);
+                if (source == slot && GridSlots.holds(sc, slot, item)) unequip(pr, slots, bag, slot, -1);
+                else if (GridSlots.holds(bc, source, item)) equip(pr, ref, store, slots, bag, source, slot);
+                else if (GridSlots.holds(sc, source, item)) moveAbility(pr, slots, source, slot);
                 else { int from = find(bc, item); if (from >= 0) equip(pr, ref, store, slots, bag, from, slot); }
             }
             case "rune_bag_drop" -> {
-                if (source == slot && holds(bc, slot, item)) equip(pr, ref, store, slots, bag, slot, -1);
-                else if (holds(sc, source, item)) unequip(pr, slots, bag, source, slot);
-                else if (holds(bc, source, item)) swapInBag(bag, source, slot);
+                if (source == slot && GridSlots.holds(bc, slot, item)) equip(pr, ref, store, slots, bag, slot, -1);
+                else if (GridSlots.holds(sc, source, item)) unequip(pr, slots, bag, source, slot);
+                else if (GridSlots.holds(bc, source, item)) swapInBag(bag, source, slot);
                 else { int from = find(sc, item); if (from >= 0) unequip(pr, slots, bag, from, slot); }
             }
             default -> { }
         }
-    }
-
-    /** La case `s` de `c` porte-t-elle l'objet `itemId` (n'importe quel objet si l'id est inconnu) ? */
-    private static boolean holds(ItemContainer c, int s, String itemId) {
-        if (s < 0 || s >= c.getCapacity()) return false;
-        ItemStack st = c.getItemStack((short) s);
-        return !ItemStack.isEmpty(st) && (itemId == null || itemId.equals(st.getItemId()));
     }
 
     /** Reordonne le sac : echange les cases `from` et `to` (meme conteneur, rien ne peut se perdre). */
@@ -158,7 +125,7 @@ public final class RunesTab {
         slots.markDirty();
     }
 
-    /** Pose la rune de la case `from` du sac : dans la case `target`, ou dans la 1re case libre qui l'accepte (target < 0). */
+    /** Pose la rune de la case `from` du sac : dans la case `target`, ou dans la 1re case libre qui l'accepte (target &lt; 0). */
     private static void equip(PlayerRef pr, Ref<EntityStore> ref, Store<EntityStore> store, InventoryComponent.AbilitySlots slots,
                               InventoryComponent.RuneBag bag, int from, int target) {
         ItemContainer bc = bag.getInventory(), sc = slots.getInventory();
@@ -229,20 +196,4 @@ public final class RunesTab {
         return -1;
     }
 
-    /** Premier entier trouve pour l'une des cles (casse ignoree) dans le JSON brut de l'evenement ; -1 sinon. */
-    static int findInt(String json, String... keys) {
-        for (String k : keys) {
-            Matcher m = Pattern.compile("\"" + Pattern.quote(k) + "\"\\s*:\\s*\"?(-?\\d+)", Pattern.CASE_INSENSITIVE).matcher(json);
-            if (m.find()) return Integer.parseInt(m.group(1));
-        }
-        return -1;
-    }
-
-    static String findString(String json, String... keys) {
-        for (String k : keys) {
-            Matcher m = Pattern.compile("\"" + Pattern.quote(k) + "\"\\s*:\\s*\"([^\"]+)\"", Pattern.CASE_INSENSITIVE).matcher(json);
-            if (m.find()) return m.group(1);
-        }
-        return null;
-    }
 }

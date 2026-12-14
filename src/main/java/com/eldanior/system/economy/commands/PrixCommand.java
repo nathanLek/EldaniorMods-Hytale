@@ -21,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
  * Commande admin : /es prix [recherche] — editeur des prix de tous les objets (economy/PriceEditorPage, bareme PriceBook).
  * Les prix modifies sont enregistres dans le dossier du mod (economie/prix_jeu.json) et repris par docs/economie.md.
  */
-public class PrixCommand extends AbstractAsyncCommand {
+public final class PrixCommand extends AbstractAsyncCommand {
 
     private final OptionalArg<String> searchArg;
 
@@ -38,7 +38,7 @@ public class PrixCommand extends AbstractAsyncCommand {
         Ref<EntityStore> ref = ctx.senderAsPlayerRef();
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
         Store<EntityStore> store = ref.getStore();
-        World world = ((EntityStore) store.getExternalData()).getWorld();
+        World world = store.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
         String search = this.searchArg.get(ctx);
         return CompletableFuture.runAsync(() -> {

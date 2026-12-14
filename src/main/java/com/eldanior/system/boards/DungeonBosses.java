@@ -87,6 +87,8 @@ public final class DungeonBosses {
 
         public String getName() { return name; }
         public String getSpecies() { return species; }
+        /** Role du monstre (fleche de suivi : zone de chasse d'un objectif KILL). */
+        public String getRole() { return role; }
         public int getLevel() { return level; }
         public Vector3d getPos() { return pos; }
         public String getWorld() { return world; }
@@ -140,7 +142,7 @@ public final class DungeonBosses {
         return null;
     }
 
-    /** Pose un boss au poste (remplace celui qui y etait). role null : espece au hasard. */
+    /* Pose un boss au poste (remplace celui qui y etait). role null : espece au hasard. */
     /** Zone DUNGEON (la plus petite) qui contient ce point, null : hors donjon (boss de zone). */
     public static com.eldanior.system.territory.ParcelData dungeonAt(String world, Vector3d pos) {
         com.eldanior.system.territory.ParcelData best = null;
@@ -316,7 +318,7 @@ public final class DungeonBosses {
         long now = System.currentTimeMillis();
         for (Boss b : bosses.values()) {
             if (!b.spawning && b.mob != null && b.deadAt == 0 && b.seenAt > 0 && now - b.seenAt > ASLEEP_MS
-                    && !MonsterContracts.playerNear(b.world, b.pos, SPAWN_RANGE) && b.gated()) {   // donjon vide : il se rendort
+                    && !com.eldanior.system.util.Players.playerNear(b.world, b.pos, SPAWN_RANGE) && b.gated()) {   // donjon vide : il se rendort
                 b.bar.hide();
                 despawn(b);
                 b.mob = null; b.ref = null; b.dressed = false; b.frozenUntil = 0;
@@ -324,7 +326,7 @@ public final class DungeonBosses {
                 EldaniorLogger.info("[Boss] " + b.name + " se rendort (personne dans le donjon)");
                 continue;
             }
-            if (b.spawning || !MonsterContracts.playerNear(b.world, b.pos, SPAWN_RANGE)) continue;
+            if (b.spawning || !com.eldanior.system.util.Players.playerNear(b.world, b.pos, SPAWN_RANGE)) continue;
             World world = Universe.get().getWorld(b.world);
             if (world == null) continue;
             world.execute(() -> {

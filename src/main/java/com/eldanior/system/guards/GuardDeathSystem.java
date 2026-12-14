@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import javax.annotation.Nonnull;
 import java.util.Set;
@@ -26,7 +26,7 @@ public class GuardDeathSystem extends EntityTickingSystem<EntityStore> {
                      @Nonnull CommandBuffer<EntityStore> cb) {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (ref == null || !ref.isValid()) return;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || GuardType.fromRole(npc.getRoleName()) == null) return;
         UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());
         if (u == null || !handled.add(u.getUuid())) return;
@@ -36,6 +36,6 @@ public class GuardDeathSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(NPCEntity.getComponentType(), DeathComponent.getComponentType());
+        return Query.and(NPCComponent.getComponentType(), DeathComponent.getComponentType());
     }
 }

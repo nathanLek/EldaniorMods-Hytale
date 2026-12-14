@@ -90,10 +90,6 @@ public class ArenaManager {
         return board.computeIfAbsent(playerName, k -> new ArenaStats());
     }
 
-    public static Map<String, ArenaStats> getLeaderboard(String arenaId) {
-        return arenaLeaderboards.getOrDefault(arenaId, Collections.emptyMap());
-    }
-
     /** Retourne le top N joueurs tries par kills descending */
     public static List<Map.Entry<String, ArenaStats>> getTopPlayers(String arenaId, int limit) {
         Map<String, ArenaStats> board = arenaLeaderboards.get(arenaId);

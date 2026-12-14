@@ -42,10 +42,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.BsonUtil;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
-import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import org.bson.BsonArray;
 import org.bson.BsonBoolean;
 import org.bson.BsonDocument;
@@ -67,9 +66,10 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
 
 /**
- * Familiers : un animal de compagnie par joueur, ne d'un oeuf (bloc Eldanior_Oeuf_<Espece>, vendu par le Dresseur de betes).
+ * Familiers : un animal de compagnie par joueur, ne d'un oeuf (bloc Eldanior_Oeuf_&lt;Espece>, vendu par le Dresseur de betes).
  *
  * - Oeuf pose : il se lie au joueur qui le pose et eclot apres 5 min. Le familier attend son maitre au nid, puis le suit.
  *   Touche d'interaction sur l'oeuf (maitre) : il suit / il reste ou il est. L'oeuf reste au sol comme nid (etat "Eclos").
@@ -87,7 +87,11 @@ import java.util.concurrent.TimeUnit;
  * - Mort (2026-11-13, decision de l'utilisateur) : pas de retour. L'oeuf est detruit, le lien rompu, et le maitre subit
  *   -20 % d'experience pendant 7 jours (xpFactor).
  * - Ramasser son oeuf (le casser) : le familier s'y retire ; reposer l'oeuf le fait revenir. Un seul familier par joueur
- *   (fenetre de l'oeuf, « Relacher », pour s'en separer).
+ *   (fenetre de gestion, « Relacher », pour s'en separer).
+ * - 2026-12-06 (demande de l'utilisateur) : il se gere depuis le menu Systeme (zone « Familier » de l'Apercu, a la place
+ *   du talisman : gui/tabs/ApercuTab) : Invoquer (il apparait pres de son maitre et le suit) ou Renvoyer au nid, et la
+ *   fenetre de gestion au clic sur sa case. La touche d'interaction sur l'animal ne sert plus qu'a le chevaucher. Les betes
+ *   volantes (Espece.flies) volent en le suivant, et leur cavalier vole.
  *
  * L'entite n'est jamais sauvegardee (NonSerialized) : elle est recreee pres du maitre connecte. Les donnees sont dans
  * eldanior_data/familiers.json.
@@ -108,14 +112,20 @@ public final class FamilierManager {
     // ===== Reglages =====
     private static final double FOLLOW_BEHIND = 2.4, FOLLOW_SIDE = 1.3, CATCH_UP = 40, STAY_SHOW = 48, STAY_HIDE = 72;
     private static final double GREET_RANGE = 16, DANGER_RANGE = 12, FIGHT_SECONDS = 15, SIT_NEAR = 3.2, SIT_LEAVE = 5;
-    private static final long COMBAT_MS = 6_000, GATE_CD = 180_000, FEED_CD = 60_000;
+    private static final long COMBAT_MS = 6_000, GATE_CD = 180_000;
+    static final long FEED_CD = 60_000;                                              // nourrir : une fois par minute (FamilierTab)
     private static final float REGEN_PER_SECOND = 0.03f;
+    /** Vol du cavalier d'une bete volante, par age (blocs/s, horizontal ; vertical x 0,7) ; garde de chute (rafraichie). */
+    private static final float[] FLY_SPEED = {9f, 11f, 14f};
+    private static final long RIDER_FALL_GUARD_MS = 4_000, LAND_FALL_GUARD_MS = 12_000, LAND_CROUCH_AFTER_MS = 1_500;
     private static final String HP_MODIFIER = "Eldanior_Familier_Vie", ROLE_PREFIX = "Eldanior_Familier_", EGG_PREFIX = "Eldanior_Oeuf_";
     private static final String STATE_OPEN = "Eclos", STATE_CLOSED = "default";
 
     private static final Map<UUID, Familier> PETS = new ConcurrentHashMap<>();       // par maitre
     private static final Map<UUID, UUID> ENTITIES = new ConcurrentHashMap<>();       // entite -> maitre
     private static final Map<UUID, Long> MALUS = new ConcurrentHashMap<>();          // maitre -> fin du malus d'XP
+    /** Vol porte en cours (2026-12-09) : maitre -> sa bete volante, tenue sous lui a chaque tick (systeme VolPorte). */
+    private static final Map<UUID, Familier> CARRIERS = new ConcurrentHashMap<>();
     private static Path file;
     private static volatile boolean dirty;
 
@@ -136,13 +146,74 @@ public final class FamilierManager {
     public static void shutdown() { if (file != null) save(); }
 
     public static void handleDisconnect(UUID uuid) {
+        FamilierTab.forget(uuid);                                                            // etat de l'onglet du menu
+        if (uuid != null) CARRIERS.remove(uuid);
         Familier f = uuid != null ? PETS.get(uuid) : null;
+        if (f != null) clearCarry(f);
         if (f == null || f.entity == null) return;
         World w = Universe.get().getWorld(f.entityWorld);
         if (w != null) w.execute(() -> despawn(w, f));
     }
 
     public static Familier of(UUID owner) { return owner != null ? PETS.get(owner) : null; }
+
+    // ===== Zone « Familier » du menu Systeme (gui/tabs/ApercuTab, 2026-12-06) =====
+
+    /** Icone de sa case : l'oeuf de son espece ; null : pas de familier. */
+    public static String slotIcon(UUID owner) {
+        Familier f = of(owner);
+        return f != null ? f.espece.eggItem : null;
+    }
+
+    /** Infobulle de sa case. */
+    public static String slotTooltip(UUID owner) {
+        Familier f = of(owner);
+        if (f == null) return "Familier\nAucun compagnon. Le Dresseur de bêtes vend des œufs : posez-en un pour le lier à vous.";
+        long now = System.currentTimeMillis();
+        String age = f.hatched() ? f.age(now).label : "Dans l'œuf";
+        return f.name + " · " + f.espece.rarete.label + (f.element != null ? " · " + f.element.label : "")
+                + "\n" + age + " · niveau " + f.level + " / " + f.maxLevel() + (f.espece.flies() ? " · vole" : "")
+                + "\n" + whereabouts(f, now) + "\nCliquez pour le gérer.";
+    }
+
+    /**
+     * Texte du bouton d'appel : « Invoquer », « Au nid », ou « Descendre » en vol sur son dos (2026-12-07 : en vol force,
+     * l'accroupi sert a descendre en altitude) ; null : bouton cache (pas eclos, ou oeuf dans le sac).
+     */
+    public static String callLabel(UUID owner) {
+        Familier f = of(owner);
+        if (f == null || !f.hatched() || !f.hasEgg()) return null;
+        if (f.riderFlying) return "Descendre";
+        return isOut(f) ? "Au nid" : "Invoquer";
+    }
+
+    /** Bouton d'appel : invoque, ou renvoie au nid ; la reponse s'affiche dans le chat. */
+    public static void toggleCall(PlayerRef pr, World current) {
+        Familier f = pr != null ? of(pr.getUuid()) : null;
+        if (f == null) { say(pr, "Vous n'avez pas de familier.", "#e8c060"); return; }
+        if (f.riderFlying) { dismount(f, pr, current); return; }
+        say(pr, isOut(f) ? sendHome(f, current) : summon(f), "#bfe8ff");
+    }
+
+    /** Descendre du dos de sa bete volante (bouton du menu Systeme) : fin du vol porte, garde de chute. */
+    private static void dismount(Familier f, PlayerRef pr, World current) {
+        Ref<EntityStore> ref = pr.getReference();
+        if (ref == null || !ref.isValid() || current == null) return;
+        Store<EntityStore> store = current.getEntityStore().getStore();
+        if (ref.getStore() != store) return;
+        endCarry(f, ref, pr, store);
+        say(pr, "Vous descendez du dos de " + f.name + ".", "#bfe8ff");
+    }
+
+    /**
+     * Gestion de son familier : l'onglet Familier du menu Systeme (FamilierTab, facon Boutique, 2026-12-07), qui remplace la
+     * fenetre FamilierPage (gardee pour un administrateur sur l'oeuf d'un autre joueur).
+     */
+    public static void openPage(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef pr) {
+        Player player = store.getComponent(ref, Player.getComponentType());
+        if (player != null && pr != null)
+            player.getPageManager().openCustomPage(ref, store, new com.eldanior.system.gui.SystemScreen(pr).openOnFamilier());
+    }
 
     public static boolean isPetRole(String role) { return role != null && role.startsWith(ROLE_PREFIX); }
 
@@ -234,7 +305,7 @@ public final class FamilierManager {
             f.waiting = false;
             f.following = true;
             dirty = true;
-            tell(f, f.name + " vous a reconnu et vous suit. Interagissez avec son œuf pour qu'il reste quelque part.", "#bfe8ff");
+            tell(f, f.name + " vous a reconnu et vous suit. Gérez-le depuis le menu Système (Aperçu, zone Familier).", "#bfe8ff");
             if (pet != null) FamilierSpells.gesture(pet, "Greet", store);
         }
 
@@ -245,7 +316,7 @@ public final class FamilierManager {
             // 2026-11-13 (demande de l'utilisateur) : pres de son maitre il s'assoit ; a plus de SIT_LEAVE blocs, il le suit
             double d = petAt != null ? petAt.distance(op) : Double.MAX_VALUE;
             if (f.sitting && d > SIT_LEAVE) f.sitting = false;
-            else if (!f.sitting && d <= SIT_NEAR && now - f.lastCombat >= COMBAT_MS) {
+            else if (!f.sitting && !f.espece.flies() && d <= SIT_NEAR && now - f.lastCombat >= COMBAT_MS) {   // un volant ne se pose pas
                 f.sitting = true;
                 FamilierSpells.gesture(pet, "Sit", store);
             }
@@ -257,12 +328,22 @@ public final class FamilierManager {
             String w = atNest ? f.eggWorld : f.stayWorld;
             show = world.getName().equals(w) && op.distance(anchor) <= (pet != null ? STAY_HIDE : STAY_SHOW);
         }
+        if (f.riderFlying) {                                                                    // vol porte (2026-12-09)
+            if (pet == null) { endCarry(f, ownerRef, pr, store); }
+            else {
+                CARRIERS.putIfAbsent(f.owner, f);
+                riderFlight(f, ownerRef, pr, f.spawnedAge != null ? f.spawnedAge : f.age(now), store);
+                f.hpRatio = hpRatio(pet, store);
+                return;
+            }
+        }
         if (!show) { if (pet != null) despawn(world, f); return; }
         if (pet == null) {
             if (now >= f.nextSpawnTry) {
                 f.nextSpawnTry = now + 3_000;
                 Ref<EntityStore> born = spawn(world, f, anchor, store);
-                if (born != null && f.waiting) FamilierSpells.bloom(anchor, 0.8f, store);
+                if (born != null && (f.waiting || f.summoned)) FamilierSpells.bloom(anchor, 0.8f, store);
+                if (born != null) f.summoned = false;
             }
             return;
         }
@@ -270,7 +351,13 @@ public final class FamilierManager {
         Vector3d pp = position(pet, store);
         if (pp == null) return;
         NPCMountComponent mount = store.getComponent(pet, NPCMountComponent.getComponentType());
-        if (mount != null) { checkRider(f, mount, store); f.hpRatio = hpRatio(pet, store); return; }     // monte : rien a piloter
+        if (mount != null) {                                                                    // monte : rien a piloter
+            checkRider(f, mount, store);
+            PlayerRef rider = mount.getOwnerPlayerRef();
+            Ref<EntityStore> rr = rider != null ? rider.getReference() : null;
+            f.hpRatio = hpRatio(pet, store);
+            return;
+        }
         Age age = f.age(now);
         if (age != f.spawnedAge) { grow(world, f, pet, pp, age, store); return; }
         if (f.following && pp.distance(op) > CATCH_UP) {                                         // teleportation du maitre
@@ -278,7 +365,7 @@ public final class FamilierManager {
             spawn(world, f, anchor, store);
             return;
         }
-        NPCEntity npc = store.getComponent(pet, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(pet, NPCComponent.getComponentType());
         if (npc != null) npc.setLeashPoint(anchor);
         NpcAttitudes.force(pet, ownerRef, Attitude.FRIENDLY, 5, store);                            // monture : son maitre seulement
         if (f.appliedLevel != f.level) applyStats(f, pet, store, false);
@@ -352,7 +439,7 @@ public final class FamilierManager {
     }
 
     /**
-     * Touche d'interaction sur un oeuf : fenetre du familier (FamilierPage). Oeuf libre : il se lie au joueur. Oeuf d'un autre :
+     * Touche d'interaction sur un oeuf : onglet Familier du menu Systeme (FamilierPage pour l'oeuf d'un autre, admin). Oeuf libre : il se lie au joueur. Oeuf d'un autre :
      * refuse, sauf pour un administrateur (outils de test).
      */
     static void useEgg(World world, Ref<EntityStore> playerRef, PlayerRef pr, Vector3i at) {
@@ -371,40 +458,68 @@ public final class FamilierManager {
             say(pr, "Cet œuf de " + f.espece.label + " est lié à " + f.ownerName + ".", "#e8c060");
             return;
         }
+        if (f.owner.equals(pr.getUuid())) { openPage(playerRef, playerRef.getStore(), pr); return; }   // son oeuf : onglet Familier
         Player player = playerRef.getStore().getComponent(playerRef, Player.getComponentType());
         if (player != null) player.getPageManager().openCustomPage(playerRef, playerRef.getStore(), new FamilierPage(pr, f.owner, admin));
     }
 
-    /** Il suit son maitre / il reste ou il est. Renvoie le message affiche. */
-    static String toggleFollow(Familier f, World current) {
-        if (!f.hatched()) return "Il n'a pas encore éclos.";
-        World world = current != null && current.getName().equals(f.entityWorld) ? current : null;   // thread du monde courant seulement
-        Store<EntityStore> store = world != null ? world.getEntityStore().getStore() : null;
-        Ref<EntityStore> pet = world != null ? refOf(world, f) : null;
-        dirty = true;
-        if (f.following || f.waiting) {
-            Vector3d p = pet != null ? position(pet, store) : null;
-            f.following = false;
-            f.waiting = false;
-            if (p == null) {
-                f.stayWorld = null;                                                          // pas dehors : il reste au nid
-            } else {
-                f.stayWorld = world.getName();
-                f.stayX = p.x; f.stayY = p.y; f.stayZ = p.z;
-                FamilierSpells.gesture(pet, "Sit", store);
-            }
-            return f.name + " reste ici.";
-        }
+    // =====================================================================================================================
+    // Invoquer / renvoyer au nid (2026-12-06 : menu Systeme et fenetre de gestion, a la place de « Me suivre / Rester ici »)
+    // =====================================================================================================================
+
+    /** Il est dehors avec son maitre (invoque, ou sorti du nid en le reconnaissant). */
+    static boolean isOut(Familier f) { return f.following; }
+
+    /** Invoquer : il apparait pres de son maitre, ou qu'il soit (meme loin du nid, meme dans un autre monde), et le suit. */
+    static String summon(Familier f) {
+        if (!f.hatched()) return "L'œuf de " + f.espece.label + " n'a pas encore éclos.";
+        if (!f.hasEgg()) return "Reposez d'abord son œuf : c'est son nid.";
+        if (f.following) return f.name + " est déjà à vos côtés.";
         f.following = true;
+        f.waiting = false;
         f.stayWorld = null;
-        if (pet != null) FamilierSpells.gesture(pet, "Greet", store);
-        return f.name + " vous suit.";
+        f.sitting = false;
+        f.summoned = true;
+        f.nextSpawnTry = 0;
+        dirty = true;
+        return f.name + " répond à votre appel.";
+    }
+
+    /**
+     * Renvoyer au nid : il quitte son maitre et retourne a son oeuf, ou il l'attend (il ne le suit plus tout seul, meme
+     * s'il le voit passer : seule l'invocation le fait sortir). Refuse tant que son maitre est sur son dos.
+     */
+    static String sendHome(Familier f, World current) {
+        if (!f.hatched() || !f.hasEgg()) return "Il n'a pas de nid où retourner.";
+        if (!f.following && !f.waiting && f.stayWorld == null) return f.name + " est déjà au nid.";
+        World ew = f.entity != null ? Universe.get().getWorld(f.entityWorld) : null;
+        if (ew != null && ew == current) {                                                   // thread de ce monde : on peut lire
+            Ref<EntityStore> pet = refOf(ew, f);
+            Store<EntityStore> store = ew.getEntityStore().getStore();
+            if (pet != null && store.getComponent(pet, NPCMountComponent.getComponentType()) != null)
+                return "Descendez d'abord de son dos.";
+        }
+        f.following = false;
+        f.waiting = false;
+        f.stayWorld = null;
+        f.sitting = false;
+        f.summoned = false;
+        dirty = true;
+        if (ew != null) ew.execute(() -> {
+            Ref<EntityStore> pet = refOf(ew, f);
+            Store<EntityStore> store = ew.getEntityStore().getStore();
+            if (pet == null || store.getComponent(pet, NPCMountComponent.getComponentType()) != null) return;
+            Vector3d at = position(pet, store);
+            if (at != null) FamilierSpells.bloom(at, 0.8f, store);
+            despawn(ew, f);
+        });
+        return f.name + " retourne au nid (" + f.eggCoords() + ").";
     }
 
     static String refusal(Familier mine) {
         return mine.hasEgg()
                 ? "Vous êtes déjà lié à " + mine.name + " (son œuf est en " + mine.eggCoords() + "). Un seul compagnon par maître."
-                : "Vous êtes déjà lié à " + mine.name + " (" + mine.espece.label + "). Reposez son œuf, ou relâchez-le depuis son œuf.";
+                : "Vous êtes déjà lié à " + mine.name + " (" + mine.espece.label + "). Reposez son œuf, ou relâchez-le depuis le menu Système (zone Familier).";
     }
 
     /** Ligne d'etat (chat, /es familier info) : age, niveau, XP, PV, degats. */
@@ -540,7 +655,8 @@ public final class FamilierManager {
         if (!f.hatched()) return f.hasEgg() ? "Œuf en incubation" : "Œuf dans votre sac (incubation suspendue)";
         if (!f.hasEgg()) return "Retiré dans son œuf (dans votre sac)";
         if (f.waiting) return "Vous attend au nid";
-        return f.following ? "Vous suit" : "Reste à sa place";
+        if (f.following) return "Vous suit";
+        return f.stayWorld == null ? "Au nid (" + f.eggCoords() + ")" : "Reste à sa place";
     }
 
     // ===== Outils d'administration (fenetre de l'oeuf) =====
@@ -609,8 +725,8 @@ public final class FamilierManager {
         Ref<EntityStore> ref = pr != null ? pr.getReference() : null;
         Player player = ref != null && ref.isValid() ? ref.getStore().getComponent(ref, Player.getComponentType()) : null;
         ItemStack egg = new ItemStack(f.espece.eggItem, 1);
-        if (player != null && player.getInventory().getCombinedHotbarFirst().canAddItemStack(egg)) {
-            player.getInventory().getCombinedHotbarFirst().addItemStack(egg);
+        if (player != null && Inv.of(player).getCombinedHotbarFirst().canAddItemStack(egg)) {
+            Inv.of(player).getCombinedHotbarFirst().addItemStack(egg);
             tell(f, "L'œuf de " + f.name + " a été arraché du sol : il est revenu dans votre sac.", "#e8c060");
         } else {
             tell(f, "L'œuf de " + f.name + " a disparu. Un œuf de " + f.espece.label + " posé par vous le fera revenir.", "#e8c060");
@@ -664,6 +780,7 @@ public final class FamilierManager {
     }
 
     private static void despawn(World world, Familier f) {
+        if (f.riderFlying) releaseRider(f);                                                 // la bete disparait sous son cavalier
         UUID id = f.entity;
         if (id == null) return;
         Ref<EntityStore> ref = world.getEntityStore().getRefFromUUID(id);
@@ -714,7 +831,7 @@ public final class FamilierManager {
             tell(f, f.name + " grandit : il est désormais Adolescent !" + mount, "#9fdcff");
         else if (age == Age.ADULTE)
             tell(f, (f.espece == Espece.FENRIR ? "Le Fenrir légendaire s'éveille ! " : "") + f.name + " est adulte !" + mount
-                    + " Faites-le évoluer depuis son œuf pour qu'il apprenne une compétence.", "#9fdcff");
+                    + " Faites-le évoluer depuis le menu Système (zone Familier) pour qu'il apprenne une compétence.", "#9fdcff");
     }
 
     private static void regen(Ref<EntityStore> pet, Store<EntityStore> store) {
@@ -731,7 +848,7 @@ public final class FamilierManager {
     }
 
     /**
-     * Chevaucher (2026-11-13, choix sur l'animal : FamilierChoicePage) : reprend l'action Mount des roles vanilla
+     * Chevaucher (2026-11-13 ; depuis le 2026-12-06, touche d'interaction sur l'animal : FamilierInteractEvent) : reprend l'action Mount des roles vanilla
      * (builtin.mounts.npc.ActionMount) : composant de monture (maitre, selle de l'espece a cet age), role vide pendant la monte
      * (le role d'origine revient a la descente), deplacements du cavalier en mode monture. Renvoie le refus, ou null.
      */
@@ -739,16 +856,23 @@ public final class FamilierManager {
         Familier f = PETS.get(owner);
         if (f == null || pet == null || !pet.isValid() || pet.getStore() != store) return "Il n'est plus là.";
         Age age = f.spawnedAge != null ? f.spawnedAge : f.age(System.currentTimeMillis());
-        if (!f.espece.mountable(age)) return f.name + " est encore trop jeune pour vous porter.";
+        if (f.espece.mountFrom == null) return f.name + " ne peut pas vous porter" + (f.espece.flies() ? " : il vole à vos côtés." : ".");
+        if (!f.espece.mountable(age)) return f.name + " est encore trop jeune pour vous porter (âge " + f.espece.mountFrom.label.toLowerCase() + ").";
         if (store.getComponent(pet, NPCMountComponent.getComponentType()) != null) return f.name + " porte déjà quelqu'un.";
-        NPCEntity npc = store.getComponent(pet, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(pet, NPCComponent.getComponentType());
         Player player = store.getComponent(playerRef, Player.getComponentType());
         PlayerRef pr = store.getComponent(playerRef, PlayerRef.getComponentType());
         if (npc == null || npc.getRole() == null || player == null || pr == null) return "Impossible de monter maintenant.";
+        if (f.espece.flies()) {                                                             // bete volante : vol porte (2026-12-09)
+            if (f.riderFlying) { endCarry(f, playerRef, pr, store); say(pr, "Vous descendez du dos de " + f.name + ".", "#bfe8ff"); return null; }
+            return startCarry(f, pet, npc, playerRef, pr, age, store);
+        }
         NPCMountComponent m = store.ensureAndGetComponent(pet, NPCMountComponent.getComponentType());
-        m.setOriginalRoleIndex(NPCPlugin.get().getIndex(npc.getRoleName()));
+        // Update 8 : comme l'action Mount du jeu, le role d'origine se note par son nom et le cavalier se place sur un os
+        // du modele (Mount-Attachment, commun au cheval, chameau, belier...) ; l'ancien decalage (setAnchor) n'existe plus.
+        m.setOriginalRoleName(npc.getRoleName());
         m.setOwnerPlayerRef(pr);
-        m.setAnchor(0f, f.espece.saddle[age.ordinal()], 0f);
+        m.setAnchorNodeName("Mount-Attachment");
         com.hypixel.hytale.server.npc.systems.RoleChangeSystem.requestRoleChange(pet, npc.getRole(),
                 NPCPlugin.get().getIndex("Empty_Role"), false, null, null, store);
         var cfg = com.hypixel.hytale.server.core.entity.entities.player.movement.MovementConfig.getAssetMap().getAsset("Mount");
@@ -761,6 +885,126 @@ public final class FamilierManager {
         }
         f.sitting = false;
         return null;
+    }
+
+    /**
+     * Vol porte d'une bete volante (2026-12-09, retour en jeu : « je ne peux pas voler avec le dragon lorsque je suis dessus »).
+     * En monture du moteur (NPCMountComponent), c'est le CLIENT qui simule la bete (paquet MountMovement) avec un controleur au
+     * sol : ni FlyMode.Allowed ni FlyMode.Forced ne le font voler. Donc pas de vraie monte pour les volants : le cavalier est
+     * hisse sur le dos, vole lui-meme (vol force, comme le Vol sur epee de Ki vu en jeu : saut = monter, accroupi = descendre)
+     * et la bete, passee en role vide et sans repoussement, est replacee sous lui a chaque tick (systeme VolPorte), tournee
+     * comme lui et en etat « en vol ». Atterrir : accroupi une fois au sol, F sur la bete, ou « Descendre » (menu Systeme).
+     */
+    private static String startCarry(Familier f, Ref<EntityStore> pet, NPCComponent npc, Ref<EntityStore> playerRef, PlayerRef pr,
+                                     Age age, Store<EntityStore> store) {
+        Vector3d at = position(pet, store);
+        if (at == null) return "Impossible de monter maintenant.";
+        f.carryRole = NPCPlugin.get().getIndex(npc.getRoleName());
+        com.hypixel.hytale.server.npc.systems.RoleChangeSystem.requestRoleChange(pet, npc.getRole(),
+                NPCPlugin.get().getIndex("Empty_Role"), false, null, null, store);
+        var repType = com.hypixel.hytale.server.core.modules.entity.repulsion.Repulsion.getComponentType();
+        var rep = store.getComponent(pet, repType);
+        if (rep != null) { f.carryRepulsion = rep; store.removeComponent(pet, repType); }
+        f.sitting = false;
+        f.riderFlying = true;
+        f.riderFlightSent = false;
+        f.landing = false;
+        f.carryStart = System.currentTimeMillis();
+        CARRIERS.put(f.owner, f);
+        FamilierSpells.lift(playerRef, new Vector3d(at).add(0, f.espece.saddle[age.ordinal()] + 0.15, 0), store);
+        riderFlight(f, playerRef, pr, age, store);
+        say(pr, f.name + " prend son envol : saut pour monter, accroupi pour descendre. Pour quitter son dos : accroupi une fois"
+                + " au sol, touche d'interaction sur lui, ou menu Système › Familier › « Descendre ».", "#bfe8ff");
+        return null;
+    }
+
+    /** Fin du vol porte : la bete retrouve son role et son repoussement, posee a cote du cavalier ; le cavalier ne vole plus. */
+    private static void endCarry(Familier f, Ref<EntityStore> rider, PlayerRef pr, Store<EntityStore> store) {
+        if (!f.riderFlying) return;
+        CARRIERS.remove(f.owner, f);
+        World w = store.getExternalData().getWorld();
+        Ref<EntityStore> pet = w != null && f.entity != null ? refOf(w, f) : null;
+        if (pet != null && pet.getStore() == store) {
+            NPCComponent npc = store.getComponent(pet, NPCComponent.getComponentType());
+            if (npc != null && npc.getRole() != null && f.carryRole >= 0)
+                com.hypixel.hytale.server.npc.systems.RoleChangeSystem.requestRoleChange(pet, npc.getRole(), f.carryRole, false, "Idle", null, store);
+            var repType = com.hypixel.hytale.server.core.modules.entity.repulsion.Repulsion.getComponentType();
+            if (f.carryRepulsion != null && store.getComponent(pet, repType) == null) store.addComponent(pet, repType, f.carryRepulsion);
+            Vector3d op = rider != null && rider.isValid() && rider.getStore() == store ? position(rider, store) : null;
+            if (op != null) {                                                               // ecartee du cavalier, a sa hauteur
+                TransformComponent t = store.getComponent(rider, TransformComponent.getComponentType());
+                FamilierSpells.hold(pet, behind(rider, op, store), t != null ? t.getRotation().yaw() : 0f, store);
+            }
+        }
+        f.carryRole = -1;
+        f.carryRepulsion = null;
+        f.landing = false;
+        if (rider != null && rider.isValid() && rider.getStore() == store) endRiderFlight(f, rider, pr, store);
+        else { f.riderFlying = false; f.riderFlightSent = false; }
+    }
+
+    /** La bete disparait (mort, renvoi, changement de monde) sous son cavalier : il ne vole plus, dans son propre monde. */
+    private static void releaseRider(Familier f) {
+        CARRIERS.remove(f.owner, f);
+        f.riderFlying = false;
+        f.riderFlightSent = false;
+        f.carryRole = -1;
+        f.carryRepulsion = null;
+        f.landing = false;
+        PlayerRef pr = Universe.get().getPlayer(f.owner);
+        Ref<EntityStore> ref = pr != null ? pr.getReference() : null;
+        if (ref == null || !ref.isValid()) return;
+        World w = ref.getStore().getExternalData().getWorld();
+        if (w != null) w.execute(() -> { if (ref.isValid()) endRiderFlight(f, ref, pr, ref.getStore()); });
+    }
+
+    /** Deconnexion : oubli du vol porte (le cavalier n'est plus la). */
+    private static void clearCarry(Familier f) {
+        f.riderFlying = false;
+        f.riderFlightSent = false;
+        f.carryRole = -1;
+        f.carryRepulsion = null;
+        f.landing = false;
+    }
+
+    /**
+     * Vol du cavalier d'une bete volante (2026-12-07 : « le dragon ne vole pas » avec FlyMode.Allowed, qui demande un double
+     * saut que le client monte ne fait pas). Vol FORCE du moteur, comme le Vol sur epee de Ki (VolEpeeKi, vu en jeu) :
+     * reglages de vol sur les MovementSettings, puis etat « en vol » envoye au client. Reaffirme chaque seconde tant qu'il
+     * est en selle (FamilierManager.update), la monte pouvant remettre les reglages du Mount ; garde de chute rafraichie.
+     */
+    private static void riderFlight(Familier f, Ref<EntityStore> rider, PlayerRef pr, Age age, Store<EntityStore> store) {
+        var mm = store.getComponent(rider, com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager.getComponentType());
+        if (mm == null || pr == null) return;
+        float speed = FLY_SPEED[age.ordinal()];
+        boolean changed = false;
+        for (var s : new com.hypixel.hytale.protocol.MovementSettings[]{mm.getDefaultSettings(), mm.getSettings()}) {
+            if (s == null) continue;
+            if (s.fly != com.hypixel.hytale.protocol.FlyMode.Forced || s.horizontalFlySpeed != speed) changed = true;
+            s.fly = com.hypixel.hytale.protocol.FlyMode.Forced;
+            s.horizontalFlySpeed = speed;
+            s.verticalFlySpeed = speed * 0.7f;
+        }
+        if (changed) mm.update(pr.getPacketHandler());
+        if (changed || !f.riderFlightSent) {
+            pr.getPacketHandler().writeNoCache(new com.hypixel.hytale.protocol.packets.player.SetMovementStates(
+                    new com.hypixel.hytale.protocol.SavedMovementStates(true)));
+            f.riderFlightSent = true;
+        }
+        FamilierSpells.fallGuard(rider, RIDER_FALL_GUARD_MS, store);
+    }
+
+    /** Descendu de sa bete volante : fin de l'etat « en vol » (les reglages, eux, sont remis par la descente du moteur). */
+    private static void endRiderFlight(Familier f, Ref<EntityStore> rider, PlayerRef pr, Store<EntityStore> store) {
+        f.riderFlying = false;
+        f.riderFlightSent = false;
+        if (pr == null || rider == null || !rider.isValid()) return;
+        var mm = store.getComponent(rider, com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager.getComponentType());
+        if (mm != null && mm.getSettings() != null && mm.getSettings().fly == com.hypixel.hytale.protocol.FlyMode.Forced)
+            mm.resetDefaultsAndUpdate(rider, store);                                         // reglages du monde (vol porte : pas de monte du moteur)
+        pr.getPacketHandler().writeNoCache(new com.hypixel.hytale.protocol.packets.player.SetMovementStates(
+                new com.hypixel.hytale.protocol.SavedMovementStates(false)));
+        FamilierSpells.fallGuard(rider, LAND_FALL_GUARD_MS, store);                          // descente en l'air : chute longue
     }
 
     /** Monte par un autre que son maitre (ne devrait pas arriver : attitude) : le cavalier est desarconne. */
@@ -839,11 +1083,11 @@ public final class FamilierManager {
     /** Appele par GuardAlertSystem : ce que le maitre frappe, et ce qui frappe le maitre, devient la cible du familier. */
     public static void onOwnerFight(Ref<EntityStore> player, Ref<EntityStore> enemy, ComponentAccessor<EntityStore> store) {
         if (ENTITIES.isEmpty() || enemy == null || !enemy.isValid()) return;
-        if (store.getComponent(enemy, Player.getComponentType()) != null || store.getComponent(enemy, NPCEntity.getComponentType()) == null) return;
+        if (store.getComponent(enemy, Player.getComponentType()) != null || store.getComponent(enemy, NPCComponent.getComponentType()) == null) return;
         UUIDComponent u = store.getComponent(player, UUIDComponent.getComponentType());
         Familier f = u != null ? PETS.get(u.getUuid()) : null;
         if (f == null || f.entity == null || isPet(enemy, store)) return;
-        NPCEntity n = store.getComponent(enemy, NPCEntity.getComponentType());
+        NPCComponent n = store.getComponent(enemy, NPCComponent.getComponentType());
         if (n != null && com.eldanior.system.guards.GuardType.isAlly(n.getRoleName())) return;      // garde, villageois...
         World world = store.getExternalData().getWorld();
         Ref<EntityStore> pet = world != null ? refOf(world, f) : null;
@@ -923,6 +1167,7 @@ public final class FamilierManager {
      */
     private static void die(World world, Familier f, Ref<EntityStore> pet, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
         if (PETS.get(f.owner) != f) return;
+        if (f.riderFlying) releaseRider(f);
         Vector3d at = position(pet, store);
         if (at != null) FamilierSpells.shatter(at, cb != null ? cb : store, store);
         if (cb != null) cb.removeEntity(pet, RemoveReason.REMOVE);
@@ -1048,6 +1293,53 @@ public final class FamilierManager {
     // Familiers orphelins : entites de role Eldanior_Familier_* qui ne sont le familier de personne (sauvegarde ratee)
     // =====================================================================================================================
 
+    /**
+     * Vol porte (2026-12-09) : chaque tick, la bete volante de chaque cavalier est replacee sous ses pieds (hauteur de selle de
+     * son age), tournee comme lui et en etat « en vol » ; accroupi une fois au sol (apres 1,5 s de vol) = atterrissage.
+     */
+    public static final class VolPorte extends EntityTickingSystem<EntityStore> {
+        @Override
+        public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
+                         @Nonnull CommandBuffer<EntityStore> cb) {
+            if (CARRIERS.isEmpty()) return;
+            PlayerRef pr = chunk.getComponent(index, PlayerRef.getComponentType());
+            Familier f = pr != null ? CARRIERS.get(pr.getUuid()) : null;
+            if (f == null || !f.riderFlying || f.landing || f.entity == null) return;
+            World w = store.getExternalData().getWorld();
+            if (w == null || !w.getName().equals(f.entityWorld)) return;
+            Ref<EntityStore> pet = w.getEntityStore().getRefFromUUID(f.entity);
+            Ref<EntityStore> ref = chunk.getReferenceTo(index);
+            if (pet == null || !pet.isValid() || ref == null || !ref.isValid()) return;
+            TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
+            if (t == null) return;
+            Vector3d p = new Vector3d(t.getPosition());
+            Age age = f.spawnedAge != null ? f.spawnedAge : Age.ADULTE;
+            FamilierSpells.hold(pet, p.sub(0, f.espece.saddle[age.ordinal()], 0), t.getRotation().yaw(), store);
+            var msType = com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent.getComponentType();
+            var petStates = store.getComponent(pet, msType);
+            if (petStates != null && petStates.getMovementStates() != null) {
+                var s = petStates.getMovementStates();
+                s.flying = true; s.onGround = false; s.falling = false; s.walking = false; s.idle = false; s.horizontalIdle = false;
+            }
+            var mine = store.getComponent(ref, msType);
+            var ms = mine != null ? mine.getMovementStates() : null;
+            if (ms != null && ms.onGround && ms.crouching && System.currentTimeMillis() - f.carryStart > LAND_CROUCH_AFTER_MS) {
+                f.landing = true;
+                w.execute(() -> {
+                    try {
+                        if (!ref.isValid() || !f.riderFlying) { f.landing = false; return; }
+                        endCarry(f, ref, pr, ref.getStore());
+                        say(pr, f.name + " se pose : vous descendez de son dos.", "#bfe8ff");
+                    } catch (Exception e) { f.landing = false; EldaniorLogger.error("[Familiers] atterrissage", e); }
+                });
+            }
+        }
+
+        @Nonnull
+        @Override
+        public Query<EntityStore> getQuery() { return Player.getComponentType(); }
+    }
+
     public static final class Orphans extends EntityTickingSystem<EntityStore> {
         private final Set<UUID> checked = ConcurrentHashMap.newKeySet();
 
@@ -1056,7 +1348,7 @@ public final class FamilierManager {
                          @Nonnull CommandBuffer<EntityStore> cb) {
             Ref<EntityStore> ref = chunk.getReferenceTo(index);
             if (ref == null || !ref.isValid()) return;
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null || !isPetRole(npc.getRoleName())) return;
             UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());
             if (u == null || !checked.add(u.getUuid()) || ENTITIES.containsKey(u.getUuid())) return;
@@ -1066,7 +1358,7 @@ public final class FamilierManager {
 
         @Nonnull
         @Override
-        public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+        public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
     }
 
     // =====================================================================================================================
@@ -1114,45 +1406,82 @@ public final class FamilierManager {
         }
     }
 
+    /**
+     * Chargement. 2026-12-07 : les nombres sont lus quel que soit leur type BSON. Le fichier est du JSON : un long petit
+     * (Xp = 0, IncubationLeft = 0) y redevient un INT32, et getInt64 echouait (« Value expected to be of type INT64 is of
+     * unexpected type INT32 ») : 0 familier charge, puis la sauvegarde suivante ecrivait une liste vide (familiers perdus a
+     * chaque redemarrage). Un familier illisible est maintenant saute seul, et un fichier illisible est garde a cote.
+     */
     private static void load() {
         if (!Files.exists(file)) return;
         try {
             BsonDocument root = BsonUtil.readDocumentNow(file);
             if (root == null) return;
             if (root.containsKey("Familiers")) for (BsonValue v : root.getArray("Familiers")) {
-                BsonDocument d = v.asDocument();
-                Espece e = Espece.of(d.getString("Espece").getValue());
-                if (e == null) continue;
-                Familier f = new Familier(UUID.fromString(d.getString("Owner").getValue()), d.getString("OwnerName").getValue(), e);
-                f.name = d.getString("Name").getValue();
-                f.level = d.getInt32("Level").getValue();
-                f.xp = d.getInt64("Xp").getValue();
-                if (d.containsKey("Element")) f.element = Element.of(d.getString("Element").getValue());
-                if (d.containsKey("Skill")) f.skill = Competence.of(d.getString("Skill").getValue());
-                f.incubationEnd = d.getInt64("IncubationEnd").getValue();
-                f.incubationLeft = d.getInt64("IncubationLeft").getValue();
-                f.hatchedAt = d.getInt64("HatchedAt").getValue();
-                String ew = d.getString("EggWorld").getValue();
-                f.eggWorld = ew.isEmpty() ? null : ew;
-                f.eggX = d.getInt32("EggX").getValue();
-                f.eggY = d.getInt32("EggY").getValue();
-                f.eggZ = d.getInt32("EggZ").getValue();
-                f.following = d.getBoolean("Following").getValue();
-                f.waiting = d.getBoolean("Waiting").getValue();
-                String sw = d.getString("StayWorld").getValue();
-                f.stayWorld = sw.isEmpty() ? null : sw;
-                f.stayX = d.getDouble("StayX").getValue();
-                f.stayY = d.getDouble("StayY").getValue();
-                f.stayZ = d.getDouble("StayZ").getValue();
-                f.hpRatio = (float) d.getDouble("HpRatio").getValue();
-                PETS.put(f.owner, f);
+                try {
+                    BsonDocument d = v.asDocument();
+                    Espece e = Espece.of(d.getString("Espece").getValue());
+                    if (e == null) continue;
+                    Familier f = new Familier(UUID.fromString(d.getString("Owner").getValue()), str(d, "OwnerName"), e);
+                    f.name = str(d, "Name").isEmpty() ? e.label : str(d, "Name");
+                    f.level = Math.max(1, (int) num(d, "Level"));
+                    f.xp = num(d, "Xp");
+                    if (d.containsKey("Element")) f.element = Element.of(str(d, "Element"));
+                    if (d.containsKey("Skill")) f.skill = Competence.of(str(d, "Skill"));
+                    f.incubationEnd = num(d, "IncubationEnd");
+                    f.incubationLeft = num(d, "IncubationLeft");
+                    f.hatchedAt = num(d, "HatchedAt");
+                    String ew = str(d, "EggWorld");
+                    f.eggWorld = ew.isEmpty() ? null : ew;
+                    f.eggX = (int) num(d, "EggX");
+                    f.eggY = (int) num(d, "EggY");
+                    f.eggZ = (int) num(d, "EggZ");
+                    f.following = bool(d, "Following");
+                    f.waiting = bool(d, "Waiting");
+                    String sw = str(d, "StayWorld");
+                    f.stayWorld = sw.isEmpty() ? null : sw;
+                    f.stayX = dbl(d, "StayX");
+                    f.stayY = dbl(d, "StayY");
+                    f.stayZ = dbl(d, "StayZ");
+                    f.hpRatio = d.containsKey("HpRatio") ? (float) dbl(d, "HpRatio") : 1f;
+                    PETS.put(f.owner, f);
+                } catch (Exception e) {
+                    EldaniorLogger.error("[Familiers] familier illisible, saute : " + v, e);
+                }
             }
             if (root.containsKey("Malus")) for (BsonValue v : root.getArray("Malus")) {
-                BsonDocument d = v.asDocument();
-                MALUS.put(UUID.fromString(d.getString("Player").getValue()), d.getInt64("Until").getValue());
+                try {
+                    BsonDocument d = v.asDocument();
+                    MALUS.put(UUID.fromString(d.getString("Player").getValue()), num(d, "Until"));
+                } catch (Exception e) {
+                    EldaniorLogger.error("[Familiers] malus illisible, saute : " + v, e);
+                }
             }
         } catch (Exception e) {
             EldaniorLogger.error("[Familiers] chargement", e);
+            try {                                                                            // garde le fichier, il serait ecrase
+                Files.copy(file, file.resolveSibling("familiers.illisible-" + System.currentTimeMillis() + ".json"));
+            } catch (Exception ignored) { }
         }
+    }
+
+    private static long num(BsonDocument d, String k) {
+        BsonValue v = d.get(k);
+        return v != null && v.isNumber() ? v.asNumber().longValue() : 0L;
+    }
+
+    private static double dbl(BsonDocument d, String k) {
+        BsonValue v = d.get(k);
+        return v != null && v.isNumber() ? v.asNumber().doubleValue() : 0d;
+    }
+
+    private static String str(BsonDocument d, String k) {
+        BsonValue v = d.get(k);
+        return v != null && v.isString() ? v.asString().getValue() : "";
+    }
+
+    private static boolean bool(BsonDocument d, String k) {
+        BsonValue v = d.get(k);
+        return v != null && v.isBoolean() && v.asBoolean().getValue();
     }
 }

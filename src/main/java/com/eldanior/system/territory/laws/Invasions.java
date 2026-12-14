@@ -303,6 +303,7 @@ public final class Invasions {
             Integer y = surface(world, x, z, (int) Math.floor(around.y));
             if (y == null) continue;
             if (inCity(world.getName(), x + 0.5, y + 1.0, z + 0.5)) continue;           // regle : jamais dans une ville
+            if (com.eldanior.system.territory.hub.Hub.near(world.getName(), x + 0.5, z + 0.5, 48)) continue;   // ni pres du Hub
             if (d.getType() == ParcelType.CITY ? distanceToBox(d, x, z) > CITY_REACH : !d.contains(x + 0.5, y + 1.0, z + 0.5)) continue;
             return new Vector3d(x + 0.5, y + 1.0, z + 0.5);
         }

@@ -6,7 +6,6 @@ import com.eldanior.system.guards.GuardType;
 import com.eldanior.system.guards.NpcTrades;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
-import com.eldanior.system.territory.ParcelType;
 import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -17,8 +16,6 @@ import com.hypixel.hytale.server.core.modules.physics.util.PhysicsMath;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
-import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
 
@@ -225,6 +222,4 @@ public final class ContinentalGates {
         if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 1 : 3;
         return dz > 0 ? 0 : 2;
     }
-
-    static boolean isMarquisat(ParcelData p) { return p != null && p.getType() == ParcelType.GRAND_TERRITORY; }
 }

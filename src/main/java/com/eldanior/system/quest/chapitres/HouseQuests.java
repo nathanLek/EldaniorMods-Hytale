@@ -140,7 +140,7 @@ public final class HouseQuests {
 
     public static HouseQuest get(String id) { return id == null ? null : QUESTS.get(id); }
 
-    /** Actes d'une maison, pour la fenetre Chapitres (donneur « maison:<famille> »). */
+    /** Actes d'une maison, pour la fenetre Chapitres (donneur « maison:&lt;famille> »). */
     public static List<Act> acts(String giver) {
         if (giver == null || !giver.startsWith(GIVER_PREFIX)) return List.of();
         List<Act> out = new ArrayList<>();

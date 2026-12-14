@@ -12,10 +12,11 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
+import com.eldanior.system.util.Inv;
 
 /**
  * Manuels de magie (2026-11-24, demande de l'utilisateur) : les runes de sort s'apprennent en lisant un manuel, un modele de livre
- * par type de magie (Eldanior_Manuel_Magie_<Type>_<Rune>, scripts/runes/gen_manuels_magie.py). Les types passent un par un des
+ * par type de magie (Eldanior_Manuel_Magie_&lt;Type>_&lt;Rune>, scripts/runes/gen_manuels_magie.py). Les types passent un par un des
  * parchemins aux manuels ; les anciens parchemins deja trouves s'apprennent toujours (ConsumableItemSkillInteraction).
  * Maintenir le clic droit ouvre le livre (animation Lecture : pages qui tournent) ; au bout de 2,5 s le sort ManuelMagieApprendre
  * donne la rune dans le sac de runes et le manuel se consume. Memes conditions que le parchemin : classe apte (RuneManager.canUseRune),
@@ -63,14 +64,6 @@ public final class MagicManuals {
         return book != null ? book : bookFor(runeId);
     }
 
-    /** Type de magie de ce manuel (« Feu »), sinon null. */
-    public static String typeOf(String itemId) {
-        if (itemId == null || !itemId.startsWith(PREFIX)) return null;
-        String rest = itemId.substring(PREFIX.length());
-        int cut = rest.indexOf('_');
-        return cut > 0 ? rest.substring(0, cut) : null;
-    }
-
     /** Fin de la lecture (2,5 s de clic droit maintenu) : la rune est apprise, le manuel se consume. */
     public static final class Apprendre implements RuneSpell {
         @Override public String id() { return "ManuelMagieApprendre"; }
@@ -78,8 +71,8 @@ public final class MagicManuals {
         @Override
         public Instance start(Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
             Player player = store.getComponent(caster, Player.getComponentType());
-            if (player == null || player.getInventory() == null) return null;
-            short slot = player.getInventory().getActiveHotbarSlot();
+            if (player == null || player.getReference() == null) return null;
+            short slot = Inv.of(player).getActiveHotbarSlot();
             InventoryComponent hotbarSection = store.getComponent(caster, InventoryComponent.Hotbar.getComponentType());
             if (slot < 0 || hotbarSection == null) return null;
             ItemContainer hotbar = hotbarSection.getInventory();
@@ -99,7 +92,7 @@ public final class MagicManuals {
             }
             if (!RuneManager.giveRune(caster, store, rune)) {
                 MartialKi.notify(caster, store, "<color:red>Votre sac de runes est plein.</color> <color:gray>Libérez une place dans</color> "
-                        + "<color:gold>/es system</color><color:gray>, onglet Compétences.</color>", NotificationStyle.Warning);
+                        + "<color:gold>le menu</color><color:gray> (touche d'inventaire), onglet Classes.</color>", NotificationStyle.Warning);
                 return null;
             }
             if (held.getQuantity() > 1) hotbar.setItemStackForSlot(slot, held.withQuantity(held.getQuantity() - 1));
@@ -113,7 +106,7 @@ public final class MagicManuals {
             }
             // 2026-11-26 : /es runes n'existe plus, les runes s'equipent dans le menu systeme (onglet Competences, RunesTab)
             MartialKi.notify(caster, store, "<color:gold>Nouvelle compétence apprise !</color> <color:gray>Ouvrez</color> "
-                    + "<color:gold>/es system</color><color:gray>, onglet</color> <color:gold>Compétences</color>"
+                    + "<color:gold>le menu</color><color:gray> (touche d'inventaire), onglet</color> <color:gold>Classes</color>"
                     + "<color:gray>, pour l'équiper.</color>", NotificationStyle.Success);
             return null;
         }

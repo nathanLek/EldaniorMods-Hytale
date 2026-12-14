@@ -3,8 +3,6 @@ package com.eldanior.system.quest;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.hud.CombinedHud;
-import com.eldanior.system.party.PartyManager;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
@@ -15,6 +13,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Systeme unifie qui gere le CombinedHud (quetes + groupe).
@@ -39,7 +38,7 @@ public class QuestHudUpdateSystem extends EntityTickingSystem<EntityStore> {
             Ref<EntityStore> saveRef = archetypeChunk.getReferenceTo(index);
             if (saveRef.isValid()) {
                 PlayerRef savePRef = store.getComponent(saveRef, PlayerRef.getComponentType());
-                UUID saveUUID = savePRef != null ? extractUUID(savePRef) : null;
+                UUID saveUUID = savePRef != null ? Players.uuid(savePRef) : null;
                 if (saveUUID != null) {
                     PlayerLevelData saveData = store.getComponent(saveRef, EldaniorSystem.get().getPlayerLevelDataType());
                     if (saveData != null) {
@@ -65,8 +64,9 @@ public class QuestHudUpdateSystem extends EntityTickingSystem<EntityStore> {
 
         PlayerRef playerRef = store.getComponent(entityRef, PlayerRef.getComponentType());
         if (playerRef == null) return;
+        if (com.eldanior.system.accueil.Intro.suppressHud(player, playerRef, "combined_hud")) return;      // accueil : HUD vide (2026-12-03)
 
-        UUID playerUUID = extractUUID(playerRef);
+        UUID playerUUID = Players.uuid(playerRef);
         if (playerUUID == null) return;
 
         // Verifier si le joueur a besoin d'un HUD
@@ -79,8 +79,8 @@ public class QuestHudUpdateSystem extends EntityTickingSystem<EntityStore> {
                 break;
             }
         }
-        boolean hasParty = PartyManager.hasParty(playerUUID);
-        boolean needsHud = active != null || hasMainQuest || hasParty;
+        boolean needsHud = active != null || hasMainQuest
+                || com.eldanior.system.duel.DuelManager.isInDuel(playerUUID);   // le groupe est dans le profil (2026-11-29)
 
         CustomUIHud currentHud = player.getHudManager().getCustomHud("combined_hud");
         PlayerLevelData pData = store.getComponent(entityRef, EldaniorSystem.get().getPlayerLevelDataType());
@@ -102,11 +102,6 @@ public class QuestHudUpdateSystem extends EntityTickingSystem<EntityStore> {
                 player.getHudManager().removeCustomHud(playerRef, "combined_hud");
             }
         }
-    }
-
-    private UUID extractUUID(PlayerRef playerRef) {
-        try { return UUIDExtractor.getUUID(playerRef); }
-        catch (Exception e) { return null; }
     }
 
     @Nonnull

@@ -8,13 +8,13 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.DelayedEntitySystem;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.Inventory;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import java.util.Map;
+import com.eldanior.system.util.Inv;
 
 /**
  * Effets visuels portes par certaines pieces d'armure : tant que la piece est equipee, son effet (particules attachees a un os du
@@ -50,7 +50,7 @@ public class ArmorVisualSystem extends DelayedEntitySystem<EntityStore> {
     }
 
     private static String headItemId(Player player) {
-        Inventory inv = player.getInventory();
+        Inv inv = Inv.of(player);
         ItemContainer armor = inv != null ? inv.getArmor() : null;
         if (armor == null) return "";
         ItemStack head = armor.getItemStack(HEAD_SLOT);

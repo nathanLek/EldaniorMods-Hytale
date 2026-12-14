@@ -60,17 +60,4 @@ public final class EldaniorLogger {
             return defaultValue;
         }
     }
-
-    /**
-     * Parse un long de facon securisee. Retourne defaultValue si la string est null ou non numerique.
-     */
-    public static long parseSafeLong(String s, long defaultValue) {
-        if (s == null || s.isEmpty()) return defaultValue;
-        try {
-            return Long.parseLong(s);
-        } catch (NumberFormatException e) {
-            warn("parseSafeLong: valeur invalide '" + s + "', utilisation de " + defaultValue);
-            return defaultValue;
-        }
-    }
 }

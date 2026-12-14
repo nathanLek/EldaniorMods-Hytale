@@ -1,5 +1,5 @@
 {
-  "$Comment": "Fiche de conception : competence de la voie martiale (classe Maître Suprême), validee le 2026-11-10 (docs/plan-clan-luo.md, B). Apprise par son manuel, aucun butin.",
+  "$Comment": "Fiche de conception : competence de la voie martiale (classe Dieu Martial ; Maître Suprême jusqu'au 2026-11-29, echangee avec le Domaine Divin), validee le 2026-11-10 (docs/plan-clan-luo.md, B). Apprise par son manuel, aucun butin.",
   "id": "Rune_IncarnationAme",
   "spell": "IncarnationAme",
   "javaClass": "IncarnationAme",
@@ -8,10 +8,10 @@
   "type": "Luo",
   "rarity": "Legendaire",
   "emblem": "IncarnationAme",
-  "classes": "maitre_supreme, dieu_martial",
+  "classes": "dieu_martial",
   "persistent": true,
-  "summary": "25 s (30 au Dieu Martial) : 1 double spirituel (2 au Dieu Martial), copie du lanceur en Ki blanc nacre (60 % de sa vie, son arme), combat seul les ennemis a 15 blocs ; il suit le lanceur.",
-  "description": "Compétence de la voie martiale, enseignée à la classe Maître Suprême. Votre âme se détache de votre corps et combat à vos côtés : un double spirituel (deux au Dieu Martial), copie de vous-même faite de Ki blanc nacré, avec votre arme et 60 % de votre vie, attaque seul les ennemis proches pendant 25 s (30 s au Dieu Martial).",
+  "summary": "30 s : 2 doubles spirituels, copies du lanceur en Ki blanc nacre (60 % de sa vie, son arme), combattent seuls les ennemis a 15 blocs ; ils suivent le lanceur.",
+  "description": "Compétence de la voie martiale, enseignée à la classe Dieu Martial. Votre âme se détache de votre corps et combat à vos côtés : deux doubles spirituels, copies de vous-même faites de Ki blanc nacré, avec votre arme et 60 % de votre vie, attaquent seuls les ennemis proches pendant 30 s.",
   "pageDescription": "« Le corps n'est que la gaine ; l'âme est la lame. » Compétence de la voie martiale : elle s'apprend dans son manuel, jamais en butin.",
   "keywords": [
     "Damage",
@@ -39,7 +39,7 @@
   },
   "design": {
     "radius": "0",
-    "persistentDurationS": 25,
+    "persistentDurationS": 30,
     "targets": "zone",
     "effects": "doubles PNJ (CloneFx), autonomes",
     "balance": {

@@ -1,0 +1,217 @@
+$C = "../Common.ui";
+
+// Menu d'interaction d'un joueur (social/PlayerMenuPage, touche F), genere par scripts/social/gen_social_ui.py : voir ce script.
+// Le groupe central (636 de large, 600 de haut) a son milieu sur le viseur : le menu en occupe le quart droit.
+Group {
+  LayoutMode: Middle;
+
+  Group {
+    Anchor: (Width: 636, Height: 600);
+    LayoutMode: Left;
+    Group { Anchor: (Width: 366); }
+    Group {
+      Anchor: (Width: 270);
+      LayoutMode: Top;
+      Group { Anchor: (Height: 260); }
+
+      Group {
+        LayoutMode: Top;
+        Padding: (Full: 1);
+        Background: #3a4660(0.85);
+        Group {
+          LayoutMode: Top;
+          Background: #0c0f15(0.93);
+          Padding: (Bottom: 6);
+
+          Group {
+            Anchor: (Height: 34);
+            LayoutMode: Left;
+            Padding: (Left: 12, Right: 12);
+            Group { FlexWeight: 1; Group { Anchor: (Left: 0, Right: 6, Top: 17, Height: 1); Background: #3a4660; } }
+            Label #PmName {
+              Anchor: (Width: 150);
+              Style: (FontSize: 15, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: #e6e9ef, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
+            }
+            Group { FlexWeight: 1; Group { Anchor: (Left: 6, Right: 0, Top: 17, Height: 1); Background: #3a4660; } }
+          }
+          Label #PmInfo {
+            Anchor: (Height: 18);
+            Style: (FontSize: 13, TextColor: #8d97aa, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10);
+          }
+          Group { Anchor: (Top: 4, Height: 1); Background: #232a3a; }
+
+          Label #PmNone {
+            Anchor: (Top: 6, Height: 30);
+            Text: "Aucune action possible.";
+            Style: (FontSize: 13, TextColor: #6f7889, HorizontalAlignment: Center, VerticalAlignment: Center);
+            Visible: false;
+          }
+
+          Group { Anchor: (Height: 4); }
+          Button #PmOpt0 {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+            Padding: (Left: 14, Right: 10);
+            Visible: false;
+            Style: (
+              Default: (Background: #000000(0)),
+              Hovered: (Background: #ffffff(0.07)),
+              Pressed: (Background: #ffffff(0.12)),
+              Sounds: $C.@ButtonSounds
+            );
+            Group {
+              Anchor: (Width: 20, Height: 20, Top: 6);
+                Group #PmIco0Trade { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconTrade.png"; Visible: false; }
+                Group #PmIco0FriendAdd { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendAdd.png"; Visible: false; }
+                Group #PmIco0FriendRemove { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendRemove.png"; Visible: false; }
+                Group #PmIco0Party { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconParty.png"; Visible: false; }
+                Group #PmIco0Guild { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconGuild.png"; Visible: false; }
+                Group #PmIco0Family { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFamily.png"; Visible: false; }
+                Group #PmIco0Duel { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconDuel.png"; Visible: false; }
+            }
+            Label #PmOptTitle0 {
+              Anchor: (Left: 12);
+              FlexWeight: 1;
+              Style: (FontSize: 15, RenderBold: true, TextColor: #dfe3ea, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+            }
+          }
+          Button #PmOpt1 {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+            Padding: (Left: 14, Right: 10);
+            Visible: false;
+            Style: (
+              Default: (Background: #000000(0)),
+              Hovered: (Background: #ffffff(0.07)),
+              Pressed: (Background: #ffffff(0.12)),
+              Sounds: $C.@ButtonSounds
+            );
+            Group {
+              Anchor: (Width: 20, Height: 20, Top: 6);
+                Group #PmIco1Trade { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconTrade.png"; Visible: false; }
+                Group #PmIco1FriendAdd { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendAdd.png"; Visible: false; }
+                Group #PmIco1FriendRemove { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendRemove.png"; Visible: false; }
+                Group #PmIco1Party { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconParty.png"; Visible: false; }
+                Group #PmIco1Guild { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconGuild.png"; Visible: false; }
+                Group #PmIco1Family { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFamily.png"; Visible: false; }
+                Group #PmIco1Duel { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconDuel.png"; Visible: false; }
+            }
+            Label #PmOptTitle1 {
+              Anchor: (Left: 12);
+              FlexWeight: 1;
+              Style: (FontSize: 15, RenderBold: true, TextColor: #dfe3ea, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+            }
+          }
+          Button #PmOpt2 {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+            Padding: (Left: 14, Right: 10);
+            Visible: false;
+            Style: (
+              Default: (Background: #000000(0)),
+              Hovered: (Background: #ffffff(0.07)),
+              Pressed: (Background: #ffffff(0.12)),
+              Sounds: $C.@ButtonSounds
+            );
+            Group {
+              Anchor: (Width: 20, Height: 20, Top: 6);
+                Group #PmIco2Trade { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconTrade.png"; Visible: false; }
+                Group #PmIco2FriendAdd { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendAdd.png"; Visible: false; }
+                Group #PmIco2FriendRemove { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendRemove.png"; Visible: false; }
+                Group #PmIco2Party { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconParty.png"; Visible: false; }
+                Group #PmIco2Guild { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconGuild.png"; Visible: false; }
+                Group #PmIco2Family { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFamily.png"; Visible: false; }
+                Group #PmIco2Duel { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconDuel.png"; Visible: false; }
+            }
+            Label #PmOptTitle2 {
+              Anchor: (Left: 12);
+              FlexWeight: 1;
+              Style: (FontSize: 15, RenderBold: true, TextColor: #dfe3ea, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+            }
+          }
+          Button #PmOpt3 {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+            Padding: (Left: 14, Right: 10);
+            Visible: false;
+            Style: (
+              Default: (Background: #000000(0)),
+              Hovered: (Background: #ffffff(0.07)),
+              Pressed: (Background: #ffffff(0.12)),
+              Sounds: $C.@ButtonSounds
+            );
+            Group {
+              Anchor: (Width: 20, Height: 20, Top: 6);
+                Group #PmIco3Trade { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconTrade.png"; Visible: false; }
+                Group #PmIco3FriendAdd { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendAdd.png"; Visible: false; }
+                Group #PmIco3FriendRemove { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendRemove.png"; Visible: false; }
+                Group #PmIco3Party { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconParty.png"; Visible: false; }
+                Group #PmIco3Guild { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconGuild.png"; Visible: false; }
+                Group #PmIco3Family { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFamily.png"; Visible: false; }
+                Group #PmIco3Duel { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconDuel.png"; Visible: false; }
+            }
+            Label #PmOptTitle3 {
+              Anchor: (Left: 12);
+              FlexWeight: 1;
+              Style: (FontSize: 15, RenderBold: true, TextColor: #dfe3ea, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+            }
+          }
+          Button #PmOpt4 {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+            Padding: (Left: 14, Right: 10);
+            Visible: false;
+            Style: (
+              Default: (Background: #000000(0)),
+              Hovered: (Background: #ffffff(0.07)),
+              Pressed: (Background: #ffffff(0.12)),
+              Sounds: $C.@ButtonSounds
+            );
+            Group {
+              Anchor: (Width: 20, Height: 20, Top: 6);
+                Group #PmIco4Trade { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconTrade.png"; Visible: false; }
+                Group #PmIco4FriendAdd { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendAdd.png"; Visible: false; }
+                Group #PmIco4FriendRemove { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendRemove.png"; Visible: false; }
+                Group #PmIco4Party { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconParty.png"; Visible: false; }
+                Group #PmIco4Guild { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconGuild.png"; Visible: false; }
+                Group #PmIco4Family { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFamily.png"; Visible: false; }
+                Group #PmIco4Duel { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconDuel.png"; Visible: false; }
+            }
+            Label #PmOptTitle4 {
+              Anchor: (Left: 12);
+              FlexWeight: 1;
+              Style: (FontSize: 15, RenderBold: true, TextColor: #dfe3ea, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+            }
+          }
+          Button #PmOpt5 {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+            Padding: (Left: 14, Right: 10);
+            Visible: false;
+            Style: (
+              Default: (Background: #000000(0)),
+              Hovered: (Background: #ffffff(0.07)),
+              Pressed: (Background: #ffffff(0.12)),
+              Sounds: $C.@ButtonSounds
+            );
+            Group {
+              Anchor: (Width: 20, Height: 20, Top: 6);
+                Group #PmIco5Trade { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconTrade.png"; Visible: false; }
+                Group #PmIco5FriendAdd { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendAdd.png"; Visible: false; }
+                Group #PmIco5FriendRemove { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFriendRemove.png"; Visible: false; }
+                Group #PmIco5Party { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconParty.png"; Visible: false; }
+                Group #PmIco5Guild { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconGuild.png"; Visible: false; }
+                Group #PmIco5Family { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconFamily.png"; Visible: false; }
+                Group #PmIco5Duel { Anchor: (Left: 0, Top: 0, Width: 20, Height: 20); Background: "PmIconDuel.png"; Visible: false; }
+            }
+            Label #PmOptTitle5 {
+              Anchor: (Left: 12);
+              FlexWeight: 1;
+              Style: (FontSize: 15, RenderBold: true, TextColor: #dfe3ea, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+            }
+          }
+        }
+      }
+    }
+  }
+}

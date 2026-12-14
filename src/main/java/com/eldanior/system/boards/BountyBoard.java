@@ -65,6 +65,12 @@ public final class BountyBoard {
     private static final Map<UUID, String> zones = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> seen = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> pending = new ConcurrentHashMap<>();
+    /**
+     * Derniere ville (parcelle CITY) ou un recherche a ete vu (2026-12-02, fleche de suivi des primes : regle de l'utilisateur,
+     * jamais sa position exacte, seulement la derniere ville qui l'a vu). Centre de la ville, hauteur ou il se tenait.
+     */
+    public record TownSeen(String world, double x, double y, double z, String name, double radius, long at) {}
+    private static final Map<UUID, TownSeen> towns = new ConcurrentHashMap<>();
     private static Path file;
 
     // ===== Cycle de vie =====
@@ -116,6 +122,24 @@ public final class BountyBoard {
         if (t == null) return;
         zones.put(uuid, zoneName(world.getName(), new Vector3d(t.getPosition())));
         seen.put(uuid, System.currentTimeMillis());
+        Vector3d at = new Vector3d(t.getPosition());
+        ParcelData town = cityAt(world.getName(), at);
+        if (town != null) towns.put(uuid, new TownSeen(world.getName(), (town.getMinX() + town.getMaxX() + 1) / 2.0, at.y,
+                (town.getMinZ() + town.getMaxZ() + 1) / 2.0, town.getName(),
+                Math.max(16, Math.min(town.getMaxX() - town.getMinX(), town.getMaxZ() - town.getMinZ()) / 2.0), System.currentTimeMillis()));
+    }
+
+    /** Derniere ville qui a vu ce joueur recherche (null : jamais vu en ville). */
+    public static TownSeen lastTown(UUID player) { return player != null ? towns.get(player) : null; }
+
+    /** Ville (parcelle CITY) qui contient ce point, en remontant les parcelles parentes ; null hors d'une ville. */
+    static ParcelData cityAt(String world, Vector3d pos) {
+        ParcelData parcel = ParcelManager.getParcelAt(world, pos.x, pos.y, pos.z);
+        for (int depth = 0; parcel != null && depth < 10; depth++) {
+            if (parcel.getType() == com.eldanior.system.territory.ParcelType.CITY) return parcel;
+            parcel = parcel.getParentId() != null ? ParcelManager.get(parcel.getParentId()) : null;
+        }
+        return null;
     }
 
     /** Tous les recherches : PK connectes (a jour), PK hors ligne du registre, criminels. Du plus recherche au moins. */
@@ -227,6 +251,8 @@ public final class BountyBoard {
             }
             zones.forEach((u, z) -> props.setProperty("zone." + u, z));
             seen.forEach((u, t) -> props.setProperty("seen." + u, String.valueOf(t)));
+            towns.forEach((u, t) -> props.setProperty("town." + u, t.world() + "|" + t.x() + "|" + t.y() + "|" + t.z() + "|"
+                    + t.radius() + "|" + t.at() + "|" + t.name()));
             pending.forEach((u, a) -> props.setProperty("pending." + u, String.valueOf(a)));
             PersistenceUtils.writeAtomicWithBackup(file, props, "Eldanior - tableau de prime");
         } catch (Exception e) {
@@ -253,6 +279,11 @@ public final class BountyBoard {
                     }
                     case "zone" -> zones.put(uuid, props.getProperty(key));
                     case "seen" -> seen.put(uuid, Long.parseLong(props.getProperty(key)));
+                    case "town" -> {
+                        String[] v = props.getProperty(key).split("\\|", 7);
+                        if (v.length == 7) towns.put(uuid, new TownSeen(v[0], Double.parseDouble(v[1]), Double.parseDouble(v[2]),
+                                Double.parseDouble(v[3]), v[6], Double.parseDouble(v[4]), Long.parseLong(v[5])));
+                    }
                     case "pending" -> pending.put(uuid, Long.parseLong(props.getProperty(key)));
                     default -> { }
                 }

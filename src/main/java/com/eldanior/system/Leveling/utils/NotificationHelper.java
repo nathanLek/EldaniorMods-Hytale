@@ -11,9 +11,18 @@ import com.hypixel.hytale.server.core.util.NotificationUtil;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 
+/**
+ * Notifications du mod. Depuis le 2026-12-06 (demande de l'utilisateur) : en haut a droite, au-dessus des quetes
+ * (hud/NotifHud) ; seuls les passifs et l'esquive (PassiveNotifier) restent dans le fil du jeu en bas a droite (sendNative).
+ */
 public class NotificationHelper {
 
     public static void sendNotification(@Nonnull PlayerRef playerRef, @Nonnull String message, @Nonnull NotificationStyle style) {
+        com.eldanior.system.hud.NotifHud.push(playerRef, message, style);
+    }
+
+    /** Fil de notifications du jeu (bas a droite) : reserve aux passifs et a l'esquive. */
+    public static void sendNative(@Nonnull PlayerRef playerRef, @Nonnull String message, @Nonnull NotificationStyle style) {
         NotificationUtil.sendNotification(playerRef.getPacketHandler(), TinyMsg.parse(message), style);
     }
 
@@ -47,7 +56,8 @@ public class NotificationHelper {
 
     private static void safeShowTitle(PlayerRef playerRef, String primary, String secondary, boolean isMajor) {
         try {
-            EventTitleUtil.showEventTitleToPlayer(playerRef, TinyMsg.parse(primary), TinyMsg.parse(secondary), isMajor);
+            EventTitleUtil.showEventTitleToPlayer(playerRef, TinyMsg.parse(primary), TinyMsg.parse(secondary),
+                    isMajor ? com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle.Major : com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle.Default);
         } catch (Exception e) {
             sendNotification(playerRef, primary + " - " + secondary, NotificationStyle.Success);
         }

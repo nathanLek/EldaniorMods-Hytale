@@ -1,6 +1,5 @@
 package com.eldanior.system.titles.church;
 
-import com.eldanior.system.config.Player.PlayerLevelData;
 
 import java.util.*;
 
@@ -86,12 +85,6 @@ public class ChurchManager {
 
     // ==================== NAMEPLATE ====================
 
-    public static String buildChurchPrefix(PlayerLevelData data) {
-        ChurchRank rank = ChurchRank.fromString(data.getChurchRank());
-        if (rank == null || !rank.isClergy()) return "";
-        return rank.getColorCode() + "[" + rank.getDisplayName() + "] ";
-    }
-
     // ==================== PERSISTENCE ====================
 
     public static void saveTo(java.util.Properties props) {
@@ -142,10 +135,4 @@ public class ChurchManager {
     }
 
     // ==================== FAITH ====================
-
-    public static int getFaith(PlayerLevelData data) {
-        ChurchRank rank = ChurchRank.fromString(data.getChurchRank());
-        if (rank == null) return 0;
-        return rank.getBaseFaith();
-    }
 }

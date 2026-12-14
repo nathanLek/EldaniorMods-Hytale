@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Rune du Domaine Divin (Luo, Legendaire, Dieu Martial, voie martiale, 2026-11-10) : pendant 12 s, domaine de 15 blocs centre
+ * Rune du Domaine Divin (Luo, Legendaire, Maitre Supreme depuis le 2026-11-29, voie martiale, 2026-11-10) : pendant 12 s, domaine de 15 blocs centre
  * sur le lanceur (il le suit). Chaque seconde, les ennemis dedans sont ralentis (effet Unite_Vent, x0,6), ecrases par le poids
  * du ciel (50 degats, plaques au sol) ; le lanceur regagne 3 % de sa vie et subit 30 % de degats en moins tant que le domaine
  * dure. Bord du domaine trace en or, colonne de lumiere au centre. Epargne groupe, guilde et famille (enemiesAround).

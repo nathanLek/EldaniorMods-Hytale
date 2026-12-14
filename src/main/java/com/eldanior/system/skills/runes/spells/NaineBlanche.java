@@ -5,7 +5,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import org.joml.Vector3d;
 
 /**
@@ -21,7 +20,6 @@ public final class NaineBlanche implements RuneSpell {
     private static final long DURATION_MS = 12_000, PULL_EVERY_MS = 250, PULSE_EVERY_MS = 500, GLOW_EVERY_MS = 300;
     private static final double RANGE = 25.0, HEIGHT = 4.0, RADIUS = 10.0, COLLAPSE_RADIUS = 8.0, PULL = 2.5;
     private static final float BURN = 20f, HEAL = 0.01f, COLLAPSE = 250f, UNDEAD_MULTIPLIER = 2f, SUN_SCALE = 1.6f;
-    private static final String[] UNDEAD = {"Skeleton", "Zombie", "Undead", "Ghoul", "Wraith", "Mummy", "Lich", "Ghost"};
 
     // ===== Assets =====
     private static final String SUN = "Projectile_Config_Apollo_Sun", SUN_MODEL = "Apollo_Sun";
@@ -69,7 +67,7 @@ public final class NaineBlanche implements RuneSpell {
                     if (p == null || RuneSpellRuntime.isSummon(e) || SpellFx.horizontalDistance(p, ground) > RADIUS) continue;
                     Vector3d in = new Vector3d(ground.x - p.x, 0, ground.z - p.z);
                     if (in.lengthSquared() > 1.0) SpellFx.push(e, in.normalize().mul(PULL), true, cb);     // la masse de l'etoile attire
-                    if (pulse) SpellFx.damage(caster, e, "Elemental", isUndead(e, store) ? BURN * UNDEAD_MULTIPLIER : BURN, null, null, cb);
+                    if (pulse) SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? BURN * UNDEAD_MULTIPLIER : BURN, null, null, cb);
                 }
             }
             if (pulse) for (Ref<EntityStore> a : SpellFx.alliesAround(caster, ground, RADIUS + HEIGHT, store)) {
@@ -92,14 +90,6 @@ public final class NaineBlanche implements RuneSpell {
                 if (p == null || RuneSpellRuntime.isSummon(e) || SpellFx.horizontalDistance(p, ground) > COLLAPSE_RADIUS) continue;
                 SpellFx.damage(caster, e, "Elemental", COLLAPSE, null, "Impact_Strong", cb);
             }
-        }
-
-        private static boolean isUndead(Ref<EntityStore> e, Store<EntityStore> store) {
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
-            String type = npc != null ? npc.getNPCTypeId() : null;
-            if (type == null) return false;
-            for (String k : UNDEAD) if (type.contains(k)) return true;
-            return false;
         }
 
         @Override public void cleanup(CommandBuffer<EntityStore> cb) { SpellFx.remove(sun, cb); }

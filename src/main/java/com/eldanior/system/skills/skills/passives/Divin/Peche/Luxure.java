@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 
 import java.awt.Color;
+import com.eldanior.system.util.Players;
 
 /** Luxure (Peche, PK) : +10 % de vitesse ; en tuant un joueur, lui vole 10 % de son or (recharge de 12 h :
  * PassiveSkill.PECHE_LUXURE). */
@@ -32,7 +33,7 @@ public class Luxure implements IPassiveCombatSkill {
         if (stolen <= 0 || !victim.removeMoney(stolen)) return false;
         data.addMoney(stolen);
         Player attacker = store.getComponent(attackerRef, Player.getComponentType());
-        if (attacker != null) attacker.getPlayerRef().sendMessage(Message.raw("[Luxure] Vous avez volé " + stolen + " or à votre victime.").color(Color.MAGENTA));
+        if (attacker != null) Players.send(attacker, Message.raw("[Luxure] Vous avez volé " + stolen + " or à votre victime.").color(Color.MAGENTA));
         return true;
     }
 }

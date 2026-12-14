@@ -1,0 +1,12 @@
+{
+  "$Comment": "Ralenti : -10 % de vitesse, de saut et d'esquive par cumul (3 au plus). Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 10,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#202030",
+    "EntityTopTint": "#707090"
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_Ralenti.png"
+}

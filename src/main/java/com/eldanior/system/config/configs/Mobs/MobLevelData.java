@@ -44,10 +44,8 @@ public class MobLevelData implements Component<EntityStore> {
     public void setLevel(int level) { this.level = level; }
 
     public String getMobTypeId() { return mobTypeId; }
-    public void setMobTypeId(String mobTypeId) { this.mobTypeId = mobTypeId; }
 
     public boolean isStatsApplied() { return statsApplied; }
-    public void setStatsApplied(boolean statsApplied) { this.statsApplied = statsApplied; }
 
     @Nullable
     @Override

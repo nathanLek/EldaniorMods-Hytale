@@ -14,7 +14,6 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.BsonUtil;
-import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 import org.bson.BsonArray;
 import org.bson.BsonDocument;
 import org.bson.BsonInt32;
@@ -34,6 +33,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
 
 /**
  * Ancres : un Cercle d'Ancrage pose au sol (3 x 3, bloc pose = centre) et nomme par son proprietaire. Destination de la Porte
@@ -133,13 +133,6 @@ public final class AnchorManager {
 
     public static Anchor at(String world, Vector3i base) { return ANCHORS.get(key(world, base.x(), base.y(), base.z())); }
 
-    /** Bloc central d'un cercle vise sur l'une de ses 8 cases de remplissage. */
-    static Vector3i base(World world, Vector3i at) {
-        int filler = WorldBlockUtil.getFiller(world, at.x(), at.y(), at.z());
-        if (filler <= 0) return new Vector3i(at.x(), at.y(), at.z());
-        return new Vector3i(at.x() - FillerBlockUtil.unpackX(filler), at.y() - FillerBlockUtil.unpackY(filler), at.z() - FillerBlockUtil.unpackZ(filler));
-    }
-
     /** null si le nom convient, sinon la raison du refus. */
     public static String checkName(UUID owner, String name, Anchor self) {
         if (name == null || name.length() < NAME_MIN || name.length() > NAME_MAX)
@@ -235,7 +228,7 @@ public final class AnchorManager {
         if (!RuneManager.ownsRuneInCategory(ref, store, ESPACE_CATEGORY)) return;
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player == null) return;
-        var inv = player.getInventory();
+        var inv = Inv.of(player);
         int held = countHeld(inv.getCombinedBackpackStorageHotbar());
         int missing = maxAnchors(ref, store) - held - countOf(uuid);
         if (missing <= 0) return;

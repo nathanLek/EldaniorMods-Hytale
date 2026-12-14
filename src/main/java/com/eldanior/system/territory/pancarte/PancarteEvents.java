@@ -24,6 +24,7 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.joml.Vector3i;
 
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Pancarte et affiche de propriete (Pancartes) : la poser ouvre le choix du bien a presenter ; F dessus ouvre la fenetre du bien
@@ -120,7 +121,7 @@ public final class PancarteEvents {
             String key = Pancartes.key(world.getName(), b.x(), b.y(), b.z());
             ParcelData p = Pancartes.parcelOf(key);
             if (p == null) return;                                             // pancarte libre : bloc ordinaire
-            UUID u = Pancartes.uuid(pr);
+            UUID u = Players.uuid(pr);
             if (!Pancartes.admin(pr) && (u == null || !p.isOwner(u))) {
                 event.setCancelled(true);
                 pr.sendMessage(Message.raw("Cette pancarte présente « " + p.getName() + " » : seul son propriétaire peut la retirer."));

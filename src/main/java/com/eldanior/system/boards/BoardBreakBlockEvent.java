@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.event.events.ecs.BreakBlockEvent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
+import com.eldanior.system.util.Players;
 
 /** Seuls les admins retirent un tableau. */
 public class BoardBreakBlockEvent extends EntityEventSystem<EntityStore, BreakBlockEvent> {
@@ -22,7 +23,7 @@ public class BoardBreakBlockEvent extends EntityEventSystem<EntityStore, BreakBl
                        @NonNullDecl CommandBuffer<EntityStore> cb, @NonNullDecl BreakBlockEvent event) {
         Player player = chunk.getComponent(index, Player.getComponentType());
         if (player == null || event.getBlockType() == null || BoardType.of(event.getBlockType().getId()) == null) return;
-        if (!player.getPlayerRef().hasPermission(EldaniorLogger.ADMIN_PERMISSION)) event.setCancelled(true);
+        if (!Players.can(player, EldaniorLogger.ADMIN_PERMISSION)) event.setCancelled(true);
     }
 
     @Override

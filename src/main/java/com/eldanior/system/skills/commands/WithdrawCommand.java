@@ -21,8 +21,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import com.eldanior.system.util.Players;
 
-public class WithdrawCommand extends AbstractPlayerCommand {
+public final class WithdrawCommand extends AbstractPlayerCommand {
 
     private static final LinkedHashMap<String, Long> COINS = new LinkedHashMap<>();
 
@@ -58,12 +59,12 @@ public class WithdrawCommand extends AbstractPlayerCommand {
         long amount = this.amountArg.get(ctx).longValue();
 
         if (amount <= 0) {
-            player.getPlayerRef().sendMessage(Message.raw("Le montant doit etre superieur a 0."));
+            Players.send(player, Message.raw("Le montant doit etre superieur a 0."));
             return;
         }
 
         if (data.getMoney() < amount) {
-            player.getPlayerRef().sendMessage(Message.raw("Solde insuffisant. Vous avez " + data.getMoney() + " Eldan."));
+            Players.send(player, Message.raw("Solde insuffisant. Vous avez " + data.getMoney() + " Eldan."));
             return;
         }
 
@@ -77,7 +78,7 @@ public class WithdrawCommand extends AbstractPlayerCommand {
         }
 
         if (freeSlots < breakdown.size()) {
-            player.getPlayerRef().sendMessage(Message.raw("<color:red>Inventaire plein. Il vous faut " + breakdown.size()
+            Players.send(player, Message.raw("<color:red>Inventaire plein. Il vous faut " + breakdown.size()
                     + " slots libres (vous en avez " + freeSlots + ").</color>"));
             return;
         }
@@ -96,12 +97,12 @@ public class WithdrawCommand extends AbstractPlayerCommand {
         }
 
         if (actualAmount <= 0) {
-            player.getPlayerRef().sendMessage(Message.raw("<color:red>Impossible d'ajouter les pieces a l'inventaire.</color>"));
+            Players.send(player, Message.raw("<color:red>Impossible d'ajouter les pieces a l'inventaire.</color>"));
             return;
         }
 
         if (!data.removeMoney(actualAmount)) {
-            player.getPlayerRef().sendMessage(Message.raw("<color:red>Erreur lors du debit. Contactez un administrateur.</color>"));
+            Players.send(player, Message.raw("<color:red>Erreur lors du debit. Contactez un administrateur.</color>"));
             return;
         }
 
@@ -112,7 +113,7 @@ public class WithdrawCommand extends AbstractPlayerCommand {
             msg.append("\n<color:yellow>Attention : seulement ").append(actualAmount)
                .append(" sur ").append(amount).append(" Eldan ont pu etre retires.</color>");
         }
-        player.getPlayerRef().sendMessage(Message.raw(msg.toString()));
+        Players.send(player, Message.raw(msg.toString()));
     }
 
     private LinkedHashMap<String, Integer> decompose(long amount) {

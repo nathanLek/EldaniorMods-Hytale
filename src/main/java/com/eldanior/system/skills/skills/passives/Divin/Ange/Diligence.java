@@ -1,12 +1,6 @@
 package com.eldanior.system.skills.skills.passives.Divin.Ange;
 
-import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.skills.skills.passives.Divin.PouvoirsDivins;
 import com.eldanior.system.skills.skillsInteraction.IPassiveCombatSkill;
-import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import com.eldanior.system.config.configs.StatConfig;
 

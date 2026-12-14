@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
+import com.eldanior.system.util.Inv;
 
 /**
  * Lire un indice tenu en main (2026-11-14, demande de l'utilisateur) : meme fenetre que les notes du jeu
@@ -37,7 +38,7 @@ public class LireIndiceInteraction extends SimpleInteraction {
             Player player = store.getComponent(ref, Player.getComponentType());
             PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
             if (player == null || pr == null) return;
-            ItemStack held = player.getInventory().getHotbar().getItemStack(context.getHeldItemSlot());
+            ItemStack held = Inv.of(player).getHotbar().getItemStack(context.getHeldItemSlot());
             if (held == null || held.isEmpty()) return;
             Item item = Item.getAssetMap().getAsset(held.getItemId());
             if (item == null || item.getTranslationProperties() == null) return;

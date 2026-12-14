@@ -8,7 +8,7 @@ import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
 
 import java.util.List;
 
-public class DragonAncestral extends ClassModel {
+public final class DragonAncestral extends ClassModel {
 
     public DragonAncestral() {
         super(

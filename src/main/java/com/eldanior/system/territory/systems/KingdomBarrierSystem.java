@@ -41,6 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * La teleportation de ParcelRangeSystem reste le filet de securite.
  *
  * Active / desactive par royaume (/es royaume barriere on|off), sauvegarde dans kingdom_barriers.properties.
+ * Le Hub de la premiere connexion (ParcelType.HUB, /es hub barriere on|off, 2026-12-08) a le meme mur.
  * Desactiver retire le mur de la meme facon, progressivement autour des joueurs.
  */
 public class KingdomBarrierSystem extends EntityTickingSystem<EntityStore> {
@@ -140,7 +141,8 @@ public class KingdomBarrierSystem extends EntityTickingSystem<EntityStore> {
             Vector3d pos = transform.getPosition();
             int px = (int) Math.floor(pos.x), pz = (int) Math.floor(pos.z);
             int[] budget = {COLUMNS_PER_TICK};
-            List<ParcelData> kingdoms = ParcelManager.getByType(ParcelType.KINGDOM);
+            List<ParcelData> kingdoms = new java.util.ArrayList<>(ParcelManager.getByType(ParcelType.KINGDOM));
+            kingdoms.addAll(ParcelManager.getByType(ParcelType.HUB));                 // Hub : meme mur (2026-12-08)
             for (ParcelData k : kingdoms) {
                 if (!enabled.containsKey(k.getId()) || !world.getName().equals(k.getWorld())) continue;
                 processKingdom(world, k, px, pz, budget);
@@ -182,9 +184,11 @@ public class KingdomBarrierSystem extends EntityTickingSystem<EntityStore> {
             int x = alongZ ? fixed : a, z = alongZ ? a : fixed;
             long key = ((long) x << 32) | (z & 0xffffffffL);
             if (cols.contains(key)) continue;
-            // Royaume voisin colle a celui-ci : pas de mur entre les deux
-            ParcelData other = kingdomAt(k.getWorld(), x, z);
-            if (other != null && other != k) { cols.add(key); continue; }
+            // Royaume voisin colle a celui-ci : pas de mur entre les deux (pas pour le Hub, souvent dans un royaume)
+            if (k.getType() == ParcelType.KINGDOM) {
+                ParcelData other = kingdomAt(k.getWorld(), x, z);
+                if (other != null && other != k) { cols.add(key); continue; }
+            }
 
             budget[0]--;
             boolean corner = a < from + 1 || a > to - 1;

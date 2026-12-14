@@ -4,14 +4,12 @@ import com.eldanior.system.classes.ClassManager;
 import com.eldanior.system.classes.models.ClassModel;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.ArrayList;
@@ -22,6 +20,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
+import com.eldanior.system.util.Players;
 
 /**
  * Regles des runes (items portant un bloc "Ability", equipables via la fenetre du Bench_Abilities).
@@ -193,13 +192,19 @@ public final class RuneManager {
             Map.entry("Rune_SensMartial", "maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial"),
             Map.entry("Rune_ProjectionEpeeAura", "grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial"),
             Map.entry("Rune_VolEpeeKi", "saint_martial, maitre_supreme, dieu_martial"),
-            Map.entry("Rune_IncarnationAme", "maitre_supreme, dieu_martial"),
-            Map.entry("Rune_DomaineDivin", "dieu_martial"),
+            Map.entry("Rune_IncarnationAme", "dieu_martial"),                       // echangees le 2026-11-29
+            Map.entry("Rune_DomaineDivin", "maitre_supreme, dieu_martial"),
             Map.entry("Rune_ExecutionCeleste", "clan"),
             Map.entry("Rune_TransformationArme", "mousquetaire"),
             Map.entry("Rune_ArkiesDomini", "observateur"),
             Map.entry("Rune_SansVisage", "observateur"),
-            Map.entry("Rune_SentenceSilencieuse", "observateur")
+            Map.entry("Rune_SentenceSilencieuse", "observateur"),
+            Map.entry("Rune_FrappeVortex", "warrior, dragon"),
+            Map.entry("Rune_LameRasoir", "assassin, dragon"),
+            Map.entry("Rune_Fracas", "warrior, dragon"),
+            Map.entry("Rune_TourbillonAcier", "warrior, dragon"),
+            Map.entry("Rune_Volee", "archer, dragon"),
+            Map.entry("Rune_CarreauColossal", "archer, dragon")
     );
 
     /** Parchemin -> rune enseignee. */
@@ -344,7 +349,13 @@ public final class RuneManager {
             Map.entry("rune_page_transformation_arme", "Rune_TransformationArme"),
             Map.entry("rune_page_arkiesdomini", "Rune_ArkiesDomini"),
             Map.entry("rune_page_sansvisage", "Rune_SansVisage"),
-            Map.entry("rune_page_sentencesilencieuse", "Rune_SentenceSilencieuse")
+            Map.entry("rune_page_sentencesilencieuse", "Rune_SentenceSilencieuse"),
+            Map.entry("rune_page_frappe_vortex", "Rune_FrappeVortex"),
+            Map.entry("rune_page_lame_rasoir", "Rune_LameRasoir"),
+            Map.entry("rune_page_fracas", "Rune_Fracas"),
+            Map.entry("rune_page_tourbillon_acier", "Rune_TourbillonAcier"),
+            Map.entry("rune_page_volee", "Rune_Volee"),
+            Map.entry("rune_page_carreau_colossal", "Rune_CarreauColossal")
     );
 
     /** Joueurs dont on sait deja qu'ils possedent la Rune d'Aura (evite de rescanner l'inventaire). */
@@ -521,7 +532,7 @@ public final class RuneManager {
     /** Reset niveau 1 : supprime toutes les runes (la Rune d'Aura sera redonnee avec la dignite). */
     public static int wipeAllRunes(Ref<EntityStore> ref, Store<EntityStore> store) {
         int removed = removeRunes(ref, store, stack -> true);
-        UUID uuid = getUuid(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid != null) { auraRuneChecked.remove(uuid); classRunesGiven.remove(uuid); }
         return removed;
     }
@@ -569,7 +580,7 @@ public final class RuneManager {
      * classe sont remises en manuel (MagicManuals) ; une rune sans manuel n'est pas donnee (journal).
      */
     public static List<String> grantClassRunes(Ref<EntityStore> ref, Store<EntityStore> store, PlayerLevelData data) {
-        UUID uuid = getUuid(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         String classId = data != null ? data.getPlayerClassId() : null;
         if (uuid == null || classId == null || classId.equals(classRunesGiven.get(uuid))) return List.of();
         List<String> given = new ArrayList<>();
@@ -601,7 +612,7 @@ public final class RuneManager {
 
     /** Donne la Rune d'Aura (sac de runes) si le joueur ne la possede nulle part. Retourne true si donnee. */
     public static boolean grantAuraRuneIfMissing(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID uuid = getUuid(ref, store);
+        UUID uuid = Players.uuid(ref, store);
         if (uuid == null || auraRuneChecked.contains(uuid)) return false;
 
         String book = com.eldanior.system.skills.runes.spells.MagicManuals.bookFor(AURA_RUNE_ID);   // 2026-11-24 : le manuel
@@ -622,10 +633,4 @@ public final class RuneManager {
         classRunesGiven.remove(uuid);
     }
 
-    private static UUID getUuid(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef netRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (netRef == null) return null;
-        try { return UUIDExtractor.getUUID(netRef); }
-        catch (Exception e) { return null; }
-    }
 }

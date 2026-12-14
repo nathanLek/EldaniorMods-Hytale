@@ -23,8 +23,9 @@ import java.util.UUID;
 
 /**
  * Fenetre de gestion du familier (Familier/Oeuf.ui, generee par scripts/familiers/gen_familiers.py), ouverte par la touche
- * d'interaction sur son oeuf. Maitre : portrait, rarete, element, barres (vie, XP, croissance), fiche, competence et
- * prochaine evolution ; Faire evoluer (adulte, une fois), Nourrir, Me suivre / Rester ici, Relacher (deux clics).
+ * d'interaction sur son oeuf ou, depuis le 2026-12-06, par sa case du menu Systeme (Apercu, FamilierManager.openPage).
+ * Maitre : portrait, rarete, element, barres (vie, XP, croissance), fiche, competence et prochaine evolution ; Faire evoluer
+ * (adulte, une fois), Nourrir, Invoquer / Renvoyer au nid, Relacher (deux clics).
  * Administrateur : en plus, outils de test, aussi sur l'oeuf d'un autre joueur.
  */
 public class FamilierPage extends InteractiveCustomUIPage<FamilierPage.Data> {
@@ -96,8 +97,9 @@ public class FamilierPage extends InteractiveCustomUIPage<FamilierPage.Data> {
         // ---- fiche ----
         ui.set("#FamVal0.Text", hatched ? age.label : "Dans l'œuf");
         ui.set("#FamVal1.Text", hatched ? Math.round(maxHp) + " PV · morsure " + Math.round(f.damage(age)) : "—");
-        ui.set("#FamVal2.Text", e.mountFrom == null ? "Ne se monte pas" : hatched && e.mountable(age)
-                ? "Prêt : touche d'interaction sur lui, puis Chevaucher" : "À partir de l'âge " + e.mountFrom.label.toLowerCase());
+        ui.set("#FamVal2.Text", e.mountFrom == null ? (e.flies() ? "Ne se monte pas (il vole à vos côtés)" : "Ne se monte pas")
+                : hatched && e.mountable(age) ? "Prêt : touche d'interaction sur lui" + (e.flies() ? " (il vole)" : "")
+                : "À partir de l'âge " + e.mountFrom.label.toLowerCase());
         Player player = store.getComponent(ref, Player.getComponentType());
         FamilierManager.Food food = FamilierManager.bestFood(player);
         long fedLeft = Math.max(0, 60_000 - (now - f.fedAt));
@@ -117,7 +119,7 @@ public class FamilierPage extends InteractiveCustomUIPage<FamilierPage.Data> {
 
         // ---- boutons ----
         ui.set("#FamFollow.Visible", hatched && f.hasEgg());
-        ui.set("#FamFollow.Text", f.following || f.waiting ? "Rester ici" : "Me suivre");
+        ui.set("#FamFollow.Text", FamilierManager.isOut(f) ? "Renvoyer au nid" : "Invoquer");
         ui.set("#FamFeed.Visible", hatched && (mine || admin));
         ui.set("#FamRelease.Visible", mine || admin);
         ui.set("#FamRelease.Text", confirmRelease ? "Confirmer" : "Relâcher");
@@ -134,7 +136,8 @@ public class FamilierPage extends InteractiveCustomUIPage<FamilierPage.Data> {
             if (!action.equals("Release")) confirmRelease = false;
             if (action.startsWith("Adm") && !admin) return;
             switch (action) {
-                case "Follow" -> message = f != null && (mine || admin) ? FamilierManager.toggleFollow(f, world) : "";
+                case "Follow" -> message = f == null || !(mine || admin) ? ""
+                        : FamilierManager.isOut(f) ? FamilierManager.sendHome(f, world) : FamilierManager.summon(f);
                 case "Feed" -> message = f != null && (mine || admin)
                         ? FamilierManager.feed(owner, store.getComponent(ref, Player.getComponentType()), world) : "";
                 case "EvolveBtn" -> message = mine || admin ? FamilierManager.evolve(owner, false) : "";

@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
 
 /**
  * Postes de PNJ poses par bloc (Eldanior_Poste_PNJ, admins) au lieu de /es garde poser : bloc invisible et traversable ;
@@ -146,7 +147,7 @@ public final class NpcPostBlocks {
                         if (pos == null || r == null || !r.isValid() || pos.distanceSquared(at) > MARKER_RANGE * MARKER_RANGE) continue;
                         com.hypixel.hytale.server.core.entity.entities.Player player =
                                 store.getComponent(r, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
-                        var hand = player != null ? player.getInventory().getActiveHotbarItem() : null;
+                        var hand = player != null ? Inv.of(player).getActiveHotbarItem() : null;
                         if (hand != null && !hand.isEmpty() && ITEM.equals(hand.getItemId())) viewers.add(r);
                     }
                     if (viewers.isEmpty()) continue;

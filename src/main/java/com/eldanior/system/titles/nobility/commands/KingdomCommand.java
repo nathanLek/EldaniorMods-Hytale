@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractAsyncCommand;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -18,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * /es kingdom — Vue d'ensemble du royaume (0 arg)
  */
-public class KingdomCommand extends AbstractAsyncCommand {
+public final class KingdomCommand extends AbstractAsyncCommand {
 
     public KingdomCommand() {
         super("kingdom", "Vue d'ensemble du royaume");
@@ -33,7 +32,7 @@ public class KingdomCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         return CompletableFuture.runAsync(() -> {

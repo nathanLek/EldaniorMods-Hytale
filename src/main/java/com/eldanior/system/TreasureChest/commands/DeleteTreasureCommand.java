@@ -23,6 +23,7 @@ import com.hypixel.hytale.server.core.util.TargetUtil;
 import javax.annotation.Nonnull;
 import java.util.Set;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 public class DeleteTreasureCommand extends AbstractPlayerCommand {
 
@@ -37,13 +38,13 @@ public class DeleteTreasureCommand extends AbstractPlayerCommand {
 
         // Vérification permission admin
         if (!playerRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION)) {
-            executor.getPlayerRef().sendMessage(Message.raw("Vous n'avez pas la permission d'utiliser cette commande."));
+            Players.send(executor, Message.raw("Vous n'avez pas la permission d'utiliser cette commande."));
             return;
         }
 
         Vector3i pos = TargetUtil.getTargetBlock(ref, 10.0, store);
         if (pos == null) {
-            executor.getPlayerRef().sendMessage(Message.raw("Regardez le coffre que vous voulez supprimer."));
+            Players.send(executor, Message.raw("Regardez le coffre que vous voulez supprimer."));
             return;
         }
 
@@ -55,7 +56,7 @@ public class DeleteTreasureCommand extends AbstractPlayerCommand {
         );
 
         if (container == null) {
-            executor.getPlayerRef().sendMessage(Message.raw("Ce bloc n'est pas un conteneur."));
+            Players.send(executor, Message.raw("Ce bloc n'est pas un conteneur."));
             return;
         }
 
@@ -63,9 +64,9 @@ public class DeleteTreasureCommand extends AbstractPlayerCommand {
         if (template != null && template.hasTemplate(pos.x(), pos.y(), pos.z())) {
             template.removeTemplate(pos.x(), pos.y(), pos.z());
             cleanupPlayerData(executor, pos, world.getName(), store);
-            executor.getPlayerRef().sendMessage(Message.raw("Le coffre au trésor a été supprimé avec succès."));
+            Players.send(executor, Message.raw("Le coffre au trésor a été supprimé avec succès."));
         } else {
-            executor.getPlayerRef().sendMessage(Message.raw("Ce coffre n'est pas enregistré comme un coffre au trésor."));
+            Players.send(executor, Message.raw("Ce coffre n'est pas enregistré comme un coffre au trésor."));
         }
     }
 
@@ -76,7 +77,7 @@ public class DeleteTreasureCommand extends AbstractPlayerCommand {
         try {
             allPlayers = storage.getPlayers();
         } catch (Exception e) {
-            executor.getPlayerRef().sendMessage(Message.raw("[Avertissement] Nettoyage partiel : impossible de lire la liste des joueurs hors-ligne."));
+            Players.send(executor, Message.raw("[Avertissement] Nettoyage partiel : impossible de lire la liste des joueurs hors-ligne."));
             return;
         }
 

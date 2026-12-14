@@ -3,7 +3,6 @@ package com.eldanior.system.gui.tabs;
 import com.eldanior.system.config.Player.PlayerPositionTracker;
 import com.eldanior.system.trade.TradeManager;
 import com.eldanior.system.trade.TradeSession;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -14,6 +13,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 
 import java.util.*;
+import com.eldanior.system.util.Players;
 
 public class EchangesTab {
 
@@ -27,7 +27,7 @@ public class EchangesTab {
         try {
             PlayerRef pRef = store.getComponent(ref, PlayerRef.getComponentType());
             if (pRef != null) {
-                                myUUID = UUIDExtractor.getUUID(pRef);
+                                myUUID = pRef.getUuid();
             }
         } catch (Exception e) { EldaniorLogger.error("EchangesTab", e); }
 
@@ -87,7 +87,7 @@ public class EchangesTab {
         UUID callerUUID = null;
         try {
             com.hypixel.hytale.server.core.universe.PlayerRef pRef = store.getComponent(ref, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
-            if (pRef != null) callerUUID = UUIDExtractor.getUUID(pRef);
+            if (pRef != null) callerUUID = pRef.getUuid();
         } catch (Exception e) { /* skip */ }
         UUID stateUUID = callerUUID != null ? callerUUID : new UUID(0, 0);
         List<String> cachedPlayerNames = playerCachedNames.getOrDefault(stateUUID, new ArrayList<>());
@@ -99,12 +99,12 @@ public class EchangesTab {
             // UUID du marchand
             PlayerRef myPRef = store.getComponent(ref, PlayerRef.getComponentType());
             if (myPRef == null) return false;
-                        UUID myUUID = UUIDExtractor.getUUID(myPRef);
+                        UUID myUUID = myPRef.getUuid();
 
             // UUID de la cible
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
             if (targetRef == null) return false;
-            UUID targetUUID = UUIDExtractor.getUUID(targetRef);
+            UUID targetUUID = targetRef.getUuid();
 
             if (TradeManager.isInTrade(myUUID) || TradeManager.isInTrade(targetUUID)) return false;
 
@@ -112,10 +112,10 @@ public class EchangesTab {
             if (sent) {
                 com.hypixel.hytale.server.core.entity.entities.Player player = store.getComponent(ref, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
                 if (player != null) {
-                    player.getPlayerRef().sendMessage(com.hypixel.hytale.server.core.Message.raw("Demande d'echange envoyee a " + targetName));
+                    Players.send(player, com.hypixel.hytale.server.core.Message.raw("Demande d'echange envoyee a " + targetName));
                 }
                 targetRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("" + myPRef.getUsername() + " veut echanger avec vous !"));
-                targetRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("Tapez /es trade accept ou /es trade decline"));
+                targetRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("Répondez dans la cloche du menu (touche d'inventaire)."));
                 return true;
             }
         } catch (Exception e) {
@@ -128,7 +128,7 @@ public class EchangesTab {
         UUID callerUUID = null;
         try {
             com.hypixel.hytale.server.core.universe.PlayerRef pRef = store.getComponent(ref, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
-            if (pRef != null) callerUUID = UUIDExtractor.getUUID(pRef);
+            if (pRef != null) callerUUID = pRef.getUuid();
         } catch (Exception e) { /* skip */ }
         UUID stateUUID = callerUUID != null ? callerUUID : new UUID(0, 0);
         List<String> cachedPlayerNames = playerCachedNames.getOrDefault(stateUUID, new ArrayList<>());
@@ -139,11 +139,11 @@ public class EchangesTab {
         try {
             PlayerRef myPRef = store.getComponent(ref, PlayerRef.getComponentType());
             if (myPRef == null) return false;
-                        UUID myUUID = UUIDExtractor.getUUID(myPRef);
+                        UUID myUUID = myPRef.getUuid();
 
             PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, com.hypixel.hytale.server.core.NameMatching.EXACT_IGNORE_CASE);
             if (targetRef == null) return false;
-            UUID targetUUID = UUIDExtractor.getUUID(targetRef);
+            UUID targetUUID = targetRef.getUuid();
 
             if (TradeManager.isInTrade(myUUID) || TradeManager.isInTrade(targetUUID)) return false;
 
@@ -155,7 +155,7 @@ public class EchangesTab {
             if (player != null) {
                 player.getPageManager().openCustomPage(ref, store,
                         new com.eldanior.system.trade.TradeScreen(myPRef, myUUID, session));
-                player.getPlayerRef().sendMessage(com.hypixel.hytale.server.core.Message.raw("Echange force avec " + targetName + " !"));
+                Players.send(player, com.hypixel.hytale.server.core.Message.raw("Echange force avec " + targetName + " !"));
             }
 
             // Ouvrir la fenetre pour la cible

@@ -4,7 +4,6 @@ import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.Leveling.utils.NotificationHelper;
 import com.eldanior.system.Leveling.utils.StatCalculator;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -24,8 +23,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class AddXPCommand extends AbstractAsyncCommand {
+public final class AddXPCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> playerArg;
     private final RequiredArg<Integer> amountArg;
@@ -46,7 +46,7 @@ public class AddXPCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String playerName = this.playerArg.get(ctx);
@@ -74,11 +74,11 @@ public class AddXPCommand extends AbstractAsyncCommand {
                     return;
                 }
 
-                UUID targetUUID = UUIDExtractor.getUUID(targetRef);
+                UUID targetUUID = targetRef.getUuid();
 
                 PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
                 if (targetPlayer == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le joueur doit être connecté."));
+                    Players.send(sender, Message.raw("Erreur : Le joueur doit être connecté."));
                     return;
                 }
 
@@ -92,7 +92,7 @@ public class AddXPCommand extends AbstractAsyncCommand {
                 if (data == null) data = new PlayerLevelData();
 
                 int oldLvl = data.getLevel();
-                data.addExperience(amount);
+                data.addExperienceRaw(amount);
 
                 store.putComponent(ref, type, data);
 
@@ -110,7 +110,7 @@ public class AddXPCommand extends AbstractAsyncCommand {
                 NotificationHelper.sendNotification(targetPlayer, msgTarget, NotificationStyle.Success);
 
                 String msgSender = "Donné : <color:green>" + amount + " XP</color> à <color:yellow>" + targetPlayer.getUsername() + "</color>";
-                sender.getPlayerRef().sendMessage(Message.raw(msgSender));
+                Players.send(sender, Message.raw(msgSender));
 
             } catch (Exception e) {
                 e.printStackTrace();

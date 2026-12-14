@@ -43,7 +43,7 @@ import java.util.concurrent.TimeUnit;
  *   - la cible n'est plus recherchee (prime effacee par un chasseur PNJ, plus PK) : contrats annules.
  * Les quetes sont creees a la volee (pas dans les registres statiques de ChapterQuests / QuestManager, lus par plusieurs fils) :
  * QuestManager.getQuest et ChapterQuests.act les cherchent ici en repli. Identifiant d'une quete :
- * chap_prime_<cible>_<generation>_1 ; la generation change a chaque nouvel avis sur la meme cible (sauvegardee), pour qu'un
+ * chap_prime_&lt;cible>_&lt;generation>_1 ; la generation change a chaque nouvel avis sur la meme cible (sauvegardee), pour qu'un
  * vieux contrat ne revive pas.
  */
 public final class Primes {
@@ -197,7 +197,7 @@ public final class Primes {
 
     // ==================== PRENDRE UN CONTRAT ====================
 
-    /**
+    /*
      * Prise d'un contrat (QuestChaptersPage, avant de l'accepter) : 5 % de la prime preleves dans les pieces portees, prime de
      * la cible +20 %. Renvoie le message de refus, ou null si c'est fait.
      */

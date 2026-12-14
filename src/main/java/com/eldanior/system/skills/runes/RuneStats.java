@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit;
  *
  *  - Catalogue : eldanior/runes.json (scripts/runes/gen_runes_index.py) : nom, type, rarete, classes, sort du moteur.
  *  - Lancers : compteur par sort et par joueur, incremente par RuneSpellRuntime au lancement d'un sort de joueur.
- *    Sauvegarde dans <donnees du mod>/rune_stats.json toutes les 5 minutes (si quelque chose a change) et a l'arret.
+ *    Sauvegarde dans &lt;donnees du mod>/rune_stats.json toutes les 5 minutes (si quelque chose a change) et a l'arret.
  *    Les lancers ne sont comptes qu'a partir de l'installation du compteur.
  */
 public final class RuneStats {
@@ -131,9 +131,6 @@ public final class RuneStats {
         Map<String, Long> m = player != null ? PLAYER_CASTS.get(player) : null;
         return m == null || rune == null ? 0 : m.getOrDefault(rune.spell(), 0L);
     }
-
-    /** Tous les sorts lances (sorts internes compris : combos des katanas, lames d'or...). */
-    public static Map<String, Long> allCasts() { return Collections.unmodifiableMap(CASTS); }
 
     public static Map<String, Long> playerCasts(UUID player) {
         Map<String, Long> m = player != null ? PLAYER_CASTS.get(player) : null;

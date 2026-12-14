@@ -1,0 +1,63 @@
+{
+  "TranslationProperties": {
+    "Name": "Portail du Hub",
+    "Description": "Fait apparaître un grand portail au-dessus de lui. Le traverser fait sortir du Hub, vers le point d'apparition du monde."
+  },
+  "Icon": "Icons/ItemsGenerated/Portal_Return.png",
+  "IconProperties": {
+    "Scale": 0.35,
+    "Rotation": [
+      22.5,
+      45.0,
+      22.5
+    ],
+    "Translation": [
+      0.0,
+      -13.5
+    ]
+  },
+  "Categories": [
+    "Eldanior_System.Autres"
+  ],
+  "MaxStack": 1,
+  "Quality": "Rare",
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Blocks_Stone",
+  "BlockType": {
+    "DrawType": "Model",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Miscellaneous/Platform_Magic_Exit.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Miscellaneous/Platform_Magic_Blue2.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Pad_Portal",
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Stone",
+    "PhysicalMaterialId": "Stone",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Soft": {
+        "IsWeaponBreakable": false
+      }
+    },
+    "Light": {
+      "Color": "#a7f",
+      "Radius": 8
+    },
+    "AmbientSoundEventId": "SFX_Portal_Neutral",
+    "Particles": [
+      {
+        "SystemId": "MagicPortal_VoidKeyArt",
+        "PositionOffset": {
+          "Y": 5.5
+        },
+        "Scale": 3.0
+      }
+    ],
+    "TextureComputedColor": "#736940"
+  }
+}

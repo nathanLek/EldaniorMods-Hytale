@@ -1,7 +1,6 @@
 package com.eldanior.system.duel;
 
 import com.eldanior.system.EldaniorSystem;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.territory.ArenaManager;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.component.*;
@@ -16,6 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
 
 /**
  * Systeme qui protege les joueurs en duel de la mort.
@@ -45,7 +45,7 @@ public class DuelProtectionSystem extends EntityTickingSystem<EntityStore> {
         PlayerRef playerRef = store.getComponent(entityRef, PlayerRef.getComponentType());
         if (playerRef == null) return;
 
-        UUID playerUUID = extractUUID(playerRef);
+        UUID playerUUID = Players.uuid(playerRef);
         if (playerUUID == null) return;
 
         boolean inDuel = DuelManager.isInDuel(playerUUID);
@@ -88,10 +88,6 @@ public class DuelProtectionSystem extends EntityTickingSystem<EntityStore> {
                 }
             }
         }
-    }
-
-    private UUID extractUUID(PlayerRef playerRef) {
-        try { return UUIDExtractor.getUUID(playerRef); } catch (Exception e) { return null; }
     }
 
     @Nonnull

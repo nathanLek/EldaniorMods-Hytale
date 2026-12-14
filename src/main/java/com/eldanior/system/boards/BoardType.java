@@ -49,12 +49,17 @@ public enum BoardType {
         this.blockId = blockId; this.label = label; this.quote = quote; this.tabs = tabs;
     }
 
-    public String getBlockId() { return blockId; }
     public String getLabel() { return label; }
     /** Replique affichee sous le titre. */
     public String getQuote() { return quote; }
     /** Onglets de la fenetre (au plus BoardScreen.TABS). */
     public List<String> getTabs() { return tabs; }
+
+    /**
+     * Tableau de quetes sur pieds (2026-12-07, scripts/boards/gen_tableau_pied.py) : panneau vide ou BoardNotices cloue une
+     * affiche par quete proposee. Classements et duels restent des tableaux au mur (gen_boards.py).
+     */
+    public boolean standing() { return this == QUETES || this == PRIME || this == GUILDE; }
 
     /** Tableau d'apres l'identifiant de bloc ou d'objet (variantes de rotation comprises), null sinon. */
     public static BoardType of(String id) {

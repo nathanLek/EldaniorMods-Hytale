@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_TourbillonAcier (remplace le parchemin rune_page_tourbillon_acier).",
+  "TranslationProperties": {
+    "Name": "Manuel de Combat : Tourbillon d'Acier",
+    "Description": "Sort peu commun de combat (Guerrier, Dragon), d'après la signature de la hache de bataille. Vous tournoyez dix fois en avançant : chaque tour inflige 7 dégâts aux ennemis à 3 blocs, puis un dernier revers frappe à 3,5 blocs pour 30 dégâts. Épargne votre groupe, votre guilde et votre famille. Coût : 60 mana. Recharge : 30 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Combat"
+  ],
+  "Quality": "Uncommon",
+  "ItemLevel": 25,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Combat_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Combat_TourbillonAcier.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

@@ -13,15 +13,11 @@ public final class CraftingConfig {
 
     private CraftingConfig() {}
 
-    // Benchs accessibles a tous sans competence
-    // Cles reduites au mot-cle pour matcher "bench_furniture" ET "furniture_bench"
-    public static final Set<String> FREE_BENCHES = Set.of(
-            "furniture", "builders", "campfire"
-    );
-
-    // Benchs bloques pour tout le monde (meme avec Artisanat)
-    public static final Set<String> BLOCKED_BENCHES = Set.of(
-            "arcane", "workbench"
+    // Etablis du jeu bloques pour tous depuis le 2026-12-07 (decision de l'utilisateur : « que nos etablis ») : on fabrique
+    // aux etablis d'atelier (Eldanior_Etabli_*, ateliers/Etablis) avec la competence du metier, ou chez le PNJ Artisan.
+    // Seuls restent ouverts les etablis du mod qui portent un Bench du jeu (identifiants en minuscules).
+    public static final Set<String> MOD_BENCHES = Set.of(
+            "bench_forge_divine", "bench_class_system"
     );
 
     // Mapping : mot-cle du bench -> metier requis (les metiers sont sortis des passifs le 2026-11-24)
@@ -37,6 +33,7 @@ public final class CraftingConfig {
             Map.entry("alchemy", Metier.CRAFT_ALCHIMIE),
             Map.entry("lumbermill", Metier.CRAFT_SCIERIE),
             Map.entry("farming", Metier.CRAFT_AGRICULTURE),
-            Map.entry("salvage", Metier.CRAFT_RECYCLAGE)
+            Map.entry("salvage", Metier.CRAFT_RECYCLAGE),
+            Map.entry("loom", Metier.CRAFT_COUTURE)                    // 2026-12-06 : metier Couture (PNJ Artisans)
     );
 }

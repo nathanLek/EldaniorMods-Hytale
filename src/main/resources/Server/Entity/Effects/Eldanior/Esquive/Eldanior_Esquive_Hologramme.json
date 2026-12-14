@@ -1,0 +1,17 @@
+{
+  "$Comment": "Hologramme laisse par l'esquive automatique (copie du joueur, voile bleu lumineux). Pose par EsquiveDash, l'hologramme vit 1,5 s.",
+  "Duration": 2.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "ApplicationEffects": {
+    "EntityTopTint": "#eaf8ff",
+    "EntityBottomTint": "#6fc8ff",
+    "ModelVFXId": "Eldanior_Esquive_Holo",
+    "Particles": [
+      {
+        "SystemId": "Eldanior_Esquive_Holo",
+        "TargetEntityPart": "Entity"
+      }
+    ]
+  }
+}

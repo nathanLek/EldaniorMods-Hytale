@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.eldanior.system.util.Inv;
 
 /**
  * Bornes de territoire (decision du 2026-11-10, docs/plan-bornes-territoire.md) : un bloc invisible (Eldanior_Borne_Territoire,
@@ -51,7 +52,7 @@ public final class Bornes {
      * bloc par bloc (/es pcreate et la selection). Un royaume pose cree encore ses 4 marquisats (BornePage.marquisates).
      */
     public static final List<ParcelType> TYPES = List.of(ParcelType.KINGDOM, ParcelType.GRAND_TERRITORY, ParcelType.TERRITORY,
-            ParcelType.CITY, ParcelType.FOREST, ParcelType.ARENA, ParcelType.PLOT);
+            ParcelType.CITY, ParcelType.FOREST, ParcelType.ARENA, ParcelType.PLOT, ParcelType.HUB);
     /** Zones qu'une borne peut lier (zones existantes creees par commande). */
     static final List<ParcelType> LINKABLE = TYPES;
 
@@ -184,7 +185,7 @@ public final class Bornes {
                 if (!r.isValid()) return;
                 Store<EntityStore> store = r.getStore();
                 var player = store.getComponent(r, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
-                var hand = player != null ? player.getInventory().getActiveHotbarItem() : null;
+                var hand = player != null ? Inv.of(player).getActiveHotbarItem() : null;
                 if (hand == null || hand.isEmpty() || !ITEM.equals(hand.getItemId())) return;
                 Vector3d pos = com.eldanior.system.config.Player.PlayerPositionTracker.PLAYER_POSITIONS.get(pr.getUuid());
                 if (pos == null) return;

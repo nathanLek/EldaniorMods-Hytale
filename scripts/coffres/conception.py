@@ -22,6 +22,9 @@ Rang = qualite : Common 1, Uncommon 2, Rare 3, Epic 4, Unique 5, Legendary 6, Di
 # Familles (voir gen_coffres.py, famille_de) : ressource, minerai, nourriture, butin, pieces, page, manuel, metier, arme,
 # armure, artefact, potion, pilule, rare (consommables tres rares : elixirs, tomes, essence).
 
+# 2026-11-29 : poids des familles « page » (passifs) et « manuel » (runes) divises par 2 (demande de l'utilisateur :
+# moins de competences passives et actives dans les coffres).
+
 # bornes = rangs permis par famille dans ce coffre (absent : tous les rangs)
 COFFRES = {
     "default": dict(
@@ -30,44 +33,44 @@ COFFRES = {
         rangs={1: 75, 2: 20, 3: 5}),
     "donjon_common": dict(
         nom="Coffre de donjon (commun)", recharge=2880, second=30,
-        familles=dict(butin=30, minerai=24, pieces=24, page=10, manuel=8, metier=4),
+        familles=dict(butin=30, minerai=24, pieces=24, page=5, manuel=4, metier=4),
         rangs={1: 70, 2: 25, 3: 5},
         bornes=dict(page=(1, 1), manuel=(1, 1), metier=(1, 2), pieces=(1, 3))),
     "donjon": dict(
         nom="Coffre de donjon", recharge=3600, second=35,
-        familles=dict(arme=24, armure=24, potion=15, pilule=9, page=12, manuel=10, nourriture=3, metier=3),
+        familles=dict(arme=24, armure=24, potion=15, pilule=9, page=6, manuel=5, nourriture=3, metier=3),
         rangs={1: 12, 2: 40, 3: 32, 4: 14, 5: 2},
         bornes=dict(page=(2, 4), manuel=(2, 4), arme=(1, 5), armure=(1, 5), nourriture=(3, 5), metier=(3, 4))),
     "donjon_boss": dict(
         nom="Coffre de boss", recharge=7200, second=50,
-        familles=dict(arme=22, armure=22, page=15, manuel=15, potion=10, pilule=8, butin=8),
+        familles=dict(arme=22, armure=22, page=8, manuel=8, potion=10, pilule=8, butin=8),
         rangs={2: 10, 3: 35, 4: 35, 5: 15, 6: 5},
         bornes=dict(page=(3, 5), manuel=(3, 5), arme=(2, 6), armure=(2, 6))),
     "legendary": dict(
         nom="Coffre légendaire", recharge=21600, second=25,
-        familles=dict(page=24, manuel=24, artefact=16, potion=9, pilule=9, rare=8, armure=4, arme=2, nourriture=2, minerai=1, metier=1),
+        familles=dict(page=12, manuel=12, artefact=16, potion=9, pilule=9, rare=8, armure=4, arme=2, nourriture=2, minerai=1, metier=1),
         rangs={3: 10, 4: 30, 5: 38, 6: 20, 7: 2},
         bornes=dict(page=(5, 7), manuel=(5, 7), potion=(3, 7), pilule=(3, 7), armure=(6, 7), arme=(6, 7), nourriture=(5, 7),
                     minerai=(6, 7), metier=(5, 7))),
     # coffres des failles-donjons (rangs F, E, D, C)
     "donjon_tier1": dict(
         nom="Coffre de faille (F)", recharge=2880, second=30,
-        familles=dict(butin=25, minerai=20, pieces=20, arme=10, armure=10, page=8, manuel=5, metier=2),
+        familles=dict(butin=25, minerai=20, pieces=20, arme=10, armure=10, page=4, manuel=3, metier=2),
         rangs={1: 72, 2: 24, 3: 4},
         bornes=dict(page=(1, 1), manuel=(1, 1), pieces=(1, 3))),
     "donjon_tier2": dict(
         nom="Coffre de faille (E)", recharge=2880, second=30,
-        familles=dict(arme=18, armure=18, butin=18, pieces=14, potion=10, page=10, manuel=8, metier=4),
+        familles=dict(arme=18, armure=18, butin=18, pieces=14, potion=10, page=5, manuel=4, metier=4),
         rangs={1: 48, 2: 38, 3: 12, 4: 2},
         bornes=dict(page=(1, 2), manuel=(1, 2), pieces=(1, 4))),
     "donjon_tier3": dict(
         nom="Coffre de faille (D)", recharge=3600, second=35,
-        familles=dict(arme=22, armure=22, potion=14, pilule=8, butin=10, page=13, manuel=11),
+        familles=dict(arme=22, armure=22, potion=14, pilule=8, butin=10, page=7, manuel=6),
         rangs={2: 40, 3: 40, 4: 17, 5: 3},
         bornes=dict(page=(2, 3), manuel=(2, 3))),
     "donjon_tier4": dict(
         nom="Coffre de faille (C)", recharge=3600, second=40,
-        familles=dict(arme=22, armure=22, potion=12, pilule=10, butin=8, page=14, manuel=12),
+        familles=dict(arme=22, armure=22, potion=12, pilule=10, butin=8, page=7, manuel=6),
         rangs={3: 40, 4: 40, 5: 17, 6: 3},
         bornes=dict(page=(3, 4), manuel=(3, 4))),
 }

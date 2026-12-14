@@ -5,13 +5,9 @@ import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.configs.Mobs.MobLevelData;
 import com.eldanior.system.skills.runes.spells.AdventurerMagic;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
-import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
@@ -22,7 +18,7 @@ import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.eldanior.system.util.NpcAttitudes;
 import com.hypixel.hytale.server.core.asset.type.attitude.Attitude;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
 
@@ -127,7 +123,7 @@ public final class AdventurerBehavior {
             StateSupport st = StateSupport.get(ref, store);
             if (st != null && st.getStateName() != null && !st.getStateName().startsWith("Idle")) st.setState(ref, "Idle", null, store);
             for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(at, CALM_RANGE, store))) {
-                NPCEntity n = e != null && e.isValid() && !e.equals(ref) ? store.getComponent(e, NPCEntity.getComponentType()) : null;
+                NPCComponent n = e != null && e.isValid() && !e.equals(ref) ? store.getComponent(e, NPCComponent.getComponentType()) : null;
                 if (n == null || GuardType.isAlly(n.getRoleName())) continue;
                 NpcAttitudes.force(ref, e, Attitude.IGNORE, 3.0, store);
             }
@@ -158,24 +154,11 @@ public final class AdventurerBehavior {
 
     /** Met un objet dans sa main (emplacement 0 de sa barre). */
     private static void hold(Ref<EntityStore> ref, String itemId, Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
-        var inv = npc != null ? npc.getInventory() : null;
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
+        var inv = npc != null ? com.eldanior.system.npc.NpcInventory.of(ref, store) : null;
         if (inv == null || inv.getHotbar() == null) return;
         inv.getHotbar().setItemStackForSlot((short) 0, new ItemStack(itemId, 1));
         inv.setActiveHotbarSlot(ref, (byte) 0, store);
-    }
-
-    /** Potion de soin : +40 % de sa vie max (le plafond de regeneration du compagnon en tient compte). */
-    private static void drink(GuardManager.Post p, Ref<EntityStore> ref, Vector3d at, Store<EntityStore> store) {
-        EntityStatMap stats = store.getComponent(ref, EntityStatsModule.get().getEntityStatMapComponentType());
-        int health = DefaultEntityStatTypes.getHealth();
-        var hp = stats != null ? stats.get(health) : null;
-        if (hp == null) return;
-        float value = Math.min(hp.getMax(), hp.get() + hp.getMax() * POTION_HEAL);
-        stats.setStatValue(health, value);
-        p.lastHp = value;
-        AdventurerMagic.potionFx(at, store);
-        talk(p, "*boit une potion de soin* Je reprends le combat !", true);
     }
 
     // ===== Butin =====

@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
+import com.eldanior.system.util.Inv;
 
 
 public class ConsumableItemStatsInteraction extends SimpleInteraction {
@@ -37,7 +38,7 @@ public class ConsumableItemStatsInteraction extends SimpleInteraction {
 
             if (player == null || data == null) return;
 
-            ItemStack heldItem = player.getInventory().getHotbar().getItemStack(context.getHeldItemSlot());
+            ItemStack heldItem = Inv.of(player).getHotbar().getItemStack(context.getHeldItemSlot());
             if (heldItem == null) return;
 
             String itemId = heldItem.getItemId();
@@ -75,7 +76,7 @@ public class ConsumableItemStatsInteraction extends SimpleInteraction {
             int slot = context.getHeldItemSlot();
             EldaniorLogger.SCHEDULER.schedule(() -> {
                     try {
-                        player.getInventory().getHotbar().removeItemStackFromSlot((short) slot, 1, true, false);
+                        Inv.of(player).getHotbar().removeItemStackFromSlot((short) slot, 1, true, false);
                     } catch (Exception e) { EldaniorLogger.error("ConsumableItemStatsInteraction", e); }
                 }, 50, java.util.concurrent.TimeUnit.MILLISECONDS);
 

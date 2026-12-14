@@ -1,0 +1,12 @@
+// Guide de quete sous la boussole (v3, 2026-11-30) : nom de la quete suivie et son prochain attendu.
+// 2026-12-01 : 320 de large (3 lignes) pour laisser la place au cadre de la cible a gauche (Hud/TargetHud.ui).
+// 2026-12-02 : descendu sous la fleche de suivi (Hud/TrackArrow.ui).
+// Rempli par quest/QuestHud.java (renderGuide). Genere par scripts/system/gen_hud_ui.py.
+Group #QGuide {
+  Anchor: (Top: 134, Width: 320, Height: 98);
+  LayoutMode: Top;
+  Visible: false;
+
+  Label #QGuideName { Anchor: (Height: 26); Style: (FontSize: 18, RenderBold: true, TextColor: #f2c45e, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13); }
+  Label #QGuideObj { Anchor: (Height: 66); Style: (FontSize: 16, RenderBold: true, TextColor: #f6f2e8, HorizontalAlignment: Center, VerticalAlignment: Start, Wrap: true); }
+}

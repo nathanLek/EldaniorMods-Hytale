@@ -7,7 +7,6 @@ import com.eldanior.system.party.PartyManager;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import org.joml.Vector3d;
-import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
@@ -24,6 +23,8 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 /** Outils communs des 7 Anges et 7 Peches (passifs divins, refaits le 2026-11-24). */
 public final class PouvoirsDivins {
@@ -36,11 +37,6 @@ public final class PouvoirsDivins {
 
     public static PlayerLevelData data(Ref<EntityStore> ref, Store<EntityStore> store) {
         return ref != null && ref.isValid() ? store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType()) : null;
-    }
-
-    public static UUID uuid(Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUIDComponent c = ref != null && ref.isValid() ? store.getComponent(ref, UUIDComponent.getComponentType()) : null;
-        return c != null ? c.getUuid() : null;
     }
 
     /** Vie / vie max (0..1), -1 si inconnue. */
@@ -72,7 +68,7 @@ public final class PouvoirsDivins {
     /** Nombre de pieces d'armure portees (0 a 4). */
     public static int armorPieces(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player p = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
-        ItemContainer armor = p != null ? p.getInventory().getArmor() : null;
+        ItemContainer armor = p != null ? Inv.of(p).getArmor() : null;
         if (armor == null) return 0;
         int n = 0;
         for (short i = 0; i < armor.getCapacity(); i++) {
@@ -86,14 +82,14 @@ public final class PouvoirsDivins {
     public static boolean emptyHand(Ref<EntityStore> ref, Store<EntityStore> store) {
         Player p = ref != null && ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
         if (p == null) return false;
-        ItemStack held = p.getInventory().getActiveHotbarItem();
+        ItemStack held = Inv.of(p).getActiveHotbarItem();
         return held == null || held.isEmpty();
     }
 
     /** Membres du groupe du joueur, dans le meme monde, a moins de radius blocs (sans lui). */
     public static List<Ref<EntityStore>> alliesNear(Ref<EntityStore> self, Store<EntityStore> store, double radius) {
         List<Ref<EntityStore>> out = new ArrayList<>();
-        UUID me = uuid(self, store);
+        UUID me = Players.entityUuid(self, store);
         Party party = me != null ? PartyManager.getParty(me) : null;
         TransformComponent t = party != null ? store.getComponent(self, TransformComponent.getComponentType()) : null;
         if (t == null) return out;

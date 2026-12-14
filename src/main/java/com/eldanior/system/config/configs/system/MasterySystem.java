@@ -12,7 +12,6 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.Inventory;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -22,6 +21,7 @@ import javax.annotation.Nonnull;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import com.eldanior.system.util.Inv;
 
 @SuppressWarnings("removal")
 public class MasterySystem extends EntityTickingSystem<EntityStore> {
@@ -86,7 +86,7 @@ public class MasterySystem extends EntityTickingSystem<EntityStore> {
 
         if (player == null || netRef == null) return;
 
-        Inventory inv = player.getInventory();
+        Inv inv = Inv.of(player);
         if (inv == null) return;
 
         short currentSlot = inv.getActiveHotbarSlot();
@@ -220,7 +220,7 @@ public class MasterySystem extends EntityTickingSystem<EntityStore> {
         return WeaponMastery.ANY;
     }
 
-    private short findSafeSlot(Inventory inv) {
+    private short findSafeSlot(Inv inv) {
         ItemContainer hotbar = inv.getHotbar();
         if (hotbar == null) return 0;
 

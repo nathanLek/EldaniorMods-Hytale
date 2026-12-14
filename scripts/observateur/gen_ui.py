@@ -535,140 +535,251 @@ Group {{
 # Cour de l'Observateur
 # =====================================================================================
 
-PICK_ROWS = 6
+PICK_ROWS = 20   # = ObservateurCourTab.ROWS ; liste a defilement depuis le 2026-12-03 (plus de pages)
+
+
+def pages_kit():
+    """Briques des onglets v4 du menu (cartes ApCard, tuiles, boutons) : scripts/system/gen_pages_ui.py, sans son main()."""
+    path = os.path.join(ROOT, 'scripts', 'system', 'gen_pages_ui.py')
+    src = open(path, encoding='utf-8').read()
+    src = src[:src.rindex('\nmain()')]
+    ns = {'__file__': path, '__name__': 'gen_pages_kit'}
+    exec(compile(src, path, 'exec'), ns)
+    return ns
+
+
+OC_CHARGE = [
+    "Classe unique, Légendaire : toutes les armes et toutes les runes du royaume.",
+    "Arkies Domini : voit tout à 100 blocs, caractéristiques doublées.",
+    "Sans Visage : déguisement et nom d'emprunt au-dessus de la tête.",
+    "Marché noir ouvert ; territoire Luo sans plaque.",
+    "Un seul Observateur par trône. Le souverain peut le révoquer ou l'exécuter.",
+]
 
 
 def cour():
-    picks = '\n'.join(gold_row(f'OcP{i}', f'''Group {{
-  FlexWeight: 1;
-  LayoutMode: Top;
-  Padding: (Horizontal: 12, Vertical: 5);
-  {lbl("OcPL" + str(i), "", 14, GOLD_NAME, True, height=19)}
-  {lbl("OcPS" + str(i), "", 11, BODY, False, height=15)}
-}}
-Group {{
-  Anchor: (Width: 136);
-  LayoutMode: Middle;
-  Padding: (Right: 8);
-{ind(btn("SmallSecondaryTextButton", "OcPB" + str(i), "Proposer", 124), 2)}
-}}''', 48, top=6) for i in range(PICK_ROWS))
+    """Cour de l'Observateur, refaite le 2026-12-03 (« ameliore la fenetre de l'Observateur ») dans le style des onglets v4 :
+    bandeau (rune, trone, role, choix du trone pour un admin), 3 tuiles (les deux trones, votre role), a gauche la carte
+    d'action (Votre Observateur : tete du joueur, infos, Revoquer / Executer ; Nommer : liste qui defile ; Votre serment :
+    nom d'emprunt, rendre son titre), a droite « La charge » (privileges) et le dernier message."""
+    k = pages_kit()
+    lbl2, tbtn, card, tile, section, indent = k['lbl'], k['tbtn'], k['card'], k['tile'], k['section'], k['indent']
+    W = k['W']
+    LEFT_W, RIGHT_W = 600, W - 600 - 12
 
-    holder = f'''Group #OcHolderCard {{
-  LayoutMode: Top;
-  Visible: false;
-{ind(section("Votre Observateur", 12), 2)}
-{ind(gold_row("OcHolderRow", f"""Group {{
-  Anchor: (Width: 78);
-  LayoutMode: Middle;
-{ind(badge(lbl("OcHolderInitial", "", 26, GOLD_T, True, extra=", HorizontalAlignment: Center, VerticalAlignment: Center"), 56), 2)}
-}}
-Group {{
-  FlexWeight: 1;
-  LayoutMode: Top;
-  Padding: (Right: 10, Vertical: 8);
-  Group {{
-    Anchor: (Height: 24);
-    LayoutMode: Left;
-    {lbl("OcHolderName", "", 17, GOLD_NAME, True, flex=True, extra=", ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11")}
-    {lbl("OcHolderState", "", 11, "#7ed47e", True, width=110, extra=", RenderUppercase: true, HorizontalAlignment: End, VerticalAlignment: Center")}
-  }}
-  {lbl("OcHolderInfo0", "", 12, BODY, False, height=17, top=4)}
-  {lbl("OcHolderInfo1", "", 12, BODY, False, height=17)}
-  {lbl("OcHolderInfo2", "", 12, BODY, False, height=17)}
-}}""", 104, top=8, visible="true", bar_id="OcHolderBar"), 2)}
-  Group {{
-    Anchor: (Top: 10, Height: 44);
-    LayoutMode: Left;
-    {lbl("OcHolderWarn", "", 12, CAPTION, False, flex=True, extra=", VerticalAlignment: Center, Wrap: true")}
-    Group {{ Anchor: (Width: 10); }}
-{ind(btn("SecondaryTextButton", "OcRevoke", "Révoquer", 150), 4)}
-    Group {{ Anchor: (Width: 8); }}
-{ind(btn("CancelTextButton", "OcExecute", "Exécuter", 220), 4)}
-  }}
-}}'''
-
-    pick = f'''Group #OcPickCard {{
-  LayoutMode: Top;
-  Visible: false;
-{ind(section("Nommer un Observateur", 12), 2)}
-  {lbl("OcPickInfo", "", 12, CAPTION, False, height=34, top=6, extra=", Wrap: true")}
-{ind(picks, 2)}
-{ind(pager("Oc"), 2)}
-}}'''
-
-    selfc = f'''Group #OcSelfCard {{
-  LayoutMode: Top;
-  Visible: false;
-{ind(section("Votre serment", 12), 2)}
-{ind(gold_row("OcSelfRow", f"""Group {{
-  FlexWeight: 1;
-  LayoutMode: Top;
-  Padding: (Horizontal: 12, Vertical: 8);
-  {lbl("OcSelfTitle", "", 15, GOLD_NAME, True, height=20)}
-  {lbl("OcSelfInfo", "", 12, BODY, False, height=34, top=4, extra=", Wrap: true")}
-}}""", 70, top=8, visible="true"), 2)}
-{ind(section("Nom d'emprunt", 14), 2)}
-  Group {{
-    Anchor: (Top: 8, Height: 44);
-    LayoutMode: Left;
-{ind(field("OcAlias", "Nom affiché au-dessus de vous", height=36), 4)}
-    Group {{ Anchor: (Width: 8); }}
-{ind(btn("TextButton", "OcAliasOk", "Prendre ce nom", 190), 4)}
-    Group {{ Anchor: (Width: 8); }}
-{ind(btn("SecondaryTextButton", "OcAliasOff", "Vrai nom", 140), 4)}
-  }}
-  Group {{
-    Anchor: (Top: 14, Height: 44);
-    LayoutMode: Left;
-    {lbl("OcRenounceWarn", "", 12, CAPTION, False, flex=True, extra=", VerticalAlignment: Center, Wrap: true")}
-    Group {{ Anchor: (Width: 10); }}
-{ind(btn("CancelTextButton", "OcRenounce", "Rendre mon titre", 260), 4)}
-  }}
-}}'''
-
-    content = f'''// ---- en-tete : case, trone, role ; choix du trone pour un admin
-Group {{
-  Anchor: (Height: 54);
+    banner = f'''Group {{
+  Anchor: (Height: 96);
+  Background: (TexturePath: "ApCard.png", Border: 12);
   LayoutMode: Left;
-{ind(badge('ItemIcon #OcIcon { Anchor: (Width: 38, Height: 38); }', 50), 2)}
+  Padding: (Horizontal: 16, Vertical: 12);
+  Group {{
+    Anchor: (Width: 72, Height: 72);
+    Background: "ApSlot.png";
+    LayoutMode: CenterMiddle;
+    ItemIcon #OcIcon {{ Anchor: (Width: 60, Height: 60); }}
+  }}
   Group {{
     FlexWeight: 1;
     LayoutMode: Top;
-    Padding: (Left: 12, Top: 4);
-    {lbl("OcSub", "", 16, GOLD_NAME, True, height=22, extra=", ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11")}
-    {lbl("OcLead", "", 12, CAPTION, False, height=18)}
+    Padding: (Left: 16, Top: 6);
+    {lbl2(None, 20, "#f2c45e", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11", "Height: 30", "OcSub")}
+    {lbl2(None, 13, "#9aa4b8", "VerticalAlignment: Center, Wrap: true", "Height: 34", "OcLead")}
   }}
   Group #OcAdminRow {{
-    Anchor: (Width: 300);
-    LayoutMode: Left;
+    Anchor: (Width: 260);
+    LayoutMode: Top;
     Visible: false;
-    Padding: (Top: 11);
-{ind(btn("SmallSecondaryTextButton", "OcThroneRoi", "Roi", 146), 4)}
-    Group {{ Anchor: (Width: 8); }}
-{ind(btn("SmallSecondaryTextButton", "OcThroneEmp", "Empereur", 146), 4)}
+    Padding: (Top: 2);
+    {lbl2("Trône (admin)", 10, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: Center, VerticalAlignment: Center", "Height: 18")}
+    Group {{
+      Anchor: (Top: 6, Height: 32);
+      LayoutMode: Center;
+      {tbtn("OcThroneRoi", "Roi", 124, 32, "plain", "", None, 11)}
+      Group {{ Anchor: (Width: 8); }}
+      {tbtn("OcThroneEmp", "Empereur", 124, 32, "plain", "", None, 11)}
+    }}
   }}
-}}
-{divider(10)}
-{holder}
-{pick}
-{selfc}
-{divider(14)}
-Group {{
-  Anchor: (Top: 8, Height: 44);
+}}'''
+    tw = (W - 24) // 3
+    tiles = f'''Group {{
+  Anchor: (Height: 74);
+  LayoutMode: Left;
+{indent(tile("Trône du Roi", "OcTRoi", tw), 2)}
+  Group {{ Anchor: (Width: 12); }}
+{indent(tile("Trône de l'Empereur", "OcTEmp", tw), 2)}
+  Group {{ Anchor: (Width: 12); }}
+{indent(tile("Votre rôle", "OcTRole", tw, value_color="#f2c45e"), 2)}
+}}'''
+
+    # ---- votre Observateur (souverain)
+    holder = f'''Group #OcHolderCard {{
   LayoutMode: Top;
-  {lbl("OcStatus", "", 13, GOLD_T, True, height=20)}
-  {lbl("OcOther", "", 11, CAPTION, False, height=18)}
+  Visible: false;
+  Group {{
+    Anchor: (Height: 132);
+    LayoutMode: Left;
+    Group {{
+      Anchor: (Width: 120, Height: 120);
+      Group {{ Anchor: (Left: 18, Top: 18, Width: 84, Height: 84); Background: "../Hud/HudPortraitBack.png"; }}
+      {lbl2(None, 34, "#f2c45e", "HorizontalAlignment: Center, VerticalAlignment: Center", "Left: 18, Top: 18, Width: 84, Height: 84", "OcHolderInitial")}
+      Group #OcHolderPortraitSlot {{ Anchor: (Left: 18, Top: 18, Width: 84, Height: 84); }}
+      Group {{ Anchor: (Left: 0, Top: 0, Width: 120, Height: 120); Background: "../Hud/HudMedallion.png"; }}
+    }}
+    Group {{
+      FlexWeight: 1;
+      LayoutMode: Top;
+      Padding: (Left: 14, Top: 16);
+      {lbl2(None, 22, "#ffffff", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12", "Height: 30", "OcHolderName")}
+      Group {{
+        Anchor: (Top: 6, Height: 22);
+        LayoutMode: Left;
+        Group #OcHolderBar {{ Anchor: (Width: 10, Height: 10, Top: 6); Background: #7ed47e; }}
+        {lbl2(None, 11, "#7ed47e", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center", "Left: 8, Width: 200", "OcHolderState")}
+      }}
+      {lbl2("Votre ombre : il ne répond qu'à vous.", 12, "#8a94a8", "VerticalAlignment: Center", "Top: 6, Height: 18")}
+    }}
+  }}
+{indent(section("Fiche"), 2)}
+  Group {{ Anchor: (Height: 6); }}
+  Group {{ Anchor: (Height: 36); Background: #ffffff(0.035); Padding: (Horizontal: 10); LayoutMode: Left;
+    Group {{ Anchor: (Width: 8, Height: 8, Top: 14); Background: "CardOrn.png"; }}
+    {lbl2(None, 13, "#c4ccd8", "VerticalAlignment: Center", "Left: 10", "OcHolderInfo0")[:-2]} FlexWeight: 1; }} }}
+  Group {{ Anchor: (Height: 36); Padding: (Horizontal: 10); LayoutMode: Left;
+    Group {{ Anchor: (Width: 8, Height: 8, Top: 14); Background: "CardOrn.png"; }}
+    {lbl2(None, 13, "#c4ccd8", "VerticalAlignment: Center", "Left: 10", "OcHolderInfo1")[:-2]} FlexWeight: 1; }} }}
+  Group {{ Anchor: (Height: 36); Background: #ffffff(0.035); Padding: (Horizontal: 10); LayoutMode: Left;
+    Group {{ Anchor: (Width: 8, Height: 8, Top: 14); Background: "CardOrn.png"; }}
+    {lbl2(None, 13, "#c4ccd8", "VerticalAlignment: Center", "Left: 10", "OcHolderInfo2")[:-2]} FlexWeight: 1; }} }}
+  Group {{ Anchor: (Height: 18); }}
+{indent(section("Sa vie est entre vos mains"), 2)}
+  {lbl2(None, 12, "#878e9c", "VerticalAlignment: Center, Wrap: true", "Top: 6, Height: 40", "OcHolderWarn")}
+  Group {{
+    Anchor: (Top: 10, Height: 36);
+    LayoutMode: Left;
+    {tbtn("OcRevoke", "Révoquer", 200, 36, "plain")}
+    Group {{ FlexWeight: 1; }}
+    {tbtn("OcExecute", "Exécuter", 240, 36, "danger")}
+  }}
+}}'''
+
+    # ---- nommer un Observateur : liste des joueurs en ligne, qui defile
+    rows = []
+    for i in range(PICK_ROWS):
+        rows.append(f'''Group #OcP{i} {{
+  Anchor: (Height: 58, Bottom: 6);
+  Visible: false;
+  Background: (TexturePath: "ApTile.png", Border: 8);
+  LayoutMode: Left;
+  Padding: (Horizontal: 10, Vertical: 7);
+  Group {{
+    Anchor: (Width: 44, Height: 44);
+    Background: "ApSlot.png";
+    {lbl2(None, 18, "#f2c45e", "HorizontalAlignment: Center, VerticalAlignment: Center", "Left: 0, Top: 0, Width: 44, Height: 44", f"OcPI{i}")}
+  }}
+  Group {{
+    FlexWeight: 1;
+    LayoutMode: Top;
+    Padding: (Left: 12, Top: 2);
+    {lbl2(None, 15, "#eef2f8", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9", "Height: 22", f"OcPL{i}")}
+    {lbl2(None, 11, "#8a94a8", "VerticalAlignment: Center", "Height: 18", f"OcPS{i}")}
+  }}
+  Group {{ Anchor: (Width: 132); LayoutMode: Middle;
+    {tbtn(f"OcPB{i}", "Proposer", 124, 32, "gold", "", None, 11)} }}
+}}''')
+    pick = f'''Group #OcPickCard {{
+  LayoutMode: Top;
+  FlexWeight: 1;
+  Visible: false;
+  {lbl2(None, 12, "#9aa4b8", "VerticalAlignment: Center, Wrap: true", "Height: 40", "OcPickInfo")}
+  Group {{ Anchor: (Height: 6); }}
+  Group {{
+    FlexWeight: 1;
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Padding: (Right: 8);
+{indent(chr(10).join(rows), 4)}
+  }}
+}}'''
+
+    # ---- l'Observateur lui-meme
+    selfc = f'''Group #OcSelfCard {{
+  LayoutMode: Top;
+  Visible: false;
+  Group {{
+    Anchor: (Height: 96);
+    Background: (TexturePath: "ApTile.png", Border: 8);
+    LayoutMode: Top;
+    Padding: (Horizontal: 16, Vertical: 12);
+    {lbl2(None, 18, "#f2c45e", "VerticalAlignment: Center", "Height: 26", "OcSelfTitle")}
+    {lbl2(None, 12, "#c4ccd8", "VerticalAlignment: Center, Wrap: true", "Top: 4, Height: 40", "OcSelfInfo")}
+  }}
+  Group {{ Anchor: (Height: 18); }}
+{indent(section("Nom d'emprunt"), 2)}
+  {lbl2("Le nom affiché au-dessus de votre tête à la place du vôtre.", 12, "#8a94a8", "VerticalAlignment: Center", "Top: 4, Height: 20")}
+  Group {{
+    Anchor: (Top: 8, Height: 38);
+    LayoutMode: Left;
+    $C.@TextField #OcAlias {{
+      Anchor: (Height: 36);
+      FlexWeight: 1;
+      PlaceholderText: "Nom d'emprunt";
+    }}
+  }}
+  Group {{
+    Anchor: (Top: 8, Height: 34);
+    LayoutMode: Left;
+    {tbtn("OcAliasOk", "Prendre ce nom", 220, 34, "gold")}
+    Group {{ Anchor: (Width: 8); }}
+    {tbtn("OcAliasOff", "Reprendre mon vrai nom", 240, 34, "plain")}
+  }}
+  Group {{ Anchor: (Height: 22); }}
+{indent(section("Rendre son titre"), 2)}
+  {lbl2(None, 12, "#878e9c", "VerticalAlignment: Center, Wrap: true", "Top: 6, Height: 40", "OcRenounceWarn")}
+  Group {{
+    Anchor: (Top: 8, Height: 36);
+    LayoutMode: Left;
+    Group {{ FlexWeight: 1; }}
+    {tbtn("OcRenounce", "Rendre mon titre", 260, 36, "danger")}
+  }}
+}}'''
+
+    left_body = f'''{holder}
+{pick}
+{selfc}'''
+    charge = "\n".join(f'''Group {{
+  Anchor: (Height: 58);
+  LayoutMode: Left;
+  Background: {"#ffffff(0.035)" if i % 2 == 0 else "#000000(0)"};
+  Padding: (Horizontal: 8);
+  Group {{ Anchor: (Width: 8, Height: 8, Top: 25); Background: "CardOrn.png"; }}
+  {lbl2(t, 12, "#c4ccd8", "VerticalAlignment: Center, Wrap: true", "Left: 10")}
+}}''' for i, t in enumerate(OC_CHARGE))
+    right_body = f'''{charge}
+Group {{ FlexWeight: 1; }}
+Group {{ Anchor: (Height: 1); Background: #e8b34f(0.3); }}
+{lbl2(None, 13, "#f2c45e", "HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true", "Top: 8, Height: 40", "OcStatus")}
+{lbl2(None, 11, "#8a94a8", "HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true", "Height: 34", "OcOther")}'''
+    body_h = 860 - 96 - 12 - 74 - 12 - 8
+    bottom = f'''Group {{
+  Anchor: (Height: {body_h});
+  LayoutMode: Left;
+{indent(card("Votre Observateur", left_body, f"Width: {LEFT_W}, Height: {body_h}", title_id="OcCardTitle", pad="Horizontal: 18, Top: 12, Bottom: 14"), 2)}
+  Group {{ Anchor: (Width: 12); }}
+{indent(card("La charge", right_body, f"Width: {RIGHT_W}, Height: {body_h}", pad="Horizontal: 14, Top: 10, Bottom: 10"), 2)}
 }}'''
     # 2026-11-19 (demande de l'utilisateur) : panneau du menu Systeme, a droite des onglets, plus une fenetre a part
     return f'''{TAB_BEGIN}
 Group #TabObservateur {{
   LayoutMode: Top;
   Visible: false;
-  Padding: (Horizontal: 10, Top: 6);
 
   // Cour de l'Observateur (classes/observateur/ObservateurCourTab) : souverain et Observateur.
   // Genere par scripts/observateur/gen_ui.py (cour) : modifier le script, pas ce bloc.
-{ind(content, 2)}
+{ind(banner, 2)}
+  Group {{ Anchor: (Height: 12); }}
+{ind(tiles, 2)}
+  Group {{ Anchor: (Height: 12); }}
+{ind(bottom, 2)}
 }}
 {TAB_END}'''
 
@@ -696,6 +807,9 @@ def inject_cour(block):
         text = text.replace(anchor, block + '\n\n' + anchor, 1)
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(text)
+    import importlib.util as _ilu  # polices grossies (scripts/system/ui_textes.py, 2026-12-01)
+    _spec = _ilu.spec_from_file_location("ui_textes", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../system/ui_textes.py"))
+    _ut = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_ut); _ut.apply(path)
     print('injecte dans', os.path.relpath(path, ROOT))
 
 

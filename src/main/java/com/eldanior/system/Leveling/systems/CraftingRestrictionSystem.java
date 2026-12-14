@@ -25,8 +25,9 @@ import java.util.Map;
 /**
  * Restriction d'acces aux benchs d'artisanat.
  *
- * - Bench_Furniture et Bench_Builders : LIBRE pour tous
- * - Autres benchs : necessite la competence specifique OU la competence "Artisanat" (passe-partout)
+ * - Etablis du jeu (Bench_WorkBench, Bench_Furnace, feu de camp...) : BLOQUES pour tous depuis le 2026-12-07 ; on fabrique
+ *   aux etablis d'atelier (ateliers/Etablis, EtabliEvents) ou chez le PNJ Artisan.
+ * - Etablis du mod portant un Bench du jeu (CraftingConfig.MOD_BENCHES, Forge Divine) : competence specifique OU Artisanat
  */
 public class CraftingRestrictionSystem extends EntityEventSystem<EntityStore, UseBlockEvent.Pre> {
 
@@ -68,21 +69,16 @@ public class CraftingRestrictionSystem extends EntityEventSystem<EntityStore, Us
 
         EldaniorLogger.debug("[Craft] Bench detecte: '" + benchName + "'");
 
-        // Verifier si c'est un bench bloque pour tout le monde
-        for (String blocked : CraftingConfig.BLOCKED_BENCHES) {
-            if (benchName.contains(blocked)) {
-                event.setCancelled(true);
-                NotificationHelper.sendNotification(netRef,
-                        "<color:red>Cet etabli est interdit !</color>",
-                        NotificationStyle.Warning);
-                return;
-            }
+        // Etablis du jeu : bloques pour tous (2026-12-07), seuls ceux du mod restent ouverts
+        if (!CraftingConfig.MOD_BENCHES.contains(benchName)) {
+            event.setCancelled(true);
+            NotificationHelper.sendNotification(netRef,
+                    "<color:red>Les établis du jeu ne servent plus.</color> Travaillez à un établi d'atelier (vendu par les "
+                            + "artisans) avec la compétence du métier, ou parlez à un artisan : il fabrique pour vous.",
+                    NotificationStyle.Warning);
+            return;
         }
-
-        // Verifier si c'est un bench libre
-        for (String freeBench : CraftingConfig.FREE_BENCHES) {
-            if (benchName.contains(freeBench)) return; // Libre pour tous
-        }
+        if (benchName.equals("bench_class_system")) return;                          // Statue des Classes : sa propre fenetre
 
         // Recuperer les donnees du joueur
         PlayerLevelData playerData = store.getComponent(playerEntityRef, EldaniorSystem.get().getPlayerLevelDataType());
@@ -94,8 +90,8 @@ public class CraftingRestrictionSystem extends EntityEventSystem<EntityStore, Us
             return;
         }
 
-        // Metier "Artisanat" (passe-partout) : acces a tous les etablis
-        if (playerData.hasMetier(Metier.ARTISANAT)) return;
+        // Metier "Artisanat" (passe-partout) : acces a tous les etablis, sauf la Forge divine (son metier seul)
+        if (!benchName.contains("forge_divine") && playerData.hasMetier(Metier.ARTISANAT)) return;
 
         // Chercher la competence specifique pour ce bench
         Metier requiredSkill = null;

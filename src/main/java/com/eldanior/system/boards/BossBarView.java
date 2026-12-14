@@ -35,7 +35,7 @@ public final class BossBarView {
         if (net == null || t == null) return;
         if (netId != net.getId()) { hide(); netId = net.getId(); }
         Vector3d at = t.getPosition();
-        UpdateBossBar show = new UpdateBossBar(netId, Message.raw(title).getFormattedMessage(), false, hard);
+        UpdateBossBar show = new UpdateBossBar(netId, Message.raw(title).getFormattedMessage(), false, hard, null);
         for (PlayerRef pr : Universe.get().getPlayers()) {
             Ref<EntityStore> pref = pr.getReference();
             boolean here = pref != null && pref.isValid() && pref.getStore().getExternalData().getWorld() == world;
@@ -55,7 +55,7 @@ public final class BossBarView {
 
     private static void hideFor(PlayerRef pr, int netId) {
         try {
-            pr.getPacketHandler().writeNoCache(new UpdateBossBar(netId, null, true, false));
+            pr.getPacketHandler().writeNoCache(new UpdateBossBar(netId, null, true, false, null));
         } catch (Exception ignored) { /* joueur deconnecte */ }
     }
 }

@@ -1,0 +1,17 @@
+{
+  "$Comment": "Peste : Perd 0,5 % de sa vie maximale par seconde et contamine les joueurs à moins de 4 blocs. Généré par scripts/statuts/gen_statuts.py (la mécanique est dans le package statuts).",
+  "Duration": 600,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#203000",
+    "EntityTopTint": "#6a8a10",
+    "Particles": [
+      {
+        "SystemId": "Weather_Posion_Smoke"
+      }
+    ]
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Eldanior/Statut_Peste.png"
+}

@@ -774,13 +774,16 @@ def ammo_model(item_id, kids, grip, layout=((0, 0, 1.0),), view=None, margin=0.1
     return icon
 
 
-def projectile_model(name, kids, light, trail):
-    """Modele en vol (le long de z) + asset de modele (traine, lumiere) + configuration de projectile neutre."""
+def projectile_model(name, make_kids, light, trail):
+    """Modele en vol (le long de z) + asset de modele (traine, lumiere) + configuration de projectile neutre.
+    make_kids est une FONCTION : les pieces doivent etre peintes APRES la creation de G.M, sinon leurs peintures partent
+    dans l'atlas du modele precedent et celui-ci reste vide (Obus_Divin.png en 512 x 0, refuse par le client, 2026-12-13)."""
     G.M = K.Model(name)
     G.M.reuse = True
-    root = G.pivot("Root", (0, 0, 0), G.qy(-90), kids)                       # x du modele -> z de vol
+    root = G.pivot("Root", (0, 0, 0), G.qy(-90), make_kids())                       # x du modele -> z de vol
     G.renumber(root)
     W, H, tex = G.M.texture()
+    assert H > 0, "atlas vide pour " + name
     out = os.path.join(RES, "Common", "Items", "Projectiles")
     os.makedirs(out, exist_ok=True)
     png.write(os.path.join(out, name + ".png"), W, H, tex)
@@ -867,7 +870,7 @@ def munitions():
     # projectiles en vol
     carrier("Projectile_Config_Balle_Mousquet", "Bullet_Blunderbuss")
     carrier("Projectile_Config_Balle_Sniper_Divine", "Balle_Divine")                       # traceur dore des balles divines
-    projectile_model("Obus_Divin", shell_parts(1.6),
+    projectile_model("Obus_Divin", lambda: shell_parts(1.6),
                      {"Color": "#9fd0ff", "Radius": 4},
                      {"TexturePath": "Trails/Gold.png", "LifeSpan": 6, "Roll": 0, "Start": {"Color": "rgba(#d8ecff, 0.9)", "Width": 0.25},
                       "End": {"Color": "rgba(#4080ff, 0)", "Width": 0}, "LightInfluence": 0, "Smooth": True, "RenderMode": "BlendLinear"})

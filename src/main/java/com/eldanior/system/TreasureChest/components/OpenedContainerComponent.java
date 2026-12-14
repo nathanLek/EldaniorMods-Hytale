@@ -10,9 +10,9 @@ import javax.annotation.Nullable;
 public class OpenedContainerComponent implements Component<EntityStore> {
 
     public static final BuilderCodec<OpenedContainerComponent> CODEC = BuilderCodec.builder(OpenedContainerComponent.class, OpenedContainerComponent::new)
-            .addField(new KeyedCodec<>("X", Codec.INTEGER), (d, v) -> d.x = v, (d) -> d.x)
-            .addField(new KeyedCodec<>("Y", Codec.INTEGER), (d, v) -> d.y = v, (d) -> d.y)
-            .addField(new KeyedCodec<>("Z", Codec.INTEGER), (d, v) -> d.z = v, (d) -> d.z)
+            .append(new KeyedCodec<>("X", Codec.INTEGER), (d, v) -> d.x = v, (d) -> d.x).add()
+            .append(new KeyedCodec<>("Y", Codec.INTEGER), (d, v) -> d.y = v, (d) -> d.y).add()
+            .append(new KeyedCodec<>("Z", Codec.INTEGER), (d, v) -> d.z = v, (d) -> d.z).add()
             .build();
 
     private int x;

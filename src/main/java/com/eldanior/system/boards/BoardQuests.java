@@ -35,8 +35,17 @@ public final class BoardQuests {
         save();
     }
 
-    /** Tableau casse : ses quetes ajoutees sont oubliees. */
-    public static void forget(String key) { if (ENTRIES.remove(key) != null) save(); }
+    /**
+     * 2026-12-07 : la cle est celle du bloc de base (avant : la case visee, differente selon l'endroit du tableau 3 x 3 vise).
+     * Reprend sous la cle de base les quetes enregistrees sous une case visee.
+     */
+    public static void move(String from, String to) {
+        if (from.equals(to) || ENTRIES.containsKey(to)) return;
+        String v = ENTRIES.remove(from);
+        if (v == null) return;
+        ENTRIES.put(to, v);
+        save();
+    }
 
     public static void init(Path pluginDataDir) {
         file = pluginDataDir.resolve("eldanior_data").resolve("board_quests.properties");

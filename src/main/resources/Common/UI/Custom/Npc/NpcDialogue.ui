@@ -1,0 +1,195 @@
+$C = "../Common.ui";
+
+// Dialogue cinematique avec un PNJ (guards/NpcTalkPage ; camera et HUD : guards/NpcDialogue).
+// Genere par scripts/npcs/gen_dialogue_pnj.py : modifier le script, pas ce fichier.
+Group {
+
+  // fondu noir qui monte du bas de l'ecran
+  Group { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 560); Background: "DlgFade.png"; }
+
+  Group {
+    Anchor: (Left: 0, Right: 0, Bottom: 28, Height: 520);
+    LayoutMode: Center;
+
+    Group #TalkBox {
+      Anchor: (Width: 900);
+      LayoutMode: Top;
+
+      // pousse le contenu en bas
+      Group { FlexWeight: 1; }
+
+      Label #TalkName {
+        Anchor: (Height: 34);
+        Style: (FontName: "Secondary", FontSize: 27, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #f6e2a8, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 16);
+      }
+      Group {
+        Anchor: (Top: 2, Height: 14);
+        LayoutMode: Center;
+        Group { Anchor: (Width: 420, Height: 14); Background: "DlgDivider.png"; }
+      }
+
+      Group {
+        Anchor: (Top: 12);
+        LayoutMode: Top;
+        Padding: (Left: 70, Right: 70);
+        Label #TalkText {
+          Style: (FontSize: 19, TextColor: #f2f3f6, Wrap: true, HorizontalAlignment: Center);
+        }
+      }
+
+      Group {
+        Anchor: (Top: 12);
+        LayoutMode: Top;
+      Group #TalkOptRow0 {
+        Anchor: (Top: 8, Height: 42);
+        LayoutMode: Center;
+        Visible: false;
+        Button #TalkOpt0 {
+          Anchor: (Width: 640);
+          LayoutMode: Left;
+          Padding: (Left: 14, Right: 16);
+          Style: (Default: (Background: (TexturePath: "DlgChoice.png", Border: 8)), Hovered: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Pressed: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
+          Group { Anchor: (Width: 20, Height: 20, Top: 11); Background: "DlgBubble.png"; }
+          Label #TalkOptTitle0 {
+            Anchor: (Width: 130, Left: 12);
+            Style: (FontSize: 17, RenderBold: true, TextColor: #f4efe2, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+          }
+          Label #TalkOptDesc0 {
+            FlexWeight: 1;
+            Style: (FontSize: 15, TextColor: #9aa4b6, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
+          }
+          Group { Anchor: (Width: 16, Height: 22, Top: 10, Left: 8); Background: "DlgMouse.png"; }
+        }
+      }
+      Group #TalkOptRow1 {
+        Anchor: (Top: 8, Height: 42);
+        LayoutMode: Center;
+        Visible: false;
+        Button #TalkOpt1 {
+          Anchor: (Width: 640);
+          LayoutMode: Left;
+          Padding: (Left: 14, Right: 16);
+          Style: (Default: (Background: (TexturePath: "DlgChoice.png", Border: 8)), Hovered: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Pressed: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
+          Group { Anchor: (Width: 20, Height: 20, Top: 11); Background: "DlgBubble.png"; }
+          Label #TalkOptTitle1 {
+            Anchor: (Width: 130, Left: 12);
+            Style: (FontSize: 17, RenderBold: true, TextColor: #f4efe2, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+          }
+          Label #TalkOptDesc1 {
+            FlexWeight: 1;
+            Style: (FontSize: 15, TextColor: #9aa4b6, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
+          }
+          Group { Anchor: (Width: 16, Height: 22, Top: 10, Left: 8); Background: "DlgMouse.png"; }
+        }
+      }
+      Group #TalkOptRow2 {
+        Anchor: (Top: 8, Height: 42);
+        LayoutMode: Center;
+        Visible: false;
+        Button #TalkOpt2 {
+          Anchor: (Width: 640);
+          LayoutMode: Left;
+          Padding: (Left: 14, Right: 16);
+          Style: (Default: (Background: (TexturePath: "DlgChoice.png", Border: 8)), Hovered: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Pressed: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
+          Group { Anchor: (Width: 20, Height: 20, Top: 11); Background: "DlgBubble.png"; }
+          Label #TalkOptTitle2 {
+            Anchor: (Width: 130, Left: 12);
+            Style: (FontSize: 17, RenderBold: true, TextColor: #f4efe2, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+          }
+          Label #TalkOptDesc2 {
+            FlexWeight: 1;
+            Style: (FontSize: 15, TextColor: #9aa4b6, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
+          }
+          Group { Anchor: (Width: 16, Height: 22, Top: 10, Left: 8); Background: "DlgMouse.png"; }
+        }
+      }
+      Group #TalkOptRow3 {
+        Anchor: (Top: 8, Height: 42);
+        LayoutMode: Center;
+        Visible: false;
+        Button #TalkOpt3 {
+          Anchor: (Width: 640);
+          LayoutMode: Left;
+          Padding: (Left: 14, Right: 16);
+          Style: (Default: (Background: (TexturePath: "DlgChoice.png", Border: 8)), Hovered: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Pressed: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
+          Group { Anchor: (Width: 20, Height: 20, Top: 11); Background: "DlgBubble.png"; }
+          Label #TalkOptTitle3 {
+            Anchor: (Width: 130, Left: 12);
+            Style: (FontSize: 17, RenderBold: true, TextColor: #f4efe2, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+          }
+          Label #TalkOptDesc3 {
+            FlexWeight: 1;
+            Style: (FontSize: 15, TextColor: #9aa4b6, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
+          }
+          Group { Anchor: (Width: 16, Height: 22, Top: 10, Left: 8); Background: "DlgMouse.png"; }
+        }
+      }
+      Group #TalkOptRow4 {
+        Anchor: (Top: 8, Height: 42);
+        LayoutMode: Center;
+        Visible: false;
+        Button #TalkOpt4 {
+          Anchor: (Width: 640);
+          LayoutMode: Left;
+          Padding: (Left: 14, Right: 16);
+          Style: (Default: (Background: (TexturePath: "DlgChoice.png", Border: 8)), Hovered: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Pressed: (Background: (TexturePath: "DlgChoiceHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
+          Group { Anchor: (Width: 20, Height: 20, Top: 11); Background: "DlgBubble.png"; }
+          Label #TalkOptTitle4 {
+            Anchor: (Width: 130, Left: 12);
+            Style: (FontSize: 17, RenderBold: true, TextColor: #f4efe2, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+          }
+          Label #TalkOptDesc4 {
+            FlexWeight: 1;
+            Style: (FontSize: 15, TextColor: #9aa4b6, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
+          }
+          Group { Anchor: (Width: 16, Height: 22, Top: 10, Left: 8); Background: "DlgMouse.png"; }
+        }
+      }
+      }
+
+      Group {
+        Anchor: (Top: 16, Height: 36);
+        LayoutMode: Center;
+
+        Button #TalkBye {
+          Anchor: (Width: 136, Height: 36);
+          LayoutMode: Left;
+          Padding: (Left: 6, Right: 6);
+          Style: (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.07)), Pressed: (Background: #ffffff(0.12)), Sounds: $C.@ButtonSounds);
+          Group {
+            Anchor: (Width: 50, Height: 26, Top: 5);
+            Background: (TexturePath: "DlgKey.png", Border: 8);
+            Label {
+              Anchor: (Left: 0, Top: 0, Width: 50, Height: 26);
+              Text: "Échap";
+              Style: (FontSize: 13, RenderBold: true, TextColor: #d9c79a, HorizontalAlignment: Center, VerticalAlignment: Center);
+            }
+          }
+          Label {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+            Text: "Partir";
+            Style: (FontSize: 19, TextColor: #b3a582, VerticalAlignment: Center);
+          }
+        }
+
+        Group #TalkNextGap { Anchor: (Width: 40); Visible: false; }
+
+        Button #TalkNext {
+          Anchor: (Width: 160, Height: 36);
+          LayoutMode: Left;
+          Padding: (Left: 8, Right: 6);
+          Visible: false;
+          Style: (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.07)), Pressed: (Background: #ffffff(0.12)), Sounds: $C.@ButtonSounds);
+          Group { Anchor: (Width: 16, Height: 22, Top: 7); Background: "DlgMouse.png"; }
+          Label {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+            Text: "Continuer";
+            Style: (FontSize: 19, TextColor: #f0dfaa, VerticalAlignment: Center);
+          }
+        }
+      }
+    }
+  }
+}

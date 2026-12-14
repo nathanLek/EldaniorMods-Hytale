@@ -84,6 +84,8 @@ public abstract class CardsPage extends InteractiveCustomUIPage<CardsPage.Data> 
 
     /** Etape affichee (0..STEPS-1), ou -1 sans barre d'etapes (alors headline() s'affiche a sa place). */
     protected int step() { return -1; }
+    /** Nombre d'etapes affichees (1..STEPS) ; les boutons d'etape au-dela sont caches. */
+    protected int stepCount() { return STEPS; }
     protected String stepName(int k) { return ""; }
     protected boolean stepReachable(int k) { return false; }
     protected boolean stepDone(int k) { return false; }
@@ -148,6 +150,8 @@ public abstract class CardsPage extends InteractiveCustomUIPage<CardsPage.Data> 
         ui.set("#AccHeadline.Visible", step < 0);
         if (step < 0) ui.set("#AccHeadline.Text", headline());
         else for (int k = 0; k < STEPS; k++) {
+            ui.set("#AccStep" + k + ".Visible", k < stepCount());
+            if (k >= stepCount()) continue;
             boolean cur = k == step, done = stepDone(k);
             ui.set("#AccStepLbl" + k + ".Text", stepName(k));
             ui.set("#AccStepLbl" + k + ".Style.TextColor", cur ? GOLD : stepReachable(k) ? TEXT : GREY);
@@ -297,7 +301,7 @@ public abstract class CardsPage extends InteractiveCustomUIPage<CardsPage.Data> 
             case "next" -> { if (offset + CARDS < cards.size()) { offset++; focus = Math.max(focus, offset); } }
             case "step" -> {
                 int k = parse(d.index);
-                if (k >= 0 && k != step() && stepReachable(k)) onStep(k);
+                if (k >= 0 && k < stepCount() && k != step() && stepReachable(k)) onStep(k);
             }
             case "back" -> { return onBack(ref, store); }
             case "alt" -> { return onAlt(ref, store); }

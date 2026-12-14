@@ -3,7 +3,6 @@ package com.eldanior.system.Leveling.systems;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.config.configs.StatConfig;
-import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
@@ -97,8 +96,9 @@ public class GlobalRegenSystem extends EntityTickingSystem<EntityStore> {
         float rate = config.getRegenRate();
         if (data != null) {
             for (PlayerLevelData.ActivePassive a : data.getActivePassiveEntries()) {
-                rate *= a.skill().getLogic().getRegenMultiplier(config, a.rank(), data.isSkillMastered(a.skill().name()));
+                rate *= a.skill().getLogic().getRegenMultiplier(config, a.rank(), data.isSkillMastered(a.skill().name()), data);
             }
+            rate *= com.eldanior.system.statuts.Statuts.regenMultiplier(data, config.name());   // Sang Maudit, Mana Fele, Saignement...
         }
         return (max * rate) / 20.0f;
     }

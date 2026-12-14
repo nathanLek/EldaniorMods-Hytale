@@ -121,6 +121,12 @@ leur description est dans leur item JSON.
 | Rune_VoileDeFumee | Ténèbres | Common | bombe fumigene (nuage Voile_Fumee r ~5) : invisible 3 s (modele dissous, Elda_InvisTotal), monstres a 8 blocs perdent la trace (attitude IGNORE + LockedTarget efface), premier coup +50 % (markEcho) (rune propre de l'Assassin) | `RuneSpell` `VoileDeFumee` |
 | Rune_PluieDeFleches | Combat | Common | maintenir pour bander l'arc (cast.hold, 0,6 s), relacher : 10 fleches (Arrow_Iron deplacees par le code) retombent en 1 s sur la zone visee (r 4, 20 blocs) : 18 chacune, 3 max par ennemi (rune propre de l'Archer) | `RuneSpell` `PluieDeFleches` |
 | Rune_LancerDePieces | Combat | Common | pieces d'or en cone 6 blocs : 45 + recul ; +5 or par ennemi touche tue dans les 1,5 s (ecriture differee de PlayerLevelData) (rune propre du Marchand) | `RuneSpell` `LancerDePieces` |
+| Rune_FrappeVortex | Combat | Uncommon | signature native de l'epee (Vortexstrike) : tournoiement 45 r 3 + recul, puis estoc en ruee 120 au premier ennemi devant (projete) ; etapes et effets vanilla dans cast.steps (Guerrier, Dragon) | `RuneSpell` `FrappeVortex` (+ `FrappeVortexEstoc`) |
+| Rune_LameRasoir | Combat | Uncommon | signature native des dagues (Razorstrike) : taillade 30, balayage large 30, fente 70 ; x1,5 dans le dos (Assassin, Dragon) | `RuneSpell` `LameRasoir` (+ `Balayage`, `Fente`) |
+| Rune_Fracas | Combat | Uncommon | signature native de la masse (Groundslam) : bond vanilla (ApplyForce WaitForGround), a l'atterrissage 100 r 4 + projection en l'air, sans degats de chute (Guerrier, Dragon) | `RuneSpell` `Fracas` (+ `FracasEnvol`) |
+| Rune_TourbillonAcier | Combat | Uncommon | signature native de la hache de bataille (Whirlwind) : 10 tours (Repeat vanilla) 7 r 3 chacun, revers final 30 r 3,5 (Guerrier, Dragon) | `RuneSpell` `TourbillonAcier` (+ `TourbillonAcierFin`) |
+| Rune_Volee | Combat | Uncommon | signature native de l'arc court (Volley) : maintenir, paliers 0 / 0,75 / 1,5 s (cast.hold.levels), 3 fleches en eventail 25 / 40 / 60, portee 25-45 (Archer, Dragon) | `RuneSpell` `Volee` (+ `VoleeBandee`, `VoleeTendue`) |
+| Rune_CarreauColossal | Combat | Uncommon | signature native de l'arbalete (BigArrow) : carreau geant 80 b/s, 60 blocs, traverse 3 ennemis (120 + gros recul), eclate contre un mur (Archer, Dragon) | `RuneSpell` `CarreauColossal` |
 | Rune_TransformationArme | Combat | Legendaire (200 mana, 600 s, exception : classe Mousquetaire) | mousquet legendaire en main (garde `Eldanior_ArmeLegendaireTenue` avant le cout, champ `gate` de la fiche) : 5 min sous une autre forme (Black Bess -> SARS, Green Colt -> Colts de cavalerie, Blue Tiger -> canon de char), puis retour au mousquet ; aucun effet visuel sur le personnage (rune de classe du Mousquetaire) | `RuneSpell` `TransformationArme` -> `ArmeTransfo.transform` |
 | Rune_KiEpee | Combat | Rare (bascule, 0 mana / 1 s) | Ki de l'Epee de la voie martiale Luo : clic = active / coupe, 3-8 mana/s (coupe a sec) ; armes a lame +8 a +50 %, Ki qui traverse l'armure, eclat au 4e coup, lames de Ki (Tenryumaru.kiBlade) des le palier 4, echo et parade des projectiles (6), fleur de Ki (7), coupe de zone (8) ; palier = VoieMartiale.tier | `RuneSpell` `KiEpee` |
 | Rune_MeditationMartiale | Combat | Rare (bascule, 0 mana / 1 s) | posture en tailleur (Luo_Gestes/Meditation), immobile et vulnerable, coupee par un coup ou un second clic ; +2 a +12 vie/mana/endurance par 10 s, +1 a +5 XP par 15 s selon le palier ; coupe le Ki | `RuneSpell` `MeditationMartiale` |
@@ -181,7 +187,7 @@ Ajouter un type : `rune_rules.json > types` (palette, mots-clés, teinte), `rune
 | Lumière | 3 | 0 | 9 | 7 | 4 ✔ | 0 | 1 |
 | Temps | 0 | 0 | 0 | 5 ✔ | 6 | 1 | 1 |
 | Espace | 0 | 0 | 1 | 0 | 6 ✔ | 1 | 1 |
-| Combat | 3 | 0 | 3 | 0 | 0 | 0 | 1 |
+| Combat | 3 | 6 ✔ | 3 | 0 | 0 | 0 | 1 |
 | Spatial | 1 | 0 | 0 | 5 ✔ | 4 ✔ | 2 ✔ | 1 |
 | Dragonic | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 

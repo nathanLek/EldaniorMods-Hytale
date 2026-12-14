@@ -5,7 +5,6 @@ import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.classes.ClassManager;
 import com.eldanior.system.classes.models.ClassModel;
 import com.eldanior.system.Leveling.utils.StatCalculator;
-import com.eldanior.system.config.UUIDExtractor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -24,8 +23,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
-public class SetClassCommand extends AbstractAsyncCommand {
+public final class SetClassCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> playerArg;
     private final RequiredArg<String> classIdArg;
@@ -46,7 +46,7 @@ public class SetClassCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderEntityStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderEntityStore.getExternalData()).getWorld();
+        World world = senderEntityStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String targetName = this.playerArg.get(ctx);
@@ -69,11 +69,11 @@ public class SetClassCommand extends AbstractAsyncCommand {
                     return;
                 }
 
-                UUID targetUUID = UUIDExtractor.getUUID(targetRef);
+                UUID targetUUID = targetRef.getUuid();
 
                 PlayerRef targetPlayer = Universe.get().getPlayer(targetUUID);
                 if (targetPlayer == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Erreur : Le joueur doit être connecté."));
+                    Players.send(sender, Message.raw("Erreur : Le joueur doit être connecté."));
                     return;
                 }
 
@@ -88,8 +88,8 @@ public class SetClassCommand extends AbstractAsyncCommand {
 
                 ClassModel model = ClassManager.get(classId.toLowerCase());
                 if (model == null) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Erreur : Classe '" + classId + "' inconnue."));
-                    sender.getPlayerRef().sendMessage(Message.raw("IDs réellement chargés : " + ClassManager.getAvailableIds()));
+                    Players.send(sender, Message.raw("Erreur : Classe '" + classId + "' inconnue."));
+                    Players.send(sender, Message.raw("IDs réellement chargés : " + ClassManager.getAvailableIds()));
                     return;
                 }
 
@@ -105,7 +105,7 @@ public class SetClassCommand extends AbstractAsyncCommand {
                 store.putComponent(ref, type, data);
                 StatCalculator.updatePlayerStats(ref, store, data);
 
-                sender.getPlayerRef().sendMessage(Message.raw("Succès : " + targetName + " est maintenant " + model.getDisplayName() + " (Skills mis à jour)"));
+                Players.send(sender, Message.raw("Succès : " + targetName + " est maintenant " + model.getDisplayName() + " (Skills mis à jour)"));
                 targetPlayer.sendMessage(Message.raw("Votre classe a été changée en : " + model.getDisplayName()));
 
             } catch (Exception e) {

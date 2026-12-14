@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import javax.annotation.Nonnull;
 import java.util.Objects;
@@ -28,7 +28,7 @@ public class MobVirtualHPSystem extends EntityTickingSystem<EntityStore> {
         Ref<EntityStore> mobRef = chunk.getReferenceTo(index);
         if (!mobRef.isValid()) return;
 
-        NPCEntity npc = store.getComponent(mobRef, Objects.requireNonNull(NPCEntity.getComponentType()));
+        NPCComponent npc = store.getComponent(mobRef, Objects.requireNonNull(NPCComponent.getComponentType()));
         if (npc == null || com.eldanior.system.skills.runes.spells.RuneSpellRuntime.isSummonRole(npc.getNPCTypeId())) return;   // copies des sorts : PV et apparence geres par le sort
 
         ComponentType<EntityStore, MobLevelData> mobLevelType = EldaniorSystem.get().getMobLevelDataType();
@@ -64,7 +64,7 @@ public class MobVirtualHPSystem extends EntityTickingSystem<EntityStore> {
         MobLevelData mobLevelData = new MobLevelData(level, mobTypeId, true);
         commandBuffer.putComponent(mobRef, mobLevelType, mobLevelData);
 
-        System.out.println("✅ [" + mobTypeId + "] Lv." + level +
+        if (com.eldanior.system.config.EldaniorLogger.isDebugMode()) com.eldanior.system.config.EldaniorLogger.debug("[" + mobTypeId + "] Lv." + level +
                 " | Base HP: " + baseHP +
                 " | HP virtuels: " + getVirtualMaxHP(level, baseHP) +
                 " | XP:" + xpReward +
@@ -83,6 +83,6 @@ public class MobVirtualHPSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Objects.requireNonNull(NPCEntity.getComponentType());
+        return Objects.requireNonNull(NPCComponent.getComponentType());
     }
 }

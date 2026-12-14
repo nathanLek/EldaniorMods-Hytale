@@ -2,7 +2,6 @@ package com.eldanior.system.quest.chapitres;
 
 import com.eldanior.system.classes.definitions.luo.VoieMartiale;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.luo.LuoClans;
 import com.eldanior.system.quest.PlayerQuest;
 import com.eldanior.system.quest.QuestCategory;
 import com.eldanior.system.quest.QuestDifficulty;
@@ -16,6 +15,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.eldanior.system.territory.hub.Hub;
+import com.eldanior.system.util.Players;
 
 /**
  * Quetes de PNJ presentees comme la fenetre Chapitres du jeu (2026-11-12, demande de l'utilisateur, test sur le Sensei).
@@ -36,7 +37,7 @@ public final class ChapterQuests {
 
     // ==================== MODELE ====================
 
-    /** Theme d'illustration d'une carte (images Quest/ChapArt<Theme>*.png, scripts/quetes/gen_chapitres_ui.py). */
+    /* Theme d'illustration d'une carte (images Quest/ChapArt<Theme>*.png, scripts/quetes/gen_chapitres_ui.py). */
     /**
      * TRONE (2026-11-14) : salle du trone du Roi Fou, quete principale. DOJO, VENT, BRIGANDS, TRORK, SENSEI (2026-11-14) :
      * une illustration par etape des Epreuves du Dojo. Nouvelle quete : skill quest-creation (une image par etape).
@@ -45,7 +46,11 @@ public final class ChapterQuests {
         /** Quetes des PNJ de metier (QuetesMetiers, 2026-11-14), une par etape. */
         LISIERE, MARAIS, FORGE, DUNES, OUTLANDERS, ARENE, VIDE, OMBRE,
         /** Quete du Roi (QueteRoi, 2026-11-14) : rumeurs, hameau envahi, foret d'azur, mine. */
-        RUMEURS, HAMEAU, AZUR, MINE }
+        RUMEURS, HAMEAU, AZUR, MINE,
+        /** Quete Tutoriel (2026-12-03) : la statue des classes, le Guide a la lanterne et le nouveau venu. */
+        GUIDE,
+        /** Tutoriel du Hub (2026-12-09), une par etape : habitants, tableaux, mine, foret, arene, gardien du portail. */
+        HABITANTS, TABLEAUX, GALERIE, BOSQUET, CIRQUE, PORTAIL }
 
     /** Type de quete : titre des cartes, « Quete secondaire 1 » (2026-11-13). */
     public enum MissionType {
@@ -75,21 +80,31 @@ public final class ChapterQuests {
         MissionType(String label, String color) { this.label = label; this.color = color; }
     }
 
-    /**
+    /*
      * ITEM : objets apportes (retires au rendu). LEVEL : niveau. KILL : monstres. DUEL_SENSEI : vaincre le Sensei.
      * DUEL_RANK : vaincre en duel `amount` PNJ postes differents, du type `target` (GuardType : DISCIPLE, SENSEI) et du rang
      * martial `rank` (2 Disciple ... 6 Saint) ; le Sensei en designe un (propose), le joueur va le defier (service Duel).
      * progress = nombre de vaincus, PlayerQuest.extra = leurs postes.
      */
-    /** DAILY : quete journaliere du tirage du jour (QuestManager), avancement et rendu par son propre systeme. */
-    /** DUEL_PLAYER (2026-11-14) : duels gagnes contre des JOUEURS (duel/DuelManager), a ne pas confondre avec DUEL_RANK/SENSEI. */
-    /** GUILDE (2026-11-19) : avancement de la guilde du joueur sur un contrat de la semaine (GuildQuests), target = son index. */
-    public enum Kind { ITEM, LEVEL, KILL, DUEL_SENSEI, DUEL_RANK, DUEL_PLAYER, PRIME, DAILY, GUILDE }
+    /* DAILY : quete journaliere du tirage du jour (QuestManager), avancement et rendu par son propre systeme. */
+    /* DUEL_PLAYER (2026-11-14) : duels gagnes contre des JOUEURS (duel/DuelManager), a ne pas confondre avec DUEL_RANK/SENSEI. */
+    /* GUILDE (2026-11-19) : avancement de la guilde du joueur sur un contrat de la semaine (GuildQuests), target = son index. */
+    /*
+     * TALK (2026-12-03) : parler a un PNJ poste du type `target` (nom d'un GuardType, ex. « TUTORIEL ») ; l'acte est rendu
+     * aussitot, sans passer par un donneur (TalkQuests.onTalk). La fleche sous la boussole mene au plus proche.
+     */
+    /**
+     * VISIT (2026-12-09, tutoriel du Hub) : se rendre a un lieu du Hub (target = cle de territory.hub.Hub.Lieu : mine, foret,
+     * arene) ou consulter un tableau (target = TutorielHub.TABLEAU). TALK accepte aussi deux cibles du tutoriel :
+     * TutorielHub.HUB (PNJ differents du Hub) et TutorielHub.PORTAIL (Gardien du portail du Hub).
+     */
+    public enum Kind { ITEM, LEVEL, KILL, DUEL_SENSEI, DUEL_RANK, DUEL_PLAYER, PRIME, DAILY, GUILDE, TALK, VISIT }
 
     public record Objective(Kind kind, String target, int amount, String label, int rank) {
         public Objective(Kind kind, String target, int amount, String label) { this(kind, target, amount, label, 0); }
         public boolean counted() {
-            return kind == Kind.KILL || kind == Kind.DUEL_SENSEI || kind == Kind.DUEL_RANK || kind == Kind.DUEL_PLAYER || kind == Kind.PRIME;
+            return kind == Kind.KILL || kind == Kind.DUEL_SENSEI || kind == Kind.DUEL_RANK || kind == Kind.DUEL_PLAYER || kind == Kind.PRIME
+                    || kind == Kind.TALK || kind == Kind.VISIT;
         }
     }
 
@@ -292,6 +307,7 @@ public final class ChapterQuests {
     public static final String GUILDE = "guilde";
 
     static {
+        register(tutoriel());                                                         // 1re quete de tout nouveau joueur (2026-12-03)
         register(senseiEpreuves());
         register(dresseurOeuf());
         for (Chain c : library()) register(c);
@@ -366,7 +382,7 @@ public final class ChapterQuests {
                 var ref = pr.getReference();
                 if (ref == null || !ref.isValid()) continue;
                 var world = ref.getStore().getExternalData().getWorld();
-                UUID me = com.eldanior.system.config.UUIDExtractor.getUUID(pr);
+                UUID me = pr.getUuid();
                 Runnable job = () -> {
                     if (!ref.isValid() || purgeMain(me) == 0) return;
                     PlayerLevelData d = ref.getStore().getComponent(ref, type);
@@ -409,7 +425,7 @@ public final class ChapterQuests {
     private static final java.util.regex.Pattern PLACE = java.util.regex.Pattern.compile("\\{lieu:([A-Za-z0-9_]+)\\}");
 
     /**
-     * Textes d'une quete : « {lieu:<chaine>} » devient le lieu-dit du PNJ qui donne cette chaine (2026-11-14 : le donneur dit
+     * Textes d'une quete : « {lieu:&lt;chaine>} » devient le lieu-dit du PNJ qui donne cette chaine (2026-11-14 : le donneur dit
      * pres de quel lieu vit le temoin suivant ; pas de distance ni de direction). Le PNJ est celui a qui un admin l'a ajoutee
      * (carte « + »).
      */
@@ -438,7 +454,7 @@ public final class ChapterQuests {
 
     static final String BOKKEN = "Eldanior_Weapon_Sword_Katana_Bokken";
 
-    /**
+    /*
      * Epreuves du Dojo (2026-11-13, demandees par l'utilisateur) : une quete par palier de la voie martiale, recompensee par le
      * manuel du palier suivant (les manuels ne sont plus donnes aux promotions, RuneManager.grantClassRunes) :
      *   1 Apprenti : vaincre 3 disciples differents (rang Disciple) ;  2 Disciple : chasser des betes rapides qui fuient ;
@@ -446,7 +462,77 @@ public final class ChapterQuests {
      *   du niveau de la promotion suivante (400 : Trork) ;  5 Grand Maitre : vaincre le Sensei en duel.
      * Textes dits par le Sensei.
      */
-    /** Donneur des quetes du Dresseur de betes (NpcServices.chapterGiver : commercant de metier DRESSEUR). */
+    /* Donneur des quetes du Dresseur de betes (NpcServices.chapterGiver : commercant de metier DRESSEUR). */
+    // ==================== QUETE TUTORIEL (2026-12-03) ====================
+
+    /** Chaine et donneur de la quete Tutoriel : demarree d'office apres le choix de classe de l'accueil (TalkQuests). */
+    public static final String TUTORIEL = "tutoriel_guide", TUTORIEL_GIVER = "tutoriel";
+
+    /**
+     * Quete Tutoriel « Le Guide des voyageurs » (exclusive, F) : la voix de la Gardienne de la statue des classes envoie le
+     * nouveau joueur parler au Guide (PNJ Tutoriel) ; la fleche sous la boussole le mene au Guide le plus proche. Rendue des
+     * qu'il lui parle (TALK).
+     */
+    private static Chain tutoriel() {
+        return new Chain(TUTORIEL, TUTORIEL_GIVER, "Tutoriel", "Bench_Class_System", MissionType.EXCLUSIVE)
+                .act("Le Guide des voyageurs", Art.GUIDE, QuestDifficulty.F, 0,
+                        "« Les runes t'ont choisi, voyageur, et te voici sur ta voie. Mais nul ne part sur les routes "
+                                + "d'Eldanior sans avoir écouté le Guide. Il connaît chaque ruelle du royaume, chaque geste "
+                                + "utile et chaque piège à éviter. Va le trouver : la flèche sous ta boussole te montrera le "
+                                + "chemin. »",
+                        List.of("« Approche-toi de lui et parle-lui avec la touche F. »",
+                                "« Écoute-le jusqu'au bout : il t'apprendra les menus, le combat et tes premiers pas. »"),
+                        List.of(new Objective(Kind.TALK, "TUTORIEL", 1, "Parler au Guide")),
+                        List.of(Reward.xp(300), Reward.money(100)))
+                // ---- Tutoriel du Hub (2026-12-09, idee de l'utilisateur) : le Guide enchaine ces etapes d'office ; chacune se
+                // valide seule (TutorielHub), sans revenir le voir ; la derniere ouvre le portail du Hub. ----
+                .act("Les Habitants du Hub", Art.HABITANTS, QuestDifficulty.F, 0,
+                        "« Bien. Avant de te lâcher sur les routes, fais connaissance avec ceux qui vivent ici. Chacun a son "
+                                + "métier et son savoir : le jour où tu auras besoin d'eux, tu sauras à qui t'adresser. »",
+                        List.of("« Parle à trois habitants différents du Hub, avec la touche F. »",
+                                "« Les icônes au-dessus de leur nom disent ce qu'ils proposent : bourse = boutique, « ! » = quête. »"),
+                        List.of(new Objective(Kind.TALK, TutorielHub.HUB, 3, "Parler à 3 habitants du Hub")),
+                        List.of(Reward.xp(60)))
+                .act("Les Tableaux des Quêtes", Art.TABLEAUX, QuestDifficulty.F, 0,
+                        "« Les quêtes ne tombent pas du ciel : on les cloue aux tableaux. Chaque affiche est une quête à "
+                                + "prendre ; elles changent chaque jour. Il y a aussi les primes et les contrats de guilde. »",
+                        List.of("« Approche-toi d'un tableau et appuie sur F pour le consulter. »",
+                                "« Le picto de l'affiche dit ce qu'on attend de toi : une patte pour la chasse, une pioche pour la mine… »"),
+                        List.of(new Objective(Kind.VISIT, TutorielHub.TABLEAU, 1, "Consulter un tableau des quêtes")),
+                        List.of(Reward.xp(60)))
+                .act("La Mine du Hub", Art.GALERIE, QuestDifficulty.F, 0,
+                        "« Tout bon équipement commence au fond d'une mine. Le cuivre, mêlé à l'étain, donne le bronze de tes "
+                                + "premières armes. Descends à la mine et rapporte-moi de quoi forger. »",
+                        List.of("« Frappe les veines de minerai avec une pioche. »",
+                                "« Garde ton minerai : un forgeron en fera des lingots. »"),
+                        List.of(new Objective(Kind.VISIT, Hub.Lieu.MINE.key, 1, "Se rendre à la mine"),
+                                new Objective(Kind.ITEM, "Ore_Copper", 5, "Extraire 5 minerais de cuivre")),
+                        List.of(Reward.xp(60)))
+                .act("La Forêt du Hub", Art.BOSQUET, QuestDifficulty.F, 0,
+                        "« Du bois, il en faut pour tout : établis, manches d'outils, maisons. La forêt du Hub est là pour "
+                                + "ça. Abats quelques arbres, sans t'éloigner. »",
+                        List.of("« Une hache coupe bien plus vite qu'une main nue. »",
+                                "« Le bois sert à presque toutes les recettes des artisans. »"),
+                        List.of(new Objective(Kind.VISIT, Hub.Lieu.FORET.key, 1, "Se rendre à la forêt"),
+                                new Objective(Kind.ITEM, "_Trunk", 10, "Couper 10 bûches")),
+                        List.of(Reward.xp(60)))
+                .act("L'Arène", Art.CIRQUE, QuestDifficulty.F, 0,
+                        "« Ici, on règle ses différends à la loyale. Les duels entre voyageurs se gagnent à l'arène, et les "
+                                + "classements de duel sont affichés au mur. Va voir l'endroit. »",
+                        List.of("« Pour défier quelqu'un : F sur un joueur, puis « Duel ». »",
+                                "« Un duel ne coûte ni ta vie ni tes objets. »"),
+                        List.of(new Objective(Kind.VISIT, Hub.Lieu.ARENE.key, 1, "Visiter l'arène")),
+                        List.of(Reward.xp(60)))
+                .act("Le Gardien du Portail", Art.PORTAIL, QuestDifficulty.F, 0,
+                        "« Tu en sais assez pour faire tes premiers pas. Le Gardien du portail t'attend près du grand portail. "
+                                + "Parle-lui : il l'ouvrira pour toi, et le royaume d'Eldanior sera à toi. Mais une fois passé, "
+                                + "on ne revient pas au Hub. »",
+                        List.of("« Prends le temps d'acheter ce qu'il te faut avant de partir. »",
+                                "« Le portail reste fermé tant que le Gardien ne l'a pas ouvert pour toi. »"),
+                        List.of(new Objective(Kind.TALK, TutorielHub.PORTAIL, 1, "Parler au Gardien du portail")),
+                        List.of(Reward.xp(300), Reward.money(200)));
+    }
+
     public static final String DRESSEUR = "dresseur";
     /** Delai avant de refaire « Un Oeuf venu d'ailleurs » : 3 mois (test : 5 min, demande de l'utilisateur, 2026-11-13). */
     static final boolean DRESSEUR_TEST = true;
@@ -648,8 +734,8 @@ public final class ChapterQuests {
         int have = switch (o.kind()) {
             case ITEM -> player != null ? QuestManager.countItemInInventory(player, o.target()) : 0;
             case LEVEL -> data != null ? data.getLevel() : 0;
-            case KILL, DUEL_SENSEI, DUEL_RANK, DUEL_PLAYER, PRIME -> pq != null ? pq.getProgress() : 0;
-            case GUILDE -> player != null ? GuildQuests.progress(player.getPlayerRef().getUuid(), o) : 0;   // avancement de sa guilde
+            case KILL, DUEL_SENSEI, DUEL_RANK, DUEL_PLAYER, PRIME, TALK, VISIT -> pq != null ? pq.getProgress() : 0;
+            case GUILDE -> player != null ? GuildQuests.progress(Players.uuid(player), o) : 0;   // avancement de sa guilde
             case DAILY -> {                                                             // minage, recolte : objets du sac
                 QuestModel m = QuestManager.getQuest(o.target());
                 if (pq != null && pq.isCompleted()) yield o.amount();
@@ -683,7 +769,7 @@ public final class ChapterQuests {
         });
     }
 
-    /** Un joueur a gagne un duel d'entrainement contre un Sensei (SenseiDuel). */
+    /* Un joueur a gagne un duel d'entrainement contre un Sensei (SenseiDuel). */
     /** Un joueur a gagne un duel contre un autre JOUEUR (DuelManager -> QuestManager.onDuelWin, 2026-11-14). */
     public static void onPlayerDuelWon(UUID me) {
         if (me == null) return;

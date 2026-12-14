@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Rune de l'Incarnation de l'Ame (Luo, Legendaire, Maitre Supreme, voie martiale, 2026-11-10) : l'ame du lanceur se detache et
+ * Rune de l'Incarnation de l'Ame (Luo, Legendaire, Dieu Martial depuis le 2026-11-29, voie martiale, 2026-11-10) : l'ame du lanceur se detache et
  * combat a ses cotes. 1 double spirituel (2 au Dieu Martial) pendant 25 s (30 s au Dieu Martial) : vrai PNJ copie du lanceur
  * (modele, skin, nom, arme de corps a corps ; roles des clones de la Rune de Clonage), corps de Ki blanc nacre (effet
  * Incarnation_Ame rafraichi : translucide, ModelVFX Ame_Spectrale), 60 % de la vie maximale du lanceur. Contrairement aux clones, il est autonome des le depart : il

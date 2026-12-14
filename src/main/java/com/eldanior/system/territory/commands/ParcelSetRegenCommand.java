@@ -1,7 +1,6 @@
 package com.eldanior.system.territory.commands;
 
 import com.eldanior.system.territory.*;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -19,11 +18,12 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import com.eldanior.system.util.Players;
 
 /**
- * /es psetregen <secondes> — Definir le delai de regeneration (mine/farm/forest, admin)
+ * /es psetregen &lt;secondes> — Definir le delai de regeneration (mine/farm/forest, admin)
  */
-public class ParcelSetRegenCommand extends AbstractAsyncCommand {
+public final class ParcelSetRegenCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> delayArg;
 
@@ -41,7 +41,7 @@ public class ParcelSetRegenCommand extends AbstractAsyncCommand {
         if (senderEntityRef == null || !senderEntityRef.isValid()) return CompletableFuture.completedFuture(null);
 
         Store<EntityStore> senderStore = senderEntityRef.getStore();
-        World world = ((EntityStore) senderStore.getExternalData()).getWorld();
+        World world = senderStore.getExternalData().getWorld();
         if (world == null) return CompletableFuture.completedFuture(null);
 
         String capturedDelay = this.delayArg.get(ctx);
@@ -52,19 +52,19 @@ public class ParcelSetRegenCommand extends AbstractAsyncCommand {
                 Player sender = senderStore.getComponent(senderEntityRef, Player.getComponentType());
                 if (senderRef == null || sender == null) return;
 
-                UUID senderUUID = UUIDExtractor.getUUID(senderRef);
+                UUID senderUUID = senderRef.getUuid();
                 if (senderUUID == null) return;
                 boolean isAdmin = senderRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
 
                 if (!isAdmin) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Commande admin uniquement."));
+                    Players.send(sender, Message.raw("Commande admin uniquement."));
                     return;
                 }
 
                 int delaySec;
                 try { delaySec = Integer.parseInt(capturedDelay); }
                 catch (NumberFormatException e) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Usage: /es psetregen <secondes>"));
+                    Players.send(sender, Message.raw("Usage: /es psetregen <secondes>"));
                     return;
                 }
 
@@ -75,12 +75,12 @@ public class ParcelSetRegenCommand extends AbstractAsyncCommand {
                 Vector3d pos = transform.getPosition();
                 ParcelData parcel = ParcelManager.getParcelAt(sender.getWorld().getName(), pos.x, pos.y, pos.z);
                 if (parcel == null || (parcel.getType() != ParcelType.FARM && parcel.getType() != ParcelType.MINE && parcel.getType() != ParcelType.FOREST)) {
-                    sender.getPlayerRef().sendMessage(Message.raw("Vous devez etre dans une mine, farm ou foret."));
+                    Players.send(sender, Message.raw("Vous devez etre dans une mine, farm ou foret."));
                     return;
                 }
                 parcel.setRegenDelaySec(delaySec);
                 ParcelManager.save();
-                sender.getPlayerRef().sendMessage(Message.raw("Delai de regeneration de " + parcel.getName() + " defini a " + delaySec + "s"));
+                Players.send(sender, Message.raw("Delai de regeneration de " + parcel.getName() + " defini a " + delaySec + "s"));
             } catch (Exception e) {
                 e.printStackTrace();
             }

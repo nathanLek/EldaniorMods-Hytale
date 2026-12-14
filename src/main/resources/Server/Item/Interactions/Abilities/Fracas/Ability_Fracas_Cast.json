@@ -1,0 +1,190 @@
+{
+  "$Comment": "Rune de Fracas : incantation en etapes (cast.steps), sort(s) Java RuneSpell aux instants des coups. Genere par rune_tool.py, cout : start.",
+  "Type": "StatsCondition",
+  "UseAbilityCost": true,
+  "Failed": "Ability_Cast_Fail",
+  "Next": {
+    "Type": "Parallel",
+    "Interactions": [
+      {
+        "Interactions": [
+          {
+            "Type": "ApplyEffect",
+            "EffectId": "Mace_Signature"
+          },
+          {
+            "Type": "RuneSpell",
+            "RunTime": 0.05,
+            "Spell": "FracasEnvol"
+          },
+          {
+            "Type": "ApplyForce",
+            "Effects": {
+              "ItemAnimationId": "SwingDownChargedFalling",
+              "WorldSoundEventId": "SFX_Mace_T2_Signature_Launch",
+              "LocalSoundEventId": "SFX_Mace_T2_Signature_Launch_Local",
+              "CameraEffect": "Mace_Jump",
+              "Particles": [
+                {
+                  "SystemId": "Mace_Signature_Cast",
+                  "DetachedFromModel": true
+                },
+                {
+                  "SystemId": "Mace_Signature_Cast_End"
+                }
+              ],
+              "Trails": [
+                {
+                  "TrailId": "Mace_Signature",
+                  "TargetEntityPart": "PrimaryItem",
+                  "TargetNodeName": "Origin_Projectile",
+                  "PositionOffset": {
+                    "Y": -0.2
+                  }
+                },
+                {
+                  "TrailId": "Mace_Signature2",
+                  "RotationOffset": {
+                    "Roll": 90.0
+                  },
+                  "TargetEntityPart": "PrimaryItem",
+                  "TargetNodeName": "Origin_Projectile",
+                  "PositionOffset": {
+                    "Y": -0.2
+                  }
+                }
+              ],
+              "ItemPlayerAnimationsId": "Mace"
+            },
+            "Force": 20,
+            "Direction": {
+              "X": 0,
+              "Y": 4,
+              "Z": -1
+            },
+            "AdjustVertical": false,
+            "WaitForGround": true,
+            "ChangeVelocityType": "Set",
+            "VelocityConfig": {
+              "AirResistance": 0.97,
+              "AirResistanceMax": 0.96,
+              "GroundResistance": 0.94,
+              "GroundResistanceMax": 0.82,
+              "Threshold": 3.0,
+              "Style": "Exp"
+            }
+          },
+          {
+            "Type": "Simple",
+            "RunTime": 0.043
+          },
+          {
+            "Type": "Parallel",
+            "Interactions": [
+              {
+                "Interactions": [
+                  {
+                    "Type": "RuneSpell",
+                    "RunTime": 0.05,
+                    "Spell": "Fracas"
+                  }
+                ]
+              },
+              {
+                "Interactions": [
+                  {
+                    "Type": "Simple",
+                    "RunTime": 0.043,
+                    "Effects": {
+                      "ItemAnimationId": "SwingDownCharged",
+                      "WorldSoundEventId": "SFX_Mace_T2_Signature_Impact",
+                      "LocalSoundEventId": "SFX_Mace_T2_Signature_Impact_Local",
+                      "Particles": [
+                        {
+                          "SystemId": "Mace_Signature_Slash",
+                          "TargetEntityPart": "Entity",
+                          "TargetNodeName": "Hip",
+                          "PositionOffset": {
+                            "Y": 1.5,
+                            "Z": 0.5
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0
+                          }
+                        }
+                      ],
+                      "Trails": [
+                        {
+                          "TrailId": "Mace_Signature",
+                          "TargetEntityPart": "PrimaryItem",
+                          "TargetNodeName": "Origin_Projectile",
+                          "PositionOffset": {
+                            "Y": -0.2
+                          }
+                        },
+                        {
+                          "TrailId": "Mace_Signature2",
+                          "RotationOffset": {
+                            "Roll": 90.0
+                          },
+                          "TargetEntityPart": "PrimaryItem",
+                          "TargetNodeName": "Origin_Projectile",
+                          "PositionOffset": {
+                            "Y": -0.2
+                          }
+                        }
+                      ],
+                      "ItemPlayerAnimationsId": "Mace"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Type": "Simple",
+            "RunTime": 0.609,
+            "Effects": {
+              "Particles": [
+                {
+                  "SystemId": "Mace_Signature_Ground_Hit",
+                  "TargetEntityPart": "Entity",
+                  "TargetNodeName": "Hip",
+                  "PositionOffset": {
+                    "Y": 0.1
+                  }
+                }
+              ],
+              "CameraEffect": "Mace_Explode"
+            }
+          },
+          {
+            "Type": "Simple",
+            "RunTime": 0.05,
+            "Effects": {
+              "ItemPlayerAnimationsId": "Mace",
+              "ItemAnimationId": "SwingDownCharged",
+              "ClearAnimationOnFinish": true
+            }
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "TriggerCooldown",
+            "UseAbilityCooldown": true
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "ChangeStat",
+            "UseAbilityCost": true
+          }
+        ]
+      }
+    ]
+  }
+}

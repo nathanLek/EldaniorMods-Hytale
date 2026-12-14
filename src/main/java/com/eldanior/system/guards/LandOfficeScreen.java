@@ -3,7 +3,6 @@ package com.eldanior.system.guards;
 import com.eldanior.system.boards.BoardScreen;
 import com.eldanior.system.boards.BoardType;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.territory.LandOffice;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
@@ -79,7 +78,7 @@ public final class LandOfficeScreen extends BoardScreen {
     protected String purseLabel() { return "Votre compte"; }
 
     private UUID me() {
-        try { return UUIDExtractor.getUUID(playerRef); } catch (Exception e) { return null; }
+        try { return playerRef.getUuid(); } catch (Exception e) { return null; }
     }
 
     // ===== Listes =====

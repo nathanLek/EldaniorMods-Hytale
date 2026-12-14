@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
@@ -50,7 +50,7 @@ public class RoyalMageMagic extends EntityTickingSystem<EntityStore> {
                      @Nonnull CommandBuffer<EntityStore> cb) {
         Ref<EntityStore> mage = chunk.getReferenceTo(index);
         if (mage == null || !mage.isValid()) return;
-        NPCEntity npc = store.getComponent(mage, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(mage, NPCComponent.getComponentType());
         if (npc == null || !GuardType.MAGE_ROYAL.getRoleId().equals(npc.getRoleName())) return;
         long now = System.currentTimeMillis();
         Vector3d at = SpellFx.position(mage, store);
@@ -89,7 +89,7 @@ public class RoyalMageMagic extends EntityTickingSystem<EntityStore> {
         float bestRatio = 0.7f;
         int health = DefaultEntityStatTypes.getHealth();
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(at, HEAL_RANGE, store))) {
-            NPCEntity n = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent n = store.getComponent(e, NPCComponent.getComponentType());
             GuardType t = n != null ? GuardType.fromRole(n.getRoleName()) : null;
             if (t == null || !t.isGuard()) continue;
             EntityStatMap stats = store.getComponent(e, EntityStatsModule.get().getEntityStatMapComponentType());
@@ -143,7 +143,7 @@ public class RoyalMageMagic extends EntityTickingSystem<EntityStore> {
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(center, radius, store))) {
             if (e == null || !e.isValid() || e.equals(mage) || RuneSpellRuntime.isSummon(e)) continue;
             if (e.equals(locked)) { out.add(e); continue; }
-            NPCEntity n = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent n = store.getComponent(e, NPCComponent.getComponentType());
             if (n == null || GuardType.isAlly(n.getRoleName())) continue;                       // criminels : ennemis
             WorldSupport ws = WorldSupport.get(e, store);
             if (GuardType.isOutlaw(n.getRoleName()) || (ws != null && ws.getDefaultPlayerAttitude() == Attitude.HOSTILE)) out.add(e);
@@ -154,6 +154,6 @@ public class RoyalMageMagic extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 }

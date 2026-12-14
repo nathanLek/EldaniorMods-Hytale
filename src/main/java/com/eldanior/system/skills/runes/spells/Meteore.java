@@ -5,7 +5,6 @@ import com.eldanior.system.util.WorldBlockUtil;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -39,11 +38,6 @@ public final class Meteore implements RuneSpell {
         Vector3d impact = SpellFx.targetPoint(caster, store, RANGE, RANGE);
         Vector3d from = new Vector3d(impact).sub(SpellFx.forward(caster, store).mul(FALL_BACK)).add(0, FALL_HEIGHT, 0);   // arrive de derriere le lanceur
         return new Fall(impact, from, SpellFx.world(store), System.currentTimeMillis());
-    }
-
-    private static boolean solid(World world, int x, int y, int z) {
-        BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
-        return t != null && t.getMaterial() == BlockMaterial.Solid;
     }
 
     private static final class Fall implements Instance {
@@ -118,8 +112,8 @@ public final class Meteore implements RuneSpell {
                             }
                         } else if (h <= BURN_RADIUS) {                              // terre brulee sur la surface autour
                             for (int y = cy + 2; y >= cy - 2; y--) {
-                                if (!solid(world, x, y, z)) continue;
-                                if (!solid(world, x, y + 1, z)) {
+                                if (!WorldBlockUtil.isSolid(world, x, y, z)) continue;
+                                if (!WorldBlockUtil.isSolid(world, x, y + 1, z)) {
                                     BlockType t = WorldBlockUtil.getBlockType(world, x, y, z);
                                     if (t != null && t.getId().startsWith("Soil_")) carve(batch, x, y, z, BURNT);
                                 }
@@ -128,7 +122,7 @@ public final class Meteore implements RuneSpell {
                         }
                     }
                     int bottom = cy - 1;                                            // dernier bloc creuse au centre : roche en fusion dessous
-                    if (solid(world, cx, bottom - 1, cz)) carve(batch, cx, bottom - 1, cz, LAVA);
+                    if (WorldBlockUtil.isSolid(world, cx, bottom - 1, cz)) carve(batch, cx, bottom - 1, cz, LAVA);
                     TerrainRestore.save();
                 } catch (Exception e) {
                     EldaniorLogger.error("Meteore: cratere", e);

@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.eldanior.system.util.Players;
 
 /** Colere (Peche, PK) : +40 % de degats au-dessus de 70 % de vie ; chaque coup recu d'un joueur ajoute une charge de rage
  * (+5 % de degats, 6 charges, 10 s). */
@@ -26,7 +27,7 @@ public class Colere implements IPassiveCombatSkill {
         if (damage.isCancelled()) return false;
         float mult = 1f;
         if (PouvoirsDivins.healthRatio(attackerRef, store) > 0.70f) mult += 0.40f;
-        UUID self = PouvoirsDivins.uuid(attackerRef, store);
+        UUID self = Players.entityUuid(attackerRef, store);
         long[] rage = self != null ? RAGE.get(self) : null;
         if (rage != null && rage[1] > System.currentTimeMillis()) mult += 0.05f * rage[0];
         if (mult <= 1f) return false;
@@ -38,7 +39,7 @@ public class Colere implements IPassiveCombatSkill {
     public boolean onDefend(Damage damage, PlayerLevelData data, Store<EntityStore> store, Ref<EntityStore> attackerRef,
                             Ref<EntityStore> victimRef, int rank, boolean mastered) {
         if (damage.isCancelled() || !PouvoirsDivins.isPlayer(attackerRef, store)) return false;
-        UUID self = PouvoirsDivins.uuid(victimRef, store);
+        UUID self = Players.entityUuid(victimRef, store);
         if (self == null) return false;
         long now = System.currentTimeMillis();
         RAGE.compute(self, (k, r) -> {
@@ -47,7 +48,4 @@ public class Colere implements IPassiveCombatSkill {
         });
         return false;
     }
-
-    /** Oublie les charges d'un joueur deconnecte. */
-    public static void forget(UUID uuid) { RAGE.remove(uuid); }
 }

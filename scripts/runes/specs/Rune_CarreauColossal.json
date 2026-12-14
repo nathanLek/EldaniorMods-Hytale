@@ -1,0 +1,105 @@
+{
+  "$Comment": "Fiche de conception (modele : .claude/skills/rune-skills-system/templates/spec.json). Rune tiree d'une signature native d'arme (2026-12-13) : etapes et effets vanilla recopies dans cast.steps / cast.hold.levels.",
+  "id": "Rune_CarreauColossal",
+  "spell": "CarreauColossal",
+  "javaClass": "CarreauColossal",
+  "page": "rune_page_carreau_colossal",
+  "name": "Rune de Carreau Colossal",
+  "type": "Combat",
+  "rarity": "Uncommon",
+  "emblem": "CarreauColossal",
+  "classes": "archer, dragon",
+  "persistent": false,
+  "summary": "signature native de l'arbalete (BigArrow) : un carreau geant qui traverse trois ennemis et les repousse.",
+  "description": "Sort peu commun de combat (Archer, Dragon), d'après la signature de l'arbalète. Vous armez puis tirez un carreau géant qui file droit devant sur 60 blocs : il traverse jusqu'à 3 ennemis, inflige 120 dégâts à chacun et les repousse violemment. Un mur l'arrête. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un parchemin roulé autour d'un carreau de fer. Enseigne le Carreau Colossal des arbalétriers. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "animationSet": "Crossbow",
+    "charging": "ReloadCharged",
+    "release": "ShootCharged",
+    "costMoment": "start",
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.45,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Crossbow",
+          "ItemAnimationId": "ReloadCharged",
+          "WorldSoundEventId": "SFX_Hand_Crossbow_T2_Load",
+          "LocalSoundEventId": "SFX_Hand_Crossbow_T2_Load_Local"
+        },
+        "HorizontalSpeedMultiplier": 0.5
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.35,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Crossbow",
+                  "ItemAnimationId": "ShootCharged",
+                  "ClearAnimationOnFinish": true,
+                  "WorldSoundEventId": "SFX_Bow_T2_Signature_Shoot",
+                  "LocalSoundEventId": "SFX_Bow_T2_Signature_Shoot_Local"
+                },
+                "HorizontalSpeedMultiplier": 0.7
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "castTimeS": 0.45,
+    "animationTimeS": 0.8,
+    "range": 60,
+    "radius": "couloir de 1,2 bloc",
+    "targets": "jusqu'a 3 ennemis traverses",
+    "triggers": "clic de la rune equipee",
+    "characterAnimation": "Crossbow : ReloadCharged puis ShootCharged",
+    "castFx": "",
+    "executionFx": "carreau Arrow_Crossbow_Signature deplace par le code (80 b/s)",
+    "impactFx": "Impact_Daggers_Signature x1,5 sur les ennemis, Explosion_Big contre un mur",
+    "sounds": "SFX_Hand_Crossbow_T2_Load, SFX_Bow_T2_Signature_Shoot, SFX_Daggers_T2_Stab_Impact",
+    "effects": "120 Projectile par ennemi traverse (3 max), recul 16 vers l'avant",
+    "terrain": "aucun",
+    "persistentDurationS": 1,
+    "interruptions": "mur : le carreau s'arrete et eclate",
+    "restrictions": "archer, dragon",
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 0,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "synergies": "Volee (meme famille de tir)",
+    "edgeCases": "zone non chargee : le carreau disparait",
+    "limitations": "carreau porte par une config de projectile neutre, deplace et teste par le code"
+  }
+}

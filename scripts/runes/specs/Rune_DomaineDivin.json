@@ -1,5 +1,5 @@
 {
-  "$Comment": "Fiche de conception : competence de la voie martiale (classe Dieu Martial), validee le 2026-11-10 (docs/plan-clan-luo.md, B). Apprise par son manuel, aucun butin.",
+  "$Comment": "Fiche de conception : competence de la voie martiale (classe Maître Suprême ; Dieu Martial jusqu'au 2026-11-29, echangee avec l'Incarnation de l'Ame), validee le 2026-11-10 (docs/plan-clan-luo.md, B). Apprise par son manuel, aucun butin.",
   "id": "Rune_DomaineDivin",
   "spell": "DomaineDivin",
   "javaClass": "DomaineDivin",
@@ -8,10 +8,10 @@
   "type": "Luo",
   "rarity": "Legendaire",
   "emblem": "DomaineDivin",
-  "classes": "dieu_martial",
+  "classes": "maitre_supreme, dieu_martial",
   "persistent": true,
   "summary": "12 s, 15 blocs autour du lanceur (il le suit) : lanceur -30 % de degats subis et +3 % de vie / s ; ennemis ralentis (x0,6) et ecrases (50 / s, plaques au sol) ; colonne d'or au centre.",
-  "description": "Compétence de la voie martiale, enseignée à la classe Dieu Martial. Le Dieu Martial impose sa loi au monde : pendant 12 s, sur 15 blocs autour de lui, les ennemis sont ralentis et écrasés par le poids du ciel (50 dégâts par seconde, plaqués au sol), tandis que vous subissez 30 % de dégâts en moins et regagnez 3 % de votre vie chaque seconde. Épargne votre groupe, votre guilde et votre famille.",
+  "description": "Compétence de la voie martiale, enseignée à la classe Maître Suprême. Le Maître Suprême impose sa loi au monde : pendant 12 s, sur 15 blocs autour de lui, les ennemis sont ralentis et écrasés par le poids du ciel (50 dégâts par seconde, plaqués au sol), tandis que vous subissez 30 % de dégâts en moins et regagnez 3 % de votre vie chaque seconde. Épargne votre groupe, votre guilde et votre famille.",
   "pageDescription": "« Ici, le ciel et la terre m'obéissent. » Compétence de la voie martiale : elle s'apprend dans son manuel, jamais en butin.",
   "keywords": [
     "Damage",

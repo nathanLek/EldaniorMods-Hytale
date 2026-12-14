@@ -21,7 +21,6 @@ public class KnightOrder {
 
     // Stats d'ordre (thread-safe)
     private final AtomicInteger totalKills = new AtomicInteger(0);
-    private final AtomicInteger totalMissions = new AtomicInteger(0);
     private final Set<UUID> members = ConcurrentHashMap.newKeySet();
     /** Rang de chaque membre (le Grand Maitre n'y figure pas : c'est toujours le fondateur). */
     private final Map<UUID, KnightOrderRole> ranks = new ConcurrentHashMap<>();
@@ -54,7 +53,6 @@ public class KnightOrder {
     public UUID getCapitaineUUID() { return capitaineUUID; }
     public String getCapitaineName() { return capitaineName; }
     public String getTerritoryId() { return territoryId; }
-    public long getCreatedAt() { return createdAt; }
 
     /** Vice-Maitre (ex-Lieutenant), null s'il n'y en a pas. */
     public UUID getLieutenantUUID() {
@@ -69,9 +67,7 @@ public class KnightOrder {
 
     // Stats
     public int getTotalKills() { return totalKills.get(); }
-    public int getTotalMissions() { return totalMissions.get(); }
     public void addKill() { this.totalKills.incrementAndGet(); }
-    public void addMission() { this.totalMissions.incrementAndGet(); }
 
     // Membres — retourne une copie immuable pour la thread-safety
     public Set<UUID> getMembers() { return Collections.unmodifiableSet(new HashSet<>(members)); }

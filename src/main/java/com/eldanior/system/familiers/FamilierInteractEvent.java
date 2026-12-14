@@ -16,9 +16,10 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 /**
- * Touche d'interaction sur un familier (2026-11-13) : son maitre (ou un admin) choisit entre le chevaucher et la fenetre de
- * gestion (FamilierChoicePage). L'interaction du moteur est annulee : le role n'a plus d'action de monture (gen_familiers.py),
- * la monte passe par FamilierManager.mount. Un autre joueur : rien.
+ * Touche d'interaction sur un familier : son maitre le chevauche (FamilierManager.mount), rien d'autre (2026-12-06, demande
+ * de l'utilisateur : il se gere depuis le menu Systeme ; avant, choix Chevaucher / Gestion dans FamilierChoicePage, supprime).
+ * L'interaction du moteur est annulee : le role n'a pas d'action de monture (gen_familiers.py). Un autre joueur : un message.
+ * La monte ecrit des composants : elle est differee (cb.run), le Store est en traitement pendant l'evenement.
  */
 public class FamilierInteractEvent extends EntityEventSystem<EntityStore, UseEntityEvent.Pre> {
 
@@ -36,13 +37,19 @@ public class FamilierInteractEvent extends EntityEventSystem<EntityStore, UseEnt
             Player player = ref != null ? store.getComponent(ref, Player.getComponentType()) : null;
             PlayerRef pr = ref != null ? store.getComponent(ref, PlayerRef.getComponentType()) : null;
             if (player == null || pr == null) return;
-            boolean admin = FamilierManager.isAdmin(pr.getUuid());
             event.setCancelled(true);
-            if (!f.owner.equals(pr.getUuid()) && !admin) {
+            if (!f.owner.equals(pr.getUuid())) {
                 FamilierManager.say(pr, f.name + " n'obéit qu'à " + f.ownerName + ".", "#e8c060");
                 return;
             }
-            player.getPageManager().openCustomPage(ref, store, new FamilierChoicePage(pr, f.owner, pet, admin));
+            cb.run(s -> {
+                try {
+                    String no = FamilierManager.mount(f.owner, pet, ref, s);
+                    if (no != null) FamilierManager.say(pr, no, "#e8c060");
+                } catch (Exception e) {
+                    EldaniorLogger.error("[Familiers] monte", e);
+                }
+            });
         } catch (Exception e) {
             EldaniorLogger.error("[Familiers] interaction", e);
         }

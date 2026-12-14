@@ -8,6 +8,9 @@ Générées en Python pur (aucune dépendance) par `scripts/quetes/gen_chapitres
 - `src/main/resources/Common/UI/Custom/Quest/ChapArt<Nom>C@2x.png` (couleur) et `...G@2x.png` (grisée), 334 × 604 px,
   découpe de la carte du client (`art_mask`, alpha de `ChapterArtGoblin.png`).
 - `Chapitres.ui` : 6 groupes par thème (`#ChapArt<Nom>{C|G}{0..2}`), régénéré automatiquement par `--art=`.
+  **Depuis le 2026-12-09 (atlas presque plein)**, le groupe G réutilise la texture C teintée (`Color: #8c93a6`) : plus de
+  fichier `...G@2x.png`, sauf pour Dojo, Aube, Arene, Rumeurs (repris par l'écran d'accueil, `GRAY_FILES`). Une illustration
+  coûte donc 0,2 Mpx d'atlas au lieu de 0,4.
   `QuestChaptersPage` affiche celui de `a.art` (`artId` : `TRORK` → `Trork`). **Pas de tiret bas** dans le nom
   (`#ChapArtRoi_Fou` casserait le `.ui`).
 
@@ -70,5 +73,12 @@ renvoie la partie touchée → `_paint(col, partie, palette)`), `_zombie`, `_dee
 | ARENE | arène de guilde, foule, bannières, écusson, deux duellistes | Le Droit d'Entrée |
 | VIDE | faille, œil géant à pupille fendue, tentacules, prismes | L'Œil du Vide |
 | OMBRE | lumière braise / glace, Croc du Néant au-dessus de l'enclume, noyau, heaume | L'Acier de l'Ombre |
+| GUIDE | statue des classes, Guide à la lanterne, nouveau venu, chemin de lumière | Tutoriel 1 |
+| HABITANTS | place à colombages, 3 habitants avec icônes de service (bourse, enclume, « ! ») | Tutoriel 2 |
+| TABLEAUX | tableau sur pieds au crépuscule, 6 affiches à pictos et cachets, lecteur | Tutoriel 3 |
+| GALERIE | entrée de mine dans la falaise, veines de cuivre, wagonnet, pioche dans un bloc | Tutoriel 4 |
+| BOSQUET | clairière, rayons, souche et hache, tas de bûches | Tutoriel 5 |
+| CIRQUE | arène de pierre vide vue de l'arche, mannequin, râtelier, bannières | Tutoriel 6 |
+| PORTAIL | nuit étoilée, portail runique au voile tourbillonnant, Gardien au bâton | Tutoriel 7 |
 
 Silhouettes réutilisables ajoutées : `_wolf(x, y, cx, sol, échelle, sens)`.

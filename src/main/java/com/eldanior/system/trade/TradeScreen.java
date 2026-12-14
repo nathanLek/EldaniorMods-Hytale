@@ -20,8 +20,10 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
-public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventData> {
+public final class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventData> {
 
     private final UUID myUUID;
     private final TradeSession session;
@@ -40,7 +42,7 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
 
         // Noms des joueurs
         Player me = store.getComponent(ref, Player.getComponentType());
-        String myName = me != null ? me.getPlayerRef().getUsername() : "Moi";
+        String myName = me != null ? Players.name(me) : "Moi";
         UUID otherUUID = session.getOther(myUUID);
         PlayerRef otherRef = Universe.get().getPlayer(otherUUID);
         String otherName = otherRef != null ? otherRef.getUsername() : "Autre";
@@ -103,7 +105,7 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
         synchronized (session) {
             if (hotbarSlot < 0 || hotbarSlot >= 9) return;
 
-            ItemContainer hotbar = player.getInventory().getHotbar();
+            ItemContainer hotbar = Inv.of(player).getHotbar();
             ItemStack item = hotbar.getItemStack((short) hotbarSlot);
             if (item == null || item.isEmpty()) return;
 
@@ -129,14 +131,14 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
         synchronized (session) {
             // Verifier qu'il y a de la place dans la hotbar avant de reprendre
             if (TradeManager.countEmptySlots(myUUID) <= 0) {
-                player.getPlayerRef().sendMessage(com.hypixel.hytale.server.core.Message.raw("Votre hotbar est pleine !"));
+                Players.send(player, com.hypixel.hytale.server.core.Message.raw("Votre hotbar est pleine !"));
                 return;
             }
 
             ItemStack item = session.takeItem(myUUID, tradeSlot);
             if (item == null || item.isEmpty()) return;
 
-            player.getInventory().getHotbar().addItemStack(item);
+            Inv.of(player).getHotbar().addItemStack(item);
 
             UICommandBuilder update = new UICommandBuilder();
             refreshAllSlots(update);
@@ -156,7 +158,7 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
                 // Les deux ont valide → executer l'echange (ferme aussi les fenetres)
                 TradeManager.endTrade(session, true);
 
-                player.getPlayerRef().sendMessage(com.hypixel.hytale.server.core.Message.raw("Echange effectue avec succes !"));
+                Players.send(player, com.hypixel.hytale.server.core.Message.raw("Echange effectue avec succes !"));
 
                 UUID otherUUID = session.getOther(myUUID);
                 PlayerRef otherRef = Universe.get().getPlayer(otherUUID);
@@ -179,10 +181,10 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
         // endTrade ferme les fenetres des deux joueurs
         TradeManager.endTrade(session, false);
 
-        player.getPlayerRef().sendMessage(com.hypixel.hytale.server.core.Message.raw("Echange annule."));
+        Players.send(player, com.hypixel.hytale.server.core.Message.raw("Echange annule."));
         PlayerRef otherRef = Universe.get().getPlayer(otherUUID);
         if (otherRef != null) {
-            otherRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("" + player.getPlayerRef().getUsername() + " a annule l'echange."));
+            otherRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("" + Players.name(player) + " a annule l'echange."));
         }
     }
 
@@ -197,7 +199,7 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
     }
 
     private void refreshHotbar(UICommandBuilder ui, Player player) {
-        ItemContainer hotbar = player.getInventory().getHotbar();
+        ItemContainer hotbar = Inv.of(player).getHotbar();
         for (int i = 0; i < 9; i++) {
             ItemStack item = hotbar.getItemStack((short) i);
             renderSlot(ui, "#THotbar" + i, item);
@@ -260,8 +262,8 @@ public class TradeScreen extends InteractiveCustomUIPage<TradeScreen.TradeEventD
 
         public static final BuilderCodec<TradeEventData> CODEC =
                 BuilderCodec.builder(TradeEventData.class, TradeEventData::new)
-                        .addField(new KeyedCodec<>("Action", Codec.STRING), (d, v) -> d.action = v, d -> d.action)
-                        .addField(new KeyedCodec<>("Param", Codec.STRING), (d, v) -> d.param = v, d -> d.param)
+                        .append(new KeyedCodec<>("Action", Codec.STRING), (d, v) -> d.action = v, d -> d.action).add()
+                        .append(new KeyedCodec<>("Param", Codec.STRING), (d, v) -> d.param = v, d -> d.param).add()
                         .build();
     }
 }

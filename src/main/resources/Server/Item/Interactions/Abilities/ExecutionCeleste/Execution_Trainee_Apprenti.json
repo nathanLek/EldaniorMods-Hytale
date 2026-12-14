@@ -1,0 +1,28 @@
+{
+  "$Comment": "Execution Celeste (Apprenti) : ruban de traînee sur la lame tenue pendant la coupe, lance par ExecutionCeleste.java (tryStartChain) au debut de l'animation de coupe. Images a 60/s : attente 4, ruban 11.",
+  "Type": "Simple",
+  "RunTime": 0.067,
+  "Next": {
+    "Type": "Simple",
+    "RunTime": 0.183,
+    "Effects": {
+      "Trails": [
+        {
+          "TrailId": "Execution_Lame",
+          "TargetNodeName": "Handle",
+          "TargetEntityPart": "PrimaryItem",
+          "PositionOffset": {
+            "X": 1.0,
+            "Y": 0,
+            "Z": 0
+          },
+          "RotationOffset": {
+            "Yaw": 0,
+            "Pitch": 0,
+            "Roll": 90
+          }
+        }
+      ]
+    }
+  }
+}

@@ -39,6 +39,23 @@ public interface IPassiveCombatSkill {
     /** Multiplicateur de regeneration naturelle (vie, mana). */
     default float getRegenMultiplier(StatConfig stat, int rank, boolean mastered) { return 1f; }
 
+    /** Idem avec les donnees du joueur (Esprit Calme : seulement hors combat). Par defaut, la version sans donnees. */
+    default float getRegenMultiplier(StatConfig stat, int rank, boolean mastered, PlayerLevelData data) {
+        return getRegenMultiplier(stat, rank, mastered);
+    }
+
+    /**
+     * Valeur du passif a ce rang (maitrise comprise) pour les passifs appliques hors du combat (XP, prix, minage, runes,
+     * ennemi tue...) : lue par PassiveHooks. 0 pour les autres.
+     */
+    default float getValue(int rank, boolean mastered) { return 0f; }
+
+    /**
+     * true : un declenchement (onAttack / onDefend renvoie true) est annonce en bas a droite (PassiveNotifier, 2026-11-29).
+     * false pour les passifs permanents qui « se declenchent » a chaque coup (degats fixes, reduction, stats...).
+     */
+    default boolean notifies() { return true; }
+
     /** Message du radar (Instinct de Survie) ; null = ce passif n'est pas un radar. */
     default String getRadarMessage(List<RadarTarget> closestTargets, int extraMobs, int extraPlayers) { return null; }
 

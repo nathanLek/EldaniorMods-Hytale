@@ -1,0 +1,438 @@
+{
+  "DisplayNameKey": "Tailleur de pierre — Compagnon",
+  "RefreshInterval": {
+    "Days": 2
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Etabli_Maconnerie",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Diamond_Coins",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 2
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Eldanior_Banniere_Metier_Maconnerie",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Elda_Gold_Coins",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 4
+      }
+    },
+    {
+      "Type": "Pool",
+      "SlotCount": 12,
+      "Trades": [
+        {
+          "Output": {
+            "ItemId": "Rock_Gold_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Gold_Brick_Smooth",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Magma_Cooled_Brick_Smooth",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Magma_Cooled_Cobble",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Marble_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Marble_Brick_Smooth",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Marble_Cobble",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Peach_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Peach_Cobble",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Quartzite_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Quartzite_Brick_Smooth",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Quartzite_Cobble",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Runic_Blue_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Runic_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Runic_Cobble",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Runic_Dark_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Runic_Teal_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Rock_Sandstone_Brick",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Silver_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            2,
+            6
+          ],
+          "Weight": 40
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Adamantite",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 5
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Cobalt",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 4
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Mithril",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 6
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 8
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Onyxium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Zenith_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 8
+        },
+        {
+          "Output": {
+            "ItemId": "Tool_Pickaxe_Thorium",
+            "Quantity": 1
+          },
+          "Input": [
+            {
+              "ItemId": "Elda_Diamond_Coins",
+              "Quantity": 3
+            }
+          ],
+          "Stock": [
+            1,
+            2
+          ],
+          "Weight": 15
+        }
+      ]
+    }
+  ]
+}

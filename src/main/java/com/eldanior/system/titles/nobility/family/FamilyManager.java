@@ -235,18 +235,4 @@ public class FamilyManager {
         }
         return available;
     }
-
-    /**
-     * Retourne un affichage des familles disponibles pour un rang.
-     */
-    public static String getAvailableFamilyIdsForRank(NobilityRank rank) {
-        List<NobleFamilyModel> available = getAvailableFamiliesForRank(rank);
-        if (available.isEmpty()) return "Aucune famille disponible";
-        StringBuilder sb = new StringBuilder();
-        for (NobleFamilyModel f : available) {
-            if (sb.length() > 0) sb.append(", ");
-            sb.append(f.getId()).append(" (").append(f.getDisplayName()).append(")");
-        }
-        return sb.toString();
-    }
 }

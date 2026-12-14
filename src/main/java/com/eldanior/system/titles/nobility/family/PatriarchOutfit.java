@@ -11,12 +11,13 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.eldanior.system.util.Inv;
 
 /**
  * Tenue du Patriarche (2026-11-18, decision de l'utilisateur) : seul le Patriarche d'une maison recoit un equipement a sa
  * promotion, quelle qu'en soit la voie (prendre la tete d'une maison libre, acheter un territoire, couronnement, commande).
  * Le rang change a de nombreux endroits : LuoPlaqueSystem appelle {@link #check} toutes les 5 s pour chaque joueur, et la
- * tenue est remise une seule fois par maison (FamilyRegistry, cle « <maison>#tenue »). Inventaire plein : nouvel essai ensuite.
+ * tenue est remise une seule fois par maison (FamilyRegistry, cle « &lt;maison>#tenue »). Inventaire plein : nouvel essai ensuite.
  * Les tenues de chef ne sont pas vendues par la reserve (scripts/guards/gen_intendant.py).
  */
 public final class PatriarchOutfit {
@@ -44,7 +45,7 @@ public final class PatriarchOutfit {
         if (FamilyRegistry.welcomed(key, uuid)) return;
         List<String> ids = PIECES.stream().map(p -> prefix + p).filter(id -> Item.getAssetMap().getAsset(id) != null).toList();
         if (ids.isEmpty()) return;
-        ItemContainer bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        ItemContainer bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         int free = 0;
         for (short s = 0; s < bag.getCapacity(); s++) {
             ItemStack st = bag.getItemStack(s);

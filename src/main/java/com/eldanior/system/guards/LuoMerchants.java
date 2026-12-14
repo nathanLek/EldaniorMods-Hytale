@@ -5,7 +5,6 @@ import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.luo.LuoPlaques;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.FamilyRole;
@@ -20,7 +19,7 @@ import java.util.Random;
 
 /**
  * Marchand du Clan Luo (GuardType.MARCHAND) : une boutique et un rang par poste (Post.shop = "BOUTIQUE:RANG"), boutiques
- * Luo_<Boutique>_<Rang> et Luo_Comptoir generees par scripts/guards/gen_marchand_luo.py.
+ * Luo_&lt;Boutique>_&lt;Rang> et Luo_Comptoir generees par scripts/guards/gen_marchand_luo.py.
  *
  * A l'interaction (NpcInteractSystem, service Commercer de NpcServices), la boutique ouverte depend du client :
  *   - membre du clan : celle du marchand, si son rang le permet (Apprenti : tout le clan ; Negociant : Nobles et au-dessus ;
@@ -141,6 +140,10 @@ public final class LuoMerchants {
             }
             return;
         }
+        if (p.type == GuardType.ARTISAN) {                                                      // boutique de l'atelier (2026-12-06)
+            ArtisanShops.open(p, player, pr, playerRef, store);
+            return;
+        }
         NpcTrades.Metier metier = NpcTrades.metier(p);
         if (metier == NpcTrades.Metier.BANQUIER) {                                               // banque : depots, retraits, change
             try {
@@ -182,6 +185,15 @@ public final class LuoMerchants {
             else pr.sendMessage(Message.raw(GuardManager.givenName(p) + " : « " + CityStewards.greeting(city) + " »"));
             return;
         }
+        if (metier == NpcTrades.Metier.PASSEUR && com.eldanior.system.quest.chapitres.TutorielHub.isKeeper(p)) {   // Hub (2026-12-09)
+            boolean open = com.eldanior.system.quest.chapitres.TutorielHub.portalOpen(pr.getUuid(),
+                    store.getComponent(playerRef, com.eldanior.system.EldaniorSystem.get().getPlayerLevelDataType()), pr);
+            pr.sendMessage(Message.raw(GuardManager.givenName(p) + " : « " + (open
+                    ? "Le portail est ouvert pour toi. Traverse-le quand tu seras prêt : on ne revient pas au Hub."
+                    : "Le portail reste fermé tant que le Guide ne t'a pas tout appris. Termine son tutoriel, puis reviens me voir.") + " »")
+                    .color("#7fd4ff"));
+            return;
+        }
         if (metier == NpcTrades.Metier.PASSEUR) {                                                // Portail Continental (2026-11-19)
             com.eldanior.system.territory.teleport.ContinentalGates.talk(p.getWorld(), p.position(), playerRef, store, pr, GuardManager.givenName(p));
             return;
@@ -203,7 +215,8 @@ public final class LuoMerchants {
             int level = data != null ? data.getLevel() : 1;
             int bracket = 1;
             for (int i = 1; i < WANDERER_BRACKETS.length; i++) if (level >= WANDERER_BRACKETS[i]) bracket = i + 1;
-            show(player, pr, playerRef, store, "Eldanior_Ambulant_B" + bracket + "_" + (1 + (int) Math.floorMod(p.skinSeed, (long) WANDERER_SHOPS)),
+            // ambulant de l'Empire Luo (2026-12-08) : meme assortiment + l'equipement du dojo que vendait le Sensei
+            show(player, pr, playerRef, store, "Eldanior_Ambulant_" + (p.luo ? "Luo_" : "") + "B" + bracket + "_" + (1 + (int) Math.floorMod(p.skinSeed, (long) WANDERER_SHOPS)),
                     GuardManager.nameplate(p) + " — un peu de tout", "#a8743a", ShopPage.ALL);
             return;
         }
@@ -221,7 +234,7 @@ public final class LuoMerchants {
             shopId = assetOf(p);
         } else if (admin) {
             shopId = assetOf(p);
-        } else if (FamilyManager.isMerchant(LuoPlaques.FAMILY, UUIDExtractor.getUUID(pr))) {
+        } else if (FamilyManager.isMerchant(LuoPlaques.FAMILY, pr.getUuid())) {
             shopId = COMPTOIR;
         } else {                                                                                 // etranger : le laissez-passer seulement
             pr.sendMessage(Message.raw(speaker + "« Le Clan Luo ne commerce pas avec les étrangers. Je peux seulement vous vendre un "
@@ -245,7 +258,9 @@ public final class LuoMerchants {
 
     /** Ce poste fait-il commerce ? (marchands, ou tout PNJ civil a qui l'on a donne une boutique) */
     static boolean sells(GuardManager.Post p) {
-        return p.type == GuardType.MARCHAND || p.type == GuardType.MAITRE_GUILDE || p.type == GuardType.SENSEI || wanderer(p) || p.shop != null && !p.shop.isEmpty();
+        if (p.type == GuardType.SENSEI) return false;                                  // 2026-12-08 : le Sensei ne vend plus rien
+        if (p.type == GuardType.ARTISAN) return ArtisanShops.sells(p);                // 2026-12-06 : l'artisan est aussi commercant
+        return p.type == GuardType.MARCHAND || p.type == GuardType.MAITRE_GUILDE || wanderer(p) || p.shop != null && !p.shop.isEmpty();
     }
 
     static final String AMBULANT = "AMBULANT";
@@ -258,28 +273,6 @@ public final class LuoMerchants {
     static final String GUILD_SHOP = "Eldanior_Maitre_Guilde", GUILD_THEME = "#c9a24a";
     static final long GUILD_LOOT_RATE = 2;
     static final ShopPage.Buys GUILD_BUYS = new ShopPage.Buys("tout, et les butins de monstres au double", id -> true);
-
-    /**
-     * Intendant (a venir : gestion de la famille et reserve a stock limite, payee par la tresorerie) : seuls le Patriarche,
-     * les Doyens et le Seigneur de la famille qui possede le territoire du poste s'en servent ; les admins aussi.
-     * Hors des terres d'une famille, personne (sauf admin).
-     */
-    /** Maison du domaine de l'intendant : proprietaire de la parcelle, sinon famille du poste, sinon celle du joueur. */
-    /** Maison sans Patriarche, et visiteur sans famille d'un rang suffisant (Duc, Marquis, Roi selon la maison). */
-    /**
-     * Terres que l'intendant de ce poste peut vendre (2026-11-13) : bureau des terres limite aux domaines de sa maison (tout le
-     * royaume pour la maison royale), ouvert sur l'onglet Terres.
-     */
-    static void openLands(GuardManager.Post p, Player player, PlayerRef pr, Ref<EntityStore> playerRef, Store<EntityStore> store, PlayerLevelData data) {
-        try {
-            java.util.List<String> scope = new java.util.ArrayList<>();
-            for (var d : IntendantPage.familyDomains(stewardFamily(p, data))) scope.add(d.getId());
-            player.getPageManager().openCustomPage(playerRef, store, new LandOfficeScreen(pr, GuardManager.nameplate(p), placeOf(p),
-                    p.getWorld(), scope, LandOfficeScreen.TAB_LANDS));
-        } catch (Exception e) {
-            EldaniorLogger.error("[Intendant] terres " + p.id, e);
-        }
-    }
 
     private static String placeOf(GuardManager.Post p) {
         try {

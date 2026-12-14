@@ -1,0 +1,44 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de Frappe Vortex",
+    "Description": "Sort peu commun de combat (Guerrier, Dragon), d'après la signature de l'épée. Vous tournoyez sur vous-même : chaque ennemi à 3 blocs subit 45 dégâts et est repoussé. Puis vous fondez en avant d'un estoc : le premier ennemi devant vous subit 120 dégâts et est projeté au loin. Épargne votre groupe, votre guilde et votre famille. Coût : 60 mana. Recharge : 30 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_FrappeVortex.png",
+  "Quality": "Uncommon",
+  "ItemLevel": 25,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_FrappeVortex.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 30,
+    "Cost": 60,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage"
+    ],
+    "Cast": "Root_Ability_FrappeVortex"
+  }
+}

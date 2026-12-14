@@ -3,7 +3,6 @@ package com.eldanior.system.guards;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.config.UUIDExtractor;
 import com.eldanior.system.gui.tabs.FamilleTab;
 import com.eldanior.system.gui.tabs.TerritoiresTab;
 import com.eldanior.system.quest.chapitres.ChapterQuests;
@@ -47,6 +46,8 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import com.eldanior.system.util.Players;
+import com.eldanior.system.util.Inv;
 
 /**
  * Registre de la maison, tenu par l'intendant (refait le 2026-11-18 : « la meme fenetre que la fenetre de quetes mais
@@ -122,7 +123,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     private int draftHuntIndex = -1;
     private String draftItem, draftItemLabel;
     private List<Card> lastCards = List.of();
-    /** Niveau ouvert dans la categorie : "d:<zone>" (domaines), "o:<ordre>" (membres d'un ordre), "book" (livre de comptes). */
+    /** Niveau ouvert dans la categorie : "d:&lt;zone>" (domaines), "o:&lt;ordre>" (membres d'un ordre), "book" (livre de comptes). */
     private String drill;
     /**
      * Regles du domaine ouvertes (2026-11-19, « ameliorer le design des actions pour les regles du domaine ») : id du domaine
@@ -182,11 +183,6 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         return store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
     }
 
-    private static UUID me(Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        try { return pr != null ? UUIDExtractor.getUUID(pr) : null; } catch (Exception e) { return null; }
-    }
-
     private String username() { return playerRef.getUsername(); }
 
     private boolean admin() { return playerRef.hasPermission(EldaniorLogger.ADMIN_PERMISSION); }
@@ -201,18 +197,18 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         if (cityId != null) {                                                          // registre de ville : le Comte agit en Seigneur
             if (admin()) return FamilyRole.PATRIARCH;
             ParcelData c = city();
-            UUID m = me(ref, store);
+            UUID m = Players.uuid(ref, store);
             return c != null && m != null && c.isOwner(m) ? FamilyRole.VICE : null;
         }
         if (member(ref, store)) {
             PlayerLevelData d = data(ref, store);
             FamilyRole r = d.isPatriarch() ? FamilyRole.PATRIARCH : d.getFamilyRole() != null ? d.getFamilyRole() : FamilyRole.MEMBER;
             if (r.ordinal() < FamilyRole.ELDER.ordinal() && familyId != null      // membre qui tient une ville du Duche : Doyen d'office
-                    && com.eldanior.system.titles.nobility.family.HouseRoles.isVassalDuke(me(ref, store), familyId)) return FamilyRole.ELDER;
+                    && com.eldanior.system.titles.nobility.family.HouseRoles.isVassalDuke(Players.uuid(ref, store), familyId)) return FamilyRole.ELDER;
             return r;
         }
         // seigneur d'une terre vassale (Marquis, Duc, Comte) : Doyen d'office de la maison suzeraine (2026-11-18)
-        if (familyId != null && com.eldanior.system.titles.nobility.family.HouseRoles.isVassalDuke(me(ref, store), familyId)) return FamilyRole.ELDER;
+        if (familyId != null && com.eldanior.system.titles.nobility.family.HouseRoles.isVassalDuke(Players.uuid(ref, store), familyId)) return FamilyRole.ELDER;
         return admin() ? FamilyRole.PATRIARCH : null;
     }
 
@@ -268,7 +264,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         }
         out.addAll(List.of(Cat.MEMBRES, Cat.ORDRES, Cat.TRESOR, Cat.DOMAINES, Cat.BIENS, Cat.RESERVE, Cat.QUETES));
         if (titles) out.add(Cat.TITRES);
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         boolean king = mine != null && mine.equals(NobilityManager.getCurrentKingUUID());
         if ("eldanior".equals(familyId) && (admin() || king || r.ordinal() >= FamilyRole.VICE.ordinal())) out.add(Cat.ROYAUME);
         if (com.eldanior.system.luo.LuoPlaques.FAMILY.equals(familyId) && r.ordinal() >= FamilyRole.VICE.ordinal()) out.add(Cat.EMPIRE);
@@ -562,7 +558,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     private View membres(Ref<EntityStore> ref, Store<EntityStore> store) {
         List<FamilyRegistry.Entry> roster = roster();
         List<Card> cards = new ArrayList<>();
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         if (!FamilyManager.isFamilyTaken(familyId) && LuoMerchants.claimable(familyId, data(ref, store)))
             cards.add(new Card("claim", famItem("Eldanior_Cle_Famille_"), "+", "Prendre la tête", "Cette maison n'a pas de Patriarche : prenez-en la tête.",
                     null, C_GOLD));
@@ -636,7 +632,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         FamilyRegistry.Entry e = entry(key);
         if (e == null) return null;
         FamilyRole viewer = role(ref, store), r = roleOf(e);
-        boolean self = e.uuid().equals(me(ref, store)), here = online(e.uuid());
+        boolean self = e.uuid().equals(Players.uuid(ref, store)), here = online(e.uuid());
         Detail d = new Detail();
         d.icon = roleItem(r);
         d.mark = r.label().substring(0, 1);
@@ -652,8 +648,8 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         FamilyRole up = r.promoted(), down = r.demoted();
         if (up != null && viewer.canChange(r, up)) d.btn(up == FamilyRole.VICE ? "Nommer Seigneur" : "Élever : " + up.label(), "up");
         if (down != null && viewer.canChange(r, down)) d.btn(r == FamilyRole.VICE ? "Retirer le titre de Seigneur" : "Abaisser : " + down.label(), "down");
-        KnightOrder mineOrder = me(ref, store) != null ? KnightOrderManager.getPlayerOrder(me(ref, store)) : null;
-        var myOrderRank = mineOrder != null ? mineOrder.getRoleOf(me(ref, store)) : null;
+        KnightOrder mineOrder = Players.uuid(ref, store) != null ? KnightOrderManager.getPlayerOrder(Players.uuid(ref, store)) : null;
+        var myOrderRank = mineOrder != null ? mineOrder.getRoleOf(Players.uuid(ref, store)) : null;
         if (mineOrder != null && myOrderRank != null && myOrderRank.officer() && KnightOrderManager.getPlayerOrder(e.uuid()) == null
                 && mineOrder.getMemberCount() < KnightOrder.MAX_MEMBERS && familyId.equals(FamilyManager.migrateId(mineOrder.getFamilyId())))
             d.btn("Enrôler : Ordre " + mineOrder.getName(), "enrol");
@@ -762,7 +758,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         if ("ofound".equals(drill) && patriarch(ref, store) && pendingOrderName != null) return foundView(ref, store);
         drill = null;
         List<Card> cards = new ArrayList<>();
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         FamilyRole r = role(ref, store);
         boolean asked = KnightOrderManager.getPendingRequestsForFamily(familyId).stream().anyMatch(q -> q.getRequesterUUID().equals(mine));
         if (r == FamilyRole.PATRIARCH)
@@ -798,7 +794,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
 
     private Detail orderDetail(String key, Ref<EntityStore> ref, Store<EntityStore> store) {
         if (key.startsWith("om:")) return orderMemberDetail(key, ref, store);
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         boolean patriarch = patriarch(ref, store);
         if (key.startsWith("og:")) return founderDetail(key, ref, store);
         if (key.startsWith("oc:")) return candidateDetail(key, ref, store);
@@ -892,13 +888,13 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     /** Rang avec lequel le joueur commande dans cet ordre : le Patriarche (ou un admin) agit en Grand Maitre. */
     private com.eldanior.system.titles.nobility.family.KnightOrderRole orderActor(KnightOrder k, Ref<EntityStore> ref, Store<EntityStore> store) {
         if (patriarch(ref, store)) return com.eldanior.system.titles.nobility.family.KnightOrderRole.GRAND_MAITRE;
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         return mine != null ? k.getRoleOf(mine) : null;
     }
 
     private View orderMembers(KnightOrder k, Ref<EntityStore> ref, Store<EntityStore> store) {
         List<Card> cards = new ArrayList<>();
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         cards.add(new Card("nav:orders", null, "«", "Retour aux ordres", "Revenir à la liste des ordres de la maison.", null, C_VIOLET));
         var actorRank = orderActor(k, ref, store);
         for (var c : k.getCandidates().entrySet()) {
@@ -935,7 +931,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     private View foundView(Ref<EntityStore> ref, Store<EntityStore> store) {
         List<Card> cards = new ArrayList<>();
         cards.add(new Card("nav:orders", null, "X", "Annuler", "Revenir aux ordres sans rien fonder.", null, C_RED));
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         if (mine != null && KnightOrderManager.getPlayerOrder(mine) == null)
             cards.add(new Card("og:" + mine, roleItem(FamilyRole.PATRIARCH), "P", username() + " (vous)", "Patriarche", null, C_GOLD));
         for (FamilyRegistry.Entry e : roster()) {
@@ -956,7 +952,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
 
     private Detail founderDetail(String key, Ref<EntityStore> ref, Store<EntityStore> store) {
         UUID u = UUID.fromString(key.substring(3));
-        String name = u.equals(me(ref, store)) ? username() : nameOf(u);
+        String name = u.equals(Players.uuid(ref, store)) ? username() : nameOf(u);
         long coffers = FamilyManager.getRuntimeData(familyId).getTreasury();
         Detail d = intro("Ordre " + pendingOrderName, "Grand Maître : " + (name != null ? name : "?"), "« " + pendingOrderMotto + " »");
         d.icon = famItem("Eldanior_Banniere_Famille_");
@@ -989,7 +985,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         UUID u = UUID.fromString(key.substring(3));
         var kr = k.getRoleOf(u);
         if (kr == null) return null;
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         FamilyRole fr = houseRole(u);
         FamilyRegistry.Entry e = registryEntry(u);
         Detail d = new Detail();
@@ -1030,7 +1026,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         FamilyRole r = role(ref, store);
         if (r == FamilyRole.PATRIARCH) return Long.MAX_VALUE;
         if (r == null || !r.stewardOfTreasury()) return 0;
-        return Math.max(0, FamilyRegistry.allowance(familyId) - FamilyRegistry.spent(familyId, me(ref, store)));
+        return Math.max(0, FamilyRegistry.allowance(familyId) - FamilyRegistry.spent(familyId, Players.uuid(ref, store)));
     }
 
     /** Genre d'une ligne du livre de comptes (couleur et libelle des cartes), devine d'apres le texte. */
@@ -1297,7 +1293,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
 
     /** Patriarche, Seigneur, ou maitre de la zone ; pas les terres d'une autre maison (clans vassaux, Marquisats). */
     private boolean canRule(ParcelData p, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         if (p != null && mine != null && p.isOwner(mine)) return true;
         if (p == null) return false;
         String h = IntendantLands.house(p);
@@ -1326,7 +1322,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
 
     /** Carte d'une terre sous tutelle : domaine (population, tresor) ou bien (etat, prix). */
     private Card landCard(ParcelData p, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         if (!IntendantLands.isDomain(p)) {
             String state = estateState(p);
             String who = p.getOwnerUUID() != null ? Pancartes.name(p.getOwnerUUID(), p.getOwnerName()) : "la maison";
@@ -1435,7 +1431,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         List<Card> cards = new ArrayList<>();
         cards.add(new Card("nav:domains", null, "«", "Retour aux domaines", "Revenir à nos terres.", null, C_VIOLET));
         PlayerLevelData pd = data(ref, store);
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         int open = 0;
         List<ParcelData> lands = landsForSale();
         for (ParcelData p : lands) {
@@ -1477,7 +1473,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         d.note("Population : " + pop.residents() + " habitant(s), " + pop.npcs() + " PNJ ; " + plural(pop.domains() - 1, "terre vassale", "terres vassales")
                 + ", " + plural(pop.estates(), "bien", "biens") + ".");
         if (p.getType() == ParcelType.CITY) d.note(LandOffice.CITY_RULE);
-        String refused = LandOffice.refusal(p, data(ref, store), me(ref, store));
+        String refused = LandOffice.refusal(p, data(ref, store), Players.uuid(ref, store));
         d.fact("Prix", gold(LandOffice.price(p)) + " or", C_GOLD);
         d.fact("Titre requis", LandOffice.required(p).getDisplayName());
         if (refused != null) {                                                       // 2026-11-19 : la raison bien visible
@@ -1615,7 +1611,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     }
 
     private boolean canManageEstate(ParcelData e, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         if (mine != null && e.isOwner(mine)) return true;
         if (e.getOwnerUUID() != null) return admin() && Pancartes.manages(e, playerRef);
         ParcelData d = domainOf(e);
@@ -1807,7 +1803,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         java.util.LinkedHashMap<String, Integer> out = new java.util.LinkedHashMap<>();
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player == null) return out;
-        var bag = player.getInventory().getCombinedBackpackStorageHotbar();
+        var bag = Inv.of(player).getCombinedBackpackStorageHotbar();
         for (short s = 0; s < bag.getCapacity(); s++) {
             ItemStack st = bag.getItemStack(s);
             if (st == null || st.isEmpty() || st.getItemId() == null) continue;
@@ -1862,7 +1858,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         d.note("Places : " + q.remaining + " libre(s) sur " + q.places + "  ·  " + (q.places - q.remaining) + " rendue(s).");
         d.note(q.membersOnly ? "Réservée aux membres de la maison." : "Ouverte à tous les joueurs.");
         d.note("Récompense encore consignée : " + gold(q.reward * q.remaining) + " or.");
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         boolean owner = admin() || (mine != null && mine.equals(q.creator)) || patriarch(ref, store);
         if (owner && q.delivered > 0) d.btn("Récupérer " + q.delivered + " objet(s)", "qtake");
         if (owner) d.btn(armed("qwithdraw") ? "Confirmer : retirer" : "Retirer la quête", "qwithdraw");
@@ -1923,7 +1919,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
      */
     private View titres(Ref<EntityStore> ref, Store<EntityStore> store) {
         NobilityRank mine = nobility(ref, store);
-        UUID me = me(ref, store);
+        UUID me = Players.uuid(ref, store);
         boolean luo = luoMarquis(ref, store);
         List<Card> cards = new ArrayList<>();
         int left = 0, given = 0;
@@ -1954,7 +1950,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         NobilityRank t = key.startsWith("ti:") ? NobilityRank.fromString(key.substring(3)) : null;
         if (t == null) return null;
         NobilityRank mine = nobility(ref, store);
-        UUID me = me(ref, store);
+        UUID me = Players.uuid(ref, store);
         boolean luo = luoMarquis(ref, store);
         int max = NobilityManager.quota(mine, t, luo), done = NobilityManager.given(me, t), rest = NobilityManager.remaining(me, mine, t, luo);
         Detail d = intro("Décret de " + t.getDisplayName(), rest + " décret(s) restant(s)",
@@ -2006,7 +2002,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
             for (PlayerRef pr : Universe.get().getPlayers()) {
                 if (shown >= 6) break;
                 UUID u;
-                try { u = UUIDExtractor.getUUID(pr); } catch (Exception e) { continue; }
+                try { u = pr.getUuid(); } catch (Exception e) { continue; }
                 if (u == null || merchants.containsKey(u)) continue;
                 var pref = pr.getReference();
                 PlayerLevelData d = pref != null ? pref.getStore().getComponent(pref, EldaniorSystem.get().getPlayerLevelDataType()) : null;
@@ -2148,7 +2144,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     }
 
     private void act(String key, Ref<EntityStore> ref, Store<EntityStore> store) {
-        UUID mine = me(ref, store);
+        UUID mine = Players.uuid(ref, store);
         FamilyRole r = role(ref, store);
         Player player = store.getComponent(ref, Player.getComponentType());
         switch (key) {
@@ -2487,7 +2483,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
                 NobilityRank mineRank = nobility(ref, store);
                 if (t == null || player == null || mine == null) return;
                 if (NobilityManager.remaining(mine, mineRank, t, luoMarquis(ref, store)) <= 0) { error("Plus aucun décret de " + t.getDisplayName() + " à délivrer."); return; }
-                if (!player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(decreeItem(t), 1)).succeeded()) {
+                if (!Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(decreeItem(t), 1)).succeeded()) {
                     error("Votre sac est plein.");
                     return;
                 }
@@ -2924,7 +2920,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
                 PlayerRef target = null;
                 for (PlayerRef pr : Universe.get().getPlayers()) if (pr.getUsername().equalsIgnoreCase(t0)) target = pr;
                 if (target == null) { error("Joueur introuvable : il doit être connecté pour être banni."); return; }
-                if (target.getUuid().equals(me(ref, store))) { error("Vous ne pouvez pas vous bannir vous-même."); return; }
+                if (target.getUuid().equals(Players.uuid(ref, store))) { error("Vous ne pouvez pas vous bannir vous-même."); return; }
                 list.put(target.getUuid(), target.getUsername());
                 com.eldanior.system.territory.laws.DomainLaws.setBanned(p, list);
                 ParcelManager.save();
@@ -3170,7 +3166,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
             int max = Math.max(1, it != null ? it.getMaxStack() : 64), left = n;
             while (left > 0) {
                 int s = Math.min(left, max);
-                if (!player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(q.target, s)).succeeded()) break;
+                if (!Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(q.target, s)).succeeded()) break;
                 left -= s;
             }
             if (left > 0) HouseQuests.restoreDelivered(q.id, left);
@@ -3197,7 +3193,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
             int max = Math.max(1, it != null ? it.getMaxStack() : 64), left = q.delivered;
             while (left > 0) {
                 int s = Math.min(left, max);
-                if (!player.getInventory().getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(q.target, s)).succeeded()) break;
+                if (!Inv.of(player).getCombinedBackpackStorageHotbar().addItemStack(new ItemStack(q.target, s)).succeeded()) break;
                 left -= s;
             }
         }
