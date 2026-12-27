@@ -1,0 +1,90 @@
+{
+  "TranslationProperties": {
+    "Name": "Gants du Banquier",
+    "Description": "Tenue de Noble Goldcrest. Des gants de chevreau et trois bagues de prix."
+  },
+  "Quality": "Epic",
+  "ItemLevel": 250,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Cloth",
+  "Categories": [
+    "Eldanior_Familles.Goldcrest",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Goldcrest_Noble_Hands.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.5,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Goldcrest/Noble/Hands.blockymodel",
+  "Texture": "Items/Armors/Goldcrest/Noble/Hands_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Gloves"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 9,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 5,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Goldcrest"
+    ]
+  },
+  "MaxDurability": 220,
+  "DurabilityLossOnHit": 0.5
+}

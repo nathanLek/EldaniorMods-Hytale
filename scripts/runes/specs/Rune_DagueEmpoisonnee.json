@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DagueEmpoisonnee",
+  "spell": "DagueEmpoisonnee",
+  "javaClass": "DagueEmpoisonnee",
+  "page": "rune_page_dague_empoisonnee",
+  "name": "Rune de la Dague Empoisonnée",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "DagueEmpoisonnee",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "dague lancee (20 blocs) : 30 au premier ennemi, puis empoisonne 4 s (5 toutes les 0,5 s).",
+  "description": "Rune commune de combat (Assassin, Dragon), rune de l'Empoisonneur. Vous lancez une dague enduite de venin (20 blocs) : 30 dégâts au premier ennemi touché, puis il est empoisonné 4 s (5 dégâts toutes les 0,5 s).",
+  "pageDescription": "Une page jaunie qui sent l'amande amère. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Poison"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "empoisonneur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

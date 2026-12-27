@@ -79,12 +79,6 @@ public enum NobilityRank {
 
     public boolean isNoble() { return this != ROTURIER; }
 
-    public NobilityRank next() {
-        NobilityRank[] ranks = values();
-        int idx = this.ordinal();
-        return (idx + 1 < ranks.length) ? ranks[idx + 1] : null;
-    }
-
     public NobilityRank previous() {
         int idx = this.ordinal();
         return (idx > 0) ? values()[idx - 1] : ROTURIER;

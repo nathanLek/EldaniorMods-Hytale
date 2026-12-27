@@ -1,0 +1,93 @@
+{
+  "TranslationProperties": {
+    "Name": "Armet du Griffon d'Or",
+    "Description": "Harnois de Chevalier royal Goldcrest. Un armet doré coiffé d'un griffon d'or et d'un plumet ocre."
+  },
+  "Quality": "Unique",
+  "ItemLevel": 400,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "Eldanior_Familles.Goldcrest",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Goldcrest_ChevalierRoyal_Head.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.34,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Goldcrest/ChevalierRoyal/Head.blockymodel",
+  "Texture": "Items/Armors/Goldcrest/ChevalierRoyal/Head_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "EarAccessory",
+      "Ear",
+      "Haircut",
+      "HeadAccessory"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 22,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 8,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.1,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.1,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Goldcrest"
+    ]
+  },
+  "MaxDurability": 380,
+  "DurabilityLossOnHit": 0.5
+}

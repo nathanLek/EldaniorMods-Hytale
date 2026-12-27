@@ -1,0 +1,33 @@
+{
+  "TranslationProperties": {
+    "Name": "Anneau du Gardien",
+    "Description": "Bague · Épique\n+20 Endurance\n+10 Vitalité\n+3 % Défense\nImmunité : Exposé\n50 % de résister à Armure Brisée\nEffets de combat subis : -15 % de durée\n\nRemis aux gardes de la capitale qui ont tenu la porte.\n(effets actifs dans la case d'une bague du menu Système)"
+  },
+  "Icon": "Icons/ItemsGenerated/Bijou_Bague_Gardien.png",
+  "Quality": "Epic",
+  "ItemLevel": 150,
+  "MaxStack": 1,
+  "Categories": [
+    "Eldanior_System.Bijoux"
+  ],
+  "Model": "Items/Bijoux/Bijou_Bague_Gardien.blockymodel",
+  "Texture": "Items/Bijoux/Bijou_Bague_Gardien.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true
+}

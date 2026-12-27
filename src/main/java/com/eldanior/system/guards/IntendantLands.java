@@ -82,7 +82,7 @@ final class IntendantLands {
         Map<String, List<ParcelData>> m = new HashMap<>();
         for (ParcelData q : ParcelManager.getAll()) {
             ParcelData par = parentOf(q);
-            if (par != null) m.computeIfAbsent(par.getId(), k -> new ArrayList<>()).add(q);
+            if (par != null) m.computeIfAbsent(par.getId(), _ -> new ArrayList<>()).add(q);
         }
         index = m;
         indexAt = now;

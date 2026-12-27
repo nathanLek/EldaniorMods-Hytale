@@ -67,7 +67,7 @@ public final class RayonCeleste implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, center, reach, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || SpellFx.horizontalDistance(p, at) > RADIUS || Math.abs(p.y - at.y) > HEIGHT) continue;
-                    SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Elemental", Degats.effet(SpellFx.isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE), null, null, cb);
                 }
             }
             if (now - lastHeal >= HEAL_EVERY_MS) {

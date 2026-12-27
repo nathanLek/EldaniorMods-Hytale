@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RepliSylvestre",
+  "spell": "RepliSylvestre",
+  "javaClass": "RepliSylvestre",
+  "page": "rune_page_repli_sylvestre",
+  "name": "Rune du Repli Sylvestre",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "RepliSylvestre",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "salto arriere de 6 blocs ; une gerbe de feuilles aveugle et ralentit 2 s les ennemis a 3 blocs ; hate 3 s.",
+  "description": "Rune commune de combat (Archer, Dragon), rune de l'Éclaireur Sylvestre. Vous bondissez de 6 blocs en arrière et laissez une gerbe de feuilles là où vous étiez : les ennemis à 3 blocs sont aveuglés et ralentis 2 s, et vous gagnez 3 s de hâte. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une feuille de chêne pressée entre les pages. Classes : Archer, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Bow_T2_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Shortbow",
+    "charging": "Guard",
+    "release": "Backflip",
+    "chargeTime": 0.15,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.9
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "eclaireur_archer"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 1,
+      "duration": 1,
+      "mobility": 3,
+      "control": 1,
+      "defense": 1,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

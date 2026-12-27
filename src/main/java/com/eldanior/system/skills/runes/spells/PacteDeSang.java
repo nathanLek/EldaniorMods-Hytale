@@ -70,7 +70,7 @@ public final class PacteDeSang implements RuneSpell {
                 float amount = (Float) h[1], bonus = amount * BONUS;
                 if (!target.isValid() || target.equals(caster) || bonus < 0.5f) continue;
                 RuneSpellRuntime.markEcho(target, bonus);
-                SpellFx.damage(caster, target, "Elemental", bonus, null, null, cb);
+                SpellFx.damage(caster, target, "Elemental", Degats.effet(bonus), null, null, cb);
                 healed += (amount + bonus) * LIFESTEAL;
             }
             SpellFx.heal(caster, healed, cb);

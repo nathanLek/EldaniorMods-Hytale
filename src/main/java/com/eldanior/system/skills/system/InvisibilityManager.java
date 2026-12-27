@@ -25,15 +25,6 @@ public class InvisibilityManager {
     // UUID joueur -> type d'invisibilité actif
     private static final Map<UUID, InvisType> invisiblePlayers = new ConcurrentHashMap<>();
 
-    public static void applyInvisibility(UUID uuid, Ref<EntityStore> ref, InvisType type, ComponentAccessor<EntityStore> store) {
-        // Retirer l'ancien effet si présent
-        removeInvisibility(uuid, ref, store);
-
-        String effectId = type == InvisType.PARTIAL ? EFFECT_PARTIAL : EFFECT_TOTAL;
-        EffectsManager.applyEffect(ref, effectId, store);
-        invisiblePlayers.put(uuid, type);
-    }
-
     public static void applyInvisibility(UUID uuid, Ref<EntityStore> ref, InvisType type, float durationSeconds, ComponentAccessor<EntityStore> store) {
         removeInvisibility(uuid, ref, store);
 

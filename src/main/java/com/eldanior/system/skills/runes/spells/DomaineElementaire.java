@@ -90,8 +90,8 @@ public final class DomaineElementaire implements RuneSpell {
         private void apply(Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
             List<Ref<EntityStore>> targets = inside(caster, store);
             switch (phase) {
-                case 0 -> targets.forEach(e -> { SpellFx.damage(caster, e, "Fire", FIRE_DAMAGE, null, null, cb); SpellFx.effect(e, BURN, cb); });
-                case 1 -> targets.forEach(e -> { SpellFx.damage(caster, e, "Ice", ICE_DAMAGE, null, null, cb); SpellFx.effect(e, SLOW, cb); });
+                case 0 -> targets.forEach(e -> { SpellFx.damage(caster, e, "Fire", Degats.effet(FIRE_DAMAGE), null, null, cb); SpellFx.effect(e, BURN, cb); });
+                case 1 -> targets.forEach(e -> { SpellFx.damage(caster, e, "Ice", Degats.effet(ICE_DAMAGE), null, null, cb); SpellFx.effect(e, SLOW, cb); });
                 default -> {
                     Collections.shuffle(targets);
                     for (Ref<EntityStore> e : targets.subList(0, Math.min(BOLTS_PER_SECOND, targets.size()))) {

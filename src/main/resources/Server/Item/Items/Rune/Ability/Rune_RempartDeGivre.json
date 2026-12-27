@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Rempart de Givre",
+    "Description": "Rune épique de glace, rune de la maison Frostguard. Vous élevez à 4 blocs devant vous un rempart de vraie glace, large de 9 blocs et haut de 3, pendant 10 s. À son apparition, les ennemis à 3 blocs du mur subissent 220 dégâts et sont gelés sur place 2 s. La glace fond ensuite et le terrain revient tel qu'il était. Épargne votre groupe, votre guilde et votre famille. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_RempartDeGivre.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Glace"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_RempartDeGivre.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Water",
+      "Damage",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_RempartDeGivre"
+  }
+}

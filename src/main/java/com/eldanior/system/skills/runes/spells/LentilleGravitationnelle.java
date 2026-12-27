@@ -82,7 +82,7 @@ public final class LentilleGravitationnelle implements RuneSpell {
                 float bonus = h.amount() * FOCUS;
                 if (bonus < 0.5f || SpellFx.position(h.target(), store) == null) continue;
                 RuneSpellRuntime.markEcho(h.target(), bonus);
-                SpellFx.damage(caster, h.target(), "Crush", bonus, null, null, cb);
+                SpellFx.damage(caster, h.target(), "Crush", Degats.effet(bonus), null, null, cb);
             }
             capture(store);
             orbit(now, store);
@@ -160,7 +160,7 @@ public final class LentilleGravitationnelle implements RuneSpell {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || !inZone(p)) continue;
                 Vector3d in = new Vector3d(ground.x - p.x, 0, ground.z - p.z).mul(COLLAPSE_PULL).add(0, 2, 0);
-                SpellFx.damage(caster, e, "Crush", dmg, in, "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Crush", Degats.zone(dmg), in, "Impact_Strong", cb);
             }
             for (Ref<EntityStore> r : captured) SpellFx.remove(r, cb);
             captured.clear();

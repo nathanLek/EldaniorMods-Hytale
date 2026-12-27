@@ -1,0 +1,173 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_EnvolDragonDemoniaque",
+  "spell": "EnvolDragonDemoniaque",
+  "javaClass": "EnvolDragonDemoniaque",
+  "page": "rune_page_envol_dragon_demoniaque",
+  "name": "Rune de l'Envol du Dragon Démoniaque",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "EnvolDemoniaque",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "un dragon de Ki vous emporte en arc sur 12 blocs, intouchable 0,6 s ; il s'ecrase a l'arrivee : 80 degats a 3 blocs.",
+  "description": "Technique de déplacement rare. Un dragon de Ki spectral surgit sous vos pieds et vous emporte en arc vers le point visé, jusqu'à 12 blocs, intouchable pendant les 0,6 premières secondes. À l'arrivée, il s'écrase devant vous et fend le sol : les ennemis à 3 blocs subissent 80 dégâts et sont ralentis 3 s. Aucun dégât de chute.",
+  "pageDescription": "Quelques feuillets froissés, comme arrachés par le vent. Technique martiale : toutes les classes de la voie martiale, niveau 120.",
+  "keywords": [
+    "Dash",
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "Guard",
+    "release": "Pounce",
+    "chargeTime": 0.2,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.8,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.2,
+        "HorizontalSpeedMultiplier": 0.8,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Daggers",
+          "ItemAnimationId": "Guard",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.45
+            },
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.45
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.45,
+                "HorizontalSpeedMultiplier": 1.0,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Daggers",
+                  "ItemAnimationId": "Pounce",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Foot",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Foot",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Hip",
+                      "TrailId": "Daggers_Dash_Distortion",
+                      "PositionOffset": {
+                        "Y": 1.0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Head",
+                      "TrailId": "Daggers_Dash_Straight",
+                      "PositionOffset": {
+                        "Y": -0.5
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.45
+                    },
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.45
+                    }
+                  ],
+                  "CameraEffect": "Daggers_Jump",
+                  "WorldSoundEventId": "SFX_Daggers_T1_Pounce",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 1,
+      "range": 3,
+      "duration": 0,
+      "mobility": 3,
+      "control": 1,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_EnvolDragonDemoniaque"
+}

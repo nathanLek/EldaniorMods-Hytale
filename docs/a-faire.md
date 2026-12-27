@@ -1,9 +1,306 @@
 # Suivi : ce qui reste à faire
 
-Mis à jour le 2026-12-13. Détail des travaux : `docs/plan-classes.md`, `docs/plan-clan-luo.md`, `docs/plan-bornes-territoire.md`,
+## 0 quater. Carte du monde retirée (2026-12-26) — compilé, jar non reconstruit, rien vu en jeu
+
+- [x] Supprimés : onglet « Carte » du menu système, fiche « Carte du royaume » de `/es admin` et son moteur, export du terrain,
+  images et scripts. Sauvegarde d'avant : ref git `refs/sauvegardes/avant-suppression-carte`.
+- Gardés : la carte du jeu (touche M) et ses marqueurs (zones, Boss Mondial, failles, cibles suivies).
+- [ ] **[test]** barre d'onglets du menu système sans « Carte » ; carte du jeu normale, avec ses marqueurs.
+
+## 0 ter. Avertissements (2026-12-26) — compilé, démarrage vérifié sur un serveur isolé, jar non reconstruit, rien vu en jeu
+
+- [x] **Code** : 0 avertissement javac et 0 pour l'analyseur Eclipse/VS Code (361 avant : code mort, imports, paramètres inutilisés).
+- [x] **Démarrage du serveur** : clés obsolètes, reculs dépréciés, traductions qui redéfinissaient celles du jeu, animations de PNJ
+  manquantes (`scripts/npcs/gen_animations_manquantes.py`, à relancer après un générateur de modèle), combos Luo trop imbriqués
+  (coups dans des fichiers `Luo_Coup_*`).
+- [x] **Cadre de la cible** : erreur « Incorrect store for entity reference » en boucle au changement de monde.
+- [ ] **[test]** PNJ civils, maîtres et Senseis : l'immunité à l'environnement marche de nouveau (clé renommée par le jeu) ; PNJ humains bien habillés
+  à l'apparition (modèle `Eldanior_Humain`) ; combos des katanas Luo ; recul de la baïonnette et des crosses de Colt.
+- [ ] **Décision** : 947 identifiants en minuscules (`skill_page_…`, `rune_page_…`) signalés au démarrage. Les renommer peut rendre inconnues
+  les pages déjà dans les inventaires et les coffres.
+
+## 0 bis. Fenêtre `/es admin` v2 (2026-12-26) — compilée, jar non reconstruit, rien vu en jeu
+
+- [x] **Nouvelle fenêtre** `Admin/Admin.ui` (`scripts/admin/gen_admin_ui.py`, style du menu système, aucune nouvelle image) : catégories
+  à gauche, cartes sur 2 colonnes qui défilent (plus de pages), recherche, sous-vues en pastilles, fiche et gestes à droite.
+  L'intendant garde `Intendant/Intendant.ui`. Seul ce qui change part au client (`DiffUi`).
+- [x] **Joueurs dans un autre monde** (donjon de faille, instance) : lus et modifiés sur le thread de leur monde (`gui/AdminPlayers`).
+  Avant : « Données indisponibles » et tous les gestes en échec.
+- [x] **Données › Tout** : commerce, classements, noblesse, Église et ordres vidés aussi en mémoire (la sauvegarde les réécrivait).
+- [x] Classe **Marchand** ajoutée aux classes à donner ; nombre de groupes exact (comptait la moitié des joueurs groupés).
+- [x] **HUD de duel** : image de la barre de vie introuvable (`HPFill.png` est dans `Party/`).
+- [ ] **[test]** ouvrir `/es admin` ; recherche ; défilement ; gestes sur un joueur en donjon ; HUD de duel.
+- [ ] **Données › Tout** : d'autres registres (prêts, primes, familiers, quêtes des maisons…) peuvent être réécrits à l'arrêt du serveur.
+- [ ] **Atlas des objets plein** (journal client du 2026-12-21 : 363 images refusées : lettres des plaques de nom, butins, bijoux,
+  pages et runes) : à réduire (armures : 46 Mpx).
+
+## 0. Optimisation et nettoyage (2026-12-23) — compilé sans warning, jar reconstruit, rien vu en jeu
+
+- [x] Sauvegarde de l'état d'avant : ref git `refs/sauvegardes/avant-optimisation` (fichiers non suivis compris).
+- [x] **Cadences buggées** : 11 systèmes (noms des monstres, mort forcée, peur draconique, auras de dignité, runes, barrière
+  du royaume, plaques des joueurs, emblèmes orphelins, nettoyage des quêtes PNJ) avançaient leur minuteur une fois par
+  groupe d'entités au lieu d'une fois par tick : certains PNJ ou joueurs n'étaient jamais traités. Remplacé par
+  `TickGate.every(store, ref, secondes)` (sans état, par monde, charge étalée).
+- [x] **PNJ moins coûteux à chaque tick** : niveau des monstres limité aux PNJ sans niveau (requête), `MobXP` et
+  `GuardType.fromRole` mis en cache, orphelins (postes, familiers) vérifiés 1 fois/s, coffres au trésor vérifiés avant
+  d'être différés.
+- [x] **Code mort** (analyse du bytecode, ~120 membres) : 53 `canGeneratePermission()` (n'existe plus dans le moteur), aides
+  jamais appelées, Instinct de Survie : message de radar jamais affiché (retiré). Gardés : méthodes derrière un
+  interrupteur (`AUTO_TECHNIQUES`, `ANCHOR_ON_CURSOR`) et celles de la refonte des titres.
+- [x] **Build** : plus de jar de sources (134 Mo) ni de javadoc ; ressources copiées une seule fois ; `.bak`/`.bbmodel` hors
+  du jar ; modèles, animations et particules sans espaces dans le jar (126 → 62 Mo, src/ inchangé) ; `.ui` sans
+  indentation ni commentaires (mêmes numéros de ligne).
+- [x] **Données en JSON plutôt qu'en Java généré** (`src/main/resources/eldanior/`, lues au démarrage, contenu vérifié
+  identique à l'ancien Java) : classes (`catalogue_classes.json`, 932 classes), arbres de talents (`talents.json`), pages de
+  compétences + métiers (`pages_competences.json`), migration des passifs (`passifs_migration.json`), dégâts des runes
+  (`degats_runes.json`), butin des monstres (`butin_monstres.json`), tables des coffres (`tables_butin.txt`). Les
+  générateurs (`class_catalog.py`, `talents.py`, `gen_passifs.py`, `gen_degats_runes.py`, `gen_butin.py`,
+  `gen_coffres.py`…) écrivent ces fichiers ; ne pas les éditer à la main.
+- [x] **Journal** : tous les `System.out/err` et `printStackTrace` passent par `EldaniorLogger` (erreur = classe, message et
+  première ligne du mod ; trace complète en mode debug).
+- [x] **Plaques de nom** : `util/Plates.set` ne renvoie plus une plaque identique (20 endroits : monstres, boss, PNJ,
+  mannequins, corps, familiers…).
+- [x] **Hologrammes supprimés** (2026-12-26) : `/es hologram`, catégorie de `/es admin`, classements d'arène flottants et
+  chargement au démarrage. Gardés : silhouette de l'esquive et texte flottant des failles.
+- [x] **PNG recompressés sans perte** : `java scripts/outils/OptimPng.java` (meilleur filtre par ligne, pixels vérifiés
+  identiques) : 102 → 89 Mo. À relancer après un générateur qui écrit des PNG.
+- [ ] **À voir en jeu** : noms des PNJ à titre, auras/peur draconique, barrière du royaume, étincelles des coffres, modèles
+  et interfaces qui s'affichent normalement (assets compactés), textures/icônes (PNG recompressés), choix de classe,
+  arbres de talents, pages de compétences, butins de coffres et de monstres (données lues depuis le JSON).
+
+## 0. Refonte des titres et des succès (2026-12-20) — compilé sans warning, jar NON reconstruit, rien vu en jeu
+
+- [x] Décisions : titres = succès (pas séparés), aucun effet sans titre équipé, titres de stats révocables, tout faire.
+- [x] Catalogue `scripts/titres/conception.py` → `gen_titres.py` → `titres.json` (134 titres, 413 rangs) ; 445 classes supprimées.
+- [x] Un seul titre actif, passif de titre, Surhumain, affinité de classe, détenus, « premier », épreuves, cachés, compteurs.
+- [x] Onglet Titres refait (v2) : titres OBTENUS seulement (rien sur ce qui reste à débloquer), pas de catégories, une ligne
+  par titre qui défile, recherche, fiche avec effets en pastilles, Équiper / Retirer (délai 5 min).
+- [ ] **À voir en jeu** : onglet, défilement, recherche, annonces, effets du titre équipé, migration d'un ancien personnage
+  (détail au § 8 de `docs/plan-titres.md`).
+
+## 0. Techniques martiales et consommables « Magic Emperor » (2026-12-20) — compilé, jar NON reconstruit, rien vu en jeu
+
+- [x] **Bug T** : la touche T plantait si la rune était rangée au-delà de la 6ᵉ case du sac (« Slot is outside capacity! 8 >= 6 ») : corrigé dans Competences.java.
+- [x] **Techniques muettes** : sans cible, plusieurs techniques dépensaient le Ki sans rien montrer ; elles frappent désormais dans le vide avec un message (Doigt de la Mort, Doigt du Tonnerre, Toucher Dévorant, Sceau des Deux Lunes, Main Fantôme, Sceau du Visage Démoniaque).
+- [x] **Refonte vague 1 (figures)** : phénix de feu, dragon spectral, dragon d'or, qilin (gen_figures_martiales.py, Figure.java) ; 9 techniques refaites en phases avec gestes dédiés (Phénix Dévoreur de Ciel, Paume et Rugissement du Dragon Revenant, Griffe/Hurlement du Dragon Spectral, Envol du Dragon Démoniaque, Griffe du Dragon Dévorant, Pied et Poing du Qilin). **À voir en jeu** : taille et orientation des figures, battement d'ailes, flammes sur les os.
+- [x] **Refonte vague 2** (2026-12-20) : les 26 autres techniques refaites en phases, chacune montre ce qu'elle fait.
+  - Nouvelles figures : mains géantes (ombre, sang, or), masque de démon, croissants de Ki (blanc, blanc vertical, sang, pourpre, ombre, or vertical), lance de Ki, aiguille du vide, œil du vide, orbe de foudre, dragon-tempête (modèle du dragon spectral + éclairs).
+  - Particules : Arts_Flamme_Or (flammes d'or), Arts_Petales (pétales roses qui tombent).
+  - Gestes martiaux au lieu des gestes de grimoire : MainSaisie, Etreinte, PaumeFrappe, Cri, Moisson.
+  - Toutes s'exécutent sans cible.
+  - **À voir en jeu** : orientation des mains et des croissants (paume / convexité vers l'avant), taille des figures, pluie de pétales.
+- [x] **Recharge par touche** (signalé le 2026-12-20) : changer de compétence sur E/R/T montrait la recharge de l'ancienne. La barre du HUD (SkillBarHud) et la touche T notent maintenant la recharge par compétence (racine de lancer, même clé que le moteur). **À vérifier en jeu.**
+- [x] **Phénix sur T qui ne part pas** (signalé le 2026-12-20) : le moteur ne relit la rune que dans les cases E/R (section -11) ; sur T le contexte « sac de runes » ne lui donnait ni coût ni recharge et aucun lancer n'apparaissait au journal. Competences : contexte simple, coût et recharge payés par le mod, journal à chaque étape (« [Competences] T pressee », « T : Rune_X lancee », « [RuneSpell] technique X lancee ») et **secours** : si la chaîne du moteur n'atteint pas le sort en 0,7 s, le mod le lance lui-même (sans double lancer). **À vérifier en jeu**, journal à relire si ça rate.
+- [x] **Figures animées** (2026-12-20) : SpellFx.spawnStatic n'ajoutait aucun ActiveAnimationComponent, les figures glissaient sans doute figées. Elles jouent maintenant leur vol en boucle (« Idle ») et les sorts changent d'état : phénix (cri en jaillissant, battements, piqué plané avec coups d'ailes, se cabre et crie 0,4 s avant d'exploser), dragons (plané en piqué, sur place en virage, secousse à la morsure ou au rugissement), qilin (cabré en sortant, galop, charge cornes basses, coup de tête à l'impact). **À voir en jeu.**
+- [x] **Techniques d'épée, 3ᵉ vague** (2026-12-20) : les 7 incantations sont réécrites en étapes, comme la signature d'épée du jeu (Vortexstrike).
+  - **La lame** laisse une traînée de couleur (Server/Entity/Trails/Arts_Lame_Blanche/Or/Pourpre/Lune/Azur) doublée de la distorsion du jeu, et luit pendant la préparation.
+  - **Caméra et sons** : la caméra suit chaque coup (Sword_Stab, Sword_Spin, Sword_Swing_Vertical…) et les sons sont ceux des coups spéciaux d'épée.
+  - **Synchronisation** : le sort part à l'image d'impact du geste. Avant, Brise-Ciel, Envol Explosif et Sceau de l'Espace attendaient encore 0,4 s après le geste.
+  - **Lame de la Voûte** : la garde est maintenant vraiment tenue 2 s ; avant, le personnage ne gardait rien.
+  - **Brise-Ciel** : nouveaux gestes LameLevee et LameAbattue (lame levée à deux mains, puis abattue en fente avant).
+  - Définitions : `epee_*` dans scripts/runes/familles/arts.py.
+  - **À voir en jeu** : orientation de la traînée sur le katana (os Handle, décalage 0,8), luminosité des couleurs, geste LameAbattue avec une épée en main.
+- [x] **Techniques à mains nues, 4ᵉ vague** (2026-12-20) : les 28 autres techniques gardent leurs gestes et leurs temps, mais l'incantation passe en étapes (table `HABILLAGE` dans scripts/runes/familles/arts.py).
+  - **Traînée sur le membre qui frappe** (R-Hand, L-Hand, pieds), aux couleurs de l'école : Server/Entity/Trails/Arts_Trace_Ombre/Sang/Or/Feu/Foudre/Fleurs/Ki.
+  - **Aura dans les mains** pendant la préparation et le geste : Ki spectral, sang, flamme d'or, braises, éclairs, pétales.
+  - **Caméra** : celle du lanceur encaisse l'impact à l'image où le coup porte.
+  - **Ruées** (Envol, Paume de l'Ombre Sanglante, Ombre de Sang, Pas des Mille Reflets) : sillage de distorsion et trait de vitesse des ruées de dagues du jeu.
+  - **À voir en jeu** : plan des traînées sur les mains (Roll 90, comme les lames), taille des auras sur les mains.
+- [x] **Réalisme, 5ᵉ vague** (2026-12-20) :
+  - **Sillages sur les figures** (scripts/runes/arts/gen_figures_martiales.py, champ `sillages`) :
+    - le phénix traîne des flammes au bout des ailes (Large_Flame) et de la queue ;
+    - les dragons laissent un sillage à la couleur de leur école au bout des ailes et de la queue (Server/Entity/Trails/Arts_Sillage_*) ;
+    - le qilin laisse des flammes à chaque sabot ;
+    - les mains, croissants, lances, aiguilles et orbes laissent eux aussi un sillage.
+  - **Sons liés à l'animation** (champ `sons`) : battements d'ailes du phénix, vol plané, ailes des dragons, galop du qilin, cri quand il se cabre.
+  - **Éclats du bloc réellement frappé** : chaque impact au sol des sorts (poussière `Block_Land_Hard_Dust` / `Block_Break_Dust`, 72 fichiers) envoie en plus les particules natives du bloc sous le point d'impact (`SpellFx.debris`), et les failles de `MartialTerrain.fissure` aussi.
+  - **À voir en jeu** :
+    - l'orientation des sillages sur les figures ;
+    - le volume des sons ;
+    - les éclats de bloc (le serveur n'envoie jamais ce paquet lui-même : c'est une première, à surveiller dans le client.log).
+- [x] **Réalisme, 6ᵉ vague : lumières et traces** (2026-12-20, `Lumieres.java`, modèles générés par gen_figures_martiales.py) :
+  - **Lueur** : pendant toute technique martiale, le combattant éclaire le décor à la couleur de son école (8 s au plus). École par technique : `ArtsMartiaux.ECOLES`, générée par arts.py.
+  - **Éclat** : chaque impact lourd (chaque tremblement de caméra d'une technique) éclaire violemment les alentours pendant 0,2 s ; la foudre clignote comme un arc électrique.
+  - **Traces au sol** de quelques secondes (`Arts_Residu_<École>`) :
+    - feu : sol qui brûle et grésille ;
+    - or : flammèches dorées ;
+    - foudre : arcs qui crépitent, puis le tonnerre gronde ;
+    - Ki : poussière dorée ;
+    - ombre : brume d'âme ;
+    - sang : gouttes de sang ;
+    - épée : éclats qui scintillent.
+  - **À voir en jeu** :
+    - la force des lumières (rayon 16 pour les éclats, 7 pour les lueurs) ;
+    - la taille du sol en feu (Fire_AoE à 0,45) ;
+    - le volume du tonnerre ;
+    - que les traces disparaissent bien avec leur entité.
+- [ ] Création des techniques de docs/plan-manhwa-arts-martiaux.md (après validation du plan).
+- [x] **Ajustement du 2026-12-21** (`docs/plan-degats-rarete.md` § 7) :
+  - unité 5 (Divin = 50) ;
+  - PV virtuels des monstres inchangés (× 0,5 annulé à la demande de l'utilisateur) ;
+  - écart de niveau adouci, gardé : ×1 → ×3 sur 300 niveaux d'avance, le monstre garde ses PV virtuels.
+- [x] **Dégâts fixés par la rareté : FAIT le 2026-12-21.** Compilé, vérifié par le simulateur ; non testé en jeu. Détails et choix dans `docs/plan-degats-rarete.md` § 6.
+  - **Compétences** :
+    - `Degats.java` remet chaque coup direct d'une rune au barème (coefficient × 10) ;
+    - 330 coups des sorts triés : direct / `Degats.zone` (plafond 1,5) / `Degats.effet` (inchangé) / `Degats.rapport` (bonus gardé) ;
+    - table `RuneDegats.java` générée par scripts/equilibrage/gen_degats_runes.py (rune_tool new la régénère).
+  - **Intelligence** = +0,5 % de dégâts magiques par point (stat `INTELLIGENCE_DAMAGE`) ; la Force ne compte plus sur la magie.
+  - **Armes** :
+    - scripts/equilibrage/gen_degats_armes.py : 148 armes, du mod et vanilla obtenables (copiées dans le mod), au barème ;
+    - attaques spéciales en Java au barème de l'arme tenue.
+  - **À relancer** : `gen_degats_armes.py` APRÈS tout générateur d'armes (weapon_catalog, gen_divines, gen_luo_katanas…), qui réécrivent les dégâts.
+  - **À voir en jeu** avec `/es combat log`.
+- [ ] (ancienne note) dégâts des compétences fixés par la rareté :
+  - Toutes les compétences (runes de magie, techniques martiales, compétences de classe…) font des dégâts de base selon leur seule rareté : Commun = 1, Rare = 2, etc.
+  - C'est le système de stats qui fait monter les dégâts : la Force pour le physique et le martial, l'Intelligence pour la magie.
+  - Aujourd'hui, certaines compétences ont des dégâts en dur (ex. 450 pour le Phénix) : elles deviennent trop fortes par rapport au reste.
+  - À faire :
+    - recenser les dégâts de toutes les compétences ;
+    - les ramener au barème ;
+    - garder les différences dans la mécanique (zone, contrôle, durée), pas dans les chiffres ;
+    - aligner rune_rules.json et le skill rune-skills-system.
+  - Barème décidé : Commun = 1, Rare = 2, Divin = 10.
+    - Proposition pour le reste, à confirmer : Peu commune 1,5 ; Épique 3 ; Unique 4 ; Légendaire 6.
+  - **Seuls les dégâts directs** passent au barème : le coup d'épée, le coup de la technique, chaque coup d'une technique à plusieurs coups.
+  - **Ne changent pas** : les dégâts de feu (brûlure), d'explosion, d'effets et de statuts (saignement, poison…).
+  - **Les armes suivent le même barème** (2026-12-21).
+  - Analyse et proposition : `docs/plan-degats-rarete.md`, 6 décisions à prendre.
+    - L'Intelligence ne donne aujourd'hui que du mana.
+    - « 1 » doit être un coefficient (coup de l'épée de fer = 10).
+    - Recharges et coûts à revoir.
+    - Explosions à encadrer.
+
+
+- [ ] **À valider** : `docs/plan-manhwa-arts-martiaux.md`, 30 techniques tirées d'autres manhwa (déplacement 8, épée 9, Ki 7, renforcement 6) et question d'une 5ᵉ sorte « mains nues ». Rien n'est codé.
+- Techniques martiales : 35, réservées aux 8 classes martiales, avec un niveau requis. Manuels Eldanior_Manuel_Luo_<Id> (Arts
+  Martiaux), runes dans Empire Luo › Runes.
+  - Les anciens manuels de magie de ces techniques sont supprimés : un exemplaire déjà ramassé devient un objet inconnu.
+  - À tester : apprentissage par une classe martiale, refus pour une autre classe, refus sous le niveau requis.
+- Consommables : 54 objets (pilules, herbes, trésors, encens, talismans, jade, poudre, souffle du dragon, ver du serment).
+  - À tester : prise en 1 s (clic droit maintenu), un refus laisse l'objet, percée une fois par 24 h, purification une fois
+    par semaine, ginsengs (+vie permanente), phénix (pas en duel ni en faille), garde lié du Ver du Serment, encens et
+    méditation.
+  - Pas fait : cueillette dans le monde, sources propres aux boss mondiaux, flamme dans l'établi (+25 % de rareté).
+
+Mis à jour le 2026-12-15. Détail des travaux : `docs/plan-classes.md`, `docs/plan-clan-luo.md`, `docs/plan-bornes-territoire.md`,
 `docs/plan-intendant.md`.
-Légende : **[test]** fait, à vérifier en jeu · **[réponse]** j'attends une précision · **[à faire]** pas commencé ·
+Légende : **[validé]** vu en jeu, rien à faire · **[test]** fait, à vérifier en jeu · **[réponse]** j'attends une précision · **[à faire]** pas commencé ·
 **[plus tard]** décidé, mis de côté.
+
+## Session du 2026-12-15
+
+- **[fait, à tester] Contenu des maisons nobles** (hors Luo, 10 maisons) : 56 tenues (Recrue, Chevalier, Chevalier royal, Mage, Noble, Patriarche), 10 runes Épiques réservées aux membres, 10 manuels remis à l'entrée, Patriarches branchés, prix et réserve de l'intendant. Runkandel « Capitaine » → Chevalier royal. Tenues refaites le 2026-12-16 avec une identité propre par maison (maisons_kit.py + maisons_styles.py), puis robes et tabards à pans évasés comme les tenues du jeu et accessoires par maison. Détail et tests dans docs/plan-familles.md ; jar non construit.
+- **[test] HUD : la pierre de rune au lieu de l'image de la compétence** (« je vois les runes et pas seulement l'image de
+  la compétence ») : le HUD montre l'objet caché `Eldanior_SkIcon_<rune>` et retombe sur la rune quand il manque.
+  153 runes sur 312 n'en avaient pas (les 146 runes des familles + quelques autres), et les autres gardaient l'image d'avant
+  les icônes v2. `gen_icones_competences.py` relancé : 312 objets-icônes. Lame d'Aura (`Rune_AuraBlade`) n'avait aucune
+  icône (elle prenait celle de Frappe du Vent) : emblème dédié dessiné. Pour la suite : `rune_tool.py new` et `icons`
+  écrivent l'objet-icône, `rune_tool.py check` signale une rune sans icône de HUD. Jar à reconstruire (partie en cours).
+- **[test] Runes attribuées aux classes** (« associe les compétences aux classes », puis « les classes ne peuvent avoir au
+  maximum une compétence de rang Unique ») : règles dans `scripts/classes/runes_classes.py` (appelé par
+  `gen_familles.py classes`, relançable sans rien changer), `classes.json` et `ClassCatalog.java` régénérés.
+  - **Plafond Unique** : aucune rune Légendaire dans une classe (elles restent des manuels de butin), au plus **une** rune
+    Unique par classe (celle de la lignée la plus proche). Exception gardée : les classes **Divines** gardent leurs runes
+    Divines (et Sang de Dragon son Avatar Dragon Légendaire). **[réponse]** à confirmer.
+  - Classes Légendaires : à la place de leur rune Légendaire, une Unique de leur thème (Héros → Cercle Runique, Fléau →
+    Colère du Titan, Avatar de l'Arc → Flèche des Anciens…) ; les Légendaires du Marchand (qui n'a pas d'Unique) reçoivent ses runes Épiques
+    et Rares (Pluie d'Or, Intérêts Composés, Contrat Noir, Caisse Piégée, Appel de la Guilde, Tourelle).
+    **[réponse]** créer 3 runes Uniques Marchand ?
+  - Une signature d'arme par classe : Lame Rasoir (assassins), Volée (archers), Carreau Colossal (3 arbalétriers), et pour
+    les Guerriers selon la lignée : Fracas (Brute, Colosse, Titan, Paladin), Tourbillon d'Acier (Berserker, Ravageur,
+    Fléau), Frappe Vortex pour les autres.
+  - Télékinésie donnée aux 12 mages Épique+ qui ont déjà une rune Spatiale.
+  - Correctif : Contagion était encore un parchemin dans `LootTableConfig` (3 entrées) → manuel, prix 8 000.
+  - À voir en jeu : manuels reçus en prenant une classe, runes utilisables (onglet Classes).
+- **[test] Icônes des runes refaites** (« améliore les icônes de chaque compétence ») :
+  - **Rendu v2** pour toutes les runes (`scripts/runes/rune_icons.py`) : centre plus sombre pour que l'emblème ressorte, halo serré,
+    ombre portée, contour épais, traits un peu épaissis (lisibles à 64 px), métal teinté par le type, gravures possibles à
+    l'intérieur de l'emblème. Les icônes des **290 runes** qui ont une fiche sont régénérées ; les 15 runes sans fiche (Divines,
+    Aura) gardent leur icône.
+  - **Emblèmes redessinés** (silhouettes pleines au lieu de traits fins) : tout le Dompteur (chiens, faucon, destrier, cobra,
+    ours, loup qui hurle, totem, wyverne, cerf, lion…), et une trentaine d'autres (Cri Sanguinaire, Feinte, Brèche, Iaijutsu,
+    Ordre de Charge, Mille Coupes, Quatre Cavaliers, Extinction, Garrot, Saltos, Grappin, Ailes Déchues, Dévoreur du Vide,
+    Collet, Flèche de Translocation, Filon, Tourelle, Sérénade, Voix du Continent…). Cor, aile et griffures redessinés pour
+    toutes les runes qui les utilisent.
+  - À voir en jeu : la barre de compétences et le sac de runes (taille réelle des icônes).
+- **[test] Runes propres des familles** (« liste les compétences qu'il nous reste à faire pour avoir un jeu équilibré »,
+  puis « fait tous d'une traite ») : **146 runes**, une par lignée du palier 2 (donnée à toutes ses évolutions) et une
+  Légendaire par classe Légendaire. Conception dans `scripts/runes/familles/<famille>.py`, emblème dédié pour chacune
+  (`rune_icons_familles.py`), Java dans `skills/runes/spells/` (outils communs `Kit.java`), manuel de magie pour chacune,
+  classes attribuées dans `classes.json`. Liste complète : `.claude/skills/rune-skills-system/references/library.md`
+  (section « Runes propres des familles »).
+  - Guerrier 31, Assassin 31, Archer 17, Marchand 16, Dompteur 14, Clerc 14, Barde 14, Mage 9 (Prophète Absolu, Oracle
+    Divin, Voix de l'Éternel : feuille de route des classes mages terminée).
+  - **Dompteur = invocations de bêtes** (« vois ça comme une compétence d'invocation de bêtes ») : vrais PNJ alliés,
+    8 nouveaux rôles `Eldanior_Summon_{Chien,Cobra,Ours,Tigre,Loup_Blanc,Crocodile,Cerf_Sacre,Destrier}` ; faucon et
+    wyverne volent (modèle piloté par le code). Les invocations durent plus que la limite de leur rareté (exception admise,
+    comme la Meute Spectrale).
+  - **Classes Divines** : runes Divines existantes, aucune nouvelle (Marchand → Porte de Babylone, Dompteur → Éveil
+    d'Yggdrasil / Réveil de Gaïa, Clerc → Sanctuaire d'Apollon, Barde → Pont Bifrost, Mage → Muspelheim, Chaos,
+    Niflheim, Chronos).
+  - Prix des 145 manuels ajoutés à `prix.json` selon la règle déjà en place (Commun 300, Rare 2 500, Épique 8 000,
+    Unique 30 000, Légendaire 150 000), `gen_economie.py` relancé.
+    - **[réponse]** Les 6 runes Uncommon des signatures d'armes (2026-12-13) n'ont toujours pas de prix de manuel : pas
+      de palier Uncommon dans la règle (1 000 ?).
+  - Technique : `LootTableConfig` dépassait la taille maximale d'une méthode Java (« code too large ») avec les nouveaux
+    manuels ; les 6 grandes tables sont désormais construites dans des lambdas (format du fichier inchangé pour les
+    générateurs).
+  - Compilé sans avertissement, `rune_tool.py check` sans erreur. **Jar non reconstruit, rien vu en jeu.** À vérifier :
+    que les nouveaux rôles d'invocation se chargent (log serveur), le chien avec l'attaque du loup, la wyverne
+    (Dragon_Fire à l'échelle 0,3), puis quelques runes par famille (dégâts, durées, effets visuels).
+
+## Session du 2026-12-14
+
+- **[test] Alphas** (« crée des alpha (loup alpha, ours etc.) : monstre de base, changer la couleur et augmenter
+  légèrement le scale », puis « ajoute aussi les lapins etc. ») : `scripts/monstres/gen_alphas.py` → rôles
+  `Eldanior_Alpha_<Id>` (dossier `Monstres/Alphas`), textures recolorées (`NPC/Eldanior/Alphas/`), noms dans `server.lang`,
+  `boards/AlphaSpecies.java` (généré). Taille = la plus grande du jeu × 1,3 ; vie × 2,5, dégâts × 1,6.
+  - **Prédateurs = boss** (11) : Loup (noir à pointes rouge sang), Ours (noir cuivré), Tigre (blanc), Panthère (noire),
+    Hyène (rouge sang), Raptor (noir violet, crête écarlate), Crocodile (albinos), Araignée (violette), Scorpion (obsidienne
+    et or), Yéti (bleu nuit), Renard (argenté). Ne fuient plus. Choix au **bloc de poste** (boss de zone, de donjon,
+    Mini-Boss, monstre étoilé, et « espèce au hasard »), à leur taille d'Alpha. Jamais dans les contrats ordinaires.
+    **Aussi dans la nature** (« les prédateurs alpha peuvent également spawn dans le monde ») : 1 apparition sur 100 de
+    leur animal (Wolf_Black et Wolf_White → Loup alpha, Bear_Grizzly et Bear_Polar → Ours alpha, etc.). Jamais à la place
+    d'un monstre placé par le mod (contrat, monstre étoilé, boss, invasion) : la décision est prise une tâche plus tard,
+    quand ces monstres sont enregistrés.
+  - **Paisibles = PAS des boss** (précision de l'utilisateur, même jour) : ils restent paisibles et **remplacent 1 apparition
+    sur 100** de leur animal dans le monde (`boards/AlphaSpawns`, seulement à l'apparition, pas au rechargement d'un chunk ;
+    pas dans les failles) : Lapin (blanc, yeux rouges ; Rabbit, Bunny), Sanglier (Boar, Pig_Wild), Phacochère (cendre et
+    braise), Cerf blanc, Élan des glaces, Bison de cendre, Bélier (laine noire, cornes d'or), Chèvre noire, Antilope dorée,
+    Mosshorn cramoisi, Coq noir (Chicken, Chicken_Desert), Dindon royal.
+  - **Butins** (« ajoute également des drops de monstres en plus », `scripts/butin/catalog.py`, `gen_butin.py all`) :
+    110 objets de plus, rubrique Butin. Une famille par Alpha (prédateurs : 3 butins + trophée aux taux de boss
+    60/25/8/2 % ; paisibles : 3 butins à 100/35/10 %, car rares) et une famille « Gibier » pour les animaux qui n'en avaient
+    aucun (Lapin, Renard, Sanglier, Cerf, Élan, Bison, Caprins, Antilope, Mosshorn, Volaille ; 30/8/1 %). Prix estimés
+    ajoutés à `prix.json` (110 lignes, `gen_economie.py` relancé). Les butins sortent sur un kill de joueur, en plus des
+    drops du jeu.
+  - Serveur isolé : tout se charge (« Universe ready! »). **Jar non reconstruit** (partie en cours). À vérifier en jeu :
+    `/npc spawn Eldanior_Alpha_Loup` et `/npc spawn Eldanior_Alpha_Lapin` (couleurs, taille, nom), la portée des coups des
+    grands (Yéti, Crocodile, Ours), un Alpha posé en boss de zone, un Alpha paisible croisé dans la nature (rare !),
+    les butins au kill et leurs icônes.
+- **[validé] Bijoux** (vu en jeu le 2026-12-14) : 100 colliers et bagues (`scripts/bijoux/conception.py` → `gen_bijoux.py`,
+  `docs/bijoux.md`), effets dans les cases de l'Aperçu, obtenus dans les coffres au trésor.
+- **[validé] Coffre des boss par un portail** (vu en jeu le 2026-12-14) : `TreasureChest/BossChests`, un coffre au
+  premier arrivé, qui disparaît une fois vidé.
+  - **[réponse]** Mini-Boss : un petit coffre aussi (`donjon_common`) ?
+- **[test] Erreur sur `/es admin`** : le jar avait été remplacé pendant que la partie tournait (`NoClassDefFoundError:
+  AdminScreen$Ev`, aussi `QuestTab`, `DuelManager$PendingChallenge`). Pas un bug du code : relancer le monde.
+- **[test] « [Suivi] marqueurs - null » 10 fois par seconde** : la carte appelle `TrackMarkers` hors du fil du monde, l'UUID
+  du joueur y était lu dans le store (refusé → null). Corrigé : UUID pris sur le `PlayerRef`, `TrackHud.targetsOf(null)` sûr.
+- **[test] Expulsion automatique des locations expirées** : un bail échu laisse **24 h** au locataire pour le prolonger à
+  l'affiche (il est prévenu une fois s'il est connecté ; l'affiche dit « bail échu, départ dans … »). Passé ce délai, il est
+  expulsé comme à la fin d'un préavis (bien remis en état, invités du propriétaire rendus, bien remis en location),
+  vérifié toutes les quelques secondes (`Pancartes.checkNotices`). `/es evictall` ne retire plus le **propriétaire** du bien
+  (il appelait `evict`, qui effaçait aussi le propriétaire) : il met seulement fin aux locations échues.
+- **[réponse] Infobulle d'une rune qui reste après Échap** : les grilles de runes du menu (sac de runes et cases de
+  compétence, infobulle du jeu) **n'existent plus** depuis l'onglet Classes (2026-12-01) : les runes y sont des lignes avec
+  notre fenêtre de survol, qui fait partie du menu et se ferme avec lui. Je n'ai donc rien trouvé à corriger. Si une
+  infobulle reste encore affichée, dire **sur quel onglet et quel objet** : les seules infobulles du jeu restantes sont
+  celles des grilles d'inventaire (Aperçu, Poche) ; on pourrait les couper (`InfoDisplay: None`, propriété du client) au
+  profit de notre fiche. Code mort repéré : `gui/tabs/RunesTab` (plus aucune grille ne l'appelle).
+- **[test] Nighthollow et Swiftquiver** : déjà remplacés par les clans Kage et Hanazakura depuis le 2026-11-10 (plus de
+  famille, de duché ni d'objet). Il restait leur nom dans l'histoire des deux clans (fiche de famille) : retiré. La
+  conversion des anciennes sauvegardes (`FamilyManager.RENAMED`) reste, elle ne crée rien.
 
 ## Session du 2026-12-13
 
@@ -27,34 +324,7 @@ Légende : **[test]** fait, à vérifier en jeu · **[réponse]** j'attends une 
   - les armes transformées (Tenryūmaru, Gungnir, armes divines) ;
   - les quêtes de collecte ;
   - la Poche et les coffres au trésor.
-- **[à faire] Expulsion automatique des locations expirées** (demandée, après le plantage).
-- **[test] Onglet « Carte » du menu Système** (inspiré d'un autre serveur) : compilé, jar non reconstruit (partie en cours).
-  - Décidé : une région = un Marquisat ; un seul serveur ; une carte peinte calculée depuis notre vrai monde.
-  - Export : panneau admin › Tableau › Carte du royaume › « Exporter le terrain » (`WorldMapExport`, ~7 min, aucun chunk
-    créé) → `eldanior_data/carte_monde/`. Testé sur un serveur isolé avec la graine d'Eldanior-World.
-  - Peinture v2 « comme le screen » : `scripts/carte_monde/gen_carte_monde.py --installer` (~30 s) → `CarteMonde.png`
-    (1344×1081) + `eldanior/carte_monde.json` (cadre bloc → pixel).
-  - Onglet : `scripts/carte_monde/gen_carte_ui.py` (bloc >>> CarteMonde, chargé à la demande comme Classes/Titres/Guilde)
-    + `gui/tabs/CarteTab` : noms et joueurs des Marquisats sur la carte, « vous êtes ici », Boss Mondial / invasions /
-    failles ; à droite Marquisats (recommandé, liste, survol = halo, clic = fiche : Marquis, portail, distance),
-    Événements, Légende.
-  - À vérifier en jeu : l'onglet « Carte » s'ouvre sans « failed customUI », les repères tombent au bon endroit, le
-    survol allume le Marquisat, la fiche, la position « vous êtes ici ».
-  - Si un Marquisat change : refaire l'export, `gen_carte_monde.py --installer`, `gen_carte_ui.py`, puis le jar.
-  - v3 (2026-12-14, « zoom sur un Marquisat, capitale, Duchés, HUD sur la carte, rendu plus net ») : peinture en 2× puis
-    réduite et rendue plus nette, côtes lissées ; une image de zoom 720 px par Marquisat (`Zoom<Nom>.png`, Duchés en
-    pointillés, villes dessinées) ; château de la capitale au centre du royaume. Clic sur un Marquisat (carte, liste ou
-    « Zoomer ») = zoom, bouton « ‹ Royaume » pour revenir ; étiquettes des Duchés, des villes et de la capitale ; encart
-    de position façon HUD (lieu, X / Y / Z) en bas à gauche. PAS de carte dans le HUD du jeu (refusé par l'utilisateur).
-  - Atlas : `CharacterBackground@2x.png` et `SubMenuBackground@2x.png` (System, référencés nulle part) supprimés pour
-    faire de la place aux zooms. En cas de croix rouges : `gen_carte_monde.py --installer --zoom=640`.
-  - À vérifier en jeu (v3) : zoom et retour, étiquettes des Duchés / villes / capitale au bon endroit, encart de position.
-  - v4 (2026-12-14, « zoomer sur la capitale, afficher les villes, le hub pas clair, améliore encore le rendu ») : zoom de
-    la capitale (`ZoomCapitale.png`, clic sur l'étiquette de la capitale ou sur la ligne « Eldanior » en tête de liste),
-    routes de terre de la capitale vers chaque ville et le Hub (pointillés = bacs sur l'eau), Hub dessiné à part (place
-    ronde, portail au voile violet, halo bleu, étiquette « Hub · Arrivée » en bleu), villes nommées dans toutes les vues,
-    canopée sombre sous les forêts, côtes cernées d'un trait d'encre. Zooms passés à 640 px (5 images, atlas 65,8 Mpx).
-    Jar NON reconstruit (partie en cours) : quitter le jeu puis `./gradlew jar`.
+- ~~Expulsion automatique des locations expirées~~ : faite le 2026-12-14 (voir plus haut).
 - **[test] Monture Kitsune** (captures d'une boutique de MMO : « Kitsune », renard à neuf queues, 8 coloris, l'Or
   légendaire). `scripts/montures/gen_kitsune.py` repart du renard du jeu (squelette et animations), repeint en blanc à
   marques de couleur, avec 9 queues en éventail sur l'os `Tail`, une selle laquée et un collier à grelot. Coloris :
@@ -70,23 +340,32 @@ Légende : **[test]** fait, à vérifier en jeu · **[réponse]** j'attends une 
   flancs, haute corne dorée recourbée, sangle, glands, gros grelot, pendentif de jade à la joue. 210 nœuds, échelle
   1,9. **Pas encore dans le jar** (une partie tournait) ; pas rechargée sur le serveur isolé.
 
+  **v3 (2026-12-26, « des queues de loup-garou animées et pas fixes, améliore nettement les détails et la netteté »)** :
+  9 queues du loup-garou du jeu, 4 os chacune, animées dans 28 copies des animations du renard
+  (`scripts/montures/kitsune_anim.py` → `Common/NPC/Eldanior/Montures/Animations/Kitsune`) ; fourrure peinte mèche par
+  mèche à 2 px par unité (`kitsune_pelage.py`), yeux / marques / selle à 3-4 px ; tête, crinière, pattes, selle brodée,
+  shimenawa et grelot refaits. 202 nœuds, texture 512×480. Contrôlée dans Blockbench (repos, marche, course, sommeil, mort,
+  clignement), **pas en jeu** : une partie tournait, jar non reconstruit et chargement serveur non testé.
+
+  **v4 (2026-12-26, « améliore les particules et le réalisme »)** : tête plus petite et museau affiné, pattes plus fines,
+  dos et nuque colorés fondus dans le blanc, ombres peintes (orbites, crinière, racine des queues), queues effilées dont la
+  couleur commence en languettes. Particules propres à chaque coloris (`scripts/montures/kitsune_feu.py` →
+  `Server/Particles/Montures/Kitsune`, 128 fichiers) : flammes et braises au bout des queues, 3 esprits de feu qui tournent
+  autour de la croupe, flammèches sous les pattes, voile et lucioles (pétales pour Sakura, feuilles pour Émeraude, étoiles
+  pour l'Or), et une faible lumière émise. 218 nœuds. Modèle vu dans Blockbench ; **particules et lumière jamais vues**
+  (Blockbench ne les montre pas), jar non reconstruit (partie en cours).
+
   À vérifier en jeu :
+  - les queues : ondulation au repos, resserrées au galop, et si elles gênent la caméra du cavalier ;
   - la vitrine et ses 8 pastilles ;
   - `/npc spawn Eldanior_Kitsune_Vermillon`, puis F : hauteur de la selle et place du cavalier ;
-  - le feu follet `Fire_Blue` teinté au bout des queues.
+  - les particules : taille, quantité, gêne pour le cavalier, fluidité avec plusieurs Kitsune (17 systèmes par bête, le jeu
+    n'en met pas plus de 10) ; intensité de la lumière la nuit ;
   - **[réponse]** comment le joueur l'obtient (achat qui donne le rôle ? objet d'invocation ? familier ?).
 
 ## Session du 2026-12-09
 
-- **[test] Barrière de corde** (capture d'un autre serveur : « une barrière qui se relie par des cordes ») :
-  `scripts/construction/gen_barriere_corde.py`, 11 bois, rubrique Eldanior System › Construction, recette à l'établi de
-  construction (Mur). Deux pièces : **Barrière de corde** (en ligne droite = deux cordes qui pendent ; au bout d'une ligne,
-  dans un angle, un T, un croisement ou seule = un poteau tout seul) et **Poteau de barrière de corde** (toujours un
-  poteau, pour en mettre au milieu d'une longue ligne). Les cordes pendent plus au milieu des longues travées. Elles
-  s'orientent seules vers leurs voisines (motifs `IsCardinallyRotatable`, comme les angles de clôture du jeu). Règles
-  vérifiées par le script sur toutes les configurations, fichiers vérifiés ; **pas chargé sur serveur isolé ni jar
-  reconstruit** (partie en cours). À vérifier : les cordes prennent le bon sens, la jointure corde-poteau, le contour de
-  sélection et la collision, le changement d'une ligne quand on pose une pièce au milieu.
+- **[validé] Barrière de corde** (vue en jeu le 2026-12-14) : `scripts/construction/gen_barriere_corde.py`, 11 bois.
 - **[test] Vol en selle du dragon, refait** (retour : « je ne peux pas voler avec le dragon lorsque je suis dessus ») : en
   monture du moteur, c'est le **client** qui simule la bête (paquet MountMovement) avec un contrôleur au sol, donc aucun
   réglage de vol (Allowed ou Forced) ne la fait voler. Les bêtes volantes ne passent plus par la monture du moteur :
@@ -1162,9 +1441,6 @@ Cocher en jeu ; ce qui ne va pas → me le dire avec ce qu'on voit. Détail de c
 - [ ] Bloc de poste › **Statut** : changer le statut d'un PNJ déjà posé (ex. garde Apprenti → Maître) change bien son rang ;
       la fenêtre rouverte affiche le statut choisi.
 - [ ] **Carte** : se téléporter depuis la carte → les marqueurs **ne bougent plus**, la carte reste entière (plus de zone vide).
-- [ ] **Carte v5 (esquisse)** : panneau admin › Carte du royaume › bouton **« conseillé »** (0,5 px/bloc pour ce royaume de
-      100 806 chunks) ; « Royaume dessiné » doit monter vite jusqu'au total ; tout le royaume visible (relief + couleurs des
-      biomes là où personne n'est allé) ; en s'approchant, la vraie image remplace l'esquisse. Journal : « royaume esquissé ».
 - [ ] **Kokuō-Ryū** (Dragon Céleste Impérial, ×6) : panneau admin › Boss Mondial › l'annoncer ; il **vole** et ondule, s'incline
       dans les virages, se cabre en montée, pique, fait des tonneaux, déploie ses pattes près du sol, cligne des yeux ; morsure
       qui touche ; chute puis impact à la mort ; couronnes au-dessus des cornes.
@@ -1172,9 +1448,6 @@ Cocher en jeu ; ce qui ne va pas → me le dire avec ce qu'on voit. Détail de c
       **Ignarok** (golem de fer ardent, ×3) : apparence, flammes, couronnes sur la tête, coups qui touchent.
 - [ ] Panneau admin › **Invasion** (dans un domaine, pas en ville) : **faille** au sol (effet gobelin), marqueur carte, monstres qui
       sortent **un par un**, faille refermée à la fin.
-- [ ] Panneau admin › **Carte du royaume** (v4) : activer, attendre « Royaume prêt » complet (fiche de la carte), se
-      reconnecter → **carte entière dès l'arrivée, sans zone noire**, ne s'efface plus, dézoom jusqu'au royaume entier,
-      **marqueurs sur leurs bornes**.
 - [ ] **Boussole** sans les marqueurs des zones (Boss Mondial et failles y restent).
 - [ ] Répondre aux questions de `docs/plan-frontieres-dynamiques.md` (règle pour la terre disputée, taille des cases, biens à cheval).
 
@@ -1206,27 +1479,9 @@ flammes violettes/noires, ×5, faux à portée ×3, **couronne d'or** (`Couronne
 `Eldanior_Faille_Invasion`, `scripts/territoire/gen_evenements.py`) s'ouvre à 24-40 blocs d'un défenseur, jamais en ville,
 marquée sur la carte ; les monstres en sortent **un par un** (1,5 s) ; refermée à la fin (ou au redémarrage). Lancement
 **depuis le panneau admin** (Tableau › Invasion : vagues, niveau, prime) sans commande.
-**[test] Carte du royaume** (`territory/systems/KingdomMap` + `MapCache`, panneau admin › Tableau › Carte du royaume, coupée par
-défaut). Historique : v1 « zone fixe » → **carte noire** (chargement ligne par ligne depuis le coin nord-ouest) ; v2 rayon
-recalculé toutes les 5 s → **la carte s'effaçait** en s'éloignant / se reconnectant (2026-11-20 : « la map visitée doit rester
-chargée », « quand tu refresh tu oublies », « curseur limité »). **v3 (2026-11-20)** : 1) **mémoire sur disque** de chaque
-image (`eldanior_data/carte/<monde>/r.X.Z.bin`, régions de 32×32 chunks) resservie sans recharger le chunk ; 2) images refaites
-seulement à moins de 32 chunks d'un joueur, chunks du royaume jamais vus générés du plus proche au plus loin, hors royaume
-seulement les lieux visités ; 3) rayon de carte par joueur qui couvre le royaume et **ne rétrécit jamais** ; 4) **dézoom** plus
-large (minScale 6 au lieu de 32). **v4 (2026-11-20, « à l'arrivée la map chargée entièrement, sans zone noire, marqueurs à
-leur position »)** : 5) **préparation du royaume en tâche de fond** (une seule fois, chunks jamais visités générés et
-sauvegardés, avancement « Royaume prêt X / Y » dans le panneau) ; 6) **envoi en bloc à l'arrivée** de toutes les images
-gardées (paquets ~1,5 Mo, régions les plus proches d'abord), notées dans le suivi du moteur par réflexion (champ privé
-`loaded`) ; 7) marqueurs de zone posés sur leur **borne**. **À revérifier en jeu (jar à refaire)** : attendre « Royaume prêt »
-complet, se reconnecter → carte entière sans noir ; marqueurs au bon endroit ; tenue du client (sinon 1 px/bloc).
 **[test] Boussole** : les marqueurs de zone n'y sont plus (image de boussole transparente `Eldanior_Vide.png`) ; Boss Mondial et
 failles y restent (comme la faille gobeline). Marqueurs de forêt sur la carte.
 **[test] Série du 2026-11-20 (soir)** — compilé, jar NON reconstruit (partie en cours) :
-- **Carte** (`KingdomMap`) : cause trouvée dans le moteur : `WorldMapTracker.setViewRadiusOverride` appelle `clear()`
-  (ClearWorldMap au client). Le rayon était recalculé depuis la position du joueur → après une téléportation il grandissait,
-  la carte du client était vidée (marqueurs qui « suivent » le joueur), puis seule la spirale du moteur la remplissait autour
-  de lui. Désormais rayon **fixe** = diagonale du royaume, posé une fois ; s'il doit changer, tout le royaume est renvoyé en
-  bloc. **Trous** : un chunk parti vide (pas encore d'image) est redemandé dès que son image existe (`clearChunks`).
 - **Boss Mondial** (`WorldBosses`) : boss au choix ou au hasard, niveau de base au hasard **500-999**, **1 à 3 couronnes** au
   hasard = même bonus que les étoiles (`eliteFor` : ×1,2/×1,5/×2 → le niveau affiché peut dépasser 999, rang SS/EX),
   couronnes côte à côte (`Couronnes_<N>_<Roi|Ours>`, gen_emblemes_etoiles.py), marqueur de carte agrandi + **alerte de
@@ -1245,16 +1500,6 @@ failles y restent (comme la faille gobeline). Marqueurs de forêt sur la carte.
   (un garde Apprenti passé en Maître restait Apprenti) ; 2) le statut n'était gardé que pour les PNJ sans rang → la fenêtre
   rouverte affichait « Au hasard ». Gardé pour tous ; « · Expert » dans le nom seulement pour les PNJ sans autre rang.
 
-**[test] Carte v5 — esquisse (2026-11-20, nuit ; « c'est toujours pas ça »)** : le journal montrait un royaume de
-**100 806 chunks** dont ~17 000 avec image, et la préparation bloquée (« paquet trop lent » toutes les 2 min) : le moteur
-(ImageBuilder) doit charger le chunk ET ses 8 voisins, donc générer le terrain jamais visité. Désormais `MapSketch` dessine
-chaque chunk sans image directement depuis le **générateur de monde** (`ChunkGenerator.getHeight`, `Biome.getMapColor` =
-champ MapColor des biomes du jeu, hauteur d'eau du biome, ombres du relief), sans créer de chunk : préparation de tout le
-royaume en quelques minutes + esquisses à la volée quand le moteur demande un chunk. Gardées à part
-(`eldanior_data/carte/<monde>-esquisse-w<largeur>`), un dossier par finesse (changer de finesse ne laisse plus de trous).
-La **vraie image** remplace l'esquisse dès qu'un joueur passe à moins de 10 chunks. Finesse **conseillée** selon la taille
-(≤ 20 000 chunks : 3 px/bloc ; ≤ 50 000 : 1 ; au-delà : 0,5 — à 3 px/bloc, 100 000 chunks ≈ 1 Go d'images pour le client).
-Dézoom poussé (minScale 2). **Non testé en jeu** : couleurs et vitesse à vérifier.
 **[test] Boss Mondiaux 3 à 5** (`scripts/monstres/gen_boss_mondiaux.py`) : Vel'Kazhar (Dragon_Frost noir et or, flammes
 d'or au front et à la queue, morsure sans animation portée 9,5, 4 000 PV), Gorgoth (Rex_Cave charbon, plumes en lave, feux
 sur l'échine, 3 500 PV, morsure élargie ×2), Ignarok (Golem_Firesteel fer sombre/lave vive, 7 coups copiés portée ×2,6,
@@ -1378,9 +1623,6 @@ domaine (trésor, population, taxe, présents, couvre-feu, frontières, invasion
 → modèle `Blocks/Eldanior/Territoire/Borne_Ville` (socle de basalte, fût de calcite à pilastres d'or, bannière d'azur, blason de
 gueules à la tour d'or, plaque du registre, chapiteau, couronne et cristal), icône, hitbox 1 x 2, indice « registre de la
 ville ». Remplace l'apparence du `Bench_Abilities`. Assets validés sur serveur isolé. À vérifier : orientation à la pose, lumière.
-**[test] Fenêtre `/es admin` refaite façon intendant** (2026-11-19) : reprend `Intendant/Intendant.ui` ; catégories Tableau,
-Joueurs (profil, puis « Gérer » : une carte par geste), Monde (domaines / biens, prix et loyer en champs, gestes avancés),
-Économie, Hologrammes, Données (remises à zéro au second clic). L'ancien `Admin/AdminPage.ui` est supprimé.
 **[test] Règles du domaine refaites** (2026-11-19, chez l'intendant) : « Règles du domaine » ouvre une grille d'une carte par
 règle (combat, blocs, annonce, couvre-feu, armes, amende, frontières, droit d'entrée, bannis, Portail Continental), état en
 valeur et liseré coloré ; la fiche de gauche montre la règle choisie, ses champs et ses gestes (choix explicites pour
@@ -1403,14 +1645,15 @@ place de Couronne, hiérarchie à 7 rangs dans les ordres, livre de comptes en c
   de l'utilisateur, comme Dragon) : **aucun changement de contenu**, seulement retirée des évolutions du niveau 999 et
   **attribuée par commande comme Dragon** ; une quête pour la devenir viendra peut-être plus tard.
 - **[à faire] Les 4 clans (Sama, Hanazakura, Kage, Setsuka) sont vassaux du Clan Luo** (proposition A validée).
-  **Nighthollow et Swiftquiver ne doivent plus exister** (remplacés par les quatre clans) : familles, duchés, objets.
+  ~~Nighthollow et Swiftquiver ne doivent plus exister~~ : vérifié le 2026-12-14, il ne restait que leur nom dans l'histoire
+  des clans (retiré).
 - **[à faire] Observateur exécuté : les reliques de famille sont exclues de l'effacement** (rendues à la famille).
 - **[à faire] PNJ Exclusifs = PNJ non personnalisables** (Dresseur, Commerçant immobilier, Maître de guilde, Sensei,
   Forgeron légendaire…) : refaire la catégorie du poste en conséquence (pas de statut ni de spécialité à régler pour eux).
 - ~~Forgeron légendaire : retirer Durgrim et Elarion~~ : fait le 2026-12-09.
 - **[à faire] Tomes Impériaux** : les rendre trouvables par les quêtes, les butins et les PNJ.
-- **[à faire] Infobulle d'une rune qui reste à l'écran** : souris au-dessus d'une rune du menu Système + Échap → la fenêtre
-  se ferme mais la description de la rune reste affichée.
+- **[réponse] Infobulle d'une rune qui reste à l'écran** : les grilles en cause n'existent plus (voir la session du
+  2026-12-14) ; à revérifier en jeu.
 - **[à faire] Glisser-déposer des runes : intervertir** quand la case visée est occupée (rune posée en case 1 alors qu'il y
   en a déjà une : les deux échangent leur place).
 - **[à faire] Plus de Dungeon Boss et de monstres étoilés** (espèces, emplacements).

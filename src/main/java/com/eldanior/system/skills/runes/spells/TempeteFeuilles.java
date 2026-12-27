@@ -92,7 +92,7 @@ public final class TempeteFeuilles implements RuneSpell {
                 for (Ref<EntityStore> e : caught) {                              // les feuilles tranchent
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || SpellFx.horizontalDistance(p, center) > RADIUS || p.y - center.y > HEIGHT + 1) continue;
-                    SpellFx.damage(caster, e, "Slashing", CUT, null, null, cb);
+                    SpellFx.damage(caster, e, "Slashing", Degats.effet(CUT), null, null, cb);
                     SpellFx.fx(FX_HIT, new Vector3d(p).add(0, 1, 0), 0.7f, store, cb);
                 }
             }
@@ -106,7 +106,7 @@ public final class TempeteFeuilles implements RuneSpell {
                 if (p == null || SpellFx.horizontalDistance(p, center) > PULL_RADIUS + 2) continue;
                 Vector3d out = new Vector3d(p.x - center.x, 0, p.z - center.z);
                 if (out.lengthSquared() < 1e-4) out.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Wind", BURST, out.normalize().mul(EJECT).add(0, EJECT_LIFT, 0), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Wind", Degats.zone(BURST), out.normalize().mul(EJECT).add(0, EJECT_LIFT, 0), "Impact_Light", cb);
             }
             SpellFx.fx(FX_HIT, new Vector3d(center).add(0, 2, 0), 2.5f, store, cb);
             SpellFx.fx(FX_DUST, center, 1.6f, store, cb);

@@ -22,7 +22,7 @@ import com.hypixel.hytale.codec.ExtraInfo;
  *
  * Case 0 : collier (objets Bijou_Collier_*), cases 1 et 2 : bagues (Bijou_Bague_*). La 4e case (talisman) est devenue la
  * zone du familier le 2026-12-06 (demande de l'utilisateur, ApercuTab) : une ancienne sauvegarde de 4 cases est lue sans elle.
- * Les objets et leurs effets ne sont pas encore crees : aucun objet du jeu n'entre ici pour l'instant.
+ * Objets et effets (2026-12-14) : BijouCatalog (scripts/bijoux/gen_bijoux.py), appliques par CraftBonusSystem et Statuts.
  * Sauvegarde comme la poche dimensionnelle : eldanior_data/bijoux/&lt;uuid&gt;.bson, 2 s apres un changement, a la
  * deconnexion (unload) et a l'arret (saveAll).
  */
@@ -77,7 +77,7 @@ public final class Bijoux {
             h.items.setSlotFilter(FilterActionType.ADD, s,
                     (com.hypixel.hytale.server.core.inventory.container.filter.ItemSlotFilter) item -> item != null && accepts(slot, item.getId()));
         }
-        h.items.registerChangeEvent(e -> saveLater(uuid, h));
+        h.items.registerChangeEvent(_ -> saveLater(uuid, h));
         return h;
     }
 

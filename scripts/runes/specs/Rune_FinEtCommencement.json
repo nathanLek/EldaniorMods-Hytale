@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FinEtCommencement",
+  "spell": "FinEtCommencement",
+  "javaClass": "FinEtCommencement",
+  "page": "rune_page_fin_et_commencement",
+  "name": "Rune de la Fin et du Commencement",
+  "type": "Temps",
+  "rarity": "Unique",
+  "emblem": "FinCommencement",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "la Fin au point vise (20 blocs), le Commencement a vos pieds, 10 s, rayon 7 : ennemis pres de la Fin 3 % de PV max/s et ralentis ; allies pres du Commencement +3 % de PV/s et +2 % de mana/s ; a la fin, 400 a la Fin, allies purges.",
+  "description": "Rune unique de temps (Mage, Dragon), rune de l'Oracle Divin. Vous posez la Fin au point visé (20 blocs) et le Commencement à vos pieds pour 10 s (7 blocs chacun) : près de la Fin, les ennemis vieillissent (3 % de leurs PV max par seconde, bornés) et ralentissent ; près du Commencement, vos alliés regagnent 3 % de PV et 2 % de mana par seconde. Quand le temps s'achève, la Fin s'effondre (400 dégâts) et le Commencement purge vos alliés. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un alpha et un oméga enlacés, l'encre de l'un plus fraîche. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Heal",
+    "Duration",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 0.5,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "oracle_divin"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

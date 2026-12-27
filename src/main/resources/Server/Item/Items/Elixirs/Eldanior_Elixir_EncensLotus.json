@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Encens du Lotus",
+    "Description": "Allumé et posé à vos pieds : 10 min, la méditation martiale des joueurs à 4 blocs rapporte 2 fois plus."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Elixir_EncensLotus.png",
+  "Quality": "Rare",
+  "ItemLevel": 30,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Elixir_EncensLotus.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Elixir_EncensLotus.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

@@ -1,0 +1,172 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PiedQilin",
+  "spell": "PiedQilin",
+  "javaClass": "PiedQilin",
+  "page": "rune_page_pied_qilin",
+  "name": "Rune du Pied du Qilin",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "PiedQilin",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "pied tournant saute puis pied retourne (2 x 110) : un qilin de feu jaillit de la jambe et charge 8 blocs.",
+  "description": "Technique de Ki rare. Vous avancez de 2 blocs d'un coup de pied tournant sauté qui laisse un arc de flammes (110 dégâts), puis enchaînez un pied retourné (110 dégâts, projection à 5 blocs) : un qilin de jade aux sabots de feu jaillit de votre jambe et charge au galop sur 8 blocs, renversant ceux qu'il percute (55 dégâts) et laissant des empreintes de feu.",
+  "pageDescription": "Un rouleau d'un maître du poing, l'empreinte d'un sabot gravée sur le sceau. Technique martiale : toutes les classes de la voie martiale, niveau 160.",
+  "keywords": [
+    "Damage",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "PiedTornade",
+    "chargeTime": 0.15,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.8,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.15,
+        "HorizontalSpeedMultiplier": 0.8,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Braises",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.5
+            },
+            {
+              "SystemId": "Arts_Braises",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.45,
+                "HorizontalSpeedMultiplier": 1.0,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "PiedTornade",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Foot",
+                      "TrailId": "Arts_Trace_Feu",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Foot",
+                      "TrailId": "Arts_Trace_Feu",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Braises",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.5
+                    },
+                    {
+                      "SystemId": "Arts_Braises",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.5
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.2
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Unarmed_Swing_Horizontal"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 0,
+      "mobility": 1,
+      "control": 1,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_PiedQilin"
+}

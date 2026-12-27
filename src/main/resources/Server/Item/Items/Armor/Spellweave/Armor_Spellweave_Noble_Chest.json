@@ -1,0 +1,91 @@
+{
+  "TranslationProperties": {
+    "Name": "Robe de la Dame des Fils",
+    "Description": "Tenue de Noble Spellweave. Une robe de brocart tissé d'entrelacs d'argent au bas festonné, son panneau brodé et l'écharpe de soie rose."
+  },
+  "Quality": "Epic",
+  "ItemLevel": 250,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Cloth",
+  "Categories": [
+    "Eldanior_Familles.Spellweave",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Spellweave_Noble_Chest.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.3,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Spellweave/Noble/Chest.blockymodel",
+  "Texture": "Items/Armors/Spellweave/Noble/Chest_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Overtop",
+      "Cape"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 22,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 12,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.11,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.11,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Spellweave"
+    ]
+  },
+  "MaxDurability": 220,
+  "DurabilityLossOnHit": 0.5
+}

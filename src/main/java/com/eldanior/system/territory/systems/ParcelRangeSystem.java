@@ -29,14 +29,13 @@ public class ParcelRangeSystem extends EntityTickingSystem<EntityStore> {
     private static final Map<UUID, String> playerInDungeon = new ConcurrentHashMap<>();
     // Track si le joueur est actuellement dans une zone PvP
     private static final Map<UUID, Boolean> playerInPvpZone = new ConcurrentHashMap<>();
-    private int tickCounter = 0;
+    private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(20);   // par joueur (2026-12-15)
 
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk,
                      @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        if (index == 0) tickCounter++;
-        if (tickCounter % 20 != 0) return;
+        if (!gate.due(chunk.getReferenceTo(index))) return;
 
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (!ref.isValid()) return;

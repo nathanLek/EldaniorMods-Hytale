@@ -96,7 +96,7 @@ public class LuoClanSystem extends DelayedEntitySystem<EntityStore> {
                 trespass.remove(uuid);
                 return;
             }
-            Trespass tr = trespass.computeIfAbsent(uuid, k -> new Trespass(now));
+            Trespass tr = trespass.computeIfAbsent(uuid, _ -> new Trespass(now));
             tr.lastInside = now;
             if (!tr.warned) {
                 tr.warned = true;

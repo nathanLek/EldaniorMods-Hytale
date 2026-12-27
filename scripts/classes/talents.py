@@ -34,15 +34,18 @@ v4 (2026-12-07, « ne pas afficher l'arbre dans la fenetre de classes : une icon
 de la classe au milieu et 4 directions ») : 4 branches en croix (0 haut, 1 droite, 2 bas, 3 gauche) de 14 talents sur 7
 paliers (TOPO plus bas) ; 4e branche dans FOURTH. Les ids (famille.branche.nom) des talents gardes ne changent pas.
 
-Ecrit : src/main/java/com/eldanior/system/classes/talents/TalentCatalog.java (NE PAS modifier a la main).
+Ecrit : src/main/java/com/eldanior/system/classes/talents/TalentCatalog.java (constantes, NE PAS modifier a la main) et
+src/main/resources/eldanior/talents.json (les arbres, lus par TalentCatalog depuis le 2026-12-23).
 Le gabarit de l'arbre (scripts/system/gen_pages_ui.py, tree_view) lit TOPO et la mise en page ici.
 Usage : python3 scripts/classes/talents.py
 """
+import json
 import os, re, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 OUT = os.path.join(ROOT, "src", "main", "java", "com", "eldanior", "system", "classes", "talents", "TalentCatalog.java")
+OUT_JSON = os.path.join(ROOT, "src", "main", "resources", "eldanior", "talents.json")
 PASSIVES = os.path.join(ROOT, "src", "main", "java", "com", "eldanior", "system", "skills", "skillsInteraction", "PassiveSkill.java")
 GAME = os.path.expanduser("~/Library/Application Support/Hytale/install/release/package/game/latest/Assets.zip")
 
@@ -361,7 +364,7 @@ def main():
                 tier, col, parents = TOPO[k]
                 ult = tier == TIERS - 1
                 max_rank = RANKS[k]
-                passive = "null"
+                passive = None
                 if eff.startswith("P:"):
                     parts = eff.split(":")
                     pid, step = parts[1], int(parts[2]) if len(parts) > 2 else 1
@@ -371,7 +374,7 @@ def main():
                     max_rank = min(max_rank, max(1, pmax // step))
                     icon = icon or THEME_ICON.get(theme, "Rock_Gem_Diamond")
                     desc = f"Passif « {pname} » : +{step} rang{'s' if step > 1 else ''}" + (" par rang de talent" if max_rank > 1 else "")
-                    effect, value, passive = "PASSIVE", float(step), jstr(pid)
+                    effect, value, passive = "PASSIVE", float(step), pid
                 else:
                     icon = icon or ICON[eff]
                     value = VAL[eff][1 if ult else 0]
@@ -379,16 +382,14 @@ def main():
                     effect = eff
                 assert not items or icon in items, f"objet inconnu : {icon}"
                 nid = f"{fam}.{slug(bname)}.{slug(name)}"
-                par = ", ".join(str(p) for p in parents)
-                nodes.append(f"            new TalentNode({jstr(nid)}, {jstr(name)}, {jstr(desc)}, {jstr(icon)}, "
-                             f"TalentEffect.{effect}, {float(value)}f, {max_rank}, {b}, {k}, {passive}, new int[]{{{par}}})")
+                nodes.append(json.dumps([nid, name, desc, icon, effect, float(value), max_rank, b, k, passive, list(parents)],
+                                        ensure_ascii=False, separators=(",", ":")))
                 n_nodes += 1
                 ranks_total += max_rank
-        names = ", ".join(jstr(b[0]) for b in branches)
-        sep = ",\n"
         assert not items or EMBLEM[fam] in items, f"objet inconnu : {EMBLEM[fam]}"
-        trees.append(f"        new TalentTree({jstr(fam)}, {jstr(title)}, {jstr(EMBLEM[fam])}, new String[]{{{names}}}, new TalentNode[]{{\n"
-                     + sep.join(nodes) + "\n        })")
+        head = json.dumps({"famille": fam, "titre": title, "embleme": EMBLEM[fam], "branches": [b[0] for b in branches]},
+                          ensure_ascii=False, separators=(",", ":"))
+        trees.append(head[:-1] + ',"talents":[\n' + ",\n".join(nodes) + "\n]}")
     tree_src = ",\n".join(trees)
     req = ", ".join(map(str, TIER_REQ))
     rows = ", ".join(str(t[0]) for t in TOPO)
@@ -396,7 +397,9 @@ def main():
     java = f"""package com.eldanior.system.classes.talents;
 
 /**
- * FICHIER GENERE par scripts/classes/talents.py : ne pas modifier a la main (relancer le script).
+ * FICHIER GENERE par scripts/classes/talents.py : ne pas modifier a la main (relancer le script). Les arbres sont dans
+ * /eldanior/talents.json (2026-12-23), ecrit par le meme script ; [id, nom, description, icone, effet, valeur par rang,
+ * rang maxi, branche, place, passif, parents] par talent.
  * Un arbre par famille de classe parente : {BRANCHES} branches en croix (0 haut, 1 droite, 2 bas, 3 gauche) de {len(TOPO)}
  * talents relies (ROW / COL / parents de chaque talent).
  */
@@ -412,14 +415,37 @@ public final class TalentCatalog {{
     public static final int[] ROW = {{{rows}}};
     public static final int[] COL = {{{cols}}};
 
-    public static final TalentTree[] TREES = {{
-{tree_src}
-    }};
+    public static final TalentTree[] TREES = load();
+
+    private static TalentTree[] load() {{
+        java.util.List<TalentTree> out = new java.util.ArrayList<>();
+        for (var t : com.eldanior.system.util.DataFiles.object("/eldanior/talents.json").getAsJsonArray("arbres")) {{
+            var o = t.getAsJsonObject();
+            java.util.List<TalentNode> nodes = new java.util.ArrayList<>();
+            for (var n : o.getAsJsonArray("talents")) {{
+                var a = n.getAsJsonArray();
+                var par = a.get(10).getAsJsonArray();
+                int[] parents = new int[par.size()];
+                for (int i = 0; i < parents.length; i++) parents[i] = par.get(i).getAsInt();
+                nodes.add(new TalentNode(a.get(0).getAsString(), a.get(1).getAsString(), a.get(2).getAsString(), a.get(3).getAsString(),
+                        TalentEffect.valueOf(a.get(4).getAsString()), a.get(5).getAsFloat(), a.get(6).getAsInt(), a.get(7).getAsInt(),
+                        a.get(8).getAsInt(), a.get(9).isJsonNull() ? null : a.get(9).getAsString(), parents));
+            }}
+            var br = o.getAsJsonArray("branches");
+            String[] branches = new String[br.size()];
+            for (int i = 0; i < branches.length; i++) branches[i] = br.get(i).getAsString();
+            out.add(new TalentTree(o.get("famille").getAsString(), o.get("titre").getAsString(), o.get("embleme").getAsString(),
+                    branches, nodes.toArray(TalentNode[]::new)));
+        }}
+        return out.toArray(TalentTree[]::new);
+    }}
 }}
 """
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(java)
+    with open(OUT_JSON, "w", encoding="utf-8") as fh:
+        fh.write('{"genere_par":"scripts/classes/talents.py","arbres":[\n' + tree_src + "\n]}\n")
     print(f"{len(trees)} arbres, {n_nodes} talents, {ranks_total // len(trees)} rangs par arbre, ecrits dans {os.path.relpath(OUT, ROOT)}")
 
 

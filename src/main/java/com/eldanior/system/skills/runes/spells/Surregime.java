@@ -73,7 +73,7 @@ public final class Surregime implements RuneSpell {
                 Vector3d p = SpellFx.position(e.target(), store);
                 if (p == null || e.amount() < 0.5f) continue;
                 RuneSpellRuntime.markEcho(e.target(), e.amount());
-                SpellFx.damage(caster, e.target(), "Elemental", e.amount(), null, "Impact_Light", cb);
+                SpellFx.damage(caster, e.target(), "Elemental", Degats.effet(e.amount()), null, "Impact_Light", cb);
                 SpellFx.fx(FX_ECHO, new Vector3d(p).add(0, 1, 0), 0.9f, store, cb);
             }
             if (now - startAt >= DURATION_MS) return echoes.isEmpty();

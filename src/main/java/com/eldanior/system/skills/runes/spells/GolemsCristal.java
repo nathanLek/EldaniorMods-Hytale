@@ -85,7 +85,7 @@ public final class GolemsCristal implements RuneSpell {
                 Vector3d p = SpellFx.position(m.target, store);
                 if (p == null || p.distance(m.lastPos) > TOUCH) continue;
                 String[] el = ELEMENTS[m.slot];
-                SpellFx.damage(caster, m.target, el[1], TOUCH_DAMAGE, null, null, cb);
+                SpellFx.damage(caster, m.target, el[1], Degats.effet(TOUCH_DAMAGE), null, null, cb);
                 if (el[1].equals("Lightning")) SpellFx.stun(m.target, el[2], STUN_MS, store, cb); else SpellFx.effect(m.target, el[2], cb);
                 SpellFx.fx(el[3], new Vector3d(p).add(0, 1, 0), 0.8f, store, cb);
             }
@@ -102,7 +102,7 @@ public final class GolemsCristal implements RuneSpell {
             SpellFx.sound(SFX_SHATTER, at, cb);
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, BLAST, store)) {
                 if (RuneSpellRuntime.isSummon(e)) continue;
-                SpellFx.damage(caster, e, el[1], BLAST_DAMAGE, null, "Impact_Light", cb);
+                SpellFx.damage(caster, e, el[1], Degats.zone(BLAST_DAMAGE), null, "Impact_Light", cb);
                 if (!el[1].equals("Lightning")) SpellFx.effect(e, el[2], cb);
             }
         }

@@ -57,7 +57,7 @@ public final class EchosDuPasse implements RuneSpell {
         for (long d : DELAYS_MS) {
             Ref<EntityStore> ref = SpellFx.spawnModel(caster, GHOST_CARRIER, pos, new Vector3d(1, 0, 0), cb);
             SpellFx.notSaved(ref, store, cb);
-            w.ghosts.add(new Ghost(ref, d, now));
+            w.ghosts.add(new Ghost(ref, d));
         }
         SpellFx.fx(FX_BURST, new Vector3d(pos).add(0, 1, 0), 1.6f, store, cb);
         SpellFx.sound(SFX_OPEN, pos, cb);
@@ -79,10 +79,10 @@ public final class EchosDuPasse implements RuneSpell {
     /** Remanence : porteur habille du lanceur, qui revit ses poses avec `delay` ms de retard. */
     private static final class Ghost {
         final Ref<EntityStore> ref;
-        final long delay, born;
+        final long delay;
         boolean dressed;
         int replayed;                                                       // nombre de coups deja rejoues
-        Ghost(Ref<EntityStore> ref, long delay, long born) { this.ref = ref; this.delay = delay; this.born = born; }
+        Ghost(Ref<EntityStore> ref, long delay) { this.ref = ref; this.delay = delay; }
     }
 
     private static final class Weave implements Instance {
@@ -135,7 +135,7 @@ public final class EchosDuPasse implements RuneSpell {
                 float echo = h.amount() * ECHO;
                 if (tp == null || p == null || echo < 0.5f || tp.distance(p.pos()) > MAX_REACH) continue;
                 RuneSpellRuntime.markEcho(h.target(), echo);
-                SpellFx.damage(caster, h.target(), "Elemental", echo, null, "Impact_Light", cb);
+                SpellFx.damage(caster, h.target(), "Elemental", Degats.zone(echo), null, "Impact_Light", cb);
                 Vector3d from = new Vector3d(p.pos()).add(0, 1.2, 0), to = new Vector3d(tp).add(0, 1, 0);
                 for (int i = 1; i <= 3; i++) SpellFx.fx(FX_DASH, new Vector3d(from).lerp(to, i / 4.0), 0.6f, store, cb);
                 SpellFx.fx(FX_HIT, to, 0.9f, store, cb);

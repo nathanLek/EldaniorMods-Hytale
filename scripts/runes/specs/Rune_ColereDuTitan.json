@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ColereDuTitan",
+  "spell": "ColereDuTitan",
+  "javaClass": "ColereDuTitan",
+  "page": "rune_page_colere_du_titan",
+  "name": "Rune de la Colère du Titan",
+  "type": "Terre",
+  "rarity": "Unique",
+  "emblem": "ColereTitan",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "frappe au sol : une ligne de pics de roche file sur 20 blocs, 450, projection et etourdi 1,5 s.",
+  "description": "Rune unique de terre (Guerrier, Dragon), rune du Titan. Votre frappe fend la terre : une ligne de pics de roche file droit devant sur 20 blocs (15 blocs/s). Chaque ennemi sur sa route subit 450 dégâts, est projeté en l'air et étourdi 1,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une tablette d'argile titanesque, fendue en son milieu. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Mace_T1_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Mace",
+    "charging": "SwingDownCharging",
+    "release": "SwingDownCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "titan"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 0,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 1,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

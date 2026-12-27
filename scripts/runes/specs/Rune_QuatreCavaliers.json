@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_QuatreCavaliers",
+  "spell": "QuatreCavaliers",
+  "javaClass": "QuatreCavaliers",
+  "page": "rune_page_quatre_cavaliers",
+  "name": "Rune des Quatre Cavaliers",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "QuatreCavaliers",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "16 s, 15 blocs : Guerre (lames), Famine (vol de vie), Peste (poison), Mort (execution) se succedent toutes les 4 s.",
+  "description": "Rune légendaire de ténèbres (Guerrier, Dragon), rune de l'Apocalypse. Quatre cavaliers passent tour à tour, 4 s chacun, sur les ennemis à 15 blocs : Guerre (deux lames, 250 dégâts chacune), Famine (3 % de leurs PV max par seconde, 60 au plus, qui vous soignent), Peste (40 dégâts toutes les 0,5 s), Mort (les ennemis sous 15 % de PV sont exécutés, les autres subissent 400). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Quatre sceaux brisés sur une couverture de cuir noir. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "apocalypse"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

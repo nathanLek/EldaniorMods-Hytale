@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Lame du Héros",
+    "Description": "Rune légendaire de lumière (Guerrier, Dragon), rune du Héros. Une épée géante tombe du ciel au point visé (25 blocs) : 1 000 dégâts à 3 blocs, 500 jusqu'à 7 blocs, ennemis projetés. Elle reste plantée 20 s : vos alliés à 8 blocs regagnent 2 % de PV par seconde et infligent 25 % de dégâts en plus. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_LameDuHeros.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_LameDuHeros.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Buff",
+      "Damage",
+      "Aoe",
+      "Heal"
+    ],
+    "Cast": "Root_Ability_LameDuHeros"
+  }
+}

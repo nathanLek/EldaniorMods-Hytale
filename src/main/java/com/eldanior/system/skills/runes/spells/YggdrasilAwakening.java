@@ -178,7 +178,7 @@ public final class YggdrasilAwakening {
         planBurrow(g, world);
         planForest(g);
         planTraps(g, world);
-        groves.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(g);
+        groves.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(g);
     }
 
     /** Benediction de l'arbre-monde : -20 % de degats subis (appele par DivineDamageSystem). */
@@ -660,7 +660,7 @@ public final class YggdrasilAwakening {
             Vector3d p = SpellFx.position(e, store);
             if (p == null || Math.abs(SpellFx.horizontalDistance(p, g.center) - r) > WAVE_WIDTH) continue;
             g.waveHit.add(e);
-            SpellFx.damage(caster, e, "Physical", WAVE_DAMAGE, null, null, cb);
+            SpellFx.damage(caster, e, "Physical", Degats.zone(WAVE_DAMAGE), null, null, cb);
             SpellFx.effect(e, POISON_EFFECT, cb);
         }
     }

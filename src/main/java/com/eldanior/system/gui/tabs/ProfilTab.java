@@ -27,18 +27,10 @@ public class ProfilTab {
         int cAgl = classModel != null ? classModel.getBonusAgl() : 0;
         int cLck = classModel != null ? classModel.getBonusLck() : 0;
 
-        // Bonus titre CUMULE de TOUS les titres débloqués
-        int tStr = 0, tVit = 0, tInt = 0, tEnd = 0, tAgl = 0, tLck = 0;
-        if (data.getUnlockedTitles() != null) {
-            for (String tid : data.getUnlockedTitles()) {
-                com.eldanior.system.titles.models.TitleModel tm = com.eldanior.system.titles.TitleManager.get(tid);
-                if (tm != null && tm.getBonus() != null) {
-                    com.eldanior.system.titles.models.TitleBonus b = tm.getBonus();
-                    tStr += b.strength(); tVit += b.vitality(); tInt += b.intelligence();
-                    tEnd += b.endurance(); tAgl += b.agility(); tLck += b.luck();
-                }
-            }
-        }
+        // Bonus du TITRE EQUIPE seulement (refonte des titres du 2026-12-20 : aucun cumul)
+        int tStr = com.eldanior.system.titles.TitleBonuses.stat(data, 0), tVit = com.eldanior.system.titles.TitleBonuses.stat(data, 1);
+        int tInt = com.eldanior.system.titles.TitleBonuses.stat(data, 2), tEnd = com.eldanior.system.titles.TitleBonuses.stat(data, 3);
+        int tAgl = com.eldanior.system.titles.TitleBonuses.stat(data, 4), tLck = com.eldanior.system.titles.TitleBonuses.stat(data, 5);
 
         int bStr = cStr + tStr;
         int bVit = cVit + tVit;

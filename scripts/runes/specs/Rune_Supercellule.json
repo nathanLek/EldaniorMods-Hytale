@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Supercellule",
+  "spell": "Supercellule",
+  "javaClass": "Supercellule",
+  "page": "rune_page_supercellule",
+  "name": "Rune de la Supercellule",
+  "type": "Foudre",
+  "rarity": "Legendaire",
+  "emblem": "Supercellule",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "20 s, un orage geant vous suit (rayon 18) : eclairs sur les ennemis de plus en plus serres (1 s puis 0,3 s), 90 et foudroyes ; toutes les 5 s, decharge : 200 a tous.",
+  "description": "Rune légendaire de foudre (Mage, Dragon), rune de l'Oracle Divin. Une supercellule se forme au-dessus de vous et vous suit pendant 20 s (18 blocs) : ses éclairs tombent sur les ennemis, d'abord chaque seconde puis toutes les 0,3 s à mesure qu'elle grossit (90 dégâts, foudroyés) ; toutes les 5 s, elle se décharge d'un coup : 200 dégâts à tous les ennemis sous l'orage. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une enclume de nuages dessinée au fusain, zébrée de blanc. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "oracle_divin"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

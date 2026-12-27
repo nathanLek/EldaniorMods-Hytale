@@ -1,0 +1,90 @@
+{
+  "TranslationProperties": {
+    "Name": "Gants du Gardien des Caravanes",
+    "Description": "Harnois de Chevalier Silkroad. Des gants de cuir et l'anneau d'or."
+  },
+  "Quality": "Epic",
+  "ItemLevel": 250,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "Eldanior_Familles.Silkroad",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Silkroad_Chevalier_Hands.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.5,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Silkroad/Chevalier/Hands.blockymodel",
+  "Texture": "Items/Armors/Silkroad/Chevalier/Hands_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Gloves"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 12,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 4,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.067,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.067,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Silkroad"
+    ]
+  },
+  "MaxDurability": 260,
+  "DurabilityLossOnHit": 0.5
+}

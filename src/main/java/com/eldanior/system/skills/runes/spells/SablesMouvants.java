@@ -91,9 +91,9 @@ public final class SablesMouvants implements RuneSpell {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, center) > RADIUS || Math.abs(p.y - center.y) > 2.5) continue;
                 inside.add(e);
-                long since = enteredAt.computeIfAbsent(e, k -> now);
+                long since = enteredAt.computeIfAbsent(e, _ -> now);
                 SpellFx.effect(e, BOGGED, cb);
-                SpellFx.damage(caster, e, "Earth", DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Earth", Degats.effet(DAMAGE), null, null, cb);
                 if (now - since >= STUCK_AFTER_MS && stuck.add(e)) SpellFx.lockInPlace(e, STUCK_MS, store);   // englue
             }
             enteredAt.keySet().retainAll(inside);

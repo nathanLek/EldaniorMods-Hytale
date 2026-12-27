@@ -17,7 +17,7 @@
   "StartState": "Idle",
   "DefaultNPCAttitude": "Ignore",
   "DefaultPlayerAttitude": "Neutral",
-  "Appearance": "PlayerTestModel_V",
+  "Appearance": "Eldanior_Quete_Humain",
   "MaxHealth": 5550,
   "IsMemory": false,
   "MemoriesCategory": "Kweebec",
@@ -28,7 +28,7 @@
     "Self"
   ],
   "CombatConfig": {
-    "EntityEffect": "Immunity_Environmental"
+    "EntityEffects": ["Immunity_Environmental"]
   },
   "BusyStates": [
     "$Interaction"

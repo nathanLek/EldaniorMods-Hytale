@@ -1,0 +1,144 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PasMilleReflets",
+  "spell": "PasMilleReflets",
+  "javaClass": "PasMilleReflets",
+  "page": "rune_page_pas_mille_reflets",
+  "name": "Rune du Pas des Mille Reflets",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "MilleReflets",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "pas chasse de 6 blocs : une file d'images, deux reflets attirent les monstres 4 s ; prochain coup +40 %.",
+  "description": "Technique de déplacement rare. Vous glissez de 6 blocs sur le côté en laissant une file d'images rémanentes ; deux reflets de vous restent sur le trajet 4 s et attirent les monstres à 12 blocs, puis se dissolvent. Votre prochain coup dans les 3 s inflige 40 % de dégâts en plus.",
+  "pageDescription": "Un rouleau d'une maîtresse des fleurs, peint de silhouettes qui se dédoublent. Technique martiale : toutes les classes de la voie martiale, niveau 120.",
+  "keywords": [
+    "Dash",
+    "Decoy",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "RueeGauche",
+    "chargeTime": 0.05,
+    "releaseTime": 0.3,
+    "moveSpeed": 1.0,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "HorizontalSpeedMultiplier": 1.0,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Ki_Or",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.4
+            },
+            {
+              "SystemId": "Arts_Ki_Or",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.4
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.3,
+                "HorizontalSpeedMultiplier": 1.0,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "RueeGauche",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "Hip",
+                      "TrailId": "Daggers_Dash_Distortion",
+                      "PositionOffset": {
+                        "Y": 1.0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Head",
+                      "TrailId": "Daggers_Dash_Straight",
+                      "PositionOffset": {
+                        "Y": -0.5
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Ki_Or",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.4
+                    },
+                    {
+                      "SystemId": "Arts_Ki_Or",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.4
+                    }
+                  ],
+                  "CameraEffect": "Daggers_Dash_Side",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 1,
+      "mobility": 3,
+      "control": 1,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_PasMilleReflets"
+}

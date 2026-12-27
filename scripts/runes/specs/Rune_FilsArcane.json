@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FilsArcane",
+  "spell": "FilsArcane",
+  "javaClass": "FilsArcane",
+  "page": "rune_page_fils_arcane",
+  "name": "Rune des Fils d'Arcane",
+  "type": "Spatial",
+  "rarity": "Epic",
+  "emblem": "FilsArcane",
+  "classes": "all",
+  "persistent": true,
+  "summary": "lie 6 ennemis a 15 blocs 8 s : 25 degats / 0,5 s ; chacun de vos coups sur un ennemi lie se repercute a 40 % sur les autres.",
+  "description": "Rune épique spatiale, rune de la maison Spellweave. Vous tissez des fils d'arcane entre les six ennemis les plus proches (15 blocs) pendant 8 s : ils subissent 25 dégâts toutes les 0,5 s, et chacun de vos coups sur l'un d'eux se répercute sur tous les autres à 40 % de ses dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un carnet de Seraphina Spellweave : des sorts entrelacés comme les fils d'une tapisserie. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Spellweave_01"
+}

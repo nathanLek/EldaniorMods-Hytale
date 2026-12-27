@@ -1,0 +1,91 @@
+{
+  "TranslationProperties": {
+    "Name": "Livrée du Sergent de la Banque",
+    "Description": "Tenue de Recrue Goldcrest. La livrée mi-partie noir et or de la Grande Banque, frappée de la pièce, et la bourse à la ceinture."
+  },
+  "Quality": "Rare",
+  "ItemLevel": 60,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Leather",
+  "Categories": [
+    "Eldanior_Familles.Goldcrest",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Goldcrest_Recrue_Chest.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.3,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Goldcrest/Recrue/Chest.blockymodel",
+  "Texture": "Items/Armors/Goldcrest/Recrue/Chest_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Overtop",
+      "Cape"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 14,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 3,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.09,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.09,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Goldcrest"
+    ]
+  },
+  "MaxDurability": 120,
+  "DurabilityLossOnHit": 0.5
+}

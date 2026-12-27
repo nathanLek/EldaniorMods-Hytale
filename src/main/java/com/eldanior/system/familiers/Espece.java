@@ -162,10 +162,5 @@ public enum Espece {
 
         Age(String label) { this.label = label; }
 
-        public static Age of(String s) {
-            if (s == null) return null;
-            for (Age a : values()) if (a.name().equalsIgnoreCase(s) || a.label.equalsIgnoreCase(s)) return a;
-            return null;
-        }
     }
 }

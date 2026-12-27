@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AvatarDeLArc",
+  "spell": "AvatarDeLArc",
+  "javaClass": "AvatarDeLArc",
+  "page": "rune_page_avatar_de_l_arc",
+  "name": "Rune de l'Avatar de l'Arc",
+  "type": "Combat",
+  "rarity": "Legendaire",
+  "emblem": "AvatarArc",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "15 s : une fleche part toutes les 0,5 s vers l'ennemi le plus proche (30 blocs) : 90 ; hate.",
+  "description": "Rune légendaire de combat (Archer, Dragon), rune de l'Avatar de l'Arc. Pendant 15 s, vous devenez l'arc : une flèche part d'elle-même toutes les 0,5 s vers l'ennemi le plus proche (30 blocs), 90 dégâts, et vous gardez la hâte. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un arc dessiné d'un seul trait, sans lever la plume. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": "SFX_Bow_T2_Signature_Nock",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.6,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "avatar_arc"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 1,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

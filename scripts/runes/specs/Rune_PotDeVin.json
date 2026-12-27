@@ -1,0 +1,60 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PotDeVin",
+  "spell": "PotDeVin",
+  "javaClass": "PotDeVin",
+  "page": "rune_page_pot_de_vin",
+  "name": "Rune du Pot-de-Vin",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "PotDeVin",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "bourse lancee a l'ennemi vise (20 blocs) : il vous oublie 4 s et reste ralenti 2 s.",
+  "description": "Rune commune de combat (Marchand, Dragon), rune du Négociant. Vous lancez une bourse bien garnie à l'ennemi visé (20 blocs) : il détourne les yeux et vous oublie pendant 4 s, et reste ralenti 2 s à compter ses pièces.",
+  "pageDescription": "Une bourse de cuir cousue sur la page, encore tiède. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "negociant"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Extinction",
+  "spell": "Extinction",
+  "javaClass": "Extinction",
+  "page": "rune_page_extinction",
+  "name": "Rune de l'Extinction",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "Extinction",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "soleil noir 12 s : toutes les 2 s, 4 % des PV max de chaque ennemi a 18 blocs (150 au plus) vous soignent ; effondrement 600.",
+  "description": "Rune légendaire de ténèbres (Guerrier, Dragon), rune de l'Extinction. Un soleil noir se lève au-dessus de vous 12 s : toutes les 2 s, chaque ennemi à 18 blocs perd 4 % de ses PV max (150 au plus), qui vous soignent. À la fin, il s'effondre : 600 dégâts à tous les ennemis à 18 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page entièrement noire, sauf un point de lumière qui s'éteint. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Heal",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "extinction"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

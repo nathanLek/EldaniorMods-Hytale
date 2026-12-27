@@ -108,7 +108,7 @@ public final class LuoPassives {
             SpellFx.fx("Ability_Ice_Impact", new Vector3d(v).add(0, 1, 0), 0.6f, store, cb);
         } else if (HIEN.equals(katana)) {                                    // elan de l'hirondelle
             long now = System.currentTimeMillis();
-            long[] e = elan.computeIfAbsent(attacker, r -> new long[]{0, 0});
+            long[] e = elan.computeIfAbsent(attacker, _ -> new long[]{0, 0});
             e[0] = now - e[1] <= ELAN_MS ? Math.min(ELAN_MAX, e[0] + 1) : 1;
             e[1] = now;
             if (e[0] >= 3) SpellFx.effect(attacker, "Luo_Elan_Hirondelle", cb);

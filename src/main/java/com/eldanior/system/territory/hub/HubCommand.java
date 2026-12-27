@@ -84,8 +84,6 @@ public final class HubCommand extends AbstractCommandCollection {
                 (pr, c) -> setTarget(pr, c.arg, true)));
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     // ==================== ACTIONS ====================
 
     private static void info(PlayerRef pr, Store<EntityStore> here) {
@@ -172,8 +170,6 @@ public final class HubCommand extends AbstractCommandCollection {
             this.arg = argName != null ? this.withRequiredArg(argName, argName, ArgTypes.STRING) : null;
             this.action = action;
         }
-
-        protected boolean canGeneratePermission() { return false; }
 
         @Nonnull
         @Override

@@ -39,7 +39,8 @@ public class RuneSpellInteraction extends SimpleInteraction {
             if (ability != null) {
                 rune = true;
                 if (ability.getCostType() == com.hypixel.hytale.protocol.AbilityCostType.Mana) manaCost = ability.getCost();
-                // barre de competences du HUD (2026-11-29) : recharge de ce lancer, soutiens compris (comme le moteur pour le cout)
+                // barre de competences du HUD (2026-11-29) : recharge de ce lancer, soutiens compris (comme le moteur pour le cout) ;
+                // notee par competence depuis le 2026-12-20 (elle suivait la touche)
                 float cd = ability.getCooldownS();
                 var mods = context.getMetaStore().getIfPresentMetaObject(
                         com.hypixel.hytale.server.core.modules.projectile.component.ImpactModifiers.CAST_SNAPSHOT);
@@ -47,7 +48,14 @@ public class RuneSpellInteraction extends SimpleInteraction {
                         com.hypixel.hytale.server.core.modules.interaction.interaction.util.AbilityCastUtil.COOLDOWN_ATTRIBUTE, cd);
                 var pr = context.getCommandBuffer().getComponent(caster,
                         com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
-                if (pr != null) com.eldanior.system.hud.SkillBarHud.onCast(pr.getUuid(), type, cd);
+                if (pr != null) com.eldanior.system.hud.SkillBarHud.onCast(pr.getUuid(), ability.getCastRootId(), cd);   // par competence, pas par touche
+            } else {
+                // touche T : le moteur ne voit pas la rune (hors cases -11) ; cout et recharge deja appliques par Competences
+                var pr = context.getCommandBuffer().getComponent(caster,
+                        com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
+                Float cost = pr != null ? RuneSpellRuntime.takeT(pr.getUuid(), spell) : null;
+                if (cost != null && cost.isNaN()) return;                     // deja lance par le secours de T
+                if (cost != null) { rune = true; manaCost = cost; }
             }
         } catch (Exception ignored) { }
         RuneSpellRuntime.queue(caster, spell, rune, manaCost);

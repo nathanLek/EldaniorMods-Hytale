@@ -24,8 +24,6 @@ public class DebugCommand extends AbstractAsyncCommand {
         super("debug", "Active/desactive le mode debug (admin)");
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

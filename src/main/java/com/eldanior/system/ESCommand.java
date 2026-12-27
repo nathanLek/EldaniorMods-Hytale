@@ -105,9 +105,6 @@ public final class ESCommand extends AbstractCommandCollection {
         this.addSubCommand(new com.eldanior.system.accueil.WelcomeCommand());   // /es accueil : apercu de l'accueil (admin, 2026-11-25)
         // /es runes retiree le 2026-11-12 : les runes se gerent dans le menu systeme (onglet Competences, RunesTab)
 
-        // Hologrammes
-        this.addSubCommand(new com.eldanior.system.hologram.HologramCommand());
-
         // Interface admin (OP uniquement)
         this.addSubCommand(new com.eldanior.system.gui.AdminCommand());
 

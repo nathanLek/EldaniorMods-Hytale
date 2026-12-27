@@ -9,7 +9,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 public class ArenaManager {
 
@@ -31,7 +30,7 @@ public class ArenaManager {
     public static void init(Path pluginDataDir) {
         dataDir = pluginDataDir;
         load();
-        System.out.println("[Eldanior] ArenaManager: " + arenaLeaderboards.size() + " arenes chargees.");
+        EldaniorLogger.info("ArenaManager: " + arenaLeaderboards.size() + " arenes chargees.");
     }
 
     // ==================== ENTREE / SORTIE ====================
@@ -79,30 +78,15 @@ public class ArenaManager {
                 try {
                     save();
                 } catch (Exception e) {
-                    System.err.println("[ArenaManager] Erreur sauvegarde debounce: " + e.getMessage());
+                    EldaniorLogger.error("[ArenaManager] Erreur sauvegarde debounce: " + e.getMessage());
                 }
             }, SAVE_DEBOUNCE_MS, TimeUnit.MILLISECONDS);
         }
     }
 
     private static ArenaStats getOrCreateStats(String arenaId, String playerName) {
-        Map<String, ArenaStats> board = arenaLeaderboards.computeIfAbsent(arenaId, k -> new ConcurrentHashMap<>());
-        return board.computeIfAbsent(playerName, k -> new ArenaStats());
-    }
-
-    /** Retourne le top N joueurs tries par kills descending */
-    public static List<Map.Entry<String, ArenaStats>> getTopPlayers(String arenaId, int limit) {
-        Map<String, ArenaStats> board = arenaLeaderboards.get(arenaId);
-        if (board == null) return Collections.emptyList();
-
-        return board.entrySet().stream()
-                .sorted((a, b) -> {
-                    int cmp = Integer.compare(b.getValue().kills, a.getValue().kills);
-                    if (cmp != 0) return cmp;
-                    return Integer.compare(a.getValue().deaths, b.getValue().deaths);
-                })
-                .limit(limit)
-                .collect(Collectors.toList());
+        Map<String, ArenaStats> board = arenaLeaderboards.computeIfAbsent(arenaId, _ -> new ConcurrentHashMap<>());
+        return board.computeIfAbsent(playerName, _ -> new ArenaStats());
     }
 
     public static void handleDisconnect(UUID playerUUID) {
@@ -125,7 +109,7 @@ public class ArenaManager {
 
             PersistenceUtils.writeAtomicWithBackup(dataDir.resolve("arena_stats.properties"), props, "Eldanior Arena Stats");
         } catch (Exception e) {
-            System.err.println("[ArenaManager] Erreur sauvegarde: " + e.getMessage());
+            EldaniorLogger.error("[ArenaManager] Erreur sauvegarde: " + e.getMessage());
         }
     }
 
@@ -143,7 +127,7 @@ public class ArenaManager {
             // Version check
             String fileVersion = props.getProperty("_version");
             if (fileVersion == null) {
-                System.out.println("[ArenaManager] WARNING: arena_stats.properties n'a pas de _version — fichier ancien, migration future possible.");
+                EldaniorLogger.info("[ArenaManager] WARNING: arena_stats.properties n'a pas de _version — fichier ancien, migration future possible.");
             }
 
             // Format: arenaId|playerName|kills / arenaId|playerName|deaths
@@ -163,8 +147,8 @@ public class ArenaManager {
                 String playerName = parts[1];
                 String field = parts[2];
 
-                temp.computeIfAbsent(arenaId, k -> new HashMap<>())
-                    .computeIfAbsent(playerName, k -> new int[2]);
+                temp.computeIfAbsent(arenaId, _ -> new HashMap<>())
+                    .computeIfAbsent(playerName, _ -> new int[2]);
 
                 int[] vals = temp.get(arenaId).get(playerName);
                 if ("kills".equals(field)) vals[0] = Integer.parseInt(props.getProperty(key, "0"));
@@ -182,7 +166,7 @@ public class ArenaManager {
                 arenaLeaderboards.put(arena.getKey(), board);
             }
         } catch (Exception e) {
-            System.err.println("[ArenaManager] Erreur chargement: " + e.getMessage());
+            EldaniorLogger.error("[ArenaManager] Erreur chargement: " + e.getMessage());
         }
     }
 

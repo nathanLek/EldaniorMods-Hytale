@@ -1,0 +1,180 @@
+{
+  "$Comment": "Qilin de jade aux sabots de feu (Pied et Poing du Qilin) : cerf du jeu, ecailles de jade, cornes d'or, galop. Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Qilin.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Qilin.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Wildlife/Deer/Animations/Default/Sprint.blockyanim",
+          "Speed": 1.3,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Deer_Stag_Run"
+        }
+      ]
+    },
+    "Galop": {
+      "Animations": [
+        {
+          "Animation": "NPC/Wildlife/Deer/Animations/Default/Run.blockyanim",
+          "Speed": 1.3,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Deer_Stag_Run"
+        }
+      ]
+    },
+    "Charge": {
+      "Animations": [
+        {
+          "Animation": "NPC/Wildlife/Deer/Animations/Attacks/Ram/Ram_Charge.blockyanim",
+          "Speed": 1.3,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Deer_Stag_Run"
+        }
+      ]
+    },
+    "Impact": {
+      "Animations": [
+        {
+          "Animation": "NPC/Wildlife/Deer/Animations/Attacks/Ram/Ram_Impact_Moving.blockyanim",
+          "Speed": 1.3,
+          "BlendingDuration": 0.2,
+          "Looping": false
+        }
+      ]
+    },
+    "Cabre": {
+      "Animations": [
+        {
+          "Animation": "NPC/Wildlife/Deer/Animations/Default/Jump_Run.blockyanim",
+          "Speed": 1.3,
+          "BlendingDuration": 0.2,
+          "Looping": false,
+          "SoundEventId": "SFX_Deer_Stag_Alerted"
+        }
+      ]
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "L-Foot",
+      "TrailId": "Small_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "R-Foot",
+      "TrailId": "Small_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "L-Hand",
+      "TrailId": "Small_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "R-Hand",
+      "TrailId": "Small_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Tail",
+      "TrailId": "Medium_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Particles": [
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "Neck",
+      "Scale": 1.4
+    },
+    {
+      "SystemId": "FireSword",
+      "TargetNodeName": "L-Foot",
+      "Scale": 0.9
+    },
+    {
+      "SystemId": "FireSword",
+      "TargetNodeName": "R-Foot",
+      "Scale": 0.9
+    },
+    {
+      "SystemId": "FireSword",
+      "TargetNodeName": "L-Hand",
+      "Scale": 0.9
+    },
+    {
+      "SystemId": "FireSword",
+      "TargetNodeName": "R-Hand",
+      "Scale": 0.9
+    },
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "Tail",
+      "Scale": 1.0
+    }
+  ],
+  "Light": {
+    "Color": "#ffcf6a",
+    "Radius": 14
+  }
+}

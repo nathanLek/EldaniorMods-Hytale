@@ -42,7 +42,7 @@ public class Colere implements IPassiveCombatSkill {
         UUID self = Players.entityUuid(victimRef, store);
         if (self == null) return false;
         long now = System.currentTimeMillis();
-        RAGE.compute(self, (k, r) -> {
+        RAGE.compute(self, (_, r) -> {
             int n = r == null || r[1] < now ? 0 : (int) r[0];
             return new long[]{Math.min(MAX_CHARGES, n + 1), now + DUREE_MS};
         });

@@ -121,7 +121,7 @@ public class RoyalMageMagic extends EntityTickingSystem<EntityStore> {
             Vector3d push = new Vector3d(ep).sub(at);
             push.y = 0;
             if (push.lengthSquared() > 1e-4) push.normalize().mul(8).add(0, 4, 0);
-            SpellFx.damage(mage, e, "Physical", NOVA_DAMAGE, push, null, cb);
+            SpellFx.damage(mage, e, "Physical", Degats.zone(NOVA_DAMAGE), push, null, cb);
         }
     }
 

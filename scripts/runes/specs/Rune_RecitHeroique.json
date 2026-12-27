@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RecitHeroique",
+  "spell": "RecitHeroique",
+  "javaClass": "RecitHeroique",
+  "page": "rune_page_recit_heroique",
+  "name": "Rune du Récit Héroïque",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "RecitHeroique",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "vous et vos allies a 10 blocs : +10 % de degats et +10 % de resistance 5 s.",
+  "description": "Rune commune de combat (Mage, Dragon), rune du Conteur. Vous racontez la bataille avant qu'elle n'ait lieu : vous et vos alliés à 10 blocs gagnez 10 % de dégâts et 10 % de résistance pendant 5 s.",
+  "pageDescription": "Une enluminure de héros, le visage laissé en blanc. Classes : Barde, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "conteur"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

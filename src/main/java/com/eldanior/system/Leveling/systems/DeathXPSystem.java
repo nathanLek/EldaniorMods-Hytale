@@ -15,7 +15,6 @@ import com.eldanior.system.dungeon.DungeonScaling;
 import com.eldanior.system.quest.QuestManager;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.TitleManager;
-import com.eldanior.system.titles.models.TitleModel;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -71,6 +70,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
 
             if (processedDeaths.putIfAbsent(victimUUID, true) != null) return;
             com.eldanior.system.skills.runes.spells.SansVisage.onDeath(victimUUID, entityRef, store, commandBuffer);   // le masque tombe
+            com.eldanior.system.TreasureChest.BossChests.onDeath(victimUUID, entityRef, store);   // coffre de boss par un portail (2026-12-14)
 
             // Skip tout si la victime ou le tueur est en duel (gere par DuelManager)
             if (DuelManager.isInDuel(victimUUID)) return;
@@ -260,7 +260,6 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                     long kills = Math.max(0, (long) dataToWrite.getPlayerKills());
                     long bountyIncrease = 500 + Math.min(kills * 100L, 1_000_000L);
                     dataToWrite.addBounty(bountyIncrease);
-                    dataToWrite.setLastPvPKillTime(System.currentTimeMillis());
                     // Mettre a jour le registre des primes
                     com.eldanior.system.quest.QuestManager.registerBounty(
                             killerUUID, killerRefObj.getUsername(), dataToWrite.getLevel(), dataToWrite.getBounty());
@@ -299,12 +298,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                 }
 
                 // Verifier titres PvP
-                java.util.List<TitleModel> pvpTitles = TitleManager.checkTitleUnlocks(dataToWrite);
-                for (TitleModel title : pvpTitles) {
-                    dataToWrite.addTitle(title.getId());
-                    NotificationHelper.showEventTitle(killerRefObj,
-                            "TITRE DEBLOQUE", title.getDisplayName(), true);
-                }
+                TitleManager.update(dataToWrite, killerRefObj);
             }
 
             // --- KILL TRACKING + TITLE CHECK ---
@@ -334,12 +328,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                     com.eldanior.system.boards.GuildBoard.onMobKill(killerUUID, mobTypeId);
 
                     // Verifier si de nouveaux titres sont debloques
-                    java.util.List<TitleModel> newTitles = TitleManager.checkTitleUnlocks(dataToWrite);
-                    for (TitleModel title : newTitles) {
-                        dataToWrite.addTitle(title.getId());
-                        NotificationHelper.showEventTitle(killerRefObj,
-                                "TITRE DEBLOQUE", title.getDisplayName(), true);
-                    }
+                    TitleManager.update(dataToWrite, killerRefObj);
                 }
 
                 // Progression des skills de loot/chance à chaque kill de mob
@@ -474,7 +463,7 @@ public class DeathXPSystem extends EntityTickingSystem<EntityStore> {
                        CommandBuffer<EntityStore> commandBuffer) {
         pending.put(player, data);
         commandBuffer.putComponent(ref, lvlType, data);
-        commandBuffer.run(s -> pending.remove(player, data));
+        commandBuffer.run(_ -> pending.remove(player, data));
     }
 
     private int calculatePvEXP(String typeId) {

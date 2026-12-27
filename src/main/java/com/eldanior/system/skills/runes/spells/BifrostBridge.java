@@ -86,7 +86,7 @@ public final class BifrostBridge {
         Bridge b = new Bridge(System.currentTimeMillis());
         b.seenPrimary = SpellFx.chains(caster, store, InteractionType.Primary);
         b.seenSecondary = SpellFx.chains(caster, store, InteractionType.Secondary);
-        bridges.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(b);
+        bridges.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(b);
     }
 
     static void tick(UUID uuid, Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
@@ -246,7 +246,7 @@ public final class BifrostBridge {
             if (d < 1e-2) out.set(1, 0, 0);
             double k = 1 - Math.min(1, d / ARRIVAL_RADIUS) * 0.5;
             out.normalize().mul(ARRIVAL_PUSH * k).add(0, ARRIVAL_LIFT * k, 0);
-            SpellFx.damage(caster, e, "Physical", (float) (ARRIVAL_DAMAGE * k), out, "Impact_Strong", cb);
+            SpellFx.damage(caster, e, "Physical", Degats.rapport((float) (ARRIVAL_DAMAGE * k), ARRIVAL_DAMAGE), out, "Impact_Strong", cb);
         }
         if (b.groundY != null) seal(world, (int) Math.floor(at.x), b.groundY, (int) Math.floor(at.z));
     }

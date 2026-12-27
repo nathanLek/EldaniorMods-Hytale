@@ -1,6 +1,5 @@
 package com.eldanior.system.social;
 
-import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guards.FakePlayers;
@@ -143,7 +142,7 @@ public class InteractionJoueurSystem extends EntityTickingSystem<EntityStore> {
     /** Une pression de F (chaine chainId) : menu si la cible est un autre joueur ou un joueur fictif. Thread du monde. */
     private static void onUse(Ref<EntityStore> ref, Store<EntityStore> store, UUID me, int chainId, Ref<EntityStore> aimed) {
         if (!ref.isValid()) return;
-        java.util.Deque<Integer> done = HANDLED.computeIfAbsent(me, k -> new java.util.concurrent.ConcurrentLinkedDeque<>());
+        java.util.Deque<Integer> done = HANDLED.computeIfAbsent(me, _ -> new java.util.concurrent.ConcurrentLinkedDeque<>());
         if (done.contains(chainId)) return;
         done.addLast(chainId);
         while (done.size() > 16) done.pollFirst();

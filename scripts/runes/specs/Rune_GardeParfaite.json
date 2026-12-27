@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_GardeParfaite",
+  "spell": "GardeParfaite",
+  "javaClass": "GardeParfaite",
+  "page": "rune_page_garde_parfaite",
+  "name": "Rune de la Garde Parfaite",
+  "type": "Combat",
+  "rarity": "Legendaire",
+  "emblem": "GardeParfaite",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "15 s : +30 % de degats ; un coup recu sur trois est pare et riposte (400, etourdi 1 s).",
+  "description": "Rune légendaire de combat (Guerrier, Dragon), rune du Paragone. Pendant 15 s, votre garde est parfaite : +30 % de dégâts, et un coup reçu sur trois est paré (annulé) puis riposté : 400 dégâts à l'attaquant, étourdi 1 s.",
+  "pageDescription": "Un traité d'escrime sans une seule faute. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Shield_T2_Impact",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "GuardBash",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "paragone"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 0,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 3,
+      "targets": 0,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

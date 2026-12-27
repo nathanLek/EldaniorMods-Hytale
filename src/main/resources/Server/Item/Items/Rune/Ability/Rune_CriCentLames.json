@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Cri des Cent Lames",
+    "Description": "Rune épique de combat, rune de la maison Warbane. Vous poussez le cri de guerre qui mit fin à la Guerre des Cent Lames : les ennemis à 10 blocs subissent 200 dégâts et sont entravés 3 s par la terreur. Pendant 8 s, vous gagnez 25 % de dégâts, plus 5 % par ennemi touché par le cri (50 % au plus). Épargne votre groupe, votre guilde et votre famille. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_CriCentLames.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_CriCentLames.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Buff",
+      "Aoe",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_CriCentLames"
+  }
+}

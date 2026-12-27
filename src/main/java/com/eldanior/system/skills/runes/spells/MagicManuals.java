@@ -98,6 +98,7 @@ public final class MagicManuals {
             if (held.getQuantity() > 1) hotbar.setItemStackForSlot(slot, held.withQuantity(held.getQuantity() - 1));
             else hotbar.removeItemStackFromSlot(slot);
             hotbarSection.markDirty();
+            com.eldanior.system.titles.Counters.add(data, "manuel_magie", 1);   // titre Bibliothécaire (2026-12-20)
             Vector3d pos = SpellFx.position(caster, store);
             if (pos != null) {
                 SpellFx.fx(FX_LEARN, new Vector3d(pos).add(0, 0.1, 0), 1.6f, store, cb);

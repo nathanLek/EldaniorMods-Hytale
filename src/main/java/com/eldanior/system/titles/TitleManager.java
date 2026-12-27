@@ -2,675 +2,319 @@ package com.eldanior.system.titles;
 
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.NotificationHelper;
+import com.eldanior.system.classement.ClassementManager;
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.config.configs.Rarity;
-import com.eldanior.system.titles.definitions.*;
 import com.eldanior.system.titles.models.TitleModel;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import java.util.*;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
-public class TitleManager {
+/**
+ * Titres (refonte du 2026-12-20, docs/plan-titres.md) : catalogue (TitleCatalog, titres.json), rangs atteints, epreuves, titres
+ * detenus (1er d'un classement) et « premiers » (un seul joueur du serveur), changement de titre encadre. Seul le titre equipe
+ * donne ses effets (TitleBonuses).
+ *
+ * update() reverifie tous les titres d'un joueur : monte les rangs atteints, retire ou baisse les titres revocables qui ne sont
+ * plus merites (stats, statuts, classements), fait avancer les epreuves, previent le joueur et annonce a tout le serveur un
+ * titre Legendaire ou Divin. Appele par TitleCheckSystem (toutes les 10 s) et apres les evenements qui comptent (kills...).
+ */
+public final class TitleManager {
 
-    private static final Map<String, TitleModel> titles = new HashMap<>();
+    private TitleManager() {}
 
-    public static void init() {
-        // Base
-        register(new NoviceTitle());
+    /** Delai entre deux titres equipes (« pas de changement juste avant le boss »). */
+    public static final long CHANGE_COOLDOWN_MS = 5 * 60_000L;
 
-        // Squelettes (Tier 1)
-        register(new SkeletonHunter());
-        register(new SkeletonCrusher());
-        register(new SkeletonAnnihilator());
+    private static volatile Map<String, TitleModel> titles = Map.of();
+    private static final Map<String, String> FIRSTS = new ConcurrentHashMap<>();   // cle « premier » -> uuid du joueur
+    private static Path firstsFile;
 
-        // Gobelins (Tier 2)
-        register(new GoblinSlayer());
-        register(new GoblinNemesis());
-        register(new GoblinGenocide());
-
-        // Zombies (Tier 7)
-        register(new ZombieSurvivor());
-        register(new ZombiePurifier());
-        register(new ZombieEradicator());
-
-        // Trorks (Tier 8)
-        register(new TrorkFighter());
-        register(new TrorkWarbane());
-        register(new TrorkConqueror());
-
-        // Esprits (Tier 11)
-        register(new SpiritTouched());
-        register(new SpiritMaster());
-        register(new SpiritSovereign());
-
-        // Scaraks (Tier 14)
-        register(new ScarakExterminator());
-        register(new ScarakHivebane());
-        register(new ScarakQueenslayer());
-
-        // Dragons (Tier 15)
-        register(new DragonChallenger());
-        register(new DragonSlayerTitle());
-        register(new DragonGod());
-
-        // Boss
-        register(new WraithBanisher());
-        register(new WerewolfHunter());
-        register(new YetiConqueror());
-        register(new ShadowVanquisher());
-        register(new VoidChampion());
-
-        // Progression (Level)
-        register(new Adventurer());
-        register(new Veteran());
-        register(new EliteTitle());
-        register(new MasterTitle());
-        register(new LegendTitle());
-        register(new Transcendent());
-        register(new MaxPower());
-
-        // Kills totaux
-        register(new FirstBlood());
-        register(new Blooded());
-        register(new WarriorSoul());
-        register(new DeathIncarnate());
-        register(new GodOfWar());
-
-        // Sociaux / Rang
-        register(new FirstKing());
-        register(new NobleBlood());
-        register(new PatriarchFounder());
-        register(new HolyServant());
-        register(new PopeBlessed());
-
-        // Economie
-        register(new RichTitle());
-        register(new Millionaire());
-
-        // Sauriens (Tier 3)
-        register(new SaurianTracker());
-        register(new SaurianDominator());
-        register(new SaurianExtinction());
-
-        // Outlanders (Tier 9)
-        register(new OutlanderResistant());
-        register(new OutlanderScourge());
-        register(new OutlanderAnnihilator());
-
-        // Void (Tier 10)
-        register(new VoidWalker());
-        register(new VoidConqueror());
-        register(new VoidSovereign());
-
-        // Golems (Tier 12)
-        register(new GolemBreaker());
-        register(new GolemDestroyer());
-        register(new GolemAncientBane());
-
-        // Dinosaures (Tier 13)
-        register(new DinoHunter());
-        register(new DinoExtinctor());
-
-        // Speciaux (admin only)
-        register(new Untouchable());
-        register(new Immortal());
-        register(new FirstPope());
-
-        // Combinaisons / Stats
-        register(new Berserker());
-        register(new Polyvalent());
-        register(new Completionist());
-        register(new ManaAddict());
-        register(new IronWall());
-        register(new LuckyStar());
-
-        // Coffres
-        register(new ChestFinder());
-        register(new ChestExplorer());
-        register(new ChestSeeker());
-        register(new ChestHoarder());
-        register(new ChestMaster());
-
-        // Niveaux supplementaires
-        register(new Newcomer());
-        register(new Awakened());
-        register(new Skilled());
-        register(new Experienced());
-        register(new Seasoned());
-        register(new ChampionTitle());
-        register(new Warlord());
-        register(new Mythic());
-        register(new Ascended());
-        register(new Demigod());
-
-        // Argent supplementaire
-        register(new Trader());
-        register(new Wealthy());
-        register(new Billionaire());
-
-        // Kills supplementaires
-        register(new HundredKills());
-        register(new ThousandKills());
-        register(new Slayer());
-        register(new MassDestroyer());
-        register(new DeathLord());
-        register(new Apocalypse());
-
-        // Stats
-        register(new StrongTitle());
-        register(new AgileTitle());
-        register(new VitalTitle());
-        register(new BalancedTitle());
-        register(new PerfectStats());
-        register(new GodlyStats());
-        register(new GlassCannon());
-        register(new TankTitle());
-        register(new Speedster());
-
-        // Classes
-        register(new TrueWarrior());
-        register(new TrueMage());
-        register(new TrueAssassin());
-        register(new TrueArcher());
-        register(new TrueMerchant());
-        register(new ClassMaster());
-
-        // Races pacifiques
-        register(new FeranFriend());
-        register(new SlothianAlly());
-        register(new Pacifist());
-        register(new FeranHunter());
-        register(new SlothianBetrayer());
-        register(new DarkPath());
-
-        // Boss supplementaires
-        register(new HederaSlayer());
-        register(new WhaleHunter());
-        register(new BossHunter());
-        register(new BossMaster());
-
-        // Variantes squelettes
-        register(new FrostPurifier());
-        register(new PirateScourge());
-
-        // Multi-conditions
-        register(new NobleWarrior());
-        register(new HolyWarrior());
-        register(new RichNoble());
-        register(new ExplorerWarrior());
-        register(new ShadowLord());
-        register(new EternalChampion());
-        register(new WorldConqueror());
-        register(new ChosenOne());
-
-        // Rangs / Status
-        register(new FirstMarquis());
-        register(new FirstDuc());
-        register(new FirstPope());
-        register(new RoyalGuard());
-        register(new FamilyLegacy());
-        register(new DoubleTitle());
-
-        // Combat mixte
-        register(new NightHunter());
-        register(new UndeadPurger());
-        register(new VoidTouched());
-        register(new BeastTamer());
-
-        // PvP Kills
-        register(new PvpInitiate());
-        register(new PvpFighter());
-        register(new PvpVeteran());
-        register(new PvpElite());
-        register(new PvpGladiator());
-        register(new PvpWarlord());
-        register(new PvpTyrant());
-        register(new PvpDemigod());
-
-        // Kill Streaks
-        register(new StreakHot());
-        register(new StreakRampage());
-        register(new StreakDomination());
-        register(new StreakUnstoppable());
-        register(new StreakGodlike());
-
-        // KDR
-        register(new KdrPositive());
-        register(new KdrDominator());
-        register(new KdrPerfect());
-
-        // PvP + Rang
-        register(new NobleKiller());
-        register(new WarKing());
-        register(new ArenaChampion());
-
-        // PvP Kills extra
-        register(new PvpBrawler());
-        register(new PvpDestroyer());
-        register(new PvpExecutioner());
-        register(new PvpLegend());
-        register(new PvpExterminator());
-
-        // Streaks extra
-        register(new StreakWarmed());
-        register(new StreakMassacre());
-        register(new StreakSlaughter());
-        register(new StreakLegendary());
-        register(new StreakImmortal());
-
-        // Deaths
-        register(new FirstDeath());
-        register(new Resilient());
-        register(new Stubborn());
-        register(new Undying());
-        register(new PhoenixRising());
-        register(new EternalSufferer());
-
-        // PvP Combos
-        register(new Duelist());
-        register(new Avenger());
-        register(new PvpAddict());
-        register(new HolyAvenger());
-        register(new PvpMaster());
-        register(new Predator());
-        register(new FearInspiring());
-
-        // ========== NOUVEAUX TITRES ==========
-
-        // Progression
-        register(new Level5());
-        register(new Level15());
-        register(new Level25());
-        register(new Level30());
-        register(new Level40());
-        register(new Level60());
-        register(new Level75());
-        register(new Level125());
-        register(new Level150());
-        register(new Level200());
-        register(new Level250());
-        register(new Level300());
-        register(new Level400());
-        register(new Level500());
-        register(new Level750());
-        // Economie
-        register(new Prosperous());
-        register(new Bourgeois());
-        register(new Fortunate());
-        register(new Magnate());
-        register(new Tycoon());
-        register(new Croesus());
-        register(new GoldenEmperor());
-        // Dignite
-        register(new DignityAwakening());
-        register(new DignityRising());
-        register(new DignityImposing());
-        register(new DignityAbsolute());
-        register(new DignityRoyal());
-        register(new DignitySupreme());
-        register(new DignityDraconic());
-        // Foi
-        register(new FaithSpark());
-        register(new FaithDevout());
-        register(new FaithPious());
-        register(new FaithBlessed());
-        register(new FaithSaint());
-        register(new FaithProphet());
-        register(new FaithDivine());
-        register(new FaithMessiah());
-        // Duel
-        register(new DuelFirst());
-        register(new DuelFighter());
-        register(new DuelVeteran());
-        register(new DuelChampion());
-        register(new DuelMaster());
-        register(new DuelGrandmaster());
-        register(new DuelLegend());
-        register(new DuelStreak3());
-        register(new DuelStreak5());
-        register(new DuelStreak10());
-        register(new DuelStreak20());
-        register(new DuelPerfect());
-        // Stats
-        register(new Str10());
-        register(new Str25());
-        register(new Str75());
-        register(new Str100());
-        register(new Str200());
-        register(new Vit10());
-        register(new Vit25());
-        register(new Vit75());
-        register(new Vit100());
-        register(new Vit200());
-        register(new Int10());
-        register(new Int25());
-        register(new Int75());
-        register(new Int100());
-        register(new Int200());
-        register(new End10());
-        register(new End25());
-        register(new End75());
-        register(new End100());
-        register(new Agi10());
-        register(new Agi25());
-        register(new Agi75());
-        register(new Agi100());
-        register(new Lck10());
-        register(new Lck25());
-        register(new Lck75());
-        register(new Lck100());
-        register(new AllStats50());
-        register(new AllStats100());
-        register(new AllStats200());
-        // Survie
-        register(new Death5());
-        register(new Death25());
-        register(new Death75());
-        register(new Death150());
-        register(new Death250());
-        register(new Death750());
-        register(new Death2000());
-        register(new Death5000());
-        // Collection
-        register(new Collector5());
-        register(new Collector10());
-        register(new Collector25());
-        register(new Collector50());
-        register(new Collector75());
-        register(new Collector100());
-        register(new Collector150());
-        register(new Collector200());
-        register(new Collector300());
-        register(new Collector400());
-        // Classe
-        register(new ClassWarrior());
-        register(new ClassMageC());
-        register(new ClassAssassinC());
-        register(new ClassArcherC());
-        register(new ClassMerchantC());
-        register(new ClassDragon());
-        register(new ClassLevel50());
-        register(new ClassLevel100());
-        // Competences
-        register(new Skill5());
-        register(new Skill10());
-        register(new Skill20());
-        register(new Skill30());
-        register(new Skill50());
-        // Guilde
-        register(new GuildMember());
-        register(new GuildOfficer());
-        register(new GuildLeader());
-        // Famille
-        register(new FamilyMember());
-        // Legendaire
-        register(new LegendRichWarrior());
-        register(new LegendPerfectKnight());
-        register(new LegendTrueHero());
-        register(new LegendDarkLord());
-        register(new LegendSageSupreme());
-        register(new LegendUltimateWarrior());
-        register(new LegendAbsolute());
-        register(new LegendGodSlayer());
-        register(new LegendEternal());
-        register(new LegendOmega());
-        // Combat extra
-        register(new Spider50());
-        register(new Spider500());
-        register(new Spider5000());
-        register(new Wolf50());
-        register(new Wolf500());
-        register(new Bear50());
-        register(new Bear500());
-        register(new Bandit50());
-        register(new Bandit500());
-        register(new Pirate50());
-        register(new Pirate500());
-        register(new Undead100());
-        register(new Undead1000());
-        register(new Undead10000());
-        register(new TotalKills250());
-        register(new TotalKills750());
-        register(new TotalKills2500());
-        register(new TotalKills7500());
-        register(new TotalKills25000());
-        register(new TotalKills75000());
-        register(new TotalKills250000());
-        // PvP extra
-        register(new PvpFirst());
-        register(new Pvp25());
-        register(new Pvp75());
-        register(new Pvp150());
-        register(new Pvp750());
-        register(new Pvp2000());
-        register(new Pvp5000());
-        register(new BountyHunter());
-        register(new MostWanted());
-        register(new PublicEnemy());
-        // Exploration extra
-        register(new Chest10());
-        register(new Chest25());
-        register(new Chest75());
-        register(new Chest150());
-        register(new Chest250());
-        register(new Chest750());
-        register(new Chest1000());
-        register(new Chest2500());
-
-        // PvE extra (mobs par type + combos)
-        register(new AnimalHunter10());
-        register(new AnimalHunter100());
-        register(new AnimalHunter1000());
-        register(new Elemental50());
-        register(new Elemental500());
-        register(new Elemental5000());
-        register(new Fen50());
-        register(new Fen500());
-        register(new Fen5000());
-        register(new Kweebec50());
-        register(new Kweebec500());
-        register(new KweebecFriend());
-        register(new Feran50());
-        register(new Feran500());
-        register(new Feran5000());
-        register(new Slothian50());
-        register(new Slothian500());
-        register(new Slothian5000());
-        register(new Saurian50());
-        register(new Saurian500());
-        register(new Saurian10000());
-        register(new Goblin50());
-        register(new Goblin500());
-        register(new Goblin5000());
-        register(new Skeleton50());
-        register(new Skeleton500());
-        register(new Skeleton5000());
-        register(new Zombie50());
-        register(new Zombie500());
-        register(new Zombie5000());
-        register(new Trork50());
-        register(new Trork500());
-        register(new Trork5000());
-        register(new Spirit10());
-        register(new Spirit200());
-        register(new Spirit1000());
-        register(new Outlander50());
-        register(new Outlander500());
-        register(new Outlander5000());
-        register(new Void10());
-        register(new Void200());
-        register(new Void1000());
-        register(new Void10000());
-        register(new Golem10());
-        register(new Golem200());
-        register(new Golem1000());
-        register(new Golem5000());
-        register(new Scarak10());
-        register(new Scarak200());
-        register(new Scarak1000());
-        register(new Scarak10000());
-        register(new Dragon50());
-        register(new Dragon500());
-        register(new Dragon5000());
-        register(new Dragon10000());
-        register(new Dino10());
-        register(new Dino100());
-        register(new Dino1000());
-        register(new Wraith50());
-        register(new Wraith100());
-        register(new Werewolf50());
-        register(new Werewolf100());
-        register(new Yeti50());
-        register(new Yeti100());
-        register(new Hedera50());
-        register(new Hedera100());
-        register(new Aquatic50());
-        register(new Aquatic500());
-        register(new Aquatic5000());
-        register(new Wolf5000());
-        register(new Bear5000());
-        register(new Bandit5000());
-        register(new Pirate5000());
-        register(new AllRounder());
-        register(new MasterHunterAll());
-        register(new GodHunter());
-
-        // Territoire / Propriete
-        register(new LandOwner());
-        register(new CityOwner());
-        register(new TerritoryOwner());
-        register(new LandBaron());
-        register(new LandMogul());
-        register(new LandEmperor());
-        // Territoire / Exploration
-        register(new Explorer1());
-        register(new Explorer5());
-        register(new Explorer10());
-        register(new Explorer25());
-        register(new Explorer50());
-        register(new Explorer75());
-        register(new Explorer100());
-        register(new Explorer150());
-        register(new Explorer200());
-        register(new Explorer500());
-        register(new Dungeon1());
-        register(new Dungeon3());
-        register(new Dungeon5());
-        register(new Dungeon10());
-        register(new Dungeon20());
-        register(new Dungeon30());
-        register(new Dungeon50());
-        register(new DungeonWarrior());
-        register(new WorldExplorer());
-        register(new UltimateExplorer());
-
-        // ========== CRAFT MASTERY (9 metiers x 4 paliers = 36 titres) ==========
-        // Cuisine
-        register(new CraftMasteryTitle("craft_cuisine_apprenti", "Apprenti Cuisinier", "Atteindre le niveau 10 en Cuisine.", Rarity.COMMON, "CRAFT_CUISINE", 500));
-        register(new CraftMasteryTitle("craft_cuisine_compagnon", "Compagnon Cuisinier", "Atteindre le niveau 20 en Cuisine.", Rarity.RARE, "CRAFT_CUISINE", 2000));
-        register(new CraftMasteryTitle("craft_cuisine_expert", "Expert Cuisinier", "Atteindre le niveau 30 en Cuisine.", Rarity.EPIC, "CRAFT_CUISINE", 5000));
-        register(new CraftMasteryTitle("craft_cuisine_maitre", "Maitre Cuisinier", "Atteindre le niveau 40 en Cuisine.", Rarity.LEGENDARY, "CRAFT_CUISINE", 10000));
-        // Fonderie
-        register(new CraftMasteryTitle("craft_fonderie_apprenti", "Apprenti Fondeur", "Atteindre le niveau 10 en Forge.", Rarity.COMMON, "CRAFT_FONDERIE", 500));
-        register(new CraftMasteryTitle("craft_fonderie_compagnon", "Compagnon Fondeur", "Atteindre le niveau 20 en Forge.", Rarity.RARE, "CRAFT_FONDERIE", 2000));
-        register(new CraftMasteryTitle("craft_fonderie_expert", "Expert Fondeur", "Atteindre le niveau 30 en Forge.", Rarity.EPIC, "CRAFT_FONDERIE", 5000));
-        register(new CraftMasteryTitle("craft_fonderie_maitre", "Maitre Fondeur", "Atteindre le niveau 40 en Forge.", Rarity.LEGENDARY, "CRAFT_FONDERIE", 10000));
-        // Armurerie
-        register(new CraftMasteryTitle("craft_armurerie_apprenti", "Apprenti Armurier", "Atteindre le niveau 10 en Forge.", Rarity.COMMON, "CRAFT_ARMURERIE", 500));
-        register(new CraftMasteryTitle("craft_armurerie_compagnon", "Compagnon Armurier", "Atteindre le niveau 20 en Forge.", Rarity.RARE, "CRAFT_ARMURERIE", 2000));
-        register(new CraftMasteryTitle("craft_armurerie_expert", "Expert Armurier", "Atteindre le niveau 30 en Forge.", Rarity.EPIC, "CRAFT_ARMURERIE", 5000));
-        register(new CraftMasteryTitle("craft_armurerie_maitre", "Maitre Armurier", "Atteindre le niveau 40 en Forge.", Rarity.LEGENDARY, "CRAFT_ARMURERIE", 10000));
-        // Forge d'Armes
-        register(new CraftMasteryTitle("craft_forge_apprenti", "Apprenti Forgeron", "Atteindre le niveau 10 en Forge.", Rarity.COMMON, "CRAFT_FORGE_ARMES", 500));
-        register(new CraftMasteryTitle("craft_forge_compagnon", "Compagnon Forgeron", "Atteindre le niveau 20 en Forge.", Rarity.RARE, "CRAFT_FORGE_ARMES", 2000));
-        register(new CraftMasteryTitle("craft_forge_expert", "Expert Forgeron", "Atteindre le niveau 30 en Forge.", Rarity.EPIC, "CRAFT_FORGE_ARMES", 5000));
-        register(new CraftMasteryTitle("craft_forge_maitre", "Maitre Forgeron", "Atteindre le niveau 40 en Forge.", Rarity.LEGENDARY, "CRAFT_FORGE_ARMES", 10000));
-        // Tannerie
-        register(new CraftMasteryTitle("craft_tannerie_apprenti", "Apprenti Tanneur", "Atteindre le niveau 10 en Travail du cuir.", Rarity.COMMON, "CRAFT_TANNERIE", 500));
-        register(new CraftMasteryTitle("craft_tannerie_compagnon", "Compagnon Tanneur", "Atteindre le niveau 20 en Travail du cuir.", Rarity.RARE, "CRAFT_TANNERIE", 2000));
-        register(new CraftMasteryTitle("craft_tannerie_expert", "Expert Tanneur", "Atteindre le niveau 30 en Travail du cuir.", Rarity.EPIC, "CRAFT_TANNERIE", 5000));
-        register(new CraftMasteryTitle("craft_tannerie_maitre", "Maitre Tanneur", "Atteindre le niveau 40 en Travail du cuir.", Rarity.LEGENDARY, "CRAFT_TANNERIE", 10000));
-        // Alchimie
-        register(new CraftMasteryTitle("craft_alchimie_apprenti", "Apprenti Alchimiste", "Atteindre le niveau 10 en Alchimie.", Rarity.COMMON, "CRAFT_ALCHIMIE", 500));
-        register(new CraftMasteryTitle("craft_alchimie_compagnon", "Compagnon Alchimiste", "Atteindre le niveau 20 en Alchimie.", Rarity.RARE, "CRAFT_ALCHIMIE", 2000));
-        register(new CraftMasteryTitle("craft_alchimie_expert", "Expert Alchimiste", "Atteindre le niveau 30 en Alchimie.", Rarity.EPIC, "CRAFT_ALCHIMIE", 5000));
-        register(new CraftMasteryTitle("craft_alchimie_maitre", "Maitre Alchimiste", "Atteindre le niveau 40 en Alchimie.", Rarity.LEGENDARY, "CRAFT_ALCHIMIE", 10000));
-        // Scierie
-        register(new CraftMasteryTitle("craft_scierie_apprenti", "Apprenti Bucheron", "Atteindre le niveau 10 en Charpenterie.", Rarity.COMMON, "CRAFT_SCIERIE", 500));
-        register(new CraftMasteryTitle("craft_scierie_compagnon", "Compagnon Bucheron", "Atteindre le niveau 20 en Charpenterie.", Rarity.RARE, "CRAFT_SCIERIE", 2000));
-        register(new CraftMasteryTitle("craft_scierie_expert", "Expert Bucheron", "Atteindre le niveau 30 en Charpenterie.", Rarity.EPIC, "CRAFT_SCIERIE", 5000));
-        register(new CraftMasteryTitle("craft_scierie_maitre", "Maitre Bucheron", "Atteindre le niveau 40 en Charpenterie.", Rarity.LEGENDARY, "CRAFT_SCIERIE", 10000));
-        // Agriculture
-        register(new CraftMasteryTitle("craft_agriculture_apprenti", "Apprenti Fermier", "Atteindre le niveau 10 en Jardinage.", Rarity.COMMON, "CRAFT_AGRICULTURE", 500));
-        register(new CraftMasteryTitle("craft_agriculture_compagnon", "Compagnon Fermier", "Atteindre le niveau 20 en Jardinage.", Rarity.RARE, "CRAFT_AGRICULTURE", 2000));
-        register(new CraftMasteryTitle("craft_agriculture_expert", "Expert Fermier", "Atteindre le niveau 30 en Jardinage.", Rarity.EPIC, "CRAFT_AGRICULTURE", 5000));
-        register(new CraftMasteryTitle("craft_agriculture_maitre", "Maitre Fermier", "Atteindre le niveau 40 en Jardinage.", Rarity.LEGENDARY, "CRAFT_AGRICULTURE", 10000));
-        // Recyclage
-        register(new CraftMasteryTitle("craft_recyclage_apprenti", "Apprenti Recycleur", "Atteindre le niveau 10 en Forge.", Rarity.COMMON, "CRAFT_RECYCLAGE", 500));
-        register(new CraftMasteryTitle("craft_recyclage_compagnon", "Compagnon Recycleur", "Atteindre le niveau 20 en Forge.", Rarity.RARE, "CRAFT_RECYCLAGE", 2000));
-        register(new CraftMasteryTitle("craft_recyclage_expert", "Expert Recycleur", "Atteindre le niveau 30 en Forge.", Rarity.EPIC, "CRAFT_RECYCLAGE", 5000));
-        register(new CraftMasteryTitle("craft_recyclage_maitre", "Maitre Recycleur", "Atteindre le niveau 40 en Forge.", Rarity.LEGENDARY, "CRAFT_RECYCLAGE", 10000));
-
-        System.out.println("[Eldanior] " + titles.size() + " titres charges.");
+    public static void init(Path dataDir) {
+        titles = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(TitleCatalog.load()));
+        firstsFile = dataDir != null ? dataDir.resolve("titres_premiers.properties") : null;
+        loadFirsts();
+        EldaniorLogger.info("" + titles.size() + " titres charges (" + titles.values().stream().mapToInt(TitleModel::maxRank).sum() + " rangs).");
     }
 
-    public static void register(TitleModel model) {
-        if (model != null) {
-            titles.put(model.getId(), model);
-        }
+    public static TitleModel get(String id) { return id == null ? null : titles.get(id); }
+
+    /** Tous les titres, dans l'ordre du catalogue. */
+    public static Collection<TitleModel> getAll() { return titles.values(); }
+
+    // ================================================================ affichage
+
+    /** Nom affiche du titre d'un joueur (nom de son rang), "" s'il ne l'a pas. */
+    public static String nameOf(PlayerLevelData d, String id) {
+        TitleModel t = get(id);
+        int r = d != null ? d.getTitleRank(id) : 0;
+        return t != null && r > 0 ? t.getDisplayName(r) : "";
     }
 
-    public static TitleModel get(String id) {
-        return titles.get(id);
+    /** Rarete du titre d'un joueur (rang atteint, 1er rang s'il ne l'a pas). */
+    public static Rarity rarityOf(PlayerLevelData d, String id) {
+        TitleModel t = get(id);
+        if (t == null) return Rarity.COMMON;
+        return t.getRarity(Math.max(1, d != null ? d.getTitleRank(id) : 1));
     }
 
-    public static Collection<TitleModel> getAll() {
-        return titles.values();
-    }
+    // ================================================================ verification
 
-    public static String getAvailableIds() {
-        if (titles.isEmpty()) return "AUCUN (Erreur d'init)";
-        return String.join(", ", titles.keySet());
-    }
-
-    /**
-     * Verifie tous les titres et retourne ceux que le joueur vient de debloquer.
-     */
-    public static List<TitleModel> checkTitleUnlocks(PlayerLevelData data) {
-        List<TitleModel> newlyUnlocked = new ArrayList<>();
-        List<String> alreadyUnlocked = data.getUnlockedTitles();
-
-        for (TitleModel title : titles.values()) {
-            if (!alreadyUnlocked.contains(title.getId()) && title.checkUnlockCondition(data)) {
-                newlyUnlocked.add(title);
+    /** Reverifie tous les titres ; true si quelque chose a change (a ecrire). playerRef peut etre null (pas de message). */
+    public static boolean update(PlayerLevelData d, PlayerRef pr) {
+        if (d == null || titles.isEmpty()) return false;
+        boolean changed = migrate(d);
+        UUID uuid = pr != null ? pr.getUuid() : null;
+        String name = pr != null ? pr.getUsername() : null;
+        for (TitleModel t : titles.values()) {
+            if (t.isSpecial() || t.getMetric() == null) continue;
+            String id = t.getId();
+            int cur = d.getTitleRank(id);
+            if (t.getFirst() != null) {
+                String owner = FIRSTS.get(t.getFirst());
+                if (owner != null && (uuid == null || !owner.equals(uuid.toString()))) {
+                    if (cur > 0) { d.setTitleRank(id, 0); changed = true; }   // titre « premier » d'un autre joueur
+                    continue;
+                }
+            }
+            int target = reached(t, d, name);
+            if (cur == 0 && target > 0 && t.getTrial() != null) {
+                Boolean done = trial(t, d);
+                if (done == null) { changed = true; target = 0; }            // epreuve commencee ou recommencee
+                else if (!done) target = 0;
+            }
+            if (target > cur) {
+                if (t.getFirst() != null) {
+                    if (uuid == null) continue;
+                    if (FIRSTS.putIfAbsent(t.getFirst(), uuid.toString()) != null) continue;
+                    saveFirsts();
+                }
+                d.setTitleRank(id, target);
+                changed = true;
+                announce(t, cur, target, d, pr);
+            } else if (target < cur && t.isRevocable()) {
+                d.setTitleRank(id, target);
+                changed = true;
+                if (pr != null) {
+                    String text = target == 0 ? "Titre perdu : " + t.getDisplayName(cur) + "."
+                            : "Rang perdu : " + t.getDisplayName(cur) + " redevient " + t.getDisplayName(target) + ".";
+                    pr.sendMessage(Message.raw(text + " La condition n'est plus remplie.").color("#ff8a65"));
+                }
             }
         }
-
-        return newlyUnlocked;
+        return changed;
     }
 
-    /**
-     * Verifie, attribue et notifie les titres debloques en temps reel.
-     * A appeler apres tout changement de stats, niveau, argent, kills, etc.
-     * Ecrit directement dans le store (pas de commandBuffer).
-     */
+    /** Ancienne API : reverifie et ecrit directement (fenetres, commandes ; jamais pendant le tick d'un systeme). */
     public static void checkAndUnlockTitles(Ref<EntityStore> ref, Store<EntityStore> store, PlayerLevelData data, PlayerRef playerRef) {
-        List<TitleModel> newTitles = checkTitleUnlocks(data);
-        if (newTitles.isEmpty()) return;
-
-        for (TitleModel title : newTitles) {
-            data.addTitle(title.getId());
-            if (playerRef != null) {
-                NotificationHelper.showEventTitle(playerRef,
-                        "TITRE DEBLOQUE", title.getDisplayName(), true);
-            }
-        }
-
+        if (!update(data, playerRef)) return;
         ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
         store.putComponent(ref, type, data);
+    }
+
+    /** Plus haut rang dont la condition (seuil de la metric + conditions en plus) est remplie, 0 sinon. */
+    public static int reached(TitleModel t, PlayerLevelData d, String playerName) {
+        if (t.getMetric() == null) return 0;
+        if (t.getHeld() != null && !isTop(t.getHeld(), playerName)) return 0;
+        double v = TitleMetrics.value(t.getMetric(), d);
+        int best = 0;
+        for (int i = 0; i < t.getRanks().size(); i++) {
+            TitleModel.Rank r = t.getRanks().get(i);
+            if (t.getMetric().le() ? v > r.n() : v < r.n()) continue;
+            boolean ok = true;
+            for (TitleModel.Cond q : r.req()) if (!TitleMetrics.ok(q, d)) { ok = false; break; }
+            if (ok) best = i + 1;
+        }
+        return best;
+    }
+
+    /** Progression vers le rang suivant : {valeur, seuil} de la metric (seuil du rang 1 si non obtenu). */
+    public static double[] progress(TitleModel t, PlayerLevelData d) {
+        if (t.getMetric() == null) return new double[]{0, 0};
+        int cur = d.getTitleRank(t.getId());
+        TitleModel.Rank next = t.rank(Math.min(t.maxRank(), cur + 1));
+        return new double[]{TitleMetrics.value(t.getMetric(), d), next.n()};
+    }
+
+    private static boolean isTop(String board, String name) {
+        if (name == null) return false;
+        List<ClassementManager.RankEntry> top = switch (board) {
+            case "mobs" -> ClassementManager.getMobRanking(1);
+            case "pvp" -> ClassementManager.getPvPRanking(1);
+            case "duel" -> ClassementManager.getDuelRanking(1);
+            default -> List.of();
+        };
+        return !top.isEmpty() && name.equalsIgnoreCase(top.get(0).name());
+    }
+
+    /** Retire les titres disparus du catalogue (refonte du 2026-12-20) ; le titre equipe disparu est desequipe. */
+    private static boolean migrate(PlayerLevelData d) {
+        List<String> owned = d.getUnlockedTitles();
+        if (owned == null) return false;
+        boolean changed = false;
+        for (String id : new ArrayList<>(owned)) {
+            if (!titles.containsKey(id)) { d.removeTitle(id); changed = true; }
+        }
+        String cur = d.getCurrentTitle();
+        if (cur != null && !cur.isEmpty() && d.getTitleRank(cur) == 0) { d.setCurrentTitle(""); changed = true; }
+        return changed;
+    }
+
+    // ================================================================ epreuves
+
+    /**
+     * Epreuve d'un titre dont la condition est remplie : null si elle commence (ou recommence apres une mort, une defaite...),
+     * true si elle est reussie, false si elle est en cours.
+     */
+    private static Boolean trial(TitleModel t, PlayerLevelData d) {   // silencieuse : le joueur ne sait pas ce qu'il peut debloquer
+        TitleModel.Trial tr = t.getTrial();
+        double[] now = trialValues(tr, d);
+        String saved = d.getTitleTrials().get(t.getId());
+        double[] base = parse(saved, now.length);
+        if (base == null) {
+            d.getTitleTrials().put(t.getId(), join(now));
+            return null;
+        }
+        int nc = tr.conds().size();
+        for (int i = nc; i < now.length; i++) {
+            if (now[i] > base[i]) {
+                d.getTitleTrials().put(t.getId(), join(now));
+                return null;
+            }
+        }
+        for (int i = 0; i < nc; i++) if (now[i] - base[i] < tr.conds().get(i).n()) return false;
+        return true;
+    }
+
+    /** Progression de l'epreuve en cours : {fait, demande} de sa 1re condition, null sans epreuve commencee. */
+    public static double[] trialProgress(TitleModel t, PlayerLevelData d) {
+        TitleModel.Trial tr = t.getTrial();
+        if (tr == null || tr.conds().isEmpty()) return null;
+        double[] now = trialValues(tr, d);
+        double[] base = parse(d.getTitleTrials().get(t.getId()), now.length);
+        if (base == null) return null;
+        return new double[]{Math.max(0, now[0] - base[0]), tr.conds().get(0).n()};
+    }
+
+    private static double[] trialValues(TitleModel.Trial tr, PlayerLevelData d) {
+        double[] v = new double[tr.conds().size() + tr.reset().size()];
+        for (int i = 0; i < tr.conds().size(); i++) v[i] = TitleMetrics.value(tr.conds().get(i), d);
+        for (int i = 0; i < tr.reset().size(); i++)
+            v[tr.conds().size() + i] = TitleMetrics.value(new TitleModel.Cond(tr.reset().get(i), List.of(), 0, false), d);
+        return v;
+    }
+
+    private static String join(double[] v) {
+        StringBuilder sb = new StringBuilder();
+        for (double x : v) { if (sb.length() > 0) sb.append('/'); sb.append((long) x); }
+        return sb.toString();
+    }
+
+    private static double[] parse(String s, int n) {
+        if (s == null || s.isEmpty()) return null;
+        String[] p = s.split("/");
+        if (p.length != n) return null;
+        double[] v = new double[n];
+        try { for (int i = 0; i < n; i++) v[i] = Long.parseLong(p[i]); } catch (NumberFormatException e) { return null; }
+        return v;
+    }
+
+    // ================================================================ annonces, titres donnes
+
+    private static void announce(TitleModel t, int oldRank, int newRank, PlayerLevelData d, PlayerRef pr) {
+        if (pr == null) return;
+        String name = t.getDisplayName(newRank);
+        NotificationHelper.showEventTitle(pr, oldRank == 0 ? "TITRE DEBLOQUE" : "NOUVEAU RANG DE TITRE", name, true);
+        pr.sendMessage(Message.raw((oldRank == 0 ? "Titre obtenu : " : "Titre amélioré : ") + name
+                + ". Équipez-le dans le menu, onglet Titres : seul le titre équipé donne ses effets.").color("#8fe0a0"));
+        Rarity r = t.getRarity(newRank);
+        if (r.ordinal() >= Rarity.LEGENDARY.ordinal() || t.getFirst() != null) {
+            String text = "[Titre] " + pr.getUsername() + " a obtenu le titre " + (r == Rarity.DIVINE ? "divin" : r == Rarity.LEGENDARY ? "légendaire" : "")
+                    + " « " + name + " » !";
+            String color = r == Rarity.DIVINE ? "#5fe6ff" : "#f2c45e";
+            for (PlayerRef other : Universe.get().getPlayers()) other.sendMessage(Message.raw(text.replace("  ", " ")).color(color));
+        }
+    }
+
+    /** Donne un titre (code ou admin) au rang donne et previent le joueur ; false si deja a ce rang ou titre inconnu. */
+    public static boolean grant(PlayerLevelData d, String id, int rank, PlayerRef pr) {
+        TitleModel t = get(id);
+        if (t == null || d == null) return false;
+        int r = Math.max(1, Math.min(t.maxRank(), rank));
+        int cur = d.getTitleRank(id);
+        if (cur >= r) return false;
+        d.setTitleRank(id, r);
+        announce(t, cur, r, d, pr);
+        return true;
+    }
+
+    // ================================================================ changement du titre equipe
+
+    /** Raison qui empeche d'equiper un titre maintenant, null si c'est possible. */
+    public static String changeBlocked(PlayerLevelData d, UUID uuid, String worldName) {
+        long left = d.getTitleChangedAt() + CHANGE_COOLDOWN_MS - System.currentTimeMillis();
+        if (left > 0) {
+            long s = (left + 999) / 1000;
+            return "Vous pourrez changer de titre dans " + (s >= 60 ? (s / 60) + " min " : "") + (s % 60) + " s.";
+        }
+        if (uuid != null && com.eldanior.system.hud.CombatState.inCombat(uuid)) return "Impossible de changer de titre en combat.";
+        if (uuid != null && com.eldanior.system.duel.DuelManager.isInDuel(uuid)) return "Impossible de changer de titre pendant un duel.";
+        if (com.eldanior.system.failles.FailleManager.isRiftWorld(worldName)) return "Impossible de changer de titre dans une faille.";
+        return null;
+    }
+
+    /** Equipe un titre obtenu (le delai repart). */
+    public static boolean equip(PlayerLevelData d, String id) {
+        if (d.getTitleRank(id) <= 0) return false;
+        d.setCurrentTitle(id);
+        d.setTitleChangedAt(System.currentTimeMillis());
+        return true;
+    }
+
+    // ================================================================ titres « premier »
+
+    /** Joueur (uuid) qui detient un titre « premier », null si personne. */
+    public static String firstOwner(String key) { return key == null ? null : FIRSTS.get(key); }
+
+    private static void loadFirsts() {
+        FIRSTS.clear();
+        if (firstsFile == null || !Files.exists(firstsFile)) return;
+        try {
+            for (String line : Files.readAllLines(firstsFile, StandardCharsets.UTF_8)) {
+                int i = line.indexOf('=');
+                if (i > 0) FIRSTS.put(line.substring(0, i).trim(), line.substring(i + 1).trim());
+            }
+        } catch (IOException e) {
+            EldaniorLogger.error("[Titres] lecture de " + firstsFile, e);
+        }
+    }
+
+    private static void saveFirsts() {
+        if (firstsFile == null) return;
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, String> e : FIRSTS.entrySet()) sb.append(e.getKey()).append('=').append(e.getValue()).append('\n');
+        try {
+            Files.createDirectories(firstsFile.getParent());
+            Files.writeString(firstsFile, sb.toString(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            EldaniorLogger.error("[Titres] ecriture de " + firstsFile, e);
+        }
     }
 }

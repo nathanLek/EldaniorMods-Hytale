@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SceauDuTemplier",
+  "spell": "SceauDuTemplier",
+  "javaClass": "SceauDuTemplier",
+  "page": "rune_page_sceau_du_templier",
+  "name": "Rune du Sceau du Templier",
+  "type": "Lumiere",
+  "rarity": "Rare",
+  "emblem": "SceauTemplier",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "cercle consacre de 5 blocs 6 s autour du point ou l'epee est plantee : 20 degats sacres / 0,5 s, allies -20 %.",
+  "description": "Rune rare de lumière (Guerrier, Dragon), rune du Templier. Vous plantez votre épée : un cercle consacré de 5 blocs s'ouvre 6 s. Les ennemis dedans subissent 20 dégâts sacrés toutes les 0,5 s (doublés contre les morts-vivants) ; vos alliés dedans subissent 20 % de dégâts en moins. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une charte templière scellée de cire blanche. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Aoe",
+    "Duration",
+    "Damage"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "templier"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

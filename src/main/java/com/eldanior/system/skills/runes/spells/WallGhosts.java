@@ -72,7 +72,7 @@ final class WallGhosts {
             if (wall < 0) continue;                                         // en vue : la silhouette de particules suffit
             double maxScale = Math.max(GHOST_MIN, wall - GHOST_MARGIN) / d; // echelle maximale qui reste devant le mur
             seen.add(e);
-            Ghost g = ghosts.computeIfAbsent(e, k -> new Ghost());
+            Ghost g = ghosts.computeIfAbsent(e, _ -> new Ghost());
             if (g.ref == null || !g.ref.isValid() && g.dressed) {
                 if (g.ref != null) { PrivateVisibility.forget(g.ref); g.ref = null; }
                 // porteur = modele simple (un projectile etait supprime par le moteur quand il « touchait » une entite)

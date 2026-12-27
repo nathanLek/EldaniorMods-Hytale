@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Saltos",
+  "spell": "Saltos",
+  "javaClass": "Saltos",
+  "page": "rune_page_saltos",
+  "name": "Rune des Saltos",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Saltos",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "salto arriere de 5 blocs : 40 et ralenti 2 s aux ennemis a 3 blocs devant ; 2 s de hate.",
+  "description": "Rune commune de combat (Assassin, Dragon), rune de l'Acrobate. Vous bondissez en salto arrière de 5 blocs en balayant de vos lames : les ennemis à 3 blocs devant vous subissent 40 dégâts et sont ralentis 2 s, et vous gagnez 2 s de hâte. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un programme de cirque, plié en éventail. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "Guard",
+    "release": "Backflip",
+    "chargeTime": 0.15,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.9
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "acrobate"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 0,
+      "duration": 1,
+      "mobility": 3,
+      "control": 1,
+      "defense": 1,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -6,6 +6,8 @@ import com.eldanior.system.config.configs.Mobs.Mobs.*; // Importe tes sous-fichi
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class MobXP {
 
@@ -69,8 +71,15 @@ public class MobXP {
         return (int) ALL_MOBS.stream().filter(IMobConfig::isInvincible).count();
     }
 
+    /** Correspondance deja calculee par type de PNJ (2026-12-23) : appelee a chaque coup et pour chaque PNJ toutes les 0,5 s. */
+    private static final Map<String, IMobConfig> BY_ID = new ConcurrentHashMap<>();
+
     public static IMobConfig getMobDataForId(String typeId) {
         if (typeId == null) return DEFAULT;
+        return BY_ID.computeIfAbsent(typeId, MobXP::resolve);
+    }
+
+    private static IMobConfig resolve(String typeId) {
         String cleanId = typeId.replace("_", " ").toLowerCase();
 
         for (IMobConfig mob : ALL_MOBS) {

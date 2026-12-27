@@ -102,7 +102,7 @@ public final class PluieDeFleches implements RuneSpell {
                 int n = hits.getOrDefault(e, 0);
                 if (n >= MAX_HITS_PER_TARGET) continue;
                 hits.put(e, n + 1);
-                SpellFx.damage(caster, e, "Projectile", DAMAGE, new Vector3d(0, 1.5, 0), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Projectile", Degats.effet(DAMAGE), new Vector3d(0, 1.5, 0), "Impact_Light", cb);
             }
             SpellFx.fx(FX_IMPACT, at, 0.6f, store, cb);
             SpellFx.sound(SFX_IMPACT, at, cb);

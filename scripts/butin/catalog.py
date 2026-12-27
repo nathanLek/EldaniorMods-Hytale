@@ -6,13 +6,17 @@ F(section, slug, nom, regex, boss, niveau, couleurs, motif, items)
 - mineurs : regex des petites versions d'un boss : memes items aux taux normaux, sans trophee (table Drop_Butin_<slug>_Mineur)
 - items : (nom, forme) ou (nom, forme, motif) ; ordre = commun, rare, precieux, puis trophee pour les boss.
   id="DragonHeart" reutilise un item existant au lieu d'en creer un.
+- rates : taux propres (%) au lieu de ceux du rang (Alphas paisibles, 2026-12-14).
+Ajouter les nouvelles familles A LA FIN : le style d'un item depend de son rang parmi ceux de sa forme (les items deja livres ne
+changent pas tant que l'ordre des familles precedentes ne bouge pas).
 """
 
 FAMILIES = []
 
 
-def F(section, slug, nom, regex, boss, lvl, cols, pat, items, mineurs=None):
-    FAMILIES.append(dict(section=section, slug=slug, nom=nom, regex=regex, boss=boss, lvl=lvl, cols=cols, pat=pat, items=items, mineurs=mineurs))
+def F(section, slug, nom, regex, boss, lvl, cols, pat, items, mineurs=None, rates=None):
+    FAMILIES.append(dict(section=section, slug=slug, nom=nom, regex=regex, boss=boss, lvl=lvl, cols=cols, pat=pat, items=items, mineurs=mineurs,
+                         rates=rates))
 
 
 # ---------------- Dragons ----------------
@@ -226,3 +230,77 @@ F("Mer", "Snapjaw", "Snapjaw", r"Snapjaw", False, 40, ("#3a6a7a", "#e0e4d0", "#8
     ("Ecaille de Snapjaw", "scale"), ("Croc de Snapjaw", "fang"), ("Machoire de Snapjaw", "jaw")])
 F("Mer", "Frostgill", "Frostgill", r"Frostgill", False, 50, ("#7ab0d8", "#a0d8f0", "#e0f8ff"), "frost", [
     ("Ecaille Gelee", "scale"), ("Branchie Gelee", "gill"), ("Perle de Givre", "pearl")])
+
+# ---------------- Gibier (2026-12-14, « ajoute egalement des drops de monstres en plus ») : animaux du jeu qui n'avaient aucun butin
+F("Gibier", "Lapin", "Lapin", r"Rabbit|Bunny", False, 10, ("#9a9aa2", "#e8e2d8", "#c8a070"), "fur", [
+    ("Fourrure de Lapin", "hide", "fur"), ("Oreille de Lapin", "ear"), ("Patte de Lapin", "talisman")])
+F("Gibier", "Renard", "Renard", r"Fox", False, 20, ("#d0642a", "#f0e8dc", "#3a2a22"), "fur", [
+    ("Fourrure de Renard", "hide", "fur"), ("Croc de Renard", "fang"), ("Queue de Renard", "tail")])
+F("Gibier", "Sanglier", "Sanglier", r"Boar|Pig_Wild|Warthog", False, 25, ("#6a4a3a", "#e8dcc0", "#a04a3a"), "fur", [
+    ("Soies de Sanglier", "hide", "fur"), ("Defense de Sanglier", "tusk"), ("Coeur de Sanglier", "heart")])
+F("Gibier", "Cerf", "Cerf", r"Deer_(Stag|Doe)", False, 20, ("#9a5a32", "#e0c89a", "#c0503a"), "spots", [
+    ("Peau de Cerf", "hide", "spots"), ("Bois de Cerf", "horn"), ("Coeur de Cerf", "heart")])
+F("Gibier", "Elan", "Elan", r"Moose_(Bull|Cow)", False, 35, ("#5a3a22", "#c8a878", "#b04a3a"), "fur", [
+    ("Peau d'Elan", "hide", "fur"), ("Bois d'Elan", "horn"), ("Coeur d'Elan", "heart")])
+F("Gibier", "Bison", "Bison", r"Bison", False, 35, ("#4a3020", "#8a6a48", "#c8b898"), "fur", [
+    ("Toison de Bison", "hide", "fur"), ("Corne de Bison", "horn"), ("Coeur de Bison", "heart")])
+F("Gibier", "Caprins", "Belier, Chevre et Mouflon", r"Ram|Goat|Mouflon", False, 20, ("#e8e0d0", "#a07a48", "#6a5a4a"), "fur", [
+    ("Laine de Belier", "hide", "fur"), ("Corne de Belier", "horn"), ("Oeil de Chevre", "eye")])
+F("Gibier", "Antilope", "Antilope", r"Antelope", False, 25, ("#c88a4a", "#f0e8d8", "#4a3a30"), "grain", [
+    ("Peau d'Antilope", "hide", "grain"), ("Corne d'Antilope", "horn"), ("Coeur d'Antilope", "heart")])
+F("Gibier", "Mosshorn", "Mosshorn", r"Mosshorn(_Plain)?", False, 40, ("#c89a3a", "#5a8a3a", "#7a5a3a"), "fur", [
+    ("Toison de Mosshorn", "hide", "fur"), ("Corne de Mosshorn", "horn"), ("Mousse de Mosshorn", "root")])
+F("Gibier", "Volaille", "Volaille", r"Chicken|Chicken_Desert|Turkey", False, 5, ("#e8dcc8", "#d03a2a", "#e8c040"), "grain", [
+    ("Plume de Volaille", "feather"), ("Crete de Coq", "crest"), ("Oeuf Dore", "egg", "spots")])
+
+# ---------------- Alphas predateurs (boss, scripts/monstres/gen_alphas.py) : 3 butins + trophee, aux couleurs de l'Alpha
+A_BOSS = 400
+F("Alphas", "Alpha_Loup", "Loup alpha", r"Eldanior_Alpha_Loup", True, A_BOSS, ("#1a1a24", "#b0222c", "#d8d8e0"), "fur", [
+    ("Fourrure de Loup Alpha", "hide", "fur"), ("Croc de Loup Alpha", "fang"), ("Coeur de Loup Alpha", "heart"), ("Crane de Loup Alpha", "beastskull")])
+F("Alphas", "Alpha_Ours", "Ours alpha", r"Eldanior_Alpha_Ours", True, A_BOSS, ("#201610", "#c0642a", "#e8dcc8"), "fur", [
+    ("Fourrure d'Ours Alpha", "hide", "fur"), ("Griffe d'Ours Alpha", "claw"), ("Coeur d'Ours Alpha", "heart"), ("Crane d'Ours Alpha", "beastskull")])
+F("Alphas", "Alpha_Tigre", "Tigre alpha", r"Eldanior_Alpha_Tigre", True, A_BOSS, ("#e8eef4", "#14141c", "#9ac0e0"), "stripes", [
+    ("Peau de Tigre Alpha", "hide", "stripes"), ("Griffe de Tigre Alpha", "claw"), ("Canine de Tigre Alpha", "sabre"), ("Crane de Tigre Alpha", "beastskull")])
+F("Alphas", "Alpha_Panthere", "Panthere alpha", r"Eldanior_Alpha_Leopard", True, A_BOSS, ("#16121e", "#e8c040", "#5a4a78"), "spots", [
+    ("Peau de Panthere Alpha", "hide", "spots"), ("Griffe de Panthere Alpha", "claw"), ("Oeil de Panthere Alpha", "eye"), ("Collier de Panthere Alpha", "collar")])
+F("Alphas", "Alpha_Hyene", "Hyene alpha", r"Eldanior_Alpha_Hyene", True, A_BOSS, ("#a01a2a", "#1a1012", "#e8d8b8"), "spots", [
+    ("Peau d'Hyene Alpha", "hide", "spots"), ("Croc d'Hyene Alpha", "fang"), ("Coeur d'Hyene Alpha", "heart"), ("Machoire d'Hyene Alpha", "jaw")])
+F("Alphas", "Alpha_Raptor", "Raptor alpha", r"Eldanior_Alpha_Raptor", True, A_BOSS, ("#2a1a34", "#e02a2a", "#8a6ab0"), "scales", [
+    ("Ecailles de Raptor Alpha", "hide", "scales"), ("Griffe de Raptor Alpha", "sickle"), ("Oeil de Raptor Alpha", "eye"), ("Crete de Raptor Alpha", "crest")])
+F("Alphas", "Alpha_Crocodile", "Crocodile alpha", r"Eldanior_Alpha_Crocodile", True, A_BOSS, ("#e8e0d0", "#d04a5a", "#a09a8a"), "scales", [
+    ("Peau de Crocodile Alpha", "hide", "scales"), ("Dent de Crocodile Alpha", "tooth"), ("Oeil de Crocodile Alpha", "eye"), ("Machoire de Crocodile Alpha", "jaw")])
+F("Alphas", "Alpha_Araignee", "Araignee alpha", r"Eldanior_Alpha_Araignee", True, A_BOSS, ("#7a2aa0", "#e8e0f0", "#9ae040"), "veins", [
+    ("Soie d'Araignee Alpha", "silk"), ("Patte d'Araignee Alpha", "leg"), ("Venin d'Araignee Alpha", "gland"), ("Couronne d'Araignee Alpha", "crown")])
+F("Alphas", "Alpha_Scorpion", "Scorpion alpha", r"Eldanior_Alpha_Scorpion", True, A_BOSS, ("#16121e", "#e0b030", "#5ad040"), "metal", [
+    ("Carapace de Scorpion Alpha", "carapace"), ("Pince de Scorpion Alpha", "pincer"), ("Venin de Scorpion Alpha", "vial"), ("Dard de Scorpion Alpha", "stinger")])
+F("Alphas", "Alpha_Yeti", "Yeti alpha", r"Eldanior_Alpha_Yeti", True, A_BOSS, ("#1a2a4a", "#a8d0f0", "#e8f4ff"), "frost", [
+    ("Fourrure de Yeti Alpha", "hide", "fur"), ("Griffe de Yeti Alpha", "claw"), ("Coeur de Yeti Alpha", "heart"), ("Crane de Yeti Alpha", "beastskull")])
+F("Alphas", "Alpha_Renard", "Renard alpha", r"Eldanior_Alpha_Renard", True, A_BOSS, ("#2a2a34", "#c8ccd8", "#e8e8f0"), "fur", [
+    ("Fourrure de Renard Alpha", "hide", "fur"), ("Croc de Renard Alpha", "fang"), ("Queue de Renard Alpha", "tail"), ("Talisman de Renard Alpha", "talisman")])
+
+# ---------------- Alphas paisibles (1 apparition sur 100 de leur animal, AlphaSpawns) : rares, donc butin garanti
+A_WILD, R_WILD = 300, [100, 35, 10]
+F("Alphas", "Alpha_Lapin", "Lapin alpha", r"Eldanior_Alpha_Lapin", False, A_WILD, ("#f4f4f8", "#c8202c", "#f0a0b0"), "fur", [
+    ("Fourrure de Lapin Alpha", "hide", "fur"), ("Oreille de Lapin Alpha", "ear"), ("Patte de Lapin Alpha", "talisman")], rates=R_WILD)
+F("Alphas", "Alpha_Sanglier", "Sanglier alpha", r"Eldanior_Alpha_Sanglier", False, A_WILD, ("#1e1214", "#e8dcc0", "#8a1a2a"), "fur", [
+    ("Soies de Sanglier Alpha", "hide", "fur"), ("Defense de Sanglier Alpha", "tusk"), ("Coeur de Sanglier Alpha", "heart")], rates=R_WILD)
+F("Alphas", "Alpha_Phacochere", "Phacochere alpha", r"Eldanior_Alpha_Phacochere", False, A_WILD, ("#4a4440", "#f06a1a", "#ffc040"), "lava", [
+    ("Peau de Phacochere Alpha", "hide", "cracks"), ("Defense de Phacochere Alpha", "tusk"), ("Braise de Phacochere Alpha", "ember")], rates=R_WILD)
+F("Alphas", "Alpha_Cerf", "Cerf alpha", r"Eldanior_Alpha_Cerf", False, A_WILD, ("#f0ece0", "#c8b890", "#e8c860"), "spots", [
+    ("Peau de Cerf Alpha", "hide", "spots"), ("Bois de Cerf Alpha", "horn"), ("Coeur de Cerf Alpha", "heart")], rates=R_WILD)
+F("Alphas", "Alpha_Elan", "Elan alpha", r"Eldanior_Alpha_Elan", False, A_WILD, ("#6a8aa8", "#d8eaf8", "#2a4a6a"), "frost", [
+    ("Peau d'Elan Alpha", "hide", "fur"), ("Bois d'Elan Alpha", "horn"), ("Coeur d'Elan Alpha", "heart")], rates=R_WILD)
+F("Alphas", "Alpha_Bison", "Bison alpha", r"Eldanior_Alpha_Bison", False, A_WILD, ("#14100e", "#a8a098", "#e0dcd4"), "fur", [
+    ("Toison de Bison Alpha", "hide", "fur"), ("Corne de Bison Alpha", "horn"), ("Coeur de Bison Alpha", "heart")], rates=R_WILD)
+F("Alphas", "Alpha_Belier", "Belier alpha", r"Eldanior_Alpha_Belier", False, A_WILD, ("#18161e", "#e8b830", "#5a5468"), "fur", [
+    ("Toison de Belier Alpha", "hide", "fur"), ("Corne de Belier Alpha", "horn"), ("Coeur de Belier Alpha", "heart")], rates=R_WILD)
+F("Alphas", "Alpha_Chevre", "Chevre alpha", r"Eldanior_Alpha_Chevre", False, A_WILD, ("#22162a", "#7a4a9a", "#e04a4a"), "smoke", [
+    ("Toison de Chevre Alpha", "hide", "fur"), ("Corne de Chevre Alpha", "horn"), ("Oeil de Chevre Alpha", "eye")], rates=R_WILD)
+F("Alphas", "Alpha_Antilope", "Antilope alpha", r"Eldanior_Alpha_Antilope", False, A_WILD, ("#e0b030", "#f8f0d8", "#a07018"), "grain", [
+    ("Peau d'Antilope Alpha", "hide", "grain"), ("Corne d'Antilope Alpha", "horn"), ("Coeur d'Antilope Alpha", "heart")], rates=R_WILD)
+F("Alphas", "Alpha_Mosshorn", "Mosshorn alpha", r"Eldanior_Alpha_Mosshorn", False, A_WILD, ("#a01a3a", "#5a9a3a", "#f06a7a"), "fur", [
+    ("Toison de Mosshorn Alpha", "hide", "fur"), ("Corne de Mosshorn Alpha", "horn"), ("Fleur de Mosshorn Alpha", "flower")], rates=R_WILD)
+F("Alphas", "Alpha_Coq", "Coq alpha", r"Eldanior_Alpha_Poulet", False, A_WILD, ("#14141c", "#e8202a", "#e8c040"), "grain", [
+    ("Plume de Coq Alpha", "feather"), ("Crete de Coq Alpha", "crest"), ("Oeuf de Coq Alpha", "egg", "metal")], rates=R_WILD)
+F("Alphas", "Alpha_Dindon", "Dindon alpha", r"Eldanior_Alpha_Dindon", False, A_WILD, ("#2a2a6a", "#9a5ae0", "#e04a4a"), "grain", [
+    ("Plume de Dindon Alpha", "feather"), ("Bec de Dindon Alpha", "beak"), ("Oeuf de Dindon Alpha", "egg", "spots")], rates=R_WILD)

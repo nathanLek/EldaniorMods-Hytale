@@ -32,8 +32,6 @@ public final class ParcelAssignGuildCommand extends AbstractAsyncCommand {
         this.guildArg = this.withRequiredArg("guilde", "ID ou nom de la guilde", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -76,7 +74,7 @@ public final class ParcelAssignGuildCommand extends AbstractAsyncCommand {
                 ParcelManager.save();
                 Players.send(sender, Message.raw("Ville " + parcel.getName() + " assignee a la guilde " + capturedGuild));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelAssignGuildCommand", e);
             }
         }, world);
     }

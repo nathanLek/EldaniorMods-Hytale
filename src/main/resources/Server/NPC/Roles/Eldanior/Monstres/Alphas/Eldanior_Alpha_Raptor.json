@@ -1,0 +1,60 @@
+{
+  "$Comment": "Alpha « Raptor alpha » (gen_alphas.py) : Raptor_Cave du jeu recolore, taille x1.3 (1.43), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Raptor",
+    "FlockArray": [],
+    "AttitudeGroup": "PredatorsBig",
+    "WanderRadius": 12,
+    "ViewRange": 24.0,
+    "FleeRange": 0.5,
+    "HearingRange": 16,
+    "DropList": "Drop_Raptor_Cave",
+    "MaxSpeed": 24,
+    "HitInterruptEnabled": false,
+    "Attack": "Root_NPC_Attack_Melee",
+    "AlwaysSleepAtNight": true,
+    "MaxHealth": 258,
+    "IsMemory": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Simple",
+            "$Comment": "Sets animations and delay before hit",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Raptor_Cave_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.333
+          }
+        ]
+      },
+      "Melee_Damage": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Damage",
+            "$Comment": "Sets damage and onhit effects",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 43
+              },
+              "RandomPercentageModifier": 0.1
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Raptor.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ExecutionDesOmbres",
+  "spell": "ExecutionDesOmbres",
+  "javaClass": "ExecutionDesOmbres",
+  "page": "rune_page_execution_des_ombres",
+  "name": "Rune de l'Exécution des Ombres",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "ExecutionOmbres",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "les ombres marquent les ennemis a 15 blocs ; 1,5 s plus tard : 900 chacun, executes sous 25 %.",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune de l'Empereur des Ombres. Vos ombres se détachent de vous et marquent tous les ennemis à 15 blocs ; 1,5 s plus tard, elles frappent ensemble : 900 dégâts à chaque marqué, et ceux sous 25 % de PV sont exécutés. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un décret impérial scellé d'encre noire. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing_Double",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "StabDoubleCharging",
+    "release": "StabDoubleCharged",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "empereur_ombres"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_HymneVivant (remplace le parchemin rune_page_hymne_vivant).",
+  "TranslationProperties": {
+    "Name": "Manuel de l'Espace : Hymne Vivant",
+    "Description": "Rune légendaire d'espace (Mage, Dragon), rune de l'Hymne Vivant. Vous devenez chanson pendant 20 s : quatre échos de vous apparaissent autour de vous (8 blocs) et vous suivent ; toutes les 2 s, chacun lance une onde de chant : 150 dégâts aux ennemis à 5 blocs, et vos alliés à 5 blocs regagnent 3 % de PV. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Espace"
+  ],
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Espace_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Espace_HymneVivant.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

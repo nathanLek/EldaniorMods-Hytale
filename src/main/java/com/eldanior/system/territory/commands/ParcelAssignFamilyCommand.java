@@ -32,8 +32,6 @@ public final class ParcelAssignFamilyCommand extends AbstractAsyncCommand {
         this.familyIdArg = this.withRequiredArg("familyId", "ID de la famille", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -75,7 +73,7 @@ public final class ParcelAssignFamilyCommand extends AbstractAsyncCommand {
                 ParcelManager.assignToFamily(parcel.getId(), capturedFamilyId);
                 Players.send(sender, Message.raw("" + parcel.getType().getLabel() + " " + parcel.getName() + " assigne a la famille " + capturedFamilyId));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelAssignFamilyCommand", e);
             }
         }, world);
     }

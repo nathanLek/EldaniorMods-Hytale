@@ -105,7 +105,7 @@ public class TenryumaruSystem extends DelayedEntitySystem<EntityStore> {
             return;
         }
         long now = System.currentTimeMillis();
-        long[] st = Tenryumaru.state.computeIfAbsent(ref, r -> new long[]{now, 0, 0});
+        long[] st = Tenryumaru.state.computeIfAbsent(ref, _ -> new long[]{now, 0, 0});
         if (st[2] == 0 && busy(ref, store)) {                                                  // attaque, parade, charge : la lame reste au clair
             st[0] = now;
             st[1] = 0;

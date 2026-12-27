@@ -78,7 +78,58 @@ public final class SpellFx {
     /** Affiche une particule pour tous les joueurs proches. Retourne le nombre de joueurs servis. */
     public static int fx(String id, Vector3d pos, float scale, Store<EntityStore> store, ComponentAccessor<EntityStore> accessor) {
         List<Ref<EntityStore>> viewers = playersNear(pos, VIEW_RADIUS, store);
-        return emit(id, pos, 0f, 0f, scale, viewers, accessor) ? viewers.size() : 0;
+        boolean ok = emit(id, pos, 0f, 0f, scale, viewers, accessor);
+        if (DUST_LAND.equals(id) || DUST_BREAK.equals(id)) debris(pos, scale, DUST_BREAK.equals(id), viewers, store);
+        return ok ? viewers.size() : 0;
+    }
+
+    private static final String DUST_LAND = "Block_Land_Hard_Dust", DUST_BREAK = "Block_Break_Dust";
+    /** Rayon au-dela duquel les eclats de bloc ne valent plus le paquet (le client ne les distingue plus). */
+    private static final double DEBRIS_RADIUS = 64.0;
+
+    /**
+     * Eclats du bloc reellement frappe : la poussiere generique s'accompagne des particules natives du bloc sous le point
+     * d'impact (mottes d'herbe sur l'herbe, gravats sur la pierre, gerbe de sable sur le sable...). Le serveur n'envoie
+     * jamais ce paquet lui-meme ; on l'envoie aux joueurs proches, un a trois blocs selon la taille de l'impact.
+     */
+    private static void debris(Vector3d pos, float scale, boolean breakDust, List<Ref<EntityStore>> viewers, Store<EntityStore> store) {
+        if (pos == null || viewers.isEmpty()) return;
+        World world = world(store);
+        if (world == null) return;
+        try {
+            var rnd = java.util.concurrent.ThreadLocalRandom.current();
+            int spots = Math.max(1, Math.min(3, Math.round(scale * 2f)));
+            List<com.hypixel.hytale.protocol.packets.world.SpawnBlockParticleSystem> packets = new ArrayList<>(spots * 2);
+            for (int i = 0; i < spots; i++) {
+                double spread = i == 0 ? 0 : 0.6 + scale * 0.8;
+                double a = rnd.nextDouble(Math.PI * 2);
+                int x = (int) Math.floor(pos.x + Math.cos(a) * spread), z = (int) Math.floor(pos.z + Math.sin(a) * spread);
+                int y0 = (int) Math.floor(pos.y + 0.2);
+                for (int y = y0; y >= y0 - 4; y--) {
+                    int blockId = com.eldanior.system.util.WorldBlockUtil.getBlockId(world, x, y, z);
+                    if (blockId < 0) break;                                    // section non chargee
+                    if (blockId == 0) continue;
+                    var type = com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.getAssetMap().getAsset(blockId);
+                    if (type == null || type.getMaterial() != com.hypixel.hytale.protocol.BlockMaterial.Solid) continue;
+                    var at = new com.hypixel.hytale.protocol.Position(x + 0.5, y + 0.5, z + 0.5);
+                    packets.add(new com.hypixel.hytale.protocol.packets.world.SpawnBlockParticleSystem(blockId,
+                            com.hypixel.hytale.protocol.BlockParticleEvent.Break, null, at));
+                    if (!breakDust && i == 0) packets.add(new com.hypixel.hytale.protocol.packets.world.SpawnBlockParticleSystem(blockId,
+                            com.hypixel.hytale.protocol.BlockParticleEvent.HardLand, null, new com.hypixel.hytale.protocol.Position(x + 0.5, y + 1.0, z + 0.5)));
+                    break;
+                }
+            }
+            if (packets.isEmpty()) return;
+            double r2 = DEBRIS_RADIUS * DEBRIS_RADIUS;
+            for (Ref<EntityStore> ref : viewers) {
+                Vector3d p = position(ref, store);
+                PlayerRef player = store.getComponent(ref, PlayerRef.getComponentType());
+                if (player == null || p == null || p.distanceSquared(pos) > r2) continue;
+                for (var packet : packets) player.getPacketHandler().write(packet);
+            }
+        } catch (Exception e) {
+            EldaniorLogger.error("SpellFx: eclats de bloc", e);
+        }
     }
 
     /** Particule orientee (lacet / tangage en degres), pour tous les joueurs proches. */
@@ -209,6 +260,7 @@ public final class SpellFx {
     /** Tremblement de camera (asset CameraEffect) pour les joueurs dans le rayon, plus fort pres du centre. */
     static void shake(Vector3d pos, double radius, String cameraEffectId, Store<EntityStore> store) {
         try {
+            Lumieres.impact(pos, store);                                  // eclat de lumiere des techniques martiales
             var effect = com.hypixel.hytale.server.core.asset.type.camera.CameraEffect.getAssetMap().getAsset(cameraEffectId);
             if (effect == null) return;
             for (Ref<EntityStore> ref : playersNear(pos, radius, store)) {
@@ -265,10 +317,21 @@ public final class SpellFx {
      */
     static void damage(Ref<EntityStore> caster, Ref<EntityStore> target, String causeId, float amount,
                        Vector3d knockbackVelocity, String cameraEffect, CommandBuffer<EntityStore> cb) {
+        damage(caster, target, causeId, amount, Degats.takeKind(), knockbackVelocity, cameraEffect, cb);
+    }
+
+    /**
+     * Comme damage, en precisant la nature du coup (2026-12-21) : DIRECT = bareme de rarete de la rune en cours, ZONE =
+     * explosion / onde plafonnee a 1,5 coup direct, EFFET = brulure, saignement... inchange. Hors rune, montant inchange.
+     */
+    static void damage(Ref<EntityStore> caster, Ref<EntityStore> target, String causeId, float amount, Degats.Kind kind,
+                       Vector3d knockbackVelocity, String cameraEffect, CommandBuffer<EntityStore> cb) {
         try {
+            amount = Degats.apply(amount, kind);
             if (RuneSpellRuntime.inRune())                                                    // Affinite Runique (2026-11-29)
                 amount *= com.eldanior.system.skills.skillsInteraction.PassiveHooks.runeDamageMultiplier(caster);
             Damage damage = new Damage(new Damage.EntitySource(caster), DamageCause.getAssetMap().getIndex(causeId), amount);
+            Degats.tag(damage);                                                                // rune de magie : Intelligence
             if (knockbackVelocity != null) {
                 KnockbackComponent knockback = new KnockbackComponent();
                 knockback.setVelocity(knockbackVelocity);
@@ -495,9 +558,17 @@ public final class SpellFx {
             h.addComponent(com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId.getComponentType(),
                     new com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId(store.getExternalData().takeNextNetworkId()));
             h.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(pos), rot != null ? rot : new Rotation3f()));
+            var model = com.hypixel.hytale.server.core.asset.type.model.config.Model.createScaledModel(asset, scale);
             h.addComponent(com.hypixel.hytale.server.core.modules.entity.component.ModelComponent.getComponentType(),
-                    new com.hypixel.hytale.server.core.modules.entity.component.ModelComponent(
-                            com.hypixel.hytale.server.core.asset.type.model.config.Model.createScaledModel(asset, scale)));
+                    new com.hypixel.hytale.server.core.modules.entity.component.ModelComponent(model));
+            // Figures animees (2026-12-20) : sans ce composant, le client ne recoit aucune animation pilotee par le serveur et
+            // la figure glisse figee ; « Idle » = vol/galop en boucle, les sorts changent d'etat avec anim().
+            var sets = model.getAnimationSetMap();
+            if (sets != null && sets.containsKey("Idle")) {
+                var anim = new com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent();
+                anim.setPlayingAnimation(com.hypixel.hytale.protocol.AnimationSlot.ServerAction, "Idle");
+                h.addComponent(com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent.getComponentType(), anim);
+            }
             h.ensureComponent(com.hypixel.hytale.server.core.entity.UUIDComponent.getComponentType());
             h.ensureComponent(store.getRegistry().getNonSerializedComponentType());
             return cb.addEntity(h, com.hypixel.hytale.component.AddReason.SPAWN);
@@ -505,6 +576,15 @@ public final class SpellFx {
             EldaniorLogger.error("SpellFx: modele " + modelAssetId, e);
             return null;
         }
+    }
+
+    /** Joue l'etat d'animation set (cle d'AnimationSets du modele) sur un modele de spawnStatic ; false si pas encore pret. */
+    static boolean anim(Ref<EntityStore> ref, String set, Store<EntityStore> store) {
+        if (ref == null || !ref.isValid() || set == null) return false;
+        var a = store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent.getComponentType());
+        if (a == null) return true;                                          // modele sans animations : rien a faire
+        a.setPlayingAnimation(com.hypixel.hytale.protocol.AnimationSlot.ServerAction, set);
+        return true;
     }
 
     /** Maintient un modele a une position (et orientation optionnelle), sans elan. */

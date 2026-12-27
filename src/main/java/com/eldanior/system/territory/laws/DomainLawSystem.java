@@ -90,7 +90,7 @@ public class DomainLawSystem extends DelayedEntitySystem<EntityStore> {
             List<ParcelData> chain = DomainLaws.chain(world.getName(), pos.x, pos.y, pos.z);
             if (chain.isEmpty()) return;
             long now = System.currentTimeMillis();
-            State st = states.computeIfAbsent(uuid, k -> new State());
+            State st = states.computeIfAbsent(uuid, _ -> new State());
 
             // ---- bannis ----
             ParcelData banned = DomainLaws.banHere(chain, uuid);

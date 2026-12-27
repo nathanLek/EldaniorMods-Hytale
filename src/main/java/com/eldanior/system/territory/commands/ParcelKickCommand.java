@@ -34,8 +34,6 @@ public final class ParcelKickCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Nom du joueur", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -74,7 +72,7 @@ public final class ParcelKickCommand extends AbstractAsyncCommand {
 
                 Players.send(sender, Message.raw("" + capturedPlayerName + " retire de la parcelle."));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelKickCommand", e);
             }
         }, world);
     }

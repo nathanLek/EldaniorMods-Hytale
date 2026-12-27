@@ -81,8 +81,8 @@ public class ConsumableItemStatsInteraction extends SimpleInteraction {
                 }, 50, java.util.concurrent.TimeUnit.MILLISECONDS);
 
         } catch (Exception e) {
-            System.err.println("[StatsItem] ERREUR: " + e.getMessage());
-            e.printStackTrace();
+            EldaniorLogger.error("[StatsItem] ERREUR: " + e.getMessage());
+            EldaniorLogger.error("ConsumableItemStatsInteraction", e);
         }
     }
 

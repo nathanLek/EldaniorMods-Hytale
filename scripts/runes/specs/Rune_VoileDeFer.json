@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_VoileDeFer",
+  "spell": "VoileDeFer",
+  "javaClass": "VoileDeFer",
+  "page": "rune_page_voile_de_fer",
+  "name": "Rune du Voile de Fer",
+  "type": "Terre",
+  "rarity": "Epic",
+  "emblem": "VoileFer",
+  "classes": "all",
+  "persistent": true,
+  "summary": "8 s : vous -50 %, allies a 6 blocs -30 % de degats subis ; chaque seconde, les ennemis a 3 blocs sont repousses (90 degats).",
+  "description": "Rune épique de terre, rune de la maison Ironveil. Le Voile de Fer de Ser Aldric se referme sur vous pendant 8 s : vous subissez 50 % de dégâts en moins et vos alliés à 6 blocs 30 % en moins. Chaque seconde, le voile repousse les ennemis à 3 blocs de vous : 90 dégâts et un fort recul. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un manuel d'armurier, aux pages raides comme de la tôle. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Shield_T2_Impact",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "GuardBash",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 1,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 3,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Ironveil_01"
+}

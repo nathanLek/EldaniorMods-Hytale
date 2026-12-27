@@ -65,7 +65,7 @@ public final class FamilyRegistry {
 
     public static void markWelcomed(String familyId, UUID uuid) {
         if (familyId == null || uuid == null) return;
-        if (welcomed.computeIfAbsent(FamilyManager.migrateId(familyId).toLowerCase(), k -> ConcurrentHashMap.newKeySet()).add(uuid)) save();
+        if (welcomed.computeIfAbsent(FamilyManager.migrateId(familyId).toLowerCase(), _ -> ConcurrentHashMap.newKeySet()).add(uuid)) save();
     }
 
     /** Serment de la voie martiale (tout est perdu, famille comprise) : une nouvelle entree redonnera le manuel. */
@@ -82,7 +82,7 @@ public final class FamilyRegistry {
     public static void touch(String familyId, UUID uuid, String name, String role, int level, String classId) {
         if (familyId == null || familyId.isEmpty() || uuid == null) return;
         String fam = FamilyManager.migrateId(familyId);
-        Map<UUID, Entry> m = members.computeIfAbsent(fam, k -> new ConcurrentHashMap<>());
+        Map<UUID, Entry> m = members.computeIfAbsent(fam, _ -> new ConcurrentHashMap<>());
         Entry old = m.get(uuid);
         long now = System.currentTimeMillis();
         Entry e = new Entry(uuid, name, role == null ? "" : role, level, classId == null ? "" : classId, now);
@@ -95,7 +95,7 @@ public final class FamilyRegistry {
     /** Inscrit un membre tel quel (joueurs fictifs d'essai, /es intendant fictifs) : rang, niveau, classe et derniere visite donnes. */
     public static void inscribe(String familyId, UUID uuid, String name, String role, int level, String classId, long seen) {
         if (familyId == null || familyId.isEmpty() || uuid == null) return;
-        members.computeIfAbsent(FamilyManager.migrateId(familyId), k -> new ConcurrentHashMap<>())
+        members.computeIfAbsent(FamilyManager.migrateId(familyId), _ -> new ConcurrentHashMap<>())
                 .put(uuid, new Entry(uuid, name, role == null ? "" : role, level, classId == null ? "" : classId, seen));
         save();
     }
@@ -132,7 +132,7 @@ public final class FamilyRegistry {
     // ===== Exclusions differees =====
 
     public static void kickLater(String familyId, UUID uuid) {
-        pendingKicks.computeIfAbsent(FamilyManager.migrateId(familyId), k -> ConcurrentHashMap.newKeySet()).add(uuid);
+        pendingKicks.computeIfAbsent(FamilyManager.migrateId(familyId), _ -> ConcurrentHashMap.newKeySet()).add(uuid);
         remove(familyId, uuid);
         save();
     }
@@ -152,7 +152,7 @@ public final class FamilyRegistry {
     public static void roleLater(String familyId, UUID uuid, FamilyRole role) {
         if (familyId == null || uuid == null || role == null) return;
         String fam = FamilyManager.migrateId(familyId);
-        pendingRoles.computeIfAbsent(fam, k -> new ConcurrentHashMap<>()).put(uuid, role.code());
+        pendingRoles.computeIfAbsent(fam, _ -> new ConcurrentHashMap<>()).put(uuid, role.code());
         Map<UUID, Entry> m = members.get(fam);
         Entry e = m != null ? m.get(uuid) : null;
         if (e != null) m.put(uuid, new Entry(uuid, e.name(), role.code(), e.level(), e.classId(), e.seen()));
@@ -197,7 +197,7 @@ public final class FamilyRegistry {
 
     public static void addSpent(String familyId, UUID uuid, long amount) {
         if (familyId == null || uuid == null || amount <= 0) return;
-        var m = spending.computeIfAbsent(FamilyManager.migrateId(familyId), k -> new ConcurrentHashMap<>());
+        var m = spending.computeIfAbsent(FamilyManager.migrateId(familyId), _ -> new ConcurrentHashMap<>());
         long now = System.currentTimeMillis();
         long[] v = m.get(uuid);
         if (v == null || now - v[0] > WEEK_MS) v = new long[]{now, 0};
@@ -210,7 +210,7 @@ public final class FamilyRegistry {
 
     public static void log(String familyId, String text) {
         if (familyId == null || text == null) return;
-        List<Line> l = journal.computeIfAbsent(FamilyManager.migrateId(familyId), k -> new java.util.concurrent.CopyOnWriteArrayList<>());
+        List<Line> l = journal.computeIfAbsent(FamilyManager.migrateId(familyId), _ -> new java.util.concurrent.CopyOnWriteArrayList<>());
         l.add(0, new Line(System.currentTimeMillis(), text));
         while (l.size() > JOURNAL) l.remove(l.size() - 1);
         save();
@@ -287,21 +287,21 @@ public final class FamilyRegistry {
                         case "m" -> {
                             String[] f = v.split("\\|", -1);
                             UUID u = UUID.fromString(parts[2]);
-                            members.computeIfAbsent(parts[1], x -> new ConcurrentHashMap<>()).put(u, new Entry(u, f[0], f[1],
+                            members.computeIfAbsent(parts[1], _ -> new ConcurrentHashMap<>()).put(u, new Entry(u, f[0], f[1],
                                     Integer.parseInt(f[2]), f[3], Long.parseLong(f[4])));
                         }
                         case "l" -> {
                             int bar = v.indexOf('|');
-                            lines.computeIfAbsent(parts[1], x -> new java.util.TreeMap<>())
+                            lines.computeIfAbsent(parts[1], _ -> new java.util.TreeMap<>())
                                     .put(Integer.parseInt(parts[2]), new Line(Long.parseLong(v.substring(0, bar)), v.substring(bar + 1)));
                         }
-                        case "k" -> pendingKicks.computeIfAbsent(parts[1], x -> ConcurrentHashMap.newKeySet()).add(UUID.fromString(parts[2]));
-                        case "w" -> welcomed.computeIfAbsent(parts[1], x -> ConcurrentHashMap.newKeySet()).add(UUID.fromString(parts[2]));
-                        case "r" -> pendingRoles.computeIfAbsent(parts[1], x -> new ConcurrentHashMap<>()).put(UUID.fromString(parts[2]), v);
+                        case "k" -> pendingKicks.computeIfAbsent(parts[1], _ -> ConcurrentHashMap.newKeySet()).add(UUID.fromString(parts[2]));
+                        case "w" -> welcomed.computeIfAbsent(parts[1], _ -> ConcurrentHashMap.newKeySet()).add(UUID.fromString(parts[2]));
+                        case "r" -> pendingRoles.computeIfAbsent(parts[1], _ -> new ConcurrentHashMap<>()).put(UUID.fromString(parts[2]), v);
                         case "a" -> allowances.put(parts[1], Long.parseLong(v));
                         case "s" -> {
                             int bar = v.indexOf('|');
-                            spending.computeIfAbsent(parts[1], x -> new ConcurrentHashMap<>()).put(UUID.fromString(parts[2]),
+                            spending.computeIfAbsent(parts[1], _ -> new ConcurrentHashMap<>()).put(UUID.fromString(parts[2]),
                                     new long[]{Long.parseLong(v.substring(0, bar)), Long.parseLong(v.substring(bar + 1))});
                         }
                         default -> { }

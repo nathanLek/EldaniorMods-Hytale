@@ -1,5 +1,7 @@
 package com.eldanior.system.skills.runes.spells;
 
+import com.eldanior.system.config.Player.PlayerLevelData;
+
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
@@ -264,8 +266,13 @@ public final class SenseiDuel implements RuneSpell {
                 com.hypixel.hytale.server.core.universe.PlayerRef pr = store.getComponent(caster,
                         com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
                 UUID me = pr != null ? pr.getUuid() : null;
-                if (com.eldanior.system.guards.MartialDuels.typeOf(req.postId()) == com.eldanior.system.guards.GuardType.SENSEI)
-                    com.eldanior.system.quest.chapitres.ChapterQuests.onSenseiDuelWon(me);   // « Vaincre le Sensei »
+                boolean sensei = com.eldanior.system.guards.MartialDuels.typeOf(req.postId()) == com.eldanior.system.guards.GuardType.SENSEI;
+                if (sensei) com.eldanior.system.quest.chapitres.ChapterQuests.onSenseiDuelWon(me);   // « Vaincre le Sensei »
+                PlayerLevelData data = MartialKi.data(caster, store);                // titres (2026-12-20)
+                if (data != null) {
+                    com.eldanior.system.titles.Counters.add(data, "duel_pnj", 1);
+                    if (sensei && req.postId() != null) com.eldanior.system.titles.Counters.mark(data, "sensei:" + req.postId());
+                }
                 // quetes en chapitres (2026-11-13) : un PNJ poste vaincu compte pour les Epreuves du Dojo
                 String progress = com.eldanior.system.quest.chapitres.ChapterQuests.onMartialDuelWon(me, req.postId());
                 if (progress != null) message = message + " <color:gray>— " + progress + "</color>";

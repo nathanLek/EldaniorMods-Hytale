@@ -1,8 +1,8 @@
 # Économie d'Eldanior — répertoire de tous les objets
 
-> Fichier **généré** par `scripts/economie/gen_economie.py` le 2026-12-13 — ne pas modifier à la main : changer les prix dans `scripts/economie/prix.json`, puis relancer le script.
+> Fichier **généré** par `scripts/economie/gen_economie.py` le 2026-12-20 — ne pas modifier à la main : changer les prix dans `scripts/economie/prix.json`, puis relancer le script.
 
-**6990 objets** (3950 vanilla, 3040 Eldanior) · **5285** ont un prix · **32** sans prix · **1673** hors économie.
+**8267 objets** (3950 vanilla, 4317 Eldanior) · **5916** ont un prix · **471** sans prix · **1880** hors économie.
 
 ## Règles
 
@@ -28,17 +28,17 @@
 | [Poissons](#fam-poissons) | 30 | 0 | 30 |
 | [Nourriture](#fam-nourriture) | 43 | 21 | 64 |
 | [Potions](#fam-potions) | 29 | 44 | 73 |
-| [Butins de monstres](#fam-butins-de-monstres) | 285 | 0 | 285 |
+| [Butins de monstres](#fam-butins-de-monstres) | 395 | 0 | 395 |
 | [Armes](#fam-armes) | 218 | 109 | 327 |
-| [Armures](#fam-armures) | 159 | 79 | 238 |
+| [Armures](#fam-armures) | 383 | 79 | 462 |
 | [Outils & utilitaires](#fam-outils-utilitaires) | 22 | 51 | 73 |
-| [Runes & compétences](#fam-runes-competences) | 1009 | 8 | 1017 |
+| [Runes & compétences](#fam-runes-competences) | 1546 | 8 | 1554 |
 | [Construction](#fam-construction) | 191 | 230 | 421 |
 | [Meubles & décoration](#fam-meubles-decoration) | 320 | 280 | 600 |
 | [Livres & histoires](#fam-livres-histoires) | 49 | 0 | 49 |
-| [Divers](#fam-divers) | 86 | 9 | 95 |
-| [Hors économie](#fam-hors-economie) | | | 1673 |
-| [À fixer](#fam-a-fixer) | | | 32 |
+| [Divers](#fam-divers) | 285 | 9 | 294 |
+| [Hors économie](#fam-hors-economie) | | | 1880 |
+| [À fixer](#fam-a-fixer) | | | 471 |
 
 <a id="fam-a-fixer"></a>
 ## À fixer
@@ -48,7 +48,108 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | ID | Nom | Raison |
 |---|---|---|
 | `Artefact_Daggers_Observateur` | Mumei et Kagerō, Lames de l'Observateur | pas dans prix.json |
+| `Bijou_Bague_Amethyste_Reveuse` | Améthyste Rêveuse | pas dans prix.json |
+| `Bijou_Bague_Apprenti` | Bague de l'Apprenti | pas dans prix.json |
+| `Bijou_Bague_Bourreau` | Anneau du Bourreau | pas dans prix.json |
+| `Bijou_Bague_Braise` | Anneau de Braise | pas dans prix.json |
+| `Bijou_Bague_Chasseresse` | Bague de la Chasseresse | pas dans prix.json |
+| `Bijou_Bague_Chasseur` | Anneau du Chasseur | pas dans prix.json |
+| `Bijou_Bague_Chevaliere_Fortune` | Chevalière de la Bonne Fortune | pas dans prix.json |
+| `Bijou_Bague_Couronne_Dieux` | Couronne des Dieux | pas dans prix.json |
+| `Bijou_Bague_Couronne_Prince` | Couronne du Prince | pas dans prix.json |
+| `Bijou_Bague_Croissant_Assassin` | Croissant de l'Assassin | pas dans prix.json |
+| `Bijou_Bague_Cuivre` | Anneau de Cuivre | pas dans prix.json |
+| `Bijou_Bague_Emeraude_Vive` | Émeraude Vive | pas dans prix.json |
+| `Bijou_Bague_Empereur` | Anneau de l'Empereur | pas dans prix.json |
+| `Bijou_Bague_Etain` | Anneau d'Étain | pas dans prix.json |
+| `Bijou_Bague_Eternite` | Anneau de l'Éternité | pas dans prix.json |
+| `Bijou_Bague_Etoile_Berger` | Étoile du Berger | pas dans prix.json |
+| `Bijou_Bague_Etoile_Filante` | Étoile Filante | pas dans prix.json |
+| `Bijou_Bague_Etoile_Polaire` | Étoile Polaire | pas dans prix.json |
+| `Bijou_Bague_Fer_Forge` | Anneau de Fer Forgé | pas dans prix.json |
+| `Bijou_Bague_Flamme_Bougie` | Flamme de Bougie | pas dans prix.json |
+| `Bijou_Bague_Flamme_Primordiale` | Flamme Primordiale | pas dans prix.json |
+| `Bijou_Bague_Flamme_Vive` | Flamme Vive | pas dans prix.json |
+| `Bijou_Bague_Fleur_Champs` | Bague Fleur des Champs | pas dans prix.json |
+| `Bijou_Bague_Fleur_Eternelle` | Fleur Éternelle | pas dans prix.json |
+| `Bijou_Bague_Gardien` | Anneau du Gardien | pas dans prix.json |
+| `Bijou_Bague_Givre_Eternel` | Bague du Givre Éternel | pas dans prix.json |
+| `Bijou_Bague_Grain_Ambre` | Bague au Grain d'Ambre | pas dans prix.json |
+| `Bijou_Bague_Jaspe` | Anneau de Jaspe | pas dans prix.json |
+| `Bijou_Bague_Jumeaux` | Anneau des Jumeaux | pas dans prix.json |
+| `Bijou_Bague_Lion_Solaire` | Anneau du Lion Solaire | pas dans prix.json |
+| `Bijou_Bague_Lotus` | Fleur de Lotus | pas dans prix.json |
+| `Bijou_Bague_Mage_Errant` | Bague du Mage Errant | pas dans prix.json |
+| `Bijou_Bague_Navigateur` | Étoile du Navigateur | pas dans prix.json |
+| `Bijou_Bague_Ombre_Lumiere` | Anneau d'Ombre et de Lumière | pas dans prix.json |
+| `Bijou_Bague_Os` | Anneau d'Os | pas dans prix.json |
+| `Bijou_Bague_Perle_Simple` | Bague à la Perle | pas dans prix.json |
+| `Bijou_Bague_Perle_Sirene` | Perle de Sirène | pas dans prix.json |
+| `Bijou_Bague_Petite_Couronne` | Petite Couronne | pas dans prix.json |
+| `Bijou_Bague_Pirate` | Bague du Pirate | pas dans prix.json |
+| `Bijou_Bague_Roi_Ossements` | Sceau du Roi des Ossements | pas dans prix.json |
+| `Bijou_Bague_Rubis_Ardent` | Rubis Ardent | pas dans prix.json |
+| `Bijou_Bague_Rubis_Sang` | Rubis de Sang | pas dans prix.json |
+| `Bijou_Bague_Saphir_Calme` | Saphir du Calme | pas dans prix.json |
+| `Bijou_Bague_Saphir_Glacier` | Saphir du Glacier | pas dans prix.json |
+| `Bijou_Bague_Topaze` | Bague de Topaze | pas dans prix.json |
+| `Bijou_Bague_Tresse_Marin` | Tresse du Marin | pas dans prix.json |
+| `Bijou_Bague_Triple_Arcane` | Triple Pierre Arcanique | pas dans prix.json |
+| `Bijou_Bague_Triple_Sorcier` | Triple Sceau du Sorcier | pas dans prix.json |
+| `Bijou_Bague_Trois_Elements` | Anneau des Trois Éléments | pas dans prix.json |
+| `Bijou_Bague_Vipere` | Bague de la Vipère | pas dans prix.json |
+| `Bijou_Collier_Ambre_Ancien` | Amulette d'Ambre Ancien | pas dans prix.json |
+| `Bijou_Collier_Braise_Foyer` | Braise du Foyer | pas dans prix.json |
+| `Bijou_Collier_Clef_Cachots` | Clé des Cachots | pas dans prix.json |
+| `Bijou_Collier_Clef_Rouillee` | Clé Rouillée | pas dans prix.json |
+| `Bijou_Collier_Clef_Royaume` | Clé du Royaume | pas dans prix.json |
+| `Bijou_Collier_Clef_Sanctuaire` | Clé du Sanctuaire | pas dans prix.json |
+| `Bijou_Collier_Coeur_Glace` | Cœur de Glace | pas dans prix.json |
+| `Bijou_Collier_Coeur_Golem` | Cœur de Golem | pas dans prix.json |
+| `Bijou_Collier_Coeur_Rubis` | Cœur de Rubis | pas dans prix.json |
+| `Bijou_Collier_Coeur_Tempete` | Cœur de la Tempête | pas dans prix.json |
+| `Bijou_Collier_Coeur_Titan` | Cœur du Titan | pas dans prix.json |
+| `Bijou_Collier_Coquillages` | Collier de Coquillages | pas dans prix.json |
+| `Bijou_Collier_Crane_Corbeau` | Petit Crâne de Corbeau | pas dans prix.json |
+| `Bijou_Collier_Crane_Liche` | Crâne de la Liche | pas dans prix.json |
+| `Bijou_Collier_Crane_Necromancien` | Crâne du Nécromancien | pas dans prix.json |
+| `Bijou_Collier_Croc_Hurleur` | Collier du Croc Hurleur | pas dans prix.json |
+| `Bijou_Collier_Croissant_Argent` | Croissant d'Argent | pas dans prix.json |
+| `Bijou_Collier_Croissant_Deesse_Lune` | Croissant de la Déesse Lune | pas dans prix.json |
+| `Bijou_Collier_Croissant_Nuit` | Croissant de la Nuit | pas dans prix.json |
+| `Bijou_Collier_Emeraude_Druide` | Émeraude du Druide | pas dans prix.json |
+| `Bijou_Collier_Fer_Beni` | Collier de Fer Béni | pas dans prix.json |
+| `Bijou_Collier_Flamme_Eternelle` | Flamme Éternelle | pas dans prix.json |
+| `Bijou_Collier_Flamme_Forge` | Flamme de la Forge | pas dans prix.json |
+| `Bijou_Collier_Flamme_Pure` | Flamme Pure | pas dans prix.json |
+| `Bijou_Collier_Fleur_Givre` | Fleur de Givre | pas dans prix.json |
+| `Bijou_Collier_Fleur_Sang` | Fleur de Sang | pas dans prix.json |
+| `Bijou_Collier_Fleur_Sechee` | Collier de Fleur Séchée | pas dans prix.json |
+| `Bijou_Collier_Goutte_Miel` | Goutte de Miel | pas dans prix.json |
+| `Bijou_Collier_Jade_Purificateur` | Collier de Jade Purificateur | pas dans prix.json |
+| `Bijou_Collier_Larme_Deesse` | Larme de la Déesse | pas dans prix.json |
+| `Bijou_Collier_Larme_Ocean` | Larme de l'Océan | pas dans prix.json |
+| `Bijou_Collier_Oeil_Createur` | Œil du Créateur | pas dans prix.json |
+| `Bijou_Collier_Oeil_Dragon` | Œil du Dragon | pas dans prix.json |
+| `Bijou_Collier_Oeil_Hibou` | Œil du Hibou | pas dans prix.json |
+| `Bijou_Collier_Oeil_Serpent` | Œil du Serpent | pas dans prix.json |
+| `Bijou_Collier_Os_Grave` | Pendentif d'Os Gravé | pas dans prix.json |
+| `Bijou_Collier_Perle_Abysses` | Perle des Abysses | pas dans prix.json |
+| `Bijou_Collier_Perle_Riviere` | Collier de Perle de Rivière | pas dans prix.json |
+| `Bijou_Collier_Perles_Noires` | Collier de Perles Noires | pas dans prix.json |
+| `Bijou_Collier_Pierre_Lune` | Pierre de Lune Pâle | pas dans prix.json |
+| `Bijou_Collier_Plaque_Soldat` | Plaque du Soldat | pas dans prix.json |
+| `Bijou_Collier_Plume_Corbeau` | Talisman de la Plume de Corbeau | pas dans prix.json |
+| `Bijou_Collier_Plume_Phenix` | Plume du Phénix | pas dans prix.json |
+| `Bijou_Collier_Plume_Pie` | Plume de Pie | pas dans prix.json |
+| `Bijou_Collier_Rune_Garde` | Rune de Garde | pas dans prix.json |
+| `Bijou_Collier_Rune_Sylvestre` | Rune Sylvestre | pas dans prix.json |
+| `Bijou_Collier_Rune_Tonnerre` | Rune du Tonnerre | pas dans prix.json |
+| `Bijou_Collier_Saphir_Marin` | Saphir du Marin | pas dans prix.json |
+| `Bijou_Collier_Sceau_Astral` | Collier du Sceau Astral | pas dans prix.json |
+| `Bijou_Collier_Voyageur` | Pendentif du Voyageur | pas dans prix.json |
 | `Eldanior_Borne_Ville` | Borne de ville | pas dans prix.json |
+| `Eldanior_Elixir_SouffleDragon` | Pilule du Souffle du Dragon | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Combat_CarreauColossal` | Manuel de Combat : Carreau Colossal | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Combat_Fracas` | Manuel de Combat : Fracas | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Combat_FrappeVortex` | Manuel de Combat : Frappe Vortex | pas dans prix.json |
@@ -60,25 +161,363 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Tenebres_SansVisage` | Manuel des Ténèbres : Sans Visage | pas dans prix.json |
 | `Eldanior_Manuel_Magie_Tenebres_SentenceSilencieuse` | Manuel des Ténèbres : Sentence Silencieuse | pas dans prix.json |
 | `Eldanior_Portail_Continental` | Pierre de fondation du Portail Continental | pas dans prix.json |
+| `Eldanior_Tresor_EcailleInversee` | Écaille Inversée | pas dans prix.json |
+| `Rune_Abordage` | Rune de l'Abordage | pas dans prix.json |
+| `Rune_AbsolutionDeLOmbre` | Rune de l'Absolution de l'Ombre | pas dans prix.json |
+| `Rune_Accelerando` | Rune de l'Accelerando | pas dans prix.json |
+| `Rune_AgeDOr` | Rune de l'Âge d'Or | pas dans prix.json |
+| `Rune_AilesDechues` | Rune des Ailes Déchues | pas dans prix.json |
+| `Rune_AilesDeClarte` | Rune des Ailes de Clarté | pas dans prix.json |
+| `Rune_AppelDeLaGuilde` | Rune de l'Appel de la Guilde | pas dans prix.json |
 | `Rune_ArkiesDomini` | Rune Arkies Domini | pas dans prix.json |
+| `Rune_ArmeeSauvage` | Rune de l'Armée Sauvage | pas dans prix.json |
+| `Rune_AubeEternelle` | Rune de l'Aube Éternelle | pas dans prix.json |
+| `Rune_AugureFavorable` | Rune de l'Augure Favorable | pas dans prix.json |
 | `Rune_Aura` | Rune d'Aura | pas dans prix.json |
+| `Rune_AvatarDeLArc` | Rune de l'Avatar de l'Arc | pas dans prix.json |
+| `Rune_BalayageDragonTempete` | Rune du Balayage du Dragon-Tempête | pas dans prix.json |
+| `Rune_BalletDesLames` | Rune du Ballet des Lames | pas dans prix.json |
+| `Rune_BanniereDuChampion` | Rune de la Bannière du Champion | pas dans prix.json |
+| `Rune_BatDeMule` | Rune du Bât de Mule | pas dans prix.json |
+| `Rune_Breche` | Rune de la Brèche | pas dans prix.json |
+| `Rune_CaissePiegee` | Rune de la Caisse Piégée | pas dans prix.json |
+| `Rune_CarreauAssommant` | Rune du Carreau Assommant | pas dans prix.json |
 | `Rune_CarreauColossal` | Rune de Carreau Colossal | pas dans prix.json |
+| `Rune_Cataclysme` | Rune du Cataclysme | pas dans prix.json |
+| `Rune_CercleDeGarde` | Rune du Cercle de Garde | pas dans prix.json |
+| `Rune_CercleRunique` | Rune du Cercle Runique | pas dans prix.json |
+| `Rune_ChantDesCouronnes` | Rune du Chant des Couronnes | pas dans prix.json |
+| `Rune_ChantDesHeros` | Rune du Chant des Héros | pas dans prix.json |
+| `Rune_ChantEternel` | Rune du Chant Éternel | pas dans prix.json |
+| `Rune_ChausseTrappes` | Rune des Chausse-Trappes | pas dans prix.json |
+| `Rune_CoeurDuMonde` | Rune du Cœur du Monde | pas dans prix.json |
+| `Rune_ColereDuTitan` | Rune de la Colère du Titan | pas dans prix.json |
+| `Rune_Complainte` | Rune de la Complainte des Enfers | pas dans prix.json |
+| `Rune_ConcileSacre` | Rune du Concile Sacré | pas dans prix.json |
+| `Rune_Contagion` | Rune de la Contagion | pas dans prix.json |
+| `Rune_Contrat` | Rune du Contrat | pas dans prix.json |
+| `Rune_ContratNoir` | Rune du Contrat Noir | pas dans prix.json |
+| `Rune_CorneDAbondance` | Rune de la Corne d'Abondance | pas dans prix.json |
+| `Rune_CoupDeTete` | Rune du Coup de Tête | pas dans prix.json |
+| `Rune_Creation` | Rune de la Création | pas dans prix.json |
+| `Rune_CrepusculeEternel` | Rune du Crépuscule Éternel | pas dans prix.json |
+| `Rune_CriCentLames` | Rune du Cri des Cent Lames | pas dans prix.json |
+| `Rune_CriniereDeLAube` | Rune de la Crinière de l'Aube | pas dans prix.json |
+| `Rune_CriSanguinaire` | Rune du Cri Sanguinaire | pas dans prix.json |
+| `Rune_Curee` | Rune de la Curée | pas dans prix.json |
+| `Rune_DagueEmpoisonnee` | Rune de la Dague Empoisonnée | pas dans prix.json |
+| `Rune_DaguesDeFoire` | Rune des Dagues de Foire | pas dans prix.json |
+| `Rune_DanseDesLames` | Rune de la Danse des Lames | pas dans prix.json |
+| `Rune_Decapitation` | Rune de la Décapitation | pas dans prix.json |
+| `Rune_DecretAbsolu` | Rune du Décret Absolu | pas dans prix.json |
+| `Rune_DefiDeLArene` | Rune du Défi de l'Arène | pas dans prix.json |
+| `Rune_DestrierDeGuerre` | Rune du Destrier de Guerre | pas dans prix.json |
+| `Rune_DevoreurDuVide` | Rune du Dévoreur du Vide | pas dans prix.json |
+| `Rune_DoigtDeLaMort` | Rune du Doigt de la Mort | pas dans prix.json |
+| `Rune_DoigtTonnerre` | Rune du Doigt du Tonnerre | pas dans prix.json |
+| `Rune_EcaillesDOr` | Rune des Écailles d'Or | pas dans prix.json |
+| `Rune_EchoDeLEternite` | Rune de l'Écho de l'Éternité | pas dans prix.json |
+| `Rune_EditCouronne` | Rune de l'Édit de la Couronne | pas dans prix.json |
+| `Rune_EmbrasementPourpre` | Rune de l'Embrasement Pourpre | pas dans prix.json |
+| `Rune_EnvolDragonDemoniaque` | Rune de l'Envol du Dragon Démoniaque | pas dans prix.json |
+| `Rune_EnvolExplosif` | Rune de l'Envol Explosif | pas dans prix.json |
+| `Rune_Epopee` | Rune de l'Épopée | pas dans prix.json |
+| `Rune_Estocades` | Rune des Estocades | pas dans prix.json |
+| `Rune_EtreinteDeLOurs` | Rune de l'Étreinte de l'Ours | pas dans prix.json |
+| `Rune_ExecutionDesOmbres` | Rune de l'Exécution des Ombres | pas dans prix.json |
+| `Rune_Exorcisme` | Rune de l'Exorcisme | pas dans prix.json |
+| `Rune_Extinction` | Rune de l'Extinction | pas dans prix.json |
+| `Rune_FauconDeChasse` | Rune du Faucon de Chasse | pas dans prix.json |
+| `Rune_FauvesDeLArene` | Rune des Fauves de l'Arène | pas dans prix.json |
+| `Rune_FauxDuFaucheur` | Rune de la Faux du Faucheur | pas dans prix.json |
+| `Rune_Feinte` | Rune de la Feinte | pas dans prix.json |
+| `Rune_FiletDuChasseur` | Rune du Filet du Chasseur | pas dans prix.json |
+| `Rune_Filon` | Rune du Filon | pas dans prix.json |
+| `Rune_FilsArcane` | Rune des Fils d'Arcane | pas dans prix.json |
+| `Rune_FinEtCommencement` | Rune de la Fin et du Commencement | pas dans prix.json |
+| `Rune_FlammeDoreeBruleCiel` | Rune de la Flamme Dorée Brûle-Ciel | pas dans prix.json |
+| `Rune_FlecheDesAnciens` | Rune de la Flèche des Anciens | pas dans prix.json |
+| `Rune_FlecheDuCrepuscule` | Rune de la Flèche du Crépuscule | pas dans prix.json |
+| `Rune_FlechesElementaires` | Rune des Flèches Élémentaires | pas dans prix.json |
+| `Rune_FlecheTranslocation` | Rune de la Flèche de Translocation | pas dans prix.json |
+| `Rune_FluteDuCharmeur` | Rune de la Flûte du Charmeur | pas dans prix.json |
+| `Rune_FoiEternelle` | Rune de la Foi Éternelle | pas dans prix.json |
+| `Rune_ForgeDuMonde` | Rune de la Forge du Monde | pas dans prix.json |
+| `Rune_FormationQuatrePoints` | Rune de la Formation des Quatre Points Cardinaux | pas dans prix.json |
+| `Rune_FoudrePourpre` | Rune de la Foudre Pourpre | pas dans prix.json |
 | `Rune_Fracas` | Rune de Fracas | pas dans prix.json |
+| `Rune_FrappeBriseCiel` | Rune de la Frappe Brise-Ciel | pas dans prix.json |
 | `Rune_FrappeVortex` | Rune de Frappe Vortex | pas dans prix.json |
+| `Rune_GardeParfaite` | Rune de la Garde Parfaite | pas dans prix.json |
+| `Rune_Garrot` | Rune du Garrot | pas dans prix.json |
+| `Rune_GriffeDragonDevorant` | Rune de la Griffe du Dragon Dévorant | pas dans prix.json |
+| `Rune_GriffeDragonSpectral` | Rune de la Griffe du Dragon Spectral | pas dans prix.json |
+| `Rune_Hantise` | Rune de la Hantise | pas dans prix.json |
+| `Rune_HurlementDragonSpectral` | Rune du Hurlement du Dragon Spectral | pas dans prix.json |
+| `Rune_HurlementDuNord` | Rune du Hurlement du Nord | pas dans prix.json |
+| `Rune_HymneVivant` | Rune de l'Hymne Vivant | pas dans prix.json |
+| `Rune_Iaijutsu` | Rune du Iaijutsu | pas dans prix.json |
+| `Rune_ImpositionDesMains` | Rune de l'Imposition des Mains | pas dans prix.json |
+| `Rune_InteretsComposes` | Rune des Intérêts Composés | pas dans prix.json |
+| `Rune_Interposition` | Rune d'Interposition | pas dans prix.json |
+| `Rune_JougDuTyran` | Rune du Joug du Tyran | pas dans prix.json |
+| `Rune_JugementCeleste` | Rune du Jugement Céleste | pas dans prix.json |
+| `Rune_JugementDivin` | Rune du Jugement Divin | pas dans prix.json |
+| `Rune_JugementDuCroise` | Rune du Jugement du Croisé | pas dans prix.json |
+| `Rune_LameAuraCeleste` | Rune de la Lame d'Aura Céleste | pas dans prix.json |
+| `Rune_LameDuHeros` | Rune de la Lame du Héros | pas dans prix.json |
+| `Rune_LameDuNeant` | Rune de la Lame du Néant | pas dans prix.json |
+| `Rune_LameEternelle` | Rune de la Lame Éternelle | pas dans prix.json |
+| `Rune_LameFoudroyante` | Rune de la Lame Foudroyante | pas dans prix.json |
+| `Rune_LameNoire` | Rune de la Lame Noire | pas dans prix.json |
+| `Rune_LamePerceBarriere` | Rune de la Lame Perce-Barrière | pas dans prix.json |
 | `Rune_LameRasoir` | Rune de Lame Rasoir | pas dans prix.json |
+| `Rune_LamesDeSang` | Rune des Lames de Sang | pas dans prix.json |
+| `Rune_LamesFantomes` | Rune des Lames Fantômes | pas dans prix.json |
+| `Rune_LameVoute` | Rune de la Lame de la Voûte | pas dans prix.json |
+| `Rune_Larcin` | Rune du Larcin | pas dans prix.json |
+| `Rune_LettreDeCredit` | Rune de la Lettre de Crédit | pas dans prix.json |
+| `Rune_MainFantome` | Rune de la Main Fantôme | pas dans prix.json |
+| `Rune_MasseConsacree` | Rune de la Masse Consacrée | pas dans prix.json |
+| `Rune_MilleCoupes` | Rune des Mille Coupes | pas dans prix.json |
+| `Rune_MoissonDeSang` | Rune de la Moisson de Sang | pas dans prix.json |
+| `Rune_MoissonDuFleau` | Rune de la Moisson du Fléau | pas dans prix.json |
+| `Rune_MurDeBoucliers` | Rune du Mur de Boucliers | pas dans prix.json |
+| `Rune_Murmure` | Rune du Murmure | pas dans prix.json |
+| `Rune_Mysteres` | Rune des Mystères Sacrés | pas dans prix.json |
+| `Rune_NeufFormesFleuve` | Rune des Neuf Formes du Fleuve | pas dans prix.json |
+| `Rune_NoteBrisante` | Rune de la Note Brisante | pas dans prix.json |
+| `Rune_NuitSansFin` | Rune de la Nuit sans Fin | pas dans prix.json |
+| `Rune_OeilDivin` | Rune de l'Œil Divin | pas dans prix.json |
+| `Rune_OeilDuVide` | Rune de l'Œil du Vide | pas dans prix.json |
+| `Rune_OmbreDeSang` | Rune de l'Ombre de Sang | pas dans prix.json |
+| `Rune_OrbesSources` | Rune des Orbes des Sources | pas dans prix.json |
+| `Rune_OrdreDeCharge` | Rune de l'Ordre de Charge | pas dans prix.json |
+| `Rune_OrdreDeTir` | Rune de l'Ordre de Tir | pas dans prix.json |
+| `rune_page_abordage` | Parchemin de Rune : Abordage | pas dans prix.json |
+| `rune_page_absolution_de_l_ombre` | Parchemin de Rune : Absolution de l'Ombre | pas dans prix.json |
+| `rune_page_accelerando` | Parchemin de Rune : Accelerando | pas dans prix.json |
+| `rune_page_age_d_or` | Parchemin de Rune : Âge d'Or | pas dans prix.json |
+| `rune_page_ailes_de_clarte` | Parchemin de Rune : Ailes de Clarté | pas dans prix.json |
+| `rune_page_ailes_dechues` | Parchemin de Rune : Ailes Déchues | pas dans prix.json |
+| `rune_page_appel_de_la_guilde` | Parchemin de Rune : Appel de la Guilde | pas dans prix.json |
 | `rune_page_arkiesdomini` | Parchemin de Rune : Arkies Domini | pas dans prix.json |
+| `rune_page_armee_sauvage` | Parchemin de Rune : Armée Sauvage | pas dans prix.json |
+| `rune_page_aube_eternelle` | Parchemin de Rune : Aube Éternelle | pas dans prix.json |
+| `rune_page_augure_favorable` | Parchemin de Rune : Augure Favorable | pas dans prix.json |
+| `rune_page_avatar_de_l_arc` | Parchemin de Rune : Avatar de l'Arc | pas dans prix.json |
+| `rune_page_ballet_des_lames` | Parchemin de Rune : Ballet des Lames | pas dans prix.json |
+| `rune_page_banniere_du_champion` | Parchemin de Rune : Bannière du Champion | pas dans prix.json |
+| `rune_page_bat_de_mule` | Parchemin de Rune : Bât de Mule | pas dans prix.json |
+| `rune_page_breche` | Parchemin de Rune : Brèche | pas dans prix.json |
+| `rune_page_caisse_piegee` | Parchemin de Rune : Caisse Piégée | pas dans prix.json |
+| `rune_page_carreau_assommant` | Parchemin de Rune : Carreau Assommant | pas dans prix.json |
 | `rune_page_carreau_colossal` | Parchemin de Rune : Carreau Colossal | pas dans prix.json |
+| `rune_page_cataclysme` | Parchemin de Rune : Cataclysme | pas dans prix.json |
+| `rune_page_cercle_de_garde` | Parchemin de Rune : Cercle de Garde | pas dans prix.json |
+| `rune_page_cercle_runique` | Parchemin de Rune : Cercle Runique | pas dans prix.json |
+| `rune_page_chant_des_couronnes` | Parchemin de Rune : Chant des Couronnes | pas dans prix.json |
+| `rune_page_chant_des_heros` | Parchemin de Rune : Chant des Héros | pas dans prix.json |
+| `rune_page_chant_eternel` | Parchemin de Rune : Chant Éternel | pas dans prix.json |
+| `rune_page_chausse_trappes` | Parchemin de Rune : Chausse-Trappes | pas dans prix.json |
+| `rune_page_coeur_du_monde` | Parchemin de Rune : Cœur du Monde | pas dans prix.json |
+| `rune_page_colere_du_titan` | Parchemin de Rune : Colère du Titan | pas dans prix.json |
+| `rune_page_complainte` | Parchemin de Rune : Complainte des Enfers | pas dans prix.json |
+| `rune_page_concile_sacre` | Parchemin de Rune : Concile Sacré | pas dans prix.json |
+| `rune_page_contagion` | Parchemin de Rune : Contagion | pas dans prix.json |
+| `rune_page_contrat` | Parchemin de Rune : Contrat | pas dans prix.json |
+| `rune_page_contrat_noir` | Parchemin de Rune : Contrat Noir | pas dans prix.json |
+| `rune_page_corne_d_abondance` | Parchemin de Rune : Corne d'Abondance | pas dans prix.json |
+| `rune_page_coup_de_tete` | Parchemin de Rune : Coup de Tête | pas dans prix.json |
+| `rune_page_creation` | Parchemin de Rune : Création | pas dans prix.json |
+| `rune_page_crepuscule_eternel` | Parchemin de Rune : Crépuscule Éternel | pas dans prix.json |
+| `rune_page_cri_sanguinaire` | Parchemin de Rune : Cri Sanguinaire | pas dans prix.json |
+| `rune_page_criniere_de_l_aube` | Parchemin de Rune : Crinière de l'Aube | pas dans prix.json |
+| `rune_page_curee` | Parchemin de Rune : Curée | pas dans prix.json |
+| `rune_page_dague_empoisonnee` | Parchemin de Rune : Dague Empoisonnée | pas dans prix.json |
+| `rune_page_dagues_de_foire` | Parchemin de Rune : Dagues de Foire | pas dans prix.json |
+| `rune_page_danse_des_lames` | Parchemin de Rune : Danse des Lames | pas dans prix.json |
+| `rune_page_decapitation` | Parchemin de Rune : Décapitation | pas dans prix.json |
+| `rune_page_decret_absolu` | Parchemin de Rune : Décret Absolu | pas dans prix.json |
+| `rune_page_defi_de_l_arene` | Parchemin de Rune : Défi de l'Arène | pas dans prix.json |
+| `rune_page_destrier_de_guerre` | Parchemin de Rune : Destrier de Guerre | pas dans prix.json |
+| `rune_page_devoreur_du_vide` | Parchemin de Rune : Dévoreur du Vide | pas dans prix.json |
+| `rune_page_echo_de_l_eternite` | Parchemin de Rune : Écho de l'Éternité | pas dans prix.json |
+| `rune_page_epopee` | Parchemin de Rune : Épopée | pas dans prix.json |
+| `rune_page_estocades` | Parchemin de Rune : Estocades | pas dans prix.json |
+| `rune_page_etreinte_de_l_ours` | Parchemin de Rune : Étreinte de l'Ours | pas dans prix.json |
+| `rune_page_execution_des_ombres` | Parchemin de Rune : Exécution des Ombres | pas dans prix.json |
+| `rune_page_exorcisme` | Parchemin de Rune : Exorcisme | pas dans prix.json |
+| `rune_page_extinction` | Parchemin de Rune : Extinction | pas dans prix.json |
+| `rune_page_faucon_de_chasse` | Parchemin de Rune : Faucon de Chasse | pas dans prix.json |
+| `rune_page_fauves_de_l_arene` | Parchemin de Rune : Fauves de l'Arène | pas dans prix.json |
+| `rune_page_faux_du_faucheur` | Parchemin de Rune : Faux du Faucheur | pas dans prix.json |
+| `rune_page_feinte` | Parchemin de Rune : Feinte | pas dans prix.json |
+| `rune_page_filet_du_chasseur` | Parchemin de Rune : Filet du Chasseur | pas dans prix.json |
+| `rune_page_filon` | Parchemin de Rune : Filon | pas dans prix.json |
+| `rune_page_fin_et_commencement` | Parchemin de Rune : Fin et du Commencement | pas dans prix.json |
+| `rune_page_fleche_des_anciens` | Parchemin de Rune : Flèche des Anciens | pas dans prix.json |
+| `rune_page_fleche_du_crepuscule` | Parchemin de Rune : Flèche du Crépuscule | pas dans prix.json |
+| `rune_page_fleche_translocation` | Parchemin de Rune : Flèche de Translocation | pas dans prix.json |
+| `rune_page_fleches_elementaires` | Parchemin de Rune : Flèches Élémentaires | pas dans prix.json |
+| `rune_page_flute_du_charmeur` | Parchemin de Rune : Flûte du Charmeur | pas dans prix.json |
+| `rune_page_foi_eternelle` | Parchemin de Rune : Foi Éternelle | pas dans prix.json |
+| `rune_page_forge_du_monde` | Parchemin de Rune : Forge du Monde | pas dans prix.json |
 | `rune_page_fracas` | Parchemin de Rune : Fracas | pas dans prix.json |
 | `rune_page_frappe_vortex` | Parchemin de Rune : Frappe Vortex | pas dans prix.json |
+| `rune_page_garde_parfaite` | Parchemin de Rune : Garde Parfaite | pas dans prix.json |
+| `rune_page_garrot` | Parchemin de Rune : Garrot | pas dans prix.json |
+| `rune_page_hantise` | Parchemin de Rune : Hantise | pas dans prix.json |
+| `rune_page_hurlement_du_nord` | Parchemin de Rune : Hurlement du Nord | pas dans prix.json |
+| `rune_page_hymne_vivant` | Parchemin de Rune : Hymne Vivant | pas dans prix.json |
+| `rune_page_iaijutsu` | Parchemin de Rune : Iaijutsu | pas dans prix.json |
+| `rune_page_imposition_des_mains` | Parchemin de Rune : Imposition des Mains | pas dans prix.json |
+| `rune_page_interets_composes` | Parchemin de Rune : Intérêts Composés | pas dans prix.json |
+| `rune_page_interposition` | Parchemin de Rune : Interposition | pas dans prix.json |
+| `rune_page_joug_du_tyran` | Parchemin de Rune : Joug du Tyran | pas dans prix.json |
+| `rune_page_jugement_celeste` | Parchemin de Rune : Jugement Céleste | pas dans prix.json |
+| `rune_page_jugement_divin` | Parchemin de Rune : Jugement Divin | pas dans prix.json |
+| `rune_page_jugement_du_croise` | Parchemin de Rune : Jugement du Croisé | pas dans prix.json |
+| `rune_page_lame_du_heros` | Parchemin de Rune : Lame du Héros | pas dans prix.json |
+| `rune_page_lame_du_neant` | Parchemin de Rune : Lame du Néant | pas dans prix.json |
+| `rune_page_lame_eternelle` | Parchemin de Rune : Lame Éternelle | pas dans prix.json |
+| `rune_page_lame_foudroyante` | Parchemin de Rune : Lame Foudroyante | pas dans prix.json |
+| `rune_page_lame_noire` | Parchemin de Rune : Lame Noire | pas dans prix.json |
 | `rune_page_lame_rasoir` | Parchemin de Rune : Lame Rasoir | pas dans prix.json |
+| `rune_page_lames_fantomes` | Parchemin de Rune : Lames Fantômes | pas dans prix.json |
+| `rune_page_larcin` | Parchemin de Rune : Larcin | pas dans prix.json |
+| `rune_page_masse_consacree` | Parchemin de Rune : Masse Consacrée | pas dans prix.json |
+| `rune_page_mille_coupes` | Parchemin de Rune : Mille Coupes | pas dans prix.json |
+| `rune_page_moisson_du_fleau` | Parchemin de Rune : Moisson du Fléau | pas dans prix.json |
+| `rune_page_mur_de_boucliers` | Parchemin de Rune : Mur de Boucliers | pas dans prix.json |
+| `rune_page_murmure` | Parchemin de Rune : Murmure | pas dans prix.json |
+| `rune_page_mysteres` | Parchemin de Rune : Mystères Sacrés | pas dans prix.json |
+| `rune_page_note_brisante` | Parchemin de Rune : Note Brisante | pas dans prix.json |
+| `rune_page_nuit_sans_fin` | Parchemin de Rune : Nuit sans Fin | pas dans prix.json |
+| `rune_page_oeil_divin` | Parchemin de Rune : Œil Divin | pas dans prix.json |
+| `rune_page_ordre_de_charge` | Parchemin de Rune : Ordre de Charge | pas dans prix.json |
+| `rune_page_ordre_de_tir` | Parchemin de Rune : Ordre de Tir | pas dans prix.json |
+| `rune_page_pas_de_l_ombre` | Parchemin de Rune : Pas de l'Ombre | pas dans prix.json |
+| `rune_page_pas_du_rodeur` | Parchemin de Rune : Pas du Rôdeur | pas dans prix.json |
+| `rune_page_peau_d_airain` | Parchemin de Rune : Peau d'Airain | pas dans prix.json |
+| `rune_page_piege_a_collet` | Parchemin de Rune : Piège à Collet | pas dans prix.json |
+| `rune_page_pluie_celeste` | Parchemin de Rune : Pluie Céleste | pas dans prix.json |
+| `rune_page_pluie_d_or` | Parchemin de Rune : Pluie d'Or | pas dans prix.json |
+| `rune_page_point_faible` | Parchemin de Rune : Point Faible | pas dans prix.json |
+| `rune_page_pot_de_vin` | Parchemin de Rune : Pot-de-Vin | pas dans prix.json |
+| `rune_page_priere_du_matin` | Parchemin de Rune : Prière du Matin | pas dans prix.json |
+| `rune_page_quatre_cavaliers` | Parchemin de Rune : Quatre Cavaliers | pas dans prix.json |
+| `rune_page_rafale_du_ranger` | Parchemin de Rune : Rafale du Ranger | pas dans prix.json |
+| `rune_page_recit_heroique` | Parchemin de Rune : Récit Héroïque | pas dans prix.json |
+| `rune_page_refrain_du_voyageur` | Parchemin de Rune : Refrain du Voyageur | pas dans prix.json |
+| `rune_page_regard_du_faucon` | Parchemin de Rune : Regard du Faucon | pas dans prix.json |
+| `rune_page_reglement_de_comptes` | Parchemin de Rune : Règlement de Comptes | pas dans prix.json |
+| `rune_page_regne_de_l_ombre` | Parchemin de Rune : Règne de l'Ombre | pas dans prix.json |
+| `rune_page_regne_sauvage` | Parchemin de Rune : Règne Sauvage | pas dans prix.json |
+| `rune_page_relique` | Parchemin de Rune : Relique | pas dans prix.json |
+| `rune_page_renommee_legendaire` | Parchemin de Rune : Renommée Légendaire | pas dans prix.json |
+| `rune_page_reperage` | Parchemin de Rune : Repérage | pas dans prix.json |
+| `rune_page_repli_sylvestre` | Parchemin de Rune : Repli Sylvestre | pas dans prix.json |
+| `rune_page_royaume_d_ombre` | Parchemin de Rune : Royaume d'Ombre | pas dans prix.json |
+| `rune_page_saccage` | Parchemin de Rune : Saccage | pas dans prix.json |
+| `rune_page_sacrifice` | Parchemin de Rune : Sacrifice | pas dans prix.json |
+| `rune_page_saga_de_guerre` | Parchemin de Rune : Saga de Guerre | pas dans prix.json |
+| `rune_page_saltos` | Parchemin de Rune : Saltos | pas dans prix.json |
+| `rune_page_sanctuaire_des_betes` | Parchemin de Rune : Sanctuaire des Bêtes | pas dans prix.json |
 | `rune_page_sansvisage` | Parchemin de Rune : Sans Visage | pas dans prix.json |
+| `rune_page_sceau_du_templier` | Parchemin de Rune : Sceau du Templier | pas dans prix.json |
 | `rune_page_sentencesilencieuse` | Parchemin de Rune : Sentence Silencieuse | pas dans prix.json |
+| `rune_page_serenade` | Parchemin de Rune : Sérénade | pas dans prix.json |
+| `rune_page_serres_aveuglantes` | Parchemin de Rune : Serres Aveuglantes | pas dans prix.json |
+| `rune_page_shuriken` | Parchemin de Rune : Shurikens | pas dans prix.json |
+| `rune_page_soins_de_campagne` | Parchemin de Rune : Soins de Campagne | pas dans prix.json |
+| `rune_page_supercellule` | Parchemin de Rune : Supercellule | pas dans prix.json |
+| `rune_page_taille_croisee` | Parchemin de Rune : Taille Croisée | pas dans prix.json |
+| `rune_page_taxe_de_sang` | Parchemin de Rune : Taxe de Sang | pas dans prix.json |
+| `rune_page_tir_de_tete` | Parchemin de Rune : Tir de Tête | pas dans prix.json |
+| `rune_page_tir_du_jugement` | Parchemin de Rune : Tir du Jugement | pas dans prix.json |
+| `rune_page_tir_impossible` | Parchemin de Rune : Tir Impossible | pas dans prix.json |
+| `rune_page_tir_perforant` | Parchemin de Rune : Tir Perforant | pas dans prix.json |
+| `rune_page_totems_bestiaux` | Parchemin de Rune : Totems Bestiaux | pas dans prix.json |
 | `rune_page_tourbillon_acier` | Parchemin de Rune : Tourbillon d'Acier | pas dans prix.json |
+| `rune_page_tourelle` | Parchemin de Rune : Tourelle | pas dans prix.json |
+| `rune_page_traque` | Parchemin de Rune : Traque | pas dans prix.json |
+| `rune_page_veille` | Parchemin de Rune : Veille | pas dans prix.json |
+| `rune_page_venin_royal` | Parchemin de Rune : Venin Royal | pas dans prix.json |
+| `rune_page_verbe_tonnant` | Parchemin de Rune : Verbe Tonnant | pas dans prix.json |
+| `rune_page_verdict_noir` | Parchemin de Rune : Verdict Noir | pas dans prix.json |
+| `rune_page_voix_du_continent` | Parchemin de Rune : Voix du Continent | pas dans prix.json |
 | `rune_page_volee` | Parchemin de Rune : Volée | pas dans prix.json |
+| `rune_page_wyverne_de_guerre` | Parchemin de Rune : Wyverne de Guerre | pas dans prix.json |
+| `Rune_PasDeLOmbre` | Rune du Pas de l'Ombre | pas dans prix.json |
+| `Rune_PasDuRodeur` | Rune du Pas du Rôdeur | pas dans prix.json |
+| `Rune_PasMilleReflets` | Rune du Pas des Mille Reflets | pas dans prix.json |
+| `Rune_PaumeDragonRevenant` | Rune de la Paume du Dragon Revenant | pas dans prix.json |
+| `Rune_PaumeOmbreSanglante` | Rune de la Paume de l'Ombre Sanglante | pas dans prix.json |
+| `Rune_PeauDAirain` | Rune de la Peau d'Airain | pas dans prix.json |
+| `Rune_PhenixDevoreurCiel` | Rune du Phénix Dévoreur de Ciel | pas dans prix.json |
+| `Rune_PiedQilin` | Rune du Pied du Qilin | pas dans prix.json |
+| `Rune_PiegeACollet` | Rune du Piège à Collet | pas dans prix.json |
+| `Rune_PluieCeleste` | Rune de la Pluie Céleste | pas dans prix.json |
+| `Rune_PluieDOr` | Rune de la Pluie d'Or | pas dans prix.json |
+| `Rune_PoingQilin` | Rune du Poing du Qilin | pas dans prix.json |
+| `Rune_PointFaible` | Rune du Point Faible | pas dans prix.json |
+| `Rune_PotDeVin` | Rune du Pot-de-Vin | pas dans prix.json |
+| `Rune_PriereDuMatin` | Rune de la Prière du Matin | pas dans prix.json |
+| `Rune_QuatreCavaliers` | Rune des Quatre Cavaliers | pas dans prix.json |
+| `Rune_RafaleDuRanger` | Rune de la Rafale du Ranger | pas dans prix.json |
+| `Rune_RecitHeroique` | Rune du Récit Héroïque | pas dans prix.json |
+| `Rune_RefrainDuVoyageur` | Rune du Refrain du Voyageur | pas dans prix.json |
+| `Rune_RegardDuFaucon` | Rune du Regard du Faucon | pas dans prix.json |
+| `Rune_ReglementDeComptes` | Rune du Règlement de Comptes | pas dans prix.json |
+| `Rune_RegneDeLOmbre` | Rune du Règne de l'Ombre | pas dans prix.json |
+| `Rune_RegneSauvage` | Rune du Règne Sauvage | pas dans prix.json |
+| `Rune_Relique` | Rune de la Relique | pas dans prix.json |
+| `Rune_RempartDeGivre` | Rune du Rempart de Givre | pas dans prix.json |
+| `Rune_RenommeeLegendaire` | Rune de la Renommée Légendaire | pas dans prix.json |
+| `Rune_Reperage` | Rune du Repérage | pas dans prix.json |
+| `Rune_RepliSylvestre` | Rune du Repli Sylvestre | pas dans prix.json |
+| `Rune_RouteDeLaSoie` | Rune de la Route de la Soie | pas dans prix.json |
+| `Rune_RoyaumeDOmbre` | Rune du Royaume d'Ombre | pas dans prix.json |
+| `Rune_RugissementDragonRevenant` | Rune du Rugissement du Dragon Revenant | pas dans prix.json |
+| `Rune_Saccage` | Rune du Saccage | pas dans prix.json |
+| `Rune_Sacrifice` | Rune du Sacrifice | pas dans prix.json |
+| `Rune_SagaDeGuerre` | Rune de la Saga de Guerre | pas dans prix.json |
+| `Rune_Saltos` | Rune des Saltos | pas dans prix.json |
+| `Rune_SanctuaireDesBetes` | Rune du Sanctuaire des Bêtes | pas dans prix.json |
+| `Rune_SangSauvage` | Rune du Sang Sauvage | pas dans prix.json |
 | `Rune_SansVisage` | Rune Sans Visage | pas dans prix.json |
+| `Rune_SceauDeuxLunes` | Rune du Sceau des Deux Lunes | pas dans prix.json |
+| `Rune_SceauDuTemplier` | Rune du Sceau du Templier | pas dans prix.json |
+| `Rune_SceauEspace` | Rune du Sceau de l'Espace | pas dans prix.json |
+| `Rune_SceauVisageDemon` | Rune du Sceau du Visage Démoniaque | pas dans prix.json |
 | `Rune_SentenceSilencieuse` | Rune Sentence Silencieuse | pas dans prix.json |
+| `Rune_Serenade` | Rune de la Sérénade | pas dans prix.json |
+| `Rune_SerresAveuglantes` | Rune des Serres Aveuglantes | pas dans prix.json |
+| `Rune_Shuriken` | Rune des Shurikens | pas dans prix.json |
+| `Rune_SoinsDeCampagne` | Rune des Soins de Campagne | pas dans prix.json |
+| `Rune_Supercellule` | Rune de la Supercellule | pas dans prix.json |
+| `Rune_TailleCroisee` | Rune de Taille Croisée | pas dans prix.json |
+| `Rune_TaxeDeSang` | Rune de la Taxe de Sang | pas dans prix.json |
+| `Rune_TirDeTete` | Rune du Tir de Tête | pas dans prix.json |
+| `Rune_TirDuJugement` | Rune du Tir du Jugement | pas dans prix.json |
+| `Rune_TirImpossible` | Rune du Tir Impossible | pas dans prix.json |
+| `Rune_TirPerforant` | Rune du Tir Perforant | pas dans prix.json |
+| `Rune_TotemsBestiaux` | Rune des Totems Bestiaux | pas dans prix.json |
+| `Rune_ToucherDevorant` | Rune du Toucher Dévorant | pas dans prix.json |
 | `Rune_TourbillonAcier` | Rune de Tourbillon d'Acier | pas dans prix.json |
+| `Rune_Tourelle` | Rune de la Tourelle | pas dans prix.json |
+| `Rune_Traque` | Rune de la Traque | pas dans prix.json |
+| `Rune_TributMarquis` | Rune du Tribut du Marquis | pas dans prix.json |
+| `Rune_Veille` | Rune de la Veille | pas dans prix.json |
+| `Rune_VeninRoyal` | Rune du Venin Royal | pas dans prix.json |
+| `Rune_VerbeTonnant` | Rune du Verbe Tonnant | pas dans prix.json |
+| `Rune_VerdictNoir` | Rune du Verdict Noir | pas dans prix.json |
+| `Rune_VoileDeFer` | Rune du Voile de Fer | pas dans prix.json |
+| `Rune_VoileFleurs` | Rune du Voile des Fleurs Flottantes | pas dans prix.json |
+| `Rune_VoixDuContinent` | Rune de la Voix du Continent | pas dans prix.json |
 | `Rune_Volee` | Rune de Volée | pas dans prix.json |
+| `Rune_WyverneDeGuerre` | Rune de la Wyverne de Guerre | pas dans prix.json |
 
 <a id="fam-monnaie"></a>
 ## Monnaie
@@ -2402,7 +2841,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-butins-de-monstres"></a>
 ## Butins de monstres
 
-### Sans recette — prix fixés (285)
+### Sans recette — prix fixés (395)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
@@ -2418,15 +2857,23 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Bandage_Ensable` | Bandage Ensablé | Rare | 335 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Bandelette_Antique` | Bandelette Antique | Peu commun | 270 | 60 | 6 argent | fixé | E |
 | `Butin_Bave_Magma` | Bave de Magma | Commun | 25 | 12 | 1 argent 2 cuivres | fixé | E |
+| `Butin_Bec_Dindon_Alpha` | Bec de Dindon Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Bec_Pterodactyle` | Bec de Ptérodactyle | Épique | 750 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Bile_Goule` | Bile de Goule | Épique | 385 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Bobine_Vivante` | Bobine Vivante | Rare | 320 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Bois_Cerf` | Bois de Cerf | Peu commun | 20 | 36 | 3 argent 6 cuivres | fixé | E |
+| `Butin_Bois_Cerf_Alpha` | Bois de Cerf Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Bois_Elan` | Bois d'Élan | Peu commun | 35 | 40 | 4 argent | fixé | E |
+| `Butin_Bois_Elan_Alpha` | Bois d'Élan Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Bourse_Volee` | Bourse Volée | Rare | 40 | 170 | 1 or 7 argent | fixé | E |
+| `Butin_Braise_Phacochere_Alpha` | Braise de Phacochère Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Braise_Vive` | Braise Vive | Rare | 635 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Branchie_Gelee` | Branchie Gelée | Peu commun | 50 | 45 | 4 argent 5 cuivres | fixé | E |
 | `Butin_Canine_Sabre` | Canine de Sabre | Rare | 70 | 200 | 2 or | fixé | E |
+| `Butin_Canine_Tigre_Alpha` | Canine de Tigre Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Cape_Ombre` | Cape d'Ombre | Rare | 750 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Carapace_Scorpion` | Carapace de Scorpion | Commun | 40 | 14 | 1 argent 4 cuivres | fixé | E |
+| `Butin_Carapace_Scorpion_Alpha` | Carapace de Scorpion Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Carapace_Trilobite` | Carapace de Trilobite | Peu commun | 740 | 60 | 6 argent | fixé | E |
 | `Butin_Carte_Au_Tresor` | Carte au Trésor | Épique | 30 | 650 | 6 or 5 argent | fixé | E |
 | `Butin_Cendre_Spirituelle` | Cendre Spirituelle | Peu commun | 635 | 60 | 6 argent | fixé | E |
@@ -2443,32 +2890,58 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Chitine_Scarak` | Chitine de Scarak | Peu commun | 800 | 60 | 6 argent | fixé | E |
 | `Butin_Cle_Voute` | Clé de Voûte | Épique | 530 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Aberrant` | Cœur Aberrant | Légendaire | 395 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Coeur_Antilope` | Cœur d'Antilope | Rare | 25 | 150 | 1 or 5 argent | fixé | E |
+| `Butin_Coeur_Antilope_Alpha` | Cœur d'Antilope Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Belier_Alpha` | Cœur de Bélier Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Bison` | Cœur de Bison | Rare | 35 | 160 | 1 or 6 argent | fixé | E |
+| `Butin_Coeur_Bison_Alpha` | Cœur de Bison Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Bleme` | Cœur Blême | Épique | 355 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Braise` | Cœur de Braise | Rare | 250 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Coeur_Brute` | Cœur de Brute | Épique | 530 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Calcine` | Cœur Calciné | Épique | 345 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Cerf` | Cœur de Cerf | Rare | 20 | 140 | 1 or 4 argent | fixé | E |
+| `Butin_Coeur_Cerf_Alpha` | Cœur de Cerf Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Chef` | Cœur de Chef | Épique | 460 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Corrompu` | Cœur Corrompu | Épique | 600 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Desseche` | Cœur Desséché | Épique | 335 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Dragon_Givre` | Cœur de Dragon de Givre | Épique | 920 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Elan` | Cœur d'Élan | Rare | 35 | 160 | 1 or 6 argent | fixé | E |
+| `Butin_Coeur_Elan_Alpha` | Cœur d'Élan Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Etincelle` | Cœur d'Étincelle | Épique | 320 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Gele` | Cœur Gelé | Épique | 340 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Hedera` | Cœur d'Hedera | Épique | 650 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Hyene_Alpha` | Cœur d'Hyène Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Loup` | Cœur de Loup | Rare | 30 | 160 | 1 or 6 argent | fixé | E |
+| `Butin_Coeur_Loup_Alpha` | Cœur de Loup Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Loup_Garou` | Cœur de Loup-garou | Épique | 500 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Ombre` | Cœur d'Ombre | Épique | 750 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Ours` | Cœur d'Ours | Rare | 60 | 190 | 1 or 9 argent | fixé | E |
+| `Butin_Coeur_Ours_Alpha` | Cœur d'Ours Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Rejeton` | Cœur de Rejeton | Épique | 600 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Rex` | Cœur de Rex | Épique | 805 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Sanglier` | Cœur de Sanglier | Rare | 25 | 150 | 1 or 5 argent | fixé | E |
+| `Butin_Coeur_Sanglier_Alpha` | Cœur de Sanglier Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Snapdragon` | Cœur de Snapdragon | Épique | 860 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Trillodon` | Cœur de Trillodon | Épique | 785 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Coeur_Yeti` | Cœur de Yéti | Épique | 550 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Coeur_Yeti_Alpha` | Cœur de Yéti Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Collier_Meute` | Collier de Meute | Épique | 410 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Collier_Panthere_Alpha` | Collier de Panthère Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Coquille_Magma` | Coquille de Magma | Peu commun | 25 | 38 | 3 argent 8 cuivres | fixé | E |
+| `Butin_Corne_Antilope` | Corne d'Antilope | Peu commun | 25 | 38 | 3 argent 8 cuivres | fixé | E |
+| `Butin_Corne_Antilope_Alpha` | Corne d'Antilope Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Corne_Belier` | Corne de Bélier | Peu commun | 20 | 36 | 3 argent 6 cuivres | fixé | E |
+| `Butin_Corne_Belier_Alpha` | Corne de Bélier Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Corne_Bison` | Corne de Bison | Peu commun | 35 | 40 | 4 argent | fixé | E |
+| `Butin_Corne_Bison_Alpha` | Corne de Bison Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Corne_Chevre_Alpha` | Corne de Chèvre Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Corne_Crapaud` | Corne de Crapaud | Peu commun | 60 | 48 | 4 argent 8 cuivres | fixé | E |
 | `Butin_Corne_Dragon_Feu` | Corne du Dragon de Feu | Légendaire | 940 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Corne_Dragon_Givre` | Corne du Dragon de Givre | Légendaire | 920 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Corne_Mosshorn` | Corne de Mosshorn | Peu commun | 40 | 42 | 4 argent 2 cuivres | fixé | E |
+| `Butin_Corne_Mosshorn_Alpha` | Corne de Mosshorn Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Corne_Trillodon` | Corne de Trillodon | Rare | 785 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Couronne_Araignee_Alpha` | Couronne d'Araignée Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Couronne_Rejeton` | Couronne du Rejeton | Légendaire | 600 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Couronne_Ruche` | Couronne de la Ruche | Légendaire | 865 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Couronne_Spectrale` | Couronne Spectrale | Légendaire | 350 | 24 000 | 2 zéniths 4 diamants | fixé | E |
@@ -2479,9 +2952,16 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Crane_Fumant` | Crâne Fumant | Rare | 345 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Crane_Givre` | Crâne de Givre | Peu commun | 150 | 60 | 6 argent | fixé | E |
 | `Butin_Crane_Incandescent` | Crâne Incandescent | Peu commun | 215 | 60 | 6 argent | fixé | E |
+| `Butin_Crane_Loup_Alpha` | Crâne de Loup Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Crane_Loup_Garou` | Crâne de Loup-garou | Légendaire | 500 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Crane_Noirci` | Crâne Noirci | Peu commun | 210 | 60 | 6 argent | fixé | E |
+| `Butin_Crane_Ours_Alpha` | Crâne d'Ours Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Crane_Tigre_Alpha` | Crâne de Tigre Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Crane_Yeti` | Crâne de Yéti | Légendaire | 550 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Crane_Yeti_Alpha` | Crâne de Yéti Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Crete_Coq` | Crête de Coq | Peu commun | 5 | 32 | 3 argent 2 cuivres | fixé | E |
+| `Butin_Crete_Coq_Alpha` | Crête de Coq Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Crete_Raptor_Alpha` | Crête de Raptor Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Crete_Snapdragon` | Crête de Snapdragon | Légendaire | 860 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Crin_Spectral` | Crin Spectral | Peu commun | 80 | 54 | 5 argent 4 cuivres | fixé | E |
 | `Butin_Cristal_Ardent` | Cristal Ardent | Rare | 740 | 240 | 2 or 4 argent | fixé | E |
@@ -2489,20 +2969,29 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Croc_Bleme` | Croc Blême | Rare | 355 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Croc_Braise` | Croc de Braise | Peu commun | 250 | 60 | 6 argent | fixé | E |
 | `Butin_Croc_Hyene` | Croc de Hyène | Peu commun | 30 | 39 | 3 argent 9 cuivres | fixé | E |
+| `Butin_Croc_Hyene_Alpha` | Croc d'Hyène Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Croc_Loup` | Croc de Loup | Peu commun | 30 | 39 | 3 argent 9 cuivres | fixé | E |
+| `Butin_Croc_Loup_Alpha` | Croc de Loup Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Croc_Loup_Trork` | Croc de Loup Trork | Rare | 410 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Croc_Maudit` | Croc Maudit | Rare | 480 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Croc_Murene` | Croc de Murène | Peu commun | 40 | 42 | 4 argent 2 cuivres | fixé | E |
+| `Butin_Croc_Renard` | Croc de Renard | Peu commun | 20 | 36 | 3 argent 6 cuivres | fixé | E |
+| `Butin_Croc_Renard_Alpha` | Croc de Renard Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Croc_Serpent` | Croc de Serpent | Peu commun | 20 | 36 | 3 argent 6 cuivres | fixé | E |
 | `Butin_Croc_Snapjaw` | Croc de Snapjaw | Peu commun | 40 | 42 | 4 argent 2 cuivres | fixé | E |
 | `Butin_Cuir_Trillodon` | Cuir de Trillodon | Peu commun | 785 | 60 | 6 argent | fixé | E |
 | `Butin_Cuir_Trork` | Cuir de Trork | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Dard_Reine` | Dard de Reine | Rare | 865 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Dard_Scorpion` | Dard de Scorpion | Rare | 40 | 170 | 1 or 7 argent | fixé | E |
+| `Butin_Dard_Scorpion_Alpha` | Dard de Scorpion Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Defense_Chef` | Défense de Chef | Rare | 460 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Defense_Phacochere_Alpha` | Défense de Phacochère Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Defense_Sanglier` | Défense de Sanglier | Peu commun | 25 | 38 | 3 argent 8 cuivres | fixé | E |
+| `Butin_Defense_Sanglier_Alpha` | Défense de Sanglier Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Defense_Trork` | Défense de Trork | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Dent_Corrompue` | Dent Corrompue | Rare | 560 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Dent_Crocodile` | Dent de Crocodile | Peu commun | 50 | 45 | 4 argent 5 cuivres | fixé | E |
+| `Butin_Dent_Crocodile_Alpha` | Dent de Crocodile Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Dent_En_Or` | Dent en Or | Peu commun | 25 | 38 | 3 argent 8 cuivres | fixé | E |
 | `Butin_Dent_Gobelin` | Dent de Gobelin | Peu commun | 40 | 42 | 4 argent 2 cuivres | fixé | E |
 | `Butin_Dent_Piranha` | Dent de Piranha | Peu commun | 20 | 36 | 3 argent 6 cuivres | fixé | E |
@@ -2514,6 +3003,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Ecaille_Piranha` | Écaille de Piranha | Commun | 20 | 12 | 1 argent 2 cuivres | fixé | E |
 | `Butin_Ecaille_Snapdragon` | Écaille de Snapdragon | Peu commun | 860 | 60 | 6 argent | fixé | E |
 | `Butin_Ecaille_Snapjaw` | Écaille de Snapjaw | Commun | 40 | 14 | 1 argent 4 cuivres | fixé | E |
+| `Butin_Ecailles_Raptor_Alpha` | Écailles de Raptor Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Eclat_Anomalie` | Éclat d'Anomalie | Peu commun | 530 | 60 | 6 argent | fixé | E |
 | `Butin_Eclat_Armure_Noire` | Éclat d'Armure Noire | Peu commun | 750 | 60 | 6 argent | fixé | E |
 | `Butin_Eclat_Flamme` | Éclat de Flamme | Peu commun | 740 | 60 | 6 argent | fixé | E |
@@ -2534,13 +3024,21 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Flamme_Eternelle` | Flamme Éternelle | Rare | 280 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Fleur_Cactee` | Fleur de Cactee | Rare | 20 | 140 | 1 or 4 argent | fixé | E |
 | `Butin_Fleur_Hedera` | Fleur d'Hedera | Légendaire | 650 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Fleur_Mosshorn_Alpha` | Fleur de Mosshorn Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Flocon_Spirituel` | Flocon Spirituel | Peu commun | 615 | 60 | 6 argent | fixé | E |
 | `Butin_Foie_Requin` | Foie de Requin | Épique | 80 | 900 | 9 or | fixé | E |
 | `Butin_Formule_Secrete` | Formule Secrète | Rare | 60 | 190 | 1 or 9 argent | fixé | E |
 | `Butin_Fossile_Trilobite` | Fossile de Trilobite | Épique | 740 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Fourrure_Lapin` | Fourrure de Lapin | Commun | 10 | 11 | 1 argent 1 cuivre | fixé | E |
+| `Butin_Fourrure_Lapin_Alpha` | Fourrure de Lapin Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
+| `Butin_Fourrure_Loup_Alpha` | Fourrure de Loup Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Fourrure_Loup_Garou` | Fourrure de Loup-garou | Peu commun | 500 | 60 | 6 argent | fixé | E |
+| `Butin_Fourrure_Ours_Alpha` | Fourrure d'Ours Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Fourrure_Outlander` | Fourrure Outlander | Peu commun | 460 | 60 | 6 argent | fixé | E |
+| `Butin_Fourrure_Renard` | Fourrure de Renard | Commun | 20 | 12 | 1 argent 2 cuivres | fixé | E |
+| `Butin_Fourrure_Renard_Alpha` | Fourrure de Renard Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Fourrure_Yeti` | Fourrure de Yéti | Peu commun | 550 | 60 | 6 argent | fixé | E |
+| `Butin_Fourrure_Yeti_Alpha` | Fourrure de Yéti Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Glace_Eternelle` | Glace Éternelle | Rare | 710 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Glande_Crapaud` | Glande de Crapaud | Rare | 60 | 190 | 1 or 9 argent | fixé | E |
 | `Butin_Glande_Scarak` | Glande de Scarak | Épique | 800 | 1 000 | 1 diamant | fixé | E |
@@ -2557,16 +3055,22 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Griffe_Loup_Garou` | Griffe de Loup-garou | Rare | 500 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Mutante` | Griffe Mutante | Rare | 395 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Ours` | Griffe d'Ours | Peu commun | 60 | 48 | 4 argent 8 cuivres | fixé | E |
+| `Butin_Griffe_Ours_Alpha` | Griffe d'Ours Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Griffe_Panthere_Alpha` | Griffe de Panthère Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Rampant` | Griffe de Rampant | Rare | 530 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Raptor` | Griffe de Raptor | Rare | 770 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Griffe_Raptor_Alpha` | Griffe de Raptor Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Rejeton` | Griffe de Rejeton | Rare | 600 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Rex` | Griffe de Rex | Rare | 805 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Snapdragon` | Griffe de Snapdragon | Rare | 860 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Tigre` | Griffe de Tigre | Peu commun | 70 | 51 | 5 argent 1 cuivre | fixé | E |
+| `Butin_Griffe_Tigre_Alpha` | Griffe de Tigre Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Griffe_Yeti` | Griffe de Yéti | Rare | 550 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Griffe_Yeti_Alpha` | Griffe de Yéti Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Grimoire_Dechire` | Grimoire Déchiré | Épique | 465 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Heaume_L_Ombre` | Heaume de l'Ombre | Légendaire | 750 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Insigne_Ruche` | Insigne de la Ruche | Épique | 845 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Laine_Belier` | Laine de Bélier | Commun | 20 | 12 | 1 argent 2 cuivres | fixé | E |
 | `Butin_Lame_Chitine` | Lame de Chitine | Rare | 845 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Lame_Ebrechee` | Lame Ébréchée | Rare | 460 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Langue_Goule` | Langue de Goule | Rare | 385 | 240 | 2 or 4 argent | fixé | E |
@@ -2576,6 +3080,8 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Liane_Hedera` | Liane d'Hedera | Peu commun | 650 | 60 | 6 argent | fixé | E |
 | `Butin_Longue_Vue_Brisee` | Longue-vue Brisée | Rare | 30 | 160 | 1 or 6 argent | fixé | E |
 | `Butin_Machoire_Brute` | Mâchoire de Brute | Rare | 530 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Machoire_Crocodile_Alpha` | Mâchoire de Crocodile Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
+| `Butin_Machoire_Hyene_Alpha` | Mâchoire d'Hyène Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Machoire_Piranha` | Mâchoire de Piranha | Rare | 20 | 140 | 1 or 4 argent | fixé | E |
 | `Butin_Machoire_Rex` | Mâchoire de Rex | Légendaire | 805 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Machoire_Snapjaw` | Mâchoire de Snapjaw | Rare | 40 | 170 | 1 or 7 argent | fixé | E |
@@ -2586,6 +3092,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Moelle_Glacee` | Moelle Glacée | Rare | 150 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Moelle_Spectrale` | Moelle Spectrale | Rare | 15 | 140 | 1 or 4 argent | fixé | E |
 | `Butin_Moteur_Gobelin` | Moteur Gobelin | Épique | 100 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Mousse_Mosshorn` | Mousse de Mosshorn | Rare | 40 | 170 | 1 or 7 argent | fixé | E |
 | `Butin_Mucus_Vide` | Mucus du Vide | Peu commun | 530 | 60 | 6 argent | fixé | E |
 | `Butin_Nerf_Optique` | Nerf Optique | Rare | 540 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Noyau_Firesteel` | Noyau de Firesteel | Épique | 725 | 1 000 | 1 diamant | fixé | E |
@@ -2596,16 +3103,26 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Noyau_Magma` | Noyau de Magma | Rare | 215 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Noyau_Sable` | Noyau de Sable | Épique | 685 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Noyau_Terre` | Noyau de Terre | Épique | 670 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Oeil_Chevre` | Œil de Chèvre | Rare | 20 | 140 | 1 or 4 argent | fixé | E |
+| `Butin_Oeil_Chevre_Alpha` | Œil de Chèvre Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Oeil_Crocodile` | Œil de Crocodile | Rare | 50 | 180 | 1 or 8 argent | fixé | E |
+| `Butin_Oeil_Crocodile_Alpha` | Œil de Crocodile Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Oeil_Fen` | Œil de Fen | Rare | 100 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Oeil_Laiteux` | Œil Laiteux | Rare | 30 | 160 | 1 or 6 argent | fixé | E |
 | `Butin_Oeil_Leopard` | Œil de Léopard | Rare | 40 | 170 | 1 or 7 argent | fixé | E |
 | `Butin_Oeil_Murene` | Œil de Murène | Rare | 40 | 170 | 1 or 7 argent | fixé | E |
+| `Butin_Oeil_Panthere_Alpha` | Œil de Panthère Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Oeil_Raptor` | Œil de Raptor | Épique | 770 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Oeil_Raptor_Alpha` | Œil de Raptor Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Oeuf_Archeopteryx` | Œuf d'Archéoptéryx | Épique | 745 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Oeuf_Coq_Alpha` | Œuf de Coq Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Oeuf_Dindon_Alpha` | Œuf de Dindon Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Oeuf_Dore` | Œuf Doré | Rare | 5 | 130 | 1 or 3 argent | fixé | E |
 | `Butin_Oeuf_Reine` | Œuf de Reine | Épique | 865 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Oreille_Corrompue` | Oreille Corrompue | Peu commun | 560 | 60 | 6 argent | fixé | E |
 | `Butin_Oreille_Gobelin` | Oreille de Gobelin | Commun | 40 | 14 | 1 argent 4 cuivres | fixé | E |
+| `Butin_Oreille_Lapin` | Oreille de Lapin | Peu commun | 10 | 33 | 3 argent 3 cuivres | fixé | E |
+| `Butin_Oreille_Lapin_Alpha` | Oreille de Lapin Alpha | Rare | 300 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Os_Ancien` | Os Ancien | Commun | 15 | 12 | 1 argent 2 cuivres | fixé | E |
 | `Butin_Os_Braise` | Os de Braise | Commun | 215 | 20 | 2 argent | fixé | E |
 | `Butin_Os_Calcine` | Os Calciné | Commun | 210 | 20 | 2 argent | fixé | E |
@@ -2615,25 +3132,39 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Os_Pourri` | Os Pourri | Peu commun | 30 | 39 | 3 argent 9 cuivres | fixé | E |
 | `Butin_Os_Sale` | Os Salé | Commun | 25 | 12 | 1 argent 2 cuivres | fixé | E |
 | `Butin_Patte_Araignee` | Patte d'Araignée | Peu commun | 25 | 38 | 3 argent 8 cuivres | fixé | E |
+| `Butin_Patte_Araignee_Alpha` | Patte d'Araignée Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Patte_Lapin` | Patte de Lapin | Rare | 10 | 130 | 1 or 3 argent | fixé | E |
+| `Butin_Patte_Lapin_Alpha` | Patte de Lapin Alpha | Épique | 300 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Peau_Antilope` | Peau d'Antilope | Commun | 25 | 12 | 1 argent 2 cuivres | fixé | E |
+| `Butin_Peau_Antilope_Alpha` | Peau d'Antilope Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Bleme` | Peau Blême | Peu commun | 355 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Brute` | Peau de Brute | Peu commun | 530 | 60 | 6 argent | fixé | E |
+| `Butin_Peau_Cerf` | Peau de Cerf | Commun | 20 | 12 | 1 argent 2 cuivres | fixé | E |
+| `Butin_Peau_Cerf_Alpha` | Peau de Cerf Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Chef` | Peau de Chef | Peu commun | 460 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Corrompue` | Peau Corrompue | Peu commun | 600 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Crapaud` | Peau de Crapaud | Commun | 60 | 16 | 1 argent 6 cuivres | fixé | E |
 | `Butin_Peau_Crocodile` | Peau de Crocodile | Commun | 50 | 15 | 1 argent 5 cuivres | fixé | E |
+| `Butin_Peau_Crocodile_Alpha` | Peau de Crocodile Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Dragon_Feu` | Peau de Dragon de Feu | Peu commun | 940 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Dragon_Givre` | Peau de Dragon de Givre | Peu commun | 920 | 60 | 6 argent | fixé | E |
+| `Butin_Peau_Elan` | Peau d'Élan | Commun | 35 | 14 | 1 argent 4 cuivres | fixé | E |
+| `Butin_Peau_Elan_Alpha` | Peau d'Élan Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Fen` | Peau de Fen | Commun | 100 | 20 | 2 argent | fixé | E |
 | `Butin_Peau_Hyene` | Peau de Hyène | Commun | 30 | 13 | 1 argent 3 cuivres | fixé | E |
+| `Butin_Peau_Hyene_Alpha` | Peau d'Hyène Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Leopard` | Peau de Léopard | Commun | 40 | 14 | 1 argent 4 cuivres | fixé | E |
 | `Butin_Peau_Loup` | Peau de Loup | Commun | 30 | 13 | 1 argent 3 cuivres | fixé | E |
 | `Butin_Peau_Murene` | Peau de Murène | Commun | 40 | 14 | 1 argent 4 cuivres | fixé | E |
 | `Butin_Peau_Ours` | Peau d'Ours | Commun | 60 | 16 | 1 argent 6 cuivres | fixé | E |
+| `Butin_Peau_Panthere_Alpha` | Peau de Panthère Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
+| `Butin_Peau_Phacochere_Alpha` | Peau de Phacochère Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Raptor` | Peau de Raptor | Peu commun | 770 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Requin` | Peau de Requin | Peu commun | 80 | 54 | 5 argent 4 cuivres | fixé | E |
 | `Butin_Peau_Rex` | Peau de Rex | Peu commun | 805 | 60 | 6 argent | fixé | E |
 | `Butin_Peau_Serpent` | Peau de Serpent | Commun | 20 | 12 | 1 argent 2 cuivres | fixé | E |
 | `Butin_Peau_Tigre` | Peau de Tigre | Commun | 70 | 17 | 1 argent 7 cuivres | fixé | E |
+| `Butin_Peau_Tigre_Alpha` | Peau de Tigre Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
 | `Butin_Peinture_Guerre` | Peinture de Guerre | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Pelage_Braise` | Pelage de Braise | Commun | 250 | 20 | 2 argent | fixé | E |
 | `Butin_Pelage_Loup_Trork` | Pelage de Loup Trork | Peu commun | 410 | 60 | 6 argent | fixé | E |
@@ -2643,15 +3174,21 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Philtre_Sorciere` | Philtre de Sorcière | Épique | 440 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Pierre_Vive` | Pierre Vive | Rare | 670 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Pince_Scorpion` | Pince de Scorpion | Peu commun | 40 | 42 | 4 argent 2 cuivres | fixé | E |
+| `Butin_Pince_Scorpion_Alpha` | Pince de Scorpion Alpha | Rare | 400 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Plaque_Firesteel` | Plaque de Firesteel | Peu commun | 725 | 60 | 6 argent | fixé | E |
 | `Butin_Plaque_Royale` | Plaque Royale | Peu commun | 845 | 60 | 6 argent | fixé | E |
 | `Butin_Plaque_Vide` | Plaque du Vide | Peu commun | 850 | 60 | 6 argent | fixé | E |
 | `Butin_Plume_Archeopteryx` | Plume d'Archéoptéryx | Peu commun | 745 | 60 | 6 argent | fixé | E |
+| `Butin_Plume_Coq_Alpha` | Plume de Coq Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
+| `Butin_Plume_Dindon_Alpha` | Plume de Dindon Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Plume_Rituelle` | Plume Rituelle | Peu commun | 440 | 60 | 6 argent | fixé | E |
+| `Butin_Plume_Volaille` | Plume de Volaille | Commun | 5 | 10 | 1 argent | fixé | E |
 | `Butin_Prisme_Instable` | Prisme Instable | Rare | 530 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Pulpe_Cactee` | Pulpe de Cactee | Peu commun | 20 | 36 | 3 argent 6 cuivres | fixé | E |
 | `Butin_Pupille_Vide` | Pupille du Vide | Peu commun | 540 | 60 | 6 argent | fixé | E |
 | `Butin_Queue_Lezard` | Queue de Lézard | Rare | 30 | 160 | 1 or 6 argent | fixé | E |
+| `Butin_Queue_Renard` | Queue de Renard | Rare | 20 | 140 | 1 or 4 argent | fixé | E |
+| `Butin_Queue_Renard_Alpha` | Queue de Renard Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Radicelle` | Butin_Radicelle | Peu commun | 600 | 60 | 6 argent | fixé | E |
 | `Butin_Recette_Interdite` | Recette Interdite | Épique | 95 | 980 | 9 or 8 argent | fixé | E |
 | `Butin_Regard_Petrifie` | Regard Pétrifié | Épique | 540 | 1 000 | 1 diamant | fixé | E |
@@ -2673,16 +3210,28 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Butin_Serre_Pterodactyle` | Serre de Ptérodactyle | Rare | 750 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Seve_Spirituelle` | Sève Spirituelle | Rare | 600 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Soie_Araignee` | Soie d'Araignée | Commun | 25 | 12 | 1 argent 2 cuivres | fixé | E |
+| `Butin_Soie_Araignee_Alpha` | Soie d'Araignée Alpha | Peu commun | 400 | 60 | 6 argent | fixé | E |
+| `Butin_Soies_Sanglier` | Soies de Sanglier | Commun | 25 | 12 | 1 argent 2 cuivres | fixé | E |
+| `Butin_Soies_Sanglier_Alpha` | Soies de Sanglier Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Tablier_Graisseux` | Tablier Graisseux | Peu commun | 95 | 58 | 5 argent 8 cuivres | fixé | E |
 | `Butin_Talisman_Os` | Talisman d'Os | Rare | 465 | 240 | 2 or 4 argent | fixé | E |
+| `Butin_Talisman_Renard_Alpha` | Talisman de Renard Alpha | Légendaire | 400 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Tentacule_Ours` | Tentacule d'Ours | Légendaire | 600 | 24 000 | 2 zéniths 4 diamants | fixé | E |
 | `Butin_Tentacule_Tranche` | Tentacule Tranché | Rare | 590 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Tete_Requin` | Tête de Requin | Légendaire | 80 | 22 000 | 2 zéniths 2 diamants | fixé | E |
+| `Butin_Toison_Belier_Alpha` | Toison de Bélier Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
+| `Butin_Toison_Bison` | Toison de Bison | Commun | 35 | 14 | 1 argent 4 cuivres | fixé | E |
+| `Butin_Toison_Bison_Alpha` | Toison de Bison Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
+| `Butin_Toison_Chevre_Alpha` | Toison de Chèvre Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
+| `Butin_Toison_Mosshorn` | Toison de Mosshorn | Commun | 40 | 14 | 1 argent 4 cuivres | fixé | E |
+| `Butin_Toison_Mosshorn_Alpha` | Toison de Mosshorn Alpha | Peu commun | 300 | 60 | 6 argent | fixé | E |
 | `Butin_Toque_Festin` | Toque du Festin | Légendaire | 95 | 23 000 | 2 zéniths 3 diamants | fixé | E |
 | `Butin_Tricorne_Use` | Tricorne Usé | Peu commun | 30 | 39 | 3 argent 9 cuivres | fixé | E |
 | `Butin_Trophee_Raid` | Trophée de Raid | Épique | 460 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Tumeur_Palpitante` | Tumeur Palpitante | Épique | 395 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Tumeur_Vide` | Tumeur du Vide | Épique | 560 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Venin_Araignee_Alpha` | Venin d'Araignée Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
+| `Butin_Venin_Scorpion_Alpha` | Venin de Scorpion Alpha | Épique | 400 | 1 000 | 1 diamant | fixé | E |
 | `Butin_Ventouse` | Butin_Ventouse | Peu commun | 590 | 60 | 6 argent | fixé | E |
 | `Butin_Verre_Desert` | Verre du Désert | Rare | 685 | 240 | 2 or 4 argent | fixé | E |
 | `Butin_Verre_Lanterne` | Verre de Lanterne | Peu commun | 280 | 60 | 6 argent | fixé | E |
@@ -3035,7 +3584,7 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-armures"></a>
 ## Armures
 
-### Sans recette — prix fixés (159)
+### Sans recette — prix fixés (383)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
@@ -3063,6 +3612,26 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Armor_Diving_Crude_Hands` | Gants de plongée rudimentaires | Peu commun | 30 | 2 000 | 2 diamants | fixé | V |
 | `Armor_Diving_Crude_Head` | Masque de plongée rudimentaire | Peu commun | 25 | 1 900 | 1 diamant 9 or | fixé | V |
 | `Armor_Diving_Crude_Legs` | Palmes de plongée rudimentaires | Peu commun | 30 | 2 000 | 2 diamants | fixé | V |
+| `Armor_Eldanior_Chevalier_Chest` | Harnois de Chevalier de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Chevalier_Hands` | Gantelets de Chevalier de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Chevalier_Head` | Salade de Chevalier de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Chevalier_Legs` | Jambières de Chevalier de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_ChevalierRoyal_Chest` | Harnois de la Lame de la Couronne | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Eldanior_ChevalierRoyal_Hands` | Gantelets de la Lame de la Couronne | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Eldanior_ChevalierRoyal_Head` | Heaume Rayonnant de la Couronne | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Eldanior_ChevalierRoyal_Legs` | Jambières de la Lame de la Couronne | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Eldanior_Mage_Chest` | Robe de l'Astrologue royal | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Mage_Hands` | Gants de l'Astrologue royal | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Mage_Head` | Coiffe de l'Astrologue royal | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Mage_Legs` | Bas de Robe de l'Astrologue royal | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Noble_Chest` | Houppelande du Courtisan de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Noble_Hands` | Gants du Courtisan de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Noble_Head` | Chaperon du Courtisan de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Noble_Legs` | Chausses du Courtisan de l'Aube | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Eldanior_Recrue_Chest` | Gambeson de la Garde de l'Aube | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Eldanior_Recrue_Hands` | Gants de la Garde de l'Aube | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Eldanior_Recrue_Head` | Chapel de la Garde de l'Aube | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Eldanior_Recrue_Legs` | Chausses de la Garde de l'Aube | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 | `Armor_Eldanior_Roi_Chest` | Harnois du Roi d'Eldanior | Unique | 600 | 100 000 | 1 astrale | fixé | E |
 | `Armor_Eldanior_Roi_Hands` | Gantelets du Roi d'Eldanior | Unique | 600 | 100 000 | 1 astrale | fixé | E |
 | `Armor_Eldanior_Roi_Head` | Heaume Couronné d'Eldanior | Unique | 600 | 100 000 | 1 astrale | fixé | E |
@@ -3071,6 +3640,78 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Armor_Forgeron_Luo_Hands` | Gants du Marteau du Dragon | Légendaire | 600 | 400 000 | 4 astrales | fixé | E |
 | `Armor_Forgeron_Luo_Head` | Tenugui du Marteau du Dragon | Légendaire | 600 | 400 000 | 4 astrales | fixé | E |
 | `Armor_Forgeron_Luo_Legs` | Momohiki du Marteau du Dragon | Légendaire | 600 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Frostguard_Chevalier_Chest` | Lamellaire du Bouclier de Givre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Chevalier_Hands` | Gantelets du Bouclier de Givre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Chevalier_Head` | Casque à Pointe du Bouclier de Givre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Chevalier_Legs` | Jambières du Bouclier de Givre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_ChevalierRoyal_Chest` | Harnois de la Couronne de Givre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Frostguard_ChevalierRoyal_Hands` | Gantelets de la Couronne de Givre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Frostguard_ChevalierRoyal_Head` | Casque de la Couronne de Givre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Frostguard_ChevalierRoyal_Legs` | Jambières de la Couronne de Givre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Frostguard_Mage_Chest` | Manteau de la Mage-Bouclier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Mage_Hands` | Mitaines de la Mage-Bouclier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Mage_Head` | Capuche de la Mage-Bouclier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Mage_Legs` | Bas de Manteau de la Mage-Bouclier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Noble_Chest` | Caftan du Boyard | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Noble_Hands` | Gants du Boyard | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Noble_Head` | Haute Chapka du Boyard | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Noble_Legs` | Bas de Caftan du Boyard | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Frostguard_Patriarche_Chest` | Grand Caftan de Kaelen | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Frostguard_Patriarche_Hands` | Gants de Kaelen | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Frostguard_Patriarche_Head` | Couronne de Givre de Kaelen | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Frostguard_Patriarche_Legs` | Bas de Caftan de Kaelen | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Frostguard_Recrue_Chest` | Manteau de la Garde du Givre | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Frostguard_Recrue_Hands` | Moufles de la Garde du Givre | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Frostguard_Recrue_Head` | Chapka de la Garde du Givre | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Frostguard_Recrue_Legs` | Bottes de la Garde du Givre | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Goldcrest_Chevalier_Chest` | Harnois du Gardien du Trésor | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Chevalier_Hands` | Gantelets du Gardien du Trésor | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Chevalier_Head` | Salade du Gardien du Trésor | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Chevalier_Legs` | Jambières du Gardien du Trésor | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_ChevalierRoyal_Chest` | Harnois du Griffon d'Or | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Goldcrest_ChevalierRoyal_Hands` | Gantelets du Griffon d'Or | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Goldcrest_ChevalierRoyal_Head` | Armet du Griffon d'Or | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Goldcrest_ChevalierRoyal_Legs` | Jambières du Griffon d'Or | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Goldcrest_Mage_Chest` | Robe du Changeur | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Mage_Hands` | Gants du Changeur | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Mage_Head` | Chaperon du Changeur | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Mage_Legs` | Bas de Robe du Changeur | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Noble_Chest` | Pourpoint du Banquier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Noble_Hands` | Gants du Banquier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Noble_Head` | Chapeau du Banquier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Noble_Legs` | Chausses du Banquier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Goldcrest_Patriarche_Chest` | Grande Robe d'Aurelius | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Goldcrest_Patriarche_Hands` | Gants d'Aurelius | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Goldcrest_Patriarche_Head` | Chapeau Couronné d'Aurelius | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Goldcrest_Patriarche_Legs` | Bas de Robe d'Aurelius | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Goldcrest_Recrue_Chest` | Livrée du Sergent de la Banque | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Goldcrest_Recrue_Hands` | Gants du Sergent de la Banque | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Goldcrest_Recrue_Head` | Toque du Sergent de la Banque | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Goldcrest_Recrue_Legs` | Chausses du Sergent de la Banque | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Ironveil_Chevalier_Chest` | Harnois du Voile de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Chevalier_Hands` | Gantelets du Voile de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Chevalier_Head` | Grand Heaume du Voile de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Chevalier_Legs` | Jambières du Voile de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_ChevalierRoyal_Chest` | Harnois de la Tour d'Argent | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Ironveil_ChevalierRoyal_Hands` | Gantelets de la Tour d'Argent | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Ironveil_ChevalierRoyal_Head` | Heaume de la Tour d'Argent | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Ironveil_ChevalierRoyal_Legs` | Jambières de la Tour d'Argent | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Ironveil_Mage_Chest` | Robe du Géomancien Voilé | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Mage_Hands` | Bandes du Géomancien Voilé | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Mage_Head` | Capuche du Géomancien Voilé | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Mage_Legs` | Bas de Robe du Géomancien Voilé | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Noble_Chest` | Jaque du Magistrat de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Noble_Hands` | Gants du Magistrat de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Noble_Head` | Chaperon du Magistrat de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Noble_Legs` | Chausses du Magistrat de Fer | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Ironveil_Patriarche_Chest` | Harnois du Voile d'Aldric | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Ironveil_Patriarche_Hands` | Gantelets d'Aldric | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Ironveil_Patriarche_Head` | Heaume Couronné d'Aldric | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Ironveil_Patriarche_Legs` | Grèves d'Aldric | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Ironveil_Recrue_Chest` | Gambeson du Voile de Fer | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Ironveil_Recrue_Hands` | Gants du Voile de Fer | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Ironveil_Recrue_Head` | Chapel du Voile de Fer | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Ironveil_Recrue_Legs` | Chausses du Voile de Fer | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 | `Armor_Kimono_Alchimiste_Chest` | Kariginu de l'Alchimiste Royal | Épique | 350 | 20 000 | 2 zéniths | fixé | E |
 | `Armor_Kimono_Alchimiste_Hands` | Manchettes de l'Alchimiste Royal | Épique | 350 | 20 000 | 2 zéniths | fixé | E |
 | `Armor_Kimono_Alchimiste_Head` | Eboshi de l'Alchimiste Royal | Épique | 350 | 20 000 | 2 zéniths | fixé | E |
@@ -3174,10 +3815,22 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Armor_Prisma_Hands` | Gantelets prismatiques | Commun | 75 | 880 | 8 or 8 argent | fixé | V |
 | `Armor_Prisma_Head` | Casque prismatique | Commun | 75 | 880 | 8 or 8 argent | fixé | V |
 | `Armor_Prisma_Legs` | Jambières prismatiques | Commun | 75 | 880 | 8 or 8 argent | fixé | V |
-| `Armor_Runkandel_Capitaine_Chest` | Cuirasse de Capitaine | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
-| `Armor_Runkandel_Capitaine_Hands` | Gantelets de Capitaine | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
-| `Armor_Runkandel_Capitaine_Head` | Bourguignotte de Capitaine | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
-| `Armor_Runkandel_Capitaine_Legs` | Jambières de Capitaine | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Chevalier_Chest` | Harnois Tranche-Dragon | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Chevalier_Hands` | Gantelets Tranche-Dragon | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Chevalier_Head` | Armet Tranche-Dragon | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Chevalier_Legs` | Jambières Tranche-Dragon | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_ChevalierRoyal_Chest` | Cuirasse de Chevalier royal Runkandel | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Runkandel_ChevalierRoyal_Hands` | Gantelets de Chevalier royal Runkandel | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Runkandel_ChevalierRoyal_Head` | Bourguignotte de Chevalier royal Runkandel | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Runkandel_ChevalierRoyal_Legs` | Jambières de Chevalier royal Runkandel | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Runkandel_Mage_Chest` | Robe du Pyromancien Runkandel | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Mage_Hands` | Gants du Pyromancien Runkandel | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Mage_Head` | Capuche du Pyromancien Runkandel | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Mage_Legs` | Bas de Robe du Pyromancien Runkandel | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Noble_Chest` | Pourpoint du Seigneur des Cendres | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Noble_Hands` | Gants du Seigneur des Cendres | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Noble_Head` | Toque du Seigneur des Cendres | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Runkandel_Noble_Legs` | Chausses du Seigneur des Cendres | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
 | `Armor_Runkandel_Patriarche_Chest` | Harnois de Vorn | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
 | `Armor_Runkandel_Patriarche_Hands` | Gantelets de Vorn | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
 | `Armor_Runkandel_Patriarche_Head` | Armet Couronné de Vorn | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
@@ -3186,6 +3839,54 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Armor_Runkandel_Recrue_Hands` | Gants de Recrue | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 | `Armor_Runkandel_Recrue_Head` | Bassinet de Recrue | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 | `Armor_Runkandel_Recrue_Legs` | Chausses de Recrue | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Silkroad_Chevalier_Chest` | Armure à Miroirs du Gardien des Caravanes | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Chevalier_Hands` | Gants du Gardien des Caravanes | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Chevalier_Head` | Chichak du Gardien des Caravanes | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Chevalier_Legs` | Sarouel du Gardien des Caravanes | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_ChevalierRoyal_Chest` | Armure à Miroirs du Vizir d'Acier | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Silkroad_ChevalierRoyal_Hands` | Gants du Vizir d'Acier | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Silkroad_ChevalierRoyal_Head` | Casque-Turban du Vizir d'Acier | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Silkroad_ChevalierRoyal_Legs` | Sarouel du Vizir d'Acier | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Silkroad_Mage_Chest` | Robe de l'Astrologue des Sables | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Mage_Hands` | Gants de l'Astrologue des Sables | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Mage_Head` | Turban de l'Astrologue des Sables | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Mage_Legs` | Bas de Robe de l'Astrologue des Sables | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Noble_Chest` | Kaftan du Maître Caravanier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Noble_Hands` | Gants du Maître Caravanier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Noble_Head` | Turban du Maître Caravanier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Noble_Legs` | Bas de Kaftan du Maître Caravanier | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Silkroad_Patriarche_Chest` | Kaftan d'Or d'Isara | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Silkroad_Patriarche_Hands` | Gants d'Isara | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Silkroad_Patriarche_Head` | Turban Couronné d'Isara | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Silkroad_Patriarche_Legs` | Bas de Kaftan d'Isara | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Silkroad_Recrue_Chest` | Kaftan du Jeune Caravanier | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Silkroad_Recrue_Hands` | Bandes du Jeune Caravanier | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Silkroad_Recrue_Head` | Turban du Jeune Caravanier | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Silkroad_Recrue_Legs` | Sarouel du Jeune Caravanier | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Spellweave_Chevalier_Chest` | Brigandine de la Lame Tisseuse | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Chevalier_Hands` | Gantelets de la Lame Tisseuse | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Chevalier_Head` | Salade de la Lame Tisseuse | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Chevalier_Legs` | Jambières de la Lame Tisseuse | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_ChevalierRoyal_Chest` | Harnois de la Trame Royale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Spellweave_ChevalierRoyal_Hands` | Gantelets de la Trame Royale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Spellweave_ChevalierRoyal_Head` | Salade de la Trame Royale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Spellweave_ChevalierRoyal_Legs` | Jambières de la Trame Royale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Spellweave_Mage_Chest` | Robe de la Tisserande d'Arcane | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Mage_Hands` | Mitaines de la Tisserande d'Arcane | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Mage_Head` | Capuche de la Tisserande d'Arcane | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Mage_Legs` | Bas de Robe de la Tisserande d'Arcane | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Noble_Chest` | Robe de la Dame des Fils | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Noble_Hands` | Gants de la Dame des Fils | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Noble_Head` | Coiffe de la Dame des Fils | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Noble_Legs` | Bas de Robe de la Dame des Fils | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Spellweave_Patriarche_Chest` | Grande Robe de Seraphina | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Spellweave_Patriarche_Hands` | Mitaines de Seraphina | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Spellweave_Patriarche_Head` | Grande Coiffe de Seraphina | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Spellweave_Patriarche_Legs` | Bas de Robe de Seraphina | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Spellweave_Recrue_Chest` | Tunique de l'Apprenti Tisseur | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Spellweave_Recrue_Hands` | Mitaines de l'Apprenti Tisseur | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Spellweave_Recrue_Head` | Coiffe de l'Apprenti Tisseur | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Spellweave_Recrue_Legs` | Braies de l'Apprenti Tisseur | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 | `Armor_Steel_Chest` | Cuirasse en acier | Peu commun | 20 | 1 800 | 1 diamant 8 or | fixé | V |
 | `Armor_Steel_Hands` | Gantelets en acier | Peu commun | 20 | 1 800 | 1 diamant 8 or | fixé | V |
 | `Armor_Steel_Head` | Casque en acier | Peu commun | 20 | 1 800 | 1 diamant 8 or | fixé | V |
@@ -3194,10 +3895,82 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Armor_Trork_Hands` | Gantelets de guerrier Trork | Peu commun | 25 | 1 900 | 1 diamant 9 or | fixé | V |
 | `Armor_Trork_Head` | Casque de guerrier Trork | Peu commun | 25 | 1 900 | 1 diamant 9 or | fixé | V |
 | `Armor_Trork_Legs` | Pantalon de guerrier Trork | Peu commun | 25 | 1 900 | 1 diamant 9 or | fixé | V |
+| `Armor_Valmontis_Chevalier_Chest` | Harnois du Condottiere | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Chevalier_Hands` | Gantelets du Condottiere | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Chevalier_Head` | Barbute du Condottiere | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Chevalier_Legs` | Jambières du Condottiere | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_ChevalierRoyal_Chest` | Harnois du Capitaine de la Lagune | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Valmontis_ChevalierRoyal_Hands` | Gantelets du Capitaine de la Lagune | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Valmontis_ChevalierRoyal_Head` | Armet du Capitaine de la Lagune | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Valmontis_ChevalierRoyal_Legs` | Jambières du Capitaine de la Lagune | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Valmontis_Mage_Chest` | Robe de l'Alchimiste de la Lagune | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Mage_Hands` | Gants de l'Alchimiste de la Lagune | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Mage_Head` | Bonnet de l'Alchimiste de la Lagune | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Mage_Legs` | Bas de Robe de l'Alchimiste de la Lagune | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Noble_Chest` | Vesta du Patricien | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Noble_Hands` | Gants du Patricien | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Noble_Head` | Berretta du Patricien | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Noble_Legs` | Bas de Vesta du Patricien | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Valmontis_Patriarche_Chest` | Dogaline de Mercurio | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Valmontis_Patriarche_Hands` | Gants de Mercurio | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Valmontis_Patriarche_Head` | Corno de Mercurio | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Valmontis_Patriarche_Legs` | Bas de Dogaline de Mercurio | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Valmontis_Recrue_Chest` | Brigandine du Garde du Comptoir | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Valmontis_Recrue_Hands` | Gants du Garde du Comptoir | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Valmontis_Recrue_Head` | Barbute du Garde du Comptoir | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Valmontis_Recrue_Legs` | Chausses du Garde du Comptoir | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Warbane_Chevalier_Chest` | Lamellaire du Berserker | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Chevalier_Hands` | Gants du Berserker | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Chevalier_Head` | Casque à Masque du Berserker | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Chevalier_Legs` | Jambières du Berserker | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_ChevalierRoyal_Chest` | Lamellaire du Loup de Guerre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Warbane_ChevalierRoyal_Hands` | Gants du Loup de Guerre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Warbane_ChevalierRoyal_Head` | Casque du Loup de Guerre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Warbane_ChevalierRoyal_Legs` | Jambières du Loup de Guerre | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Warbane_Mage_Chest` | Peaux du Chaman de Guerre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Mage_Hands` | Bandes du Chaman de Guerre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Mage_Head` | Coiffe du Chaman de Guerre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Mage_Legs` | Braies du Chaman de Guerre | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Noble_Chest` | Manteau du Jarl | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Noble_Hands` | Gants du Jarl | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Noble_Head` | Bonnet du Jarl | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Noble_Legs` | Bottes du Jarl | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Warbane_Patriarche_Chest` | Harnois de Grath | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Warbane_Patriarche_Hands` | Gantelets de Grath | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Warbane_Patriarche_Head` | Heaume Cornu de Grath | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Warbane_Patriarche_Legs` | Grèves de Grath | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Warbane_Recrue_Chest` | Jaque du Jeune Loup | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Warbane_Recrue_Hands` | Gants du Jeune Loup | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Warbane_Recrue_Head` | Spangenhelm du Jeune Loup | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Warbane_Recrue_Legs` | Braies du Jeune Loup | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 | `Armor_Wool_Chest` | Tunique en laine | Commun | 30 | 650 | 6 or 5 argent | fixé | V |
 | `Armor_Wool_Hands` | Bracelets en laine | Commun | 30 | 650 | 6 or 5 argent | fixé | V |
 | `Armor_Wool_Head` | Capuche en laine | Commun | 30 | 650 | 6 or 5 argent | fixé | V |
 | `Armor_Wool_Legs` | Bottes en laine | Commun | 30 | 650 | 6 or 5 argent | fixé | V |
+| `Armor_Zippel_Chevalier_Chest` | Harnois du Chevalier-Runique | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Chevalier_Hands` | Gantelets du Chevalier-Runique | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Chevalier_Head` | Armet du Chevalier-Runique | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Chevalier_Legs` | Jambières du Chevalier-Runique | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_ChevalierRoyal_Chest` | Harnois de la Lame Astrale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Zippel_ChevalierRoyal_Hands` | Gantelets de la Lame Astrale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Zippel_ChevalierRoyal_Head` | Armet de la Lame Astrale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Zippel_ChevalierRoyal_Legs` | Jambières de la Lame Astrale | Unique | 400 | 60 000 | 6 zéniths | fixé | E |
+| `Armor_Zippel_Mage_Chest` | Robe de l'Arcaniste des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Mage_Hands` | Gants de l'Arcaniste des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Mage_Head` | Chapeau de l'Arcaniste des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Mage_Legs` | Bas de Robe de l'Arcaniste des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Noble_Chest` | Toge de l'Érudit des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Noble_Hands` | Gants de l'Érudit des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Noble_Head` | Bonnet de l'Érudit des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Noble_Legs` | Bas de Toge de l'Érudit des Sources | Épique | 250 | 20 000 | 2 zéniths | fixé | E |
+| `Armor_Zippel_Patriarche_Chest` | Grande Robe de Thalion | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Zippel_Patriarche_Hands` | Brassards de Thalion | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Zippel_Patriarche_Head` | Haut Chapeau de Thalion | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Zippel_Patriarche_Legs` | Bas de Robe de Thalion | Légendaire | 550 | 400 000 | 4 astrales | fixé | E |
+| `Armor_Zippel_Recrue_Chest` | Tabard du Gardien des Sources | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Zippel_Recrue_Hands` | Gants du Gardien des Sources | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Zippel_Recrue_Head` | Bassinet du Gardien des Sources | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
+| `Armor_Zippel_Recrue_Legs` | Chausses du Gardien des Sources | Rare | 60 | 6 400 | 6 diamants 4 or | fixé | E |
 
 ### Avec recette — prix calculés (79)
 
@@ -3372,33 +4145,104 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-runes-competences"></a>
 ## Runes & compétences
 
-### Sans recette — prix fixés (1009)
+### Sans recette — prix fixés (1546)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
+| `Eldanior_Manuel_Magie_Air_BalletDesLames` | Manuel d'Air : Ballet des Lames | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Air_Bourrasque` | Manuel d'Air : Bourrasque | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Air_CourrouxFujin` | Manuel d'Air : Courroux de Fūjin | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Eldanior_Manuel_Magie_Air_DanseDesVents` | Manuel d'Air : Danse des Vents | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Air_NoteBrisante` | Manuel d'Air : Note Brisante | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Air_RegardDuFaucon` | Manuel d'Air : Regard du Faucon | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Air_RegneSauvage` | Manuel d'Air : Règne Sauvage | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Air_TempeteFeuilles` | Manuel d'Air : Tempête de Feuilles | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Air_VoixDuContinent` | Manuel d'Air : Voix du Continent | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Air_WindStrike` | Manuel d'Air : Frappe de vent | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Abordage` | Manuel de Combat : Abordage | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_AppelDeLaGuilde` | Manuel de Combat : Appel de la Guilde | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_ArmeeSauvage` | Manuel de Combat : Armée Sauvage | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_AuraBlade` | Manuel de Combat : Aura Tranchante | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_AvatarDeLArc` | Manuel de Combat : Avatar de l'Arc | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_BanniereDuChampion` | Manuel de Combat : Bannière du Champion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_BatDeMule` | Manuel de Combat : Bât de Mule | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Breche` | Manuel de Combat : Brèche | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_CarreauAssommant` | Manuel de Combat : Carreau Assommant | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_CarreauColossal` | Manuel de Combat : Carreau Colossal | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Combat_ChainHook` | Manuel de Combat : Grappin à chaîne | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_ChausseTrappes` | Manuel de Combat : Chausse-Trappes | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Contagion` | Manuel de Combat : Contagion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Contrat` | Manuel de Combat : Contrat | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_CoupDeTete` | Manuel de Combat : Coup de Tête | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_CriSanguinaire` | Manuel de Combat : Cri Sanguinaire | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Curee` | Manuel de Combat : Curée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_DagueEmpoisonnee` | Manuel de Combat : Dague Empoisonnée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_DaguesDeFoire` | Manuel de Combat : Dagues de Foire | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_DanseDesLames` | Manuel de Combat : Danse des Lames | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Decapitation` | Manuel de Combat : Décapitation | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_DefiDeLArene` | Manuel de Combat : Défi de l'Arène | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_DestrierDeGuerre` | Manuel de Combat : Destrier de Guerre | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_Enrage` | Manuel de Combat : Rage | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Estocades` | Manuel de Combat : Estocades | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_EtreinteDeLOurs` | Manuel de Combat : Étreinte de l'Ours | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_FauconDeChasse` | Manuel de Combat : Faucon de Chasse | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_FauvesDeLArene` | Manuel de Combat : Fauves de l'Arène | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Feinte` | Manuel de Combat : Feinte | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_FiletDuChasseur` | Manuel de Combat : Filet du Chasseur | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_FluteDuCharmeur` | Manuel de Combat : Flûte du Charmeur | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_Fracas` | Manuel de Combat : Fracas | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Combat_FrappeVortex` | Manuel de Combat : Frappe Vortex | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Eldanior_Manuel_Magie_Combat_GardeParfaite` | Manuel de Combat : Garde Parfaite | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Garrot` | Manuel de Combat : Garrot | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_GilgameshBabylon` | Manuel de Combat : Gilgamesh Babylon | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_HurlementDuNord` | Manuel de Combat : Hurlement du Nord | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Iaijutsu` | Manuel de Combat : Iaijutsu | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_InteretsComposes` | Manuel de Combat : Intérêts Composés | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Interposition` | Manuel de Combat : Interposition | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_LameEternelle` | Manuel de Combat : Lame Éternelle | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_LameRasoir` | Manuel de Combat : Lame Rasoir | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Eldanior_Manuel_Magie_Combat_LamesFantomes` | Manuel de Combat : Lames Fantômes | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_LancerDePieces` | Manuel de Combat : Lancer de Pièces | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Larcin` | Manuel de Combat : Larcin | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_MilleCoupes` | Manuel de Combat : Mille Coupes | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_MurDeBoucliers` | Manuel de Combat : Mur de Boucliers | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_OrdreDeCharge` | Manuel de Combat : Ordre de Charge | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_OrdreDeTir` | Manuel de Combat : Ordre de Tir | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_PasDuRodeur` | Manuel de Combat : Pas du Rôdeur | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_PiegeACollet` | Manuel de Combat : Piège à Collet | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_PluieDeFleches` | Manuel de Combat : Pluie de Flèches | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_PointFaible` | Manuel de Combat : Point Faible | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_PotDeVin` | Manuel de Combat : Pot-de-Vin | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_RafaleDuRanger` | Manuel de Combat : Rafale du Ranger | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_RecitHeroique` | Manuel de Combat : Récit Héroïque | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_RenommeeLegendaire` | Manuel de Combat : Renommée Légendaire | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Reperage` | Manuel de Combat : Repérage | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_RepliSylvestre` | Manuel de Combat : Repli Sylvestre | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_Ruee` | Manuel de Combat : Ruée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Saccage` | Manuel de Combat : Saccage | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_SagaDeGuerre` | Manuel de Combat : Saga de Guerre | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Saltos` | Manuel de Combat : Saltos | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Serenade` | Manuel de Combat : Sérénade | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_SerresAveuglantes` | Manuel de Combat : Serres Aveuglantes | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Shuriken` | Manuel de Combat : Shurikens | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_TailleCroisee` | Manuel de Combat : Taille Croisée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_TirDeTete` | Manuel de Combat : Tir de Tête | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_TirImpossible` | Manuel de Combat : Tir Impossible | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_TirPerforant` | Manuel de Combat : Tir Perforant | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_TotemsBestiaux` | Manuel de Combat : Totems Bestiaux | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_TourbillonAcier` | Manuel de Combat : Tourbillon d'Acier | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Eldanior_Manuel_Magie_Combat_Tourelle` | Manuel de Combat : Tourelle | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_TransformationArme` | Manuel de Combat : Transformation d'Arme | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_Traque` | Manuel de Combat : Traque | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Combat_VeninRoyal` | Manuel de Combat : Venin Royal | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Combat_Volee` | Manuel de Combat : Volée | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Dragonic_AvatarDragon` | Manuel Draconique : Avatar du Dragon Divin | Légendaire | 100 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Dragonic_AvenementBahamut` | Manuel Draconique : Avènement de Bahamut | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Eldanior_Manuel_Magie_Dragonic_WyverneDeGuerre` | Manuel Draconique : Wyverne de Guerre | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_Bannissement` | Manuel de l'Espace : Bannissement | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_FissureVide` | Manuel de l'Espace : Fissure du Vide | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Espace_FlecheTranslocation` | Manuel de l'Espace : Flèche de Translocation | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Espace_HymneVivant` | Manuel de l'Espace : Hymne Vivant | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_Labyrinthe` | Manuel de l'Espace : Labyrinthe | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_LoiArcanique` | Manuel de l'Espace : Loi Arcanique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_OeilOmniscient` | Manuel de l'Espace : Œil Omniscient | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
@@ -3407,11 +4251,13 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Espace_ProjectionAstrale` | Manuel de l'Espace : Projection Astrale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Espace_Reecriture` | Manuel de l'Espace : Réécriture | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_AuraDeBraise` | Manuel de Feu : Aura de Braise | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Feu_CaissePiegee` | Manuel de Feu : Caisse Piégée | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_CourrouxMuspelheim` | Manuel de Feu : Courroux de Muspelheim | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_DomaineElementaire` | Manuel de Feu : Domaine Élémentaire | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_EruptionPrimordiale` | Manuel de Feu : Éruption Primordiale | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_Fireball` | Manuel de Feu : Boule de Feu | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_Flammeche` | Manuel de Feu : Flammèche | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Feu_ForgeDuMonde` | Manuel de Feu : Forge du Monde | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_MarqueInfernale` | Manuel de Feu : Marque Infernale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_Meteore` | Manuel de Feu : Météore | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Feu_MurDeFlammes` | Manuel de Feu : Mur de Flammes | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
@@ -3420,10 +4266,14 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Foudre_AvatarOrage` | Manuel de Foudre : Avatar de l'Orage | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Foudre_ChaineDEclairs` | Manuel de Foudre : Chaîne d'Éclairs | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Foudre_Decharge` | Manuel de Foudre : Décharge | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Foudre_FlechesElementaires` | Manuel de Foudre : Flèches Élémentaires | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Foudre_GlyphesFoudroyants` | Manuel de Foudre : Glyphes Foudroyants | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Foudre_LameFoudroyante` | Manuel de Foudre : Lame Foudroyante | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Foudre_NuageOrage` | Manuel de Foudre : Nuage d'Orage | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Foudre_OrbeStatique` | Manuel de Foudre : Orbe Statique | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Foudre_SanctuaireTaranis` | Manuel de Foudre : Sanctuaire de Taranis | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Eldanior_Manuel_Magie_Foudre_Supercellule` | Manuel de Foudre : Supercellule | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Foudre_VerbeTonnant` | Manuel de Foudre : Verbe Tonnant | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Glace_Blizzard` | Manuel de Glace : Blizzard | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Glace_ChargedShot` | Manuel de Glace : Tir chargé | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Glace_EclatDeGivre` | Manuel de Glace : Éclat de Givre | Commun | 10 | 300 | 3 or | fixé | E |
@@ -3433,30 +4283,63 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Glace_SculpteurDeGlace` | Manuel de Glace : Sculpteur de Glace | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Glace_SentierDHiver` | Manuel de Glace : Sentier d'Hiver | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Glace_SentinelleDeGivre` | Manuel de Glace : Sentinelle de Givre | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_AgeDOr` | Manuel de Lumière : Âge d'Or | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_AilesDeClarte` | Manuel de Lumière : Ailes de Clarté | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_ArmeBenie` | Manuel de Lumière : Arme Bénie | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_AubeEternelle` | Manuel de Lumière : Aube Éternelle | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_AugureFavorable` | Manuel de Lumière : Augure Favorable | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_CercleDeGarde` | Manuel de Lumière : Cercle de Garde | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_ChantDesCouronnes` | Manuel de Lumière : Chant des Couronnes | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_ChantDesHeros` | Manuel de Lumière : Chant des Héros | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_ChantEternel` | Manuel de Lumière : Chant Éternel | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Clonage` | Manuel de Lumière : Clonage | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_ConcileSacre` | Manuel de Lumière : Concile Sacré | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_CorneDAbondance` | Manuel de Lumière : Corne d'Abondance | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_CriniereDeLAube` | Manuel de Lumière : Crinière de l'Aube | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_EgideRoyale` | Manuel de Lumière : Égide Royale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Enseignement` | Manuel de Lumière : Enseignement | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_Epopee` | Manuel de Lumière : Épopée | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_EspritFollet` | Manuel de Lumière : Esprit Follet | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_Exorcisme` | Manuel de Lumière : Exorcisme | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_FoiEternelle` | Manuel de Lumière : Foi Éternelle | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_FontaineDeVie` | Manuel de Lumière : Fontaine de Vie | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_GalerieDesGlaces` | Manuel de Lumière : Galerie des Glaces | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_HaloProtecteur` | Manuel de Lumière : Halo Protecteur | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_ImpositionDesMains` | Manuel de Lumière : Imposition des Mains | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_JugementCeleste` | Manuel de Lumière : Jugement Céleste | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_JugementDivin` | Manuel de Lumière : Jugement Divin | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_JugementDuCroise` | Manuel de Lumière : Jugement du Croisé | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_LameDuHeros` | Manuel de Lumière : Lame du Héros | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_LanceDeLumiere` | Manuel de Lumière : Lance de Lumière | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_LienDAme` | Manuel de Lumière : Lien d'Âme | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_MasseConsacree` | Manuel de Lumière : Masse Consacrée | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Meditation` | Manuel de Lumière : Méditation | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Miracle` | Manuel de Lumière : Miracle | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_MiroirTrompeur` | Manuel de Lumière : Miroir Trompeur | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_Mysteres` | Manuel de Lumière : Mystères Sacrés | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_NaineBlanche` | Manuel de Lumière : Naine Blanche | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_OeilDivin` | Manuel de Lumière : Œil Divin | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_PierrePhilosophale` | Manuel de Lumière : Pierre Philosophale | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_PluieCeleste` | Manuel de Lumière : Pluie Céleste | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_PluieDOr` | Manuel de Lumière : Pluie d'Or | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_PriereDuMatin` | Manuel de Lumière : Prière du Matin | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_RayonArcanique` | Manuel de Lumière : Rayon Arcanique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_RayonCeleste` | Manuel de Lumière : Rayon Céleste | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Reflexion` | Manuel de Lumière : Réflexion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_RefrainDuVoyageur` | Manuel de Lumière : Refrain du Voyageur | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_Relique` | Manuel de Lumière : Relique | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Resurrection` | Manuel de Lumière : Résurrection | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_Revelation` | Manuel de Lumière : Révélation | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_Sacrifice` | Manuel de Lumière : Sacrifice | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_SalveArcanique` | Manuel de Lumière : Salve Arcanique | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_SanctuaireApollon` | Manuel de Lumière : Sanctuaire d'Apollon | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_SanctuaireDesBetes` | Manuel de Lumière : Sanctuaire des Bêtes | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_SanctuaireMineur` | Manuel de Lumière : Sanctuaire Mineur | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_SceauDuTemplier` | Manuel de Lumière : Sceau du Templier | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Lumiere_SoinMineur` | Manuel de Lumière : Soin Mineur | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_SoinsDeCampagne` | Manuel de Lumière : Soins de Campagne | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_TirDuJugement` | Manuel de Lumière : Tir du Jugement | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Lumiere_Veille` | Manuel de Lumière : Veille | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Spatial_AbimeChaos` | Manuel Spatial : Abîme du Chaos | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Eldanior_Manuel_Magie_Spatial_AutoriteGravitationnelle` | Manuel Spatial : Autorité Gravitationnelle | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Spatial_CeintureAsteroides` | Manuel Spatial : Ceinture d'Astéroïdes | Épique | 60 | 8 000 | 8 diamants | fixé | E |
@@ -3471,11 +4354,15 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Spatial_PuitsGravitationnel` | Manuel Spatial : Puits Gravitationnel | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Spatial_Telekinesie` | Manuel Spatial : Télékinésie | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Speciales_Aura` | Manuel Spécial : Aura | Légendaire | 10 | **à fixer** |  | à fixer | E |
+| `Eldanior_Manuel_Magie_Temps_Accelerando` | Manuel du Temps : Accelerando | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_ArretDuTemps` | Manuel du Temps : Arrêt du Temps | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_BulleTemporelle` | Manuel du Temps : Bulle Temporelle | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Temps_DecretAbsolu` | Manuel du Temps : Décret Absolu | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Distorsion` | Manuel du Temps : Distorsion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Temps_EchoDeLEternite` | Manuel du Temps : Écho de l'Éternité | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_EchosDuPasse` | Manuel du Temps : Échos du Passé | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Eternite` | Manuel du Temps : Éternité | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Temps_FinEtCommencement` | Manuel du Temps : Fin et du Commencement | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Presage` | Manuel du Temps : Présage | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Prescience` | Manuel du Temps : Prescience | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Prophetie` | Manuel du Temps : Prophétie | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
@@ -3484,37 +4371,69 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Manuel_Magie_Temps_SavoirAccelere` | Manuel du Temps : Savoir Accéléré | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Sentence` | Manuel du Temps : Sentence | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Temps_Surregime` | Manuel du Temps : Surrégime | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_AbsolutionDeLOmbre` | Manuel des Ténèbres : Absolution de l'Ombre | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_AilesDechues` | Manuel des Ténèbres : Ailes Déchues | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_AmesErrantes` | Manuel des Ténèbres : Âmes Errantes | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_ArkiesDomini` | Manuel des Ténèbres : Arkies Domini | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Tenebres_ArmeeDesTombes` | Manuel des Ténèbres : Armée des Tombes | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_ChainesNoires` | Manuel des Ténèbres : Chaînes Noires | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_Complainte` | Manuel des Ténèbres : Complainte des Enfers | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_ContratNoir` | Manuel des Ténèbres : Contrat Noir | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_CrepusculeEternel` | Manuel des Ténèbres : Crépuscule Éternel | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_DevoreurDuVide` | Manuel des Ténèbres : Dévoreur du Vide | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_DomaineDeLaMort` | Manuel des Ténèbres : Domaine de la Mort | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_Doppelganger` | Manuel des Ténèbres : Doppelgänger | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_Effacement` | Manuel des Ténèbres : Effacement | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_ExecutionDesOmbres` | Manuel des Ténèbres : Exécution des Ombres | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_Extinction` | Manuel des Ténèbres : Extinction | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_FauxDuFaucheur` | Manuel des Ténèbres : Faux du Faucheur | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_FlecheDuCrepuscule` | Manuel des Ténèbres : Flèche du Crépuscule | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_FormeSpectrale` | Manuel des Ténèbres : Forme Spectrale | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_Hallucination` | Manuel des Ténèbres : Hallucination | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_Hantise` | Manuel des Ténèbres : Hantise | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_JougDuTyran` | Manuel des Ténèbres : Joug du Tyran | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_LameDuNeant` | Manuel des Ténèbres : Lame du Néant | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_LameNoire` | Manuel des Ténèbres : Lame Noire | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_Marionnette` | Manuel des Ténèbres : Marionnette | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_MarqueFuneste` | Manuel des Ténèbres : Marque Funeste | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_MeuteSpectrale` | Manuel des Ténèbres : Meute Spectrale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_MoissonDuFleau` | Manuel des Ténèbres : Moisson du Fléau | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_Murmure` | Manuel des Ténèbres : Murmure | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_NuageToxique` | Manuel des Ténèbres : Nuage Toxique | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_NuitSansFin` | Manuel des Ténèbres : Nuit sans Fin | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_PacteDeSang` | Manuel des Ténèbres : Pacte de Sang | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_PasDeLOmbre` | Manuel des Ténèbres : Pas de l'Ombre | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_Phylactere` | Manuel des Ténèbres : Phylactère | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_PoisonImbue` | Manuel des Ténèbres : Imprégnation de poison | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_PuitsDAmes` | Manuel des Ténèbres : Puits d'Âmes | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_QuatreCavaliers` | Manuel des Ténèbres : Quatre Cavaliers | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_ReglementDeComptes` | Manuel des Ténèbres : Règlement de Comptes | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_RegneDeLOmbre` | Manuel des Ténèbres : Règne de l'Ombre | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_ReleveDesMorts` | Manuel des Ténèbres : Relève des Morts | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_RoyaumeDOmbre` | Manuel des Ténèbres : Royaume d'Ombre | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_SansVisage` | Manuel des Ténèbres : Sans Visage | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Tenebres_SentenceSilencieuse` | Manuel des Ténèbres : Sentence Silencieuse | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Eldanior_Manuel_Magie_Tenebres_SilenceNeant` | Manuel des Ténèbres : Silence du Néant | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_TaxeDeSang` | Manuel des Ténèbres : Taxe de Sang | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Tenebres_VerdictNoir` | Manuel des Ténèbres : Verdict Noir | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_VoileDeFumee` | Manuel des Ténèbres : Voile de Fumée | Commun | 10 | 300 | 3 or | fixé | E |
 | `Eldanior_Manuel_Magie_Tenebres_VoileNyx` | Manuel des Ténèbres : Trône du Néant Éternel | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_Bosquet` | Manuel de Terre : Bosquet | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_Cataclysme` | Manuel de Terre : Cataclysme | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_CercleRunique` | Manuel de Terre : Cercle Runique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_CoeurDuMonde` | Manuel de Terre : Cœur du Monde | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_ColereDuTitan` | Manuel de Terre : Colère du Titan | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_ColossePierre` | Manuel de Terre : Colosse de Pierre | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_Creation` | Manuel de Terre : Création | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_EspritForet` | Manuel de Terre : Esprit de la Forêt | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_EveilYggdrasil` | Manuel de Terre : Éveil d'Yggdrasil | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_Faconnage` | Manuel de Terre : Façonnage | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_Filon` | Manuel de Terre : Filon | Commun | 10 | 300 | 3 or | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_FlecheDesAnciens` | Manuel de Terre : Flèche des Anciens | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_GolemDePierre` | Manuel de Terre : Golem de Pierre | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_GolemsCristal` | Manuel de Terre : Golems de Cristal | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_GroundSlam` | Manuel de Terre : Frappe au sol | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Manuel_Magie_Terre_PeauDAirain` | Manuel de Terre : Peau d'Airain | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_Petrification` | Manuel de Terre : Pétrification | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_PilierAscendant` | Manuel de Terre : Pilier Ascendant | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Manuel_Magie_Terre_PilierDuMonde` | Manuel de Terre : Pilier du Monde | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
@@ -3542,161 +4461,356 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Parchemin_Metier_Scierie` | Parchemin de Métier : Scierie | Peu commun |  | 8 000 | 8 diamants | fixé | E |
 | `Eldanior_Parchemin_Metier_Tannerie` | Parchemin de Métier : Tannerie | Peu commun |  | 8 000 | 8 diamants | fixé | E |
 | `Rune_AbimeChaos` | Rune de l'Abîme du Chaos | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_Abordage` | Rune de l'Abordage | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_AbsolutionDeLOmbre` | Rune de l'Absolution de l'Ombre | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_Accelerando` | Rune de l'Accelerando | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_AgeDOr` | Rune de l'Âge d'Or | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_AilesDechues` | Rune des Ailes Déchues | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_AilesDeClarte` | Rune des Ailes de Clarté | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_AmesErrantes` | Rune des Âmes Errantes | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_AppelDeLaGuilde` | Rune de l'Appel de la Guilde | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_ArkiesDomini` | Rune Arkies Domini | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_ArmeBenie` | Rune de l'Arme Bénie | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_ArmeeDesTombes` | Rune de l'Armée des Tombes | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_ArmeeSauvage` | Rune de l'Armée Sauvage | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_ArretDuTemps` | Rune de l'Arrêt du Temps | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_AubeEternelle` | Rune de l'Aube Éternelle | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_AugureFavorable` | Rune de l'Augure Favorable | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_Aura` | Rune d'Aura | Légendaire | 10 | **à fixer** |  | à fixer | E |
 | `Rune_AuraBlade` | Rune d'Aura Tranchante | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_AuraDeBraise` | Rune de l'Aura de Braise | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_AutoriteGravitationnelle` | Rune de l'Autorité Gravitationnelle | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Rune_AvatarDeLArc` | Rune de l'Avatar de l'Arc | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_AvatarDragon` | Rune de l'Avatar du Dragon Divin | Légendaire | 100 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_AvatarOrage` | Rune de l'Avatar de l'Orage | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_AvenementBahamut` | Rune de l'Avènement de Bahamut | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_BalayageDragonTempete` | Rune du Balayage du Dragon-Tempête | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_BalletDesLames` | Rune du Ballet des Lames | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_BanniereDuChampion` | Rune de la Bannière du Champion | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_Bannissement` | Rune du Bannissement | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_BatDeMule` | Rune du Bât de Mule | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_Blizzard` | Rune du Blizzard | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Bosquet` | Rune du Bosquet | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Bourrasque` | Rune de Bourrasque | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_Breche` | Rune de la Brèche | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_BulleTemporelle` | Rune de la Bulle Temporelle | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_CaissePiegee` | Rune de la Caisse Piégée | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_CarreauAssommant` | Rune du Carreau Assommant | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_CarreauColossal` | Rune de Carreau Colossal | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Rune_Cataclysme` | Rune du Cataclysme | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_CeintureAsteroides` | Rune de la Ceinture d'Astéroïdes | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_CercleDeGarde` | Rune du Cercle de Garde | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_CercleRunique` | Rune du Cercle Runique | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_ChaineDEclairs` | Rune de la Chaîne d'Éclairs | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_ChainesNoires` | Rune des Chaînes Noires | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_ChainHook` | Grappin à chaîne | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_ChantDesCouronnes` | Rune du Chant des Couronnes | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_ChantDesHeros` | Rune du Chant des Héros | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_ChantEternel` | Rune du Chant Éternel | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_ChargedShot` | Tir chargé | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_ChausseTrappes` | Rune des Chausse-Trappes | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_Clonage` | Rune de Clonage | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_CoeurDuMonde` | Rune du Cœur du Monde | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_ColereDuTitan` | Rune de la Colère du Titan | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_ColossePierre` | Rune du Colosse de Pierre | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Rune_Complainte` | Rune de la Complainte des Enfers | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_ConcileSacre` | Rune du Concile Sacré | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_Contagion` | Rune de la Contagion | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_Contrat` | Rune du Contrat | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_ContratNoir` | Rune du Contrat Noir | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_CorneDAbondance` | Rune de la Corne d'Abondance | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_CoupDeTete` | Rune du Coup de Tête | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_CouronneAutorite` | Rune de la Couronne d'Autorité | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_CourrouxFujin` | Rune du Courroux de Fūjin | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Rune_CourrouxMuspelheim` | Rune du Courroux de Muspelheim | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_Creation` | Rune de la Création | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_CrepusculeEternel` | Rune du Crépuscule Éternel | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_CriCentLames` | Rune du Cri des Cent Lames | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_CriniereDeLAube` | Rune de la Crinière de l'Aube | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_CriSanguinaire` | Rune du Cri Sanguinaire | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_CroissantKi` | Rune du Croissant de Ki | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_Curee` | Rune de la Curée | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_DagueEmpoisonnee` | Rune de la Dague Empoisonnée | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_DaguesDeFoire` | Rune des Dagues de Foire | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_DanseDesLames` | Rune de la Danse des Lames | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_DanseDesVents` | Rune de la Danse des Vents | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_Decapitation` | Rune de la Décapitation | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_Decharge` | Rune de Décharge | Commun | 10 | 300 | 3 or | fixé | E |
 | `Rune_Decret` | Rune du Décret | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_DecretAbsolu` | Rune du Décret Absolu | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_DefiDeLArene` | Rune du Défi de l'Arène | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_DestrierDeGuerre` | Rune du Destrier de Guerre | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_DevoreurDuVide` | Rune du Dévoreur du Vide | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Distorsion` | Rune de Distorsion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_DoigtDeLaMort` | Rune du Doigt de la Mort | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_DoigtTonnerre` | Rune du Doigt du Tonnerre | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_DomaineDeLaMort` | Rune du Domaine de la Mort | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_DomaineDivin` | Rune du Domaine Divin | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_DomaineElementaire` | Rune du Domaine Élémentaire | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_DomaineEpee` | Rune du Domaine de l'Épée | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Doppelganger` | Rune du Doppelgänger | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_EcaillesDOr` | Rune des Écailles d'Or | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_EchoDeLEternite` | Rune de l'Écho de l'Éternité | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_EchosDuPasse` | Rune des Échos du Passé | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_EclatDeGivre` | Rune d'Éclat de Givre | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_EditCouronne` | Rune de l'Édit de la Couronne | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_Effacement` | Rune de l'Effacement | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_EgideRoyale` | Rune de l'Égide Royale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_EmbrasementPourpre` | Rune de l'Embrasement Pourpre | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_Enrage` | Rage | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_Enseignement` | Rune de l'Enseignement | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_EnvolDragonDemoniaque` | Rune de l'Envol du Dragon Démoniaque | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_EnvolExplosif` | Rune de l'Envol Explosif | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_Epopee` | Rune de l'Épopée | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_EruptionPrimordiale` | Rune de l'Éruption Primordiale | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_EspritFollet` | Rune de l'Esprit Follet | Commun | 10 | 300 | 3 or | fixé | E |
 | `Rune_EspritForet` | Rune de l'Esprit de la Forêt | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_Estocades` | Rune des Estocades | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_Eternite` | Rune de l'Éternité | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_EtreinteDeLOurs` | Rune de l'Étreinte de l'Ours | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_EveilYggdrasil` | Rune de l'Éveil d'Yggdrasil | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Rune_ExecutionCeleste` | Rune de l'Exécution Céleste | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Rune_ExecutionDesOmbres` | Rune de l'Exécution des Ombres | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_Exorcisme` | Rune de l'Exorcisme | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_Extinction` | Rune de l'Extinction | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Faconnage` | Rune du Façonnage | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_FauconDeChasse` | Rune du Faucon de Chasse | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_FauvesDeLArene` | Rune des Fauves de l'Arène | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_FauxDuFaucheur` | Rune de la Faux du Faucheur | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_Feinte` | Rune de la Feinte | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_FiletDuChasseur` | Rune du Filet du Chasseur | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_Filon` | Rune du Filon | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_FilsArcane` | Rune des Fils d'Arcane | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_FinEtCommencement` | Rune de la Fin et du Commencement | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_Fireball` | Rune de Boule de Feu | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_FissureVide` | Rune de la Fissure du Vide | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_Flammeche` | Rune de Flammèche | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_FlammeDoreeBruleCiel` | Rune de la Flamme Dorée Brûle-Ciel | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_FlecheDesAnciens` | Rune de la Flèche des Anciens | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_FlecheDuCrepuscule` | Rune de la Flèche du Crépuscule | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_FlechesElementaires` | Rune des Flèches Élémentaires | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_FlecheTranslocation` | Rune de la Flèche de Translocation | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_FleurPrunier` | Rune de la Fleur de Prunier | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_FluteDuCharmeur` | Rune de la Flûte du Charmeur | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_FoiEternelle` | Rune de la Foi Éternelle | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_FontaineDeVie` | Rune de la Fontaine de Vie | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_ForgeDuMonde` | Rune de la Forge du Monde | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_FormationQuatrePoints` | Rune de la Formation des Quatre Points Cardinaux | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_FormeSpectrale` | Rune de la Forme Spectrale | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_FoudrePourpre` | Rune de la Foudre Pourpre | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_Fracas` | Rune de Fracas | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Rune_FrappeBriseCiel` | Rune de la Frappe Brise-Ciel | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_FrappeMeridiens` | Rune de la Frappe des Méridiens | Peu commun | 25 | 800 | 8 or | fixé | E |
 | `Rune_FrappeVortex` | Rune de Frappe Vortex | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_GalerieDesGlaces` | Rune de la Galerie des Glaces | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_GardeFleuve` | Rune de la Garde du Fleuve | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_GardeParfaite` | Rune de la Garde Parfaite | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_Garrot` | Rune du Garrot | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_GilgameshBabylon` | Rune de Gilgamesh Babylon | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Rune_GlyphesFoudroyants` | Rune des Glyphes Foudroyants | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_GolemDePierre` | Rune du Golem de Pierre | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_GolemsCristal` | Rune des Golems de Cristal | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_GriffeDragonDevorant` | Rune de la Griffe du Dragon Dévorant | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_GriffeDragonSpectral` | Rune de la Griffe du Dragon Spectral | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_GroundSlam` | Frappe au sol | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_Hallucination` | Rune de l'Hallucination | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_HaloProtecteur` | Rune du Halo Protecteur | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_Hantise` | Rune de la Hantise | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_HurlementDragonSpectral` | Rune du Hurlement du Dragon Spectral | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_HurlementDuNord` | Rune du Hurlement du Nord | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_HymneVivant` | Rune de l'Hymne Vivant | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_Iaijutsu` | Rune du Iaijutsu | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_ImpositionDesMains` | Rune de l'Imposition des Mains | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_IncarnationAme` | Rune de l'Incarnation de l'Âme | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Rune_InteretsComposes` | Rune des Intérêts Composés | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_Interposition` | Rune d'Interposition | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_Inversion` | Rune de l'Inversion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_JougDuTyran` | Rune du Joug du Tyran | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_JugementCeleste` | Rune du Jugement Céleste | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_JugementDivin` | Rune du Jugement Divin | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_JugementDuCroise` | Rune du Jugement du Croisé | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_KiEpee` | Rune du Ki de l'Épée | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_Labyrinthe` | Rune du Labyrinthe | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_LameAuraCeleste` | Rune de la Lame d'Aura Céleste | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_LameDuHeros` | Rune de la Lame du Héros | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_LameDuNeant` | Rune de la Lame du Néant | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_LameEternelle` | Rune de la Lame Éternelle | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_LameFoudroyante` | Rune de la Lame Foudroyante | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_LameNoire` | Rune de la Lame Noire | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_LamePerceBarriere` | Rune de la Lame Perce-Barrière | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_LameRasoir` | Rune de Lame Rasoir | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Rune_LamesDeSang` | Rune des Lames de Sang | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Rune_LamesFantomes` | Rune des Lames Fantômes | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_LameVoute` | Rune de la Lame de la Voûte | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_LanceDeCristal` | Rune de la Lance de Cristal | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_LanceDeLumiere` | Rune de la Lance de Lumière | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_LancerDePieces` | Rune du Lancer de Pièces | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_Larcin` | Rune du Larcin | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_LentilleGravitationnelle` | Rune de la Lentille Gravitationnelle | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_LettreDeCredit` | Rune de la Lettre de Crédit | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_LienDAme` | Rune du Lien d'Âme | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_LoiArcanique` | Rune de la Loi Arcanique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_MainFantome` | Rune de la Main Fantôme | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_MareeGravitationnelle` | Rune de la Marée Gravitationnelle | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_Marionnette` | Rune de la Marionnette | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_MarqueFuneste` | Rune de la Marque Funeste | Commun | 10 | 300 | 3 or | fixé | E |
 | `Rune_MarqueInfernale` | Rune de la Marque Infernale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_MasseConsacree` | Rune de la Masse Consacrée | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_MatiereVive` | Rune de la Matière Vive | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Meditation` | Rune de la Méditation | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_MeditationMartiale` | Rune de la Méditation martiale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_Meteore` | Rune du Météore | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_MeuteSpectrale` | Rune de la Meute Spectrale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_MilleCoupes` | Rune des Mille Coupes | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Miracle` | Rune du Miracle | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_MiroirTrompeur` | Rune du Miroir Trompeur | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_MoissonDeSang` | Rune de la Moisson de Sang | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_MoissonDuFleau` | Rune de la Moisson du Fléau | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_MurDeBoucliers` | Rune du Mur de Boucliers | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_MurDeFlammes` | Rune du Mur de Flammes | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_Murmure` | Rune du Murmure | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_Mysteres` | Rune des Mystères Sacrés | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_NaineBlanche` | Rune de la Naine Blanche | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_NeufFormesFleuve` | Rune des Neuf Formes du Fleuve | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_NoteBrisante` | Rune de la Note Brisante | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_NuageOrage` | Rune du Nuage d'Orage | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_NuageToxique` | Rune du Nuage Toxique | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_NuitSansFin` | Rune de la Nuit sans Fin | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_OeilDivin` | Rune de l'Œil Divin | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_OeilDuVide` | Rune de l'Œil du Vide | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_OeilOmniscient` | Rune de l'Œil Omniscient | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_OmbreDeSang` | Rune de l'Ombre de Sang | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_OndeOriginelle` | Rune de l'Onde Originelle | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_OndeRepulsion` | Rune d'Onde de Répulsion | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_OrbesSources` | Rune des Orbes des Sources | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_OrbeStatique` | Rune de l'Orbe Statique | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_OrdreDeCharge` | Rune de l'Ordre de Charge | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_OrdreDeTir` | Rune de l'Ordre de Tir | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_PacteDeSang` | Rune du Pacte de Sang | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `rune_page_abime_chaos` | Parchemin de Rune : Abîme du Chaos | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_abordage` | Parchemin de Rune : Abordage | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_absolution_de_l_ombre` | Parchemin de Rune : Absolution de l'Ombre | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_accelerando` | Parchemin de Rune : Accelerando | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_age_d_or` | Parchemin de Rune : Âge d'Or | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_ailes_de_clarte` | Parchemin de Rune : Ailes de Clarté | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_ailes_dechues` | Parchemin de Rune : Ailes Déchues | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_ames_errantes` | Parchemin de Rune : Âmes Errantes | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_appel_de_la_guilde` | Parchemin de Rune : Appel de la Guilde | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_arkiesdomini` | Parchemin de Rune : Arkies Domini | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_arme_benie` | Parchemin de Rune : Arme Bénie | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_armee_des_tombes` | Parchemin de Rune : Armée des Tombes | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_armee_sauvage` | Parchemin de Rune : Armée Sauvage | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_arret_du_temps` | Parchemin de Rune : Arrêt du Temps | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_aube_eternelle` | Parchemin de Rune : Aube Éternelle | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_augure_favorable` | Parchemin de Rune : Augure Favorable | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_aura_blade` | Parchemin de Rune : Aura Tranchante | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_aura_de_braise` | Parchemin de Rune : Aura de Braise | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_autorite_gravitationnelle` | Parchemin de Rune : Autorité Gravitationnelle | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `rune_page_avatar_de_l_arc` | Parchemin de Rune : Avatar de l'Arc | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_avatar_dragon` | Parchemin de Rune : Avatar du Dragon Divin | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `rune_page_avatar_orage` | Parchemin de Rune : Avatar de l'Orage | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_avenement_bahamut` | Parchemin de Rune : Avènement de Bahamut | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_ballet_des_lames` | Parchemin de Rune : Ballet des Lames | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_banniere_du_champion` | Parchemin de Rune : Bannière du Champion | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_bannissement` | Parchemin de Rune : Bannissement | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_bat_de_mule` | Parchemin de Rune : Bât de Mule | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_blizzard` | Parchemin de Rune : Blizzard | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_bosquet` | Parchemin de Rune : Bosquet | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_bourrasque` | Parchemin de Rune : Bourrasque | Commun |  | 300 | 3 or | fixé | E |
+| `rune_page_breche` | Parchemin de Rune : Brèche | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_bulle_temporelle` | Parchemin de Rune : Bulle Temporelle | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_caisse_piegee` | Parchemin de Rune : Caisse Piégée | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_carreau_assommant` | Parchemin de Rune : Carreau Assommant | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_carreau_colossal` | Parchemin de Rune : Carreau Colossal | Peu commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_cataclysme` | Parchemin de Rune : Cataclysme | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_ceinture_asteroides` | Parchemin de Rune : Ceinture d'Astéroïdes | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_cercle_de_garde` | Parchemin de Rune : Cercle de Garde | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_cercle_runique` | Parchemin de Rune : Cercle Runique | Unique |  | **à fixer** |  | à fixer | E |
 | `rune_page_chain_hook` | Parchemin de Rune : Grappin | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_chaine_d_eclairs` | Parchemin de Rune : Chaîne d'Éclairs | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_chaines_noires` | Parchemin de Rune : Chaînes Noires | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_chant_des_couronnes` | Parchemin de Rune : Chant des Couronnes | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_chant_des_heros` | Parchemin de Rune : Chant des Héros | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_chant_eternel` | Parchemin de Rune : Chant Éternel | Unique |  | **à fixer** |  | à fixer | E |
 | `rune_page_charged_shot` | Parchemin de Rune : Tir Charge | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_chausse_trappes` | Parchemin de Rune : Chausse-Trappes | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_clonage` | Parchemin de Rune : Clonage | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_coeur_du_monde` | Parchemin de Rune : Cœur du Monde | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_colere_du_titan` | Parchemin de Rune : Colère du Titan | Unique |  | **à fixer** |  | à fixer | E |
 | `rune_page_colosse_pierre` | Parchemin de Rune : Colosse de Pierre | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `rune_page_complainte` | Parchemin de Rune : Complainte des Enfers | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_concile_sacre` | Parchemin de Rune : Concile Sacré | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_contagion` | Parchemin de Rune : Contagion | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_contrat` | Parchemin de Rune : Contrat | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_contrat_noir` | Parchemin de Rune : Contrat Noir | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_corne_d_abondance` | Parchemin de Rune : Corne d'Abondance | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_coup_de_tete` | Parchemin de Rune : Coup de Tête | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_couronne_autorite` | Parchemin de Rune : Couronne d'Autorité | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_courroux_fujin` | Parchemin de Rune : Courroux de Fūjin | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `rune_page_courroux_muspelheim` | Parchemin de Rune : Courroux de Muspelheim | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_creation` | Parchemin de Rune : Création | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_crepuscule_eternel` | Parchemin de Rune : Crépuscule Éternel | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_cri_sanguinaire` | Parchemin de Rune : Cri Sanguinaire | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_criniere_de_l_aube` | Parchemin de Rune : Crinière de l'Aube | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_curee` | Parchemin de Rune : Curée | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_dague_empoisonnee` | Parchemin de Rune : Dague Empoisonnée | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_dagues_de_foire` | Parchemin de Rune : Dagues de Foire | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_danse_des_lames` | Parchemin de Rune : Danse des Lames | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_danse_des_vents` | Parchemin de Rune : Danse des Vents | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_decapitation` | Parchemin de Rune : Décapitation | Unique |  | **à fixer** |  | à fixer | E |
 | `rune_page_decharge` | Parchemin de Rune : Décharge | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_decret` | Parchemin de Rune : Décret | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_decret_absolu` | Parchemin de Rune : Décret Absolu | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_defi_de_l_arene` | Parchemin de Rune : Défi de l'Arène | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_destrier_de_guerre` | Parchemin de Rune : Destrier de Guerre | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_devoreur_du_vide` | Parchemin de Rune : Dévoreur du Vide | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_distorsion` | Parchemin de Rune : Distorsion | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_domaine_de_la_mort` | Parchemin de Rune : Domaine de la Mort | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_domaine_elementaire` | Parchemin de Rune : Domaine Élémentaire | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_doppelganger` | Parchemin de Rune : Doppelgänger | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_echo_de_l_eternite` | Parchemin de Rune : Écho de l'Éternité | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_echos_du_passe` | Parchemin de Rune : Échos du Passé | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_eclat_de_givre` | Parchemin de Rune : Éclat de Givre | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_effacement` | Parchemin de Rune : Effacement | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_egide_royale` | Parchemin de Rune : Égide Royale | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_enrage` | Parchemin de Rune : Rage | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_enseignement` | Parchemin de Rune : Enseignement | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_epopee` | Parchemin de Rune : Épopée | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_eruption_primordiale` | Parchemin de Rune : Éruption Primordiale | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_esprit_follet` | Parchemin de Rune : Esprit Follet | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_esprit_foret` | Parchemin de Rune : Esprit de la Forêt | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_estocades` | Parchemin de Rune : Estocades | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_eternite` | Parchemin de Rune : Éternité | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_etreinte_de_l_ours` | Parchemin de Rune : Étreinte de l'Ours | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_eveil_yggdrasil` | Parchemin de Rune : Éveil d'Yggdrasil | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_execution_des_ombres` | Parchemin de Rune : Exécution des Ombres | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_exorcisme` | Parchemin de Rune : Exorcisme | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_extinction` | Parchemin de Rune : Extinction | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_faconnage` | Parchemin de Rune : Façonnage | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_faucon_de_chasse` | Parchemin de Rune : Faucon de Chasse | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_fauves_de_l_arene` | Parchemin de Rune : Fauves de l'Arène | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_faux_du_faucheur` | Parchemin de Rune : Faux du Faucheur | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_feinte` | Parchemin de Rune : Feinte | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_filet_du_chasseur` | Parchemin de Rune : Filet du Chasseur | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_filon` | Parchemin de Rune : Filon | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_fin_et_commencement` | Parchemin de Rune : Fin et du Commencement | Unique |  | **à fixer** |  | à fixer | E |
 | `rune_page_fireball` | Parchemin de Rune : Boule de Feu | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_fissure_vide` | Parchemin de Rune : Fissure du Vide | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_flammeche` | Parchemin de Rune : Flammèche | Commun |  | 300 | 3 or | fixé | E |
+| `rune_page_fleche_des_anciens` | Parchemin de Rune : Flèche des Anciens | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_fleche_du_crepuscule` | Parchemin de Rune : Flèche du Crépuscule | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_fleche_translocation` | Parchemin de Rune : Flèche de Translocation | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_fleches_elementaires` | Parchemin de Rune : Flèches Élémentaires | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_flute_du_charmeur` | Parchemin de Rune : Flûte du Charmeur | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_foi_eternelle` | Parchemin de Rune : Foi Éternelle | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_fontaine_de_vie` | Parchemin de Rune : Fontaine de Vie | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_forge_du_monde` | Parchemin de Rune : Forge du Monde | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_forme_spectrale` | Parchemin de Rune : Forme Spectrale | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_fracas` | Parchemin de Rune : Fracas | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_frappe_vortex` | Parchemin de Rune : Frappe Vortex | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_galerie_des_glaces` | Parchemin de Rune : Galerie des Glaces | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_garde_parfaite` | Parchemin de Rune : Garde Parfaite | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_garrot` | Parchemin de Rune : Garrot | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_gilgamesh_babylon` | Parchemin de Rune : Gilgamesh Babylon | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `rune_page_glyphes_foudroyants` | Parchemin de Rune : Glyphes Foudroyants | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_golem_de_pierre` | Parchemin de Rune : Golem de Pierre | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -3704,12 +4818,30 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `rune_page_ground_slam` | Parchemin de Rune : Frappe du Sol | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_hallucination` | Parchemin de Rune : Hallucination | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_halo_protecteur` | Parchemin de Rune : Halo Protecteur | Commun |  | 300 | 3 or | fixé | E |
+| `rune_page_hantise` | Parchemin de Rune : Hantise | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_hurlement_du_nord` | Parchemin de Rune : Hurlement du Nord | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_hymne_vivant` | Parchemin de Rune : Hymne Vivant | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_iaijutsu` | Parchemin de Rune : Iaijutsu | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_imposition_des_mains` | Parchemin de Rune : Imposition des Mains | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_interets_composes` | Parchemin de Rune : Intérêts Composés | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_interposition` | Parchemin de Rune : Interposition | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_inversion` | Parchemin de Rune : Inversion | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_joug_du_tyran` | Parchemin de Rune : Joug du Tyran | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_jugement_celeste` | Parchemin de Rune : Jugement Céleste | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_jugement_divin` | Parchemin de Rune : Jugement Divin | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_jugement_du_croise` | Parchemin de Rune : Jugement du Croisé | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_labyrinthe` | Parchemin de Rune : Labyrinthe | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_lame_du_heros` | Parchemin de Rune : Lame du Héros | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_lame_du_neant` | Parchemin de Rune : Lame du Néant | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_lame_eternelle` | Parchemin de Rune : Lame Éternelle | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_lame_foudroyante` | Parchemin de Rune : Lame Foudroyante | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_lame_noire` | Parchemin de Rune : Lame Noire | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_lame_rasoir` | Parchemin de Rune : Lame Rasoir | Peu commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_lames_fantomes` | Parchemin de Rune : Lames Fantômes | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_lance_de_cristal` | Parchemin de Rune : Lance de Cristal | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_lance_de_lumiere` | Parchemin de Rune : Lance de Lumière | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_lancer_de_pieces` | Parchemin de Rune : Lancer de Pièces | Commun |  | 300 | 3 or | fixé | E |
+| `rune_page_larcin` | Parchemin de Rune : Larcin | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_lentille_gravitationnelle` | Parchemin de Rune : Lentille Gravitationnelle | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_lien_d_ame` | Parchemin de Rune : Lien d'Âme | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_loi_arcanique` | Parchemin de Rune : Loi Arcanique | Unique |  | 30 000 | 3 zéniths | fixé | E |
@@ -3717,143 +4849,267 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `rune_page_marionnette` | Parchemin de Rune : Marionnette | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_marque_funeste` | Parchemin de Rune : Marque Funeste | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_marque_infernale` | Parchemin de Rune : Marque Infernale | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_masse_consacree` | Parchemin de Rune : Masse Consacrée | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_matiere_vive` | Parchemin de Rune : Matière Vive | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_meditation` | Parchemin de Rune : Méditation | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_meteore` | Parchemin de Rune : Météore | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_meute_spectrale` | Parchemin de Rune : Meute Spectrale | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_mille_coupes` | Parchemin de Rune : Mille Coupes | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_miracle` | Parchemin de Rune : Miracle | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_miroir_trompeur` | Parchemin de Rune : Miroir Trompeur | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_moisson_du_fleau` | Parchemin de Rune : Moisson du Fléau | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_mur_de_boucliers` | Parchemin de Rune : Mur de Boucliers | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_mur_de_flammes` | Parchemin de Rune : Mur de Flammes | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_murmure` | Parchemin de Rune : Murmure | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_mysteres` | Parchemin de Rune : Mystères Sacrés | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_naine_blanche` | Parchemin de Rune : Naine Blanche | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_note_brisante` | Parchemin de Rune : Note Brisante | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_nuage_orage` | Parchemin de Rune : Nuage d'Orage | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_nuage_toxique` | Parchemin de Rune : Nuage Toxique | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_nuit_sans_fin` | Parchemin de Rune : Nuit sans Fin | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_oeil_divin` | Parchemin de Rune : Œil Divin | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_oeil_omniscient` | Parchemin de Rune : Œil Omniscient | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_onde_originelle` | Parchemin de Rune : Onde Originelle | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_onde_repulsion` | Parchemin de Rune : Onde de Répulsion | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_orbe_statique` | Parchemin de Rune : Orbe Statique | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_ordre_de_charge` | Parchemin de Rune : Ordre de Charge | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_ordre_de_tir` | Parchemin de Rune : Ordre de Tir | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_pacte_de_sang` | Parchemin de Rune : Pacte de Sang | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_pas_de_l_ombre` | Parchemin de Rune : Pas de l'Ombre | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_pas_du_rodeur` | Parchemin de Rune : Pas du Rôdeur | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_peau_d_airain` | Parchemin de Rune : Peau d'Airain | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_petrification` | Parchemin de Rune : Pétrification | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_phylactere` | Parchemin de Rune : Phylactère | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_piege_a_collet` | Parchemin de Rune : Piège à Collet | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_pierre_philosophale` | Parchemin de Rune : Pierre Philosophale | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_pilier_ascendant` | Parchemin de Rune : Pilier Ascendant | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_pilier_du_monde` | Parchemin de Rune : Pilier du Monde | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_plan_architecte` | Parchemin de Rune : Plan d'Architecte | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_pluie_celeste` | Parchemin de Rune : Pluie Céleste | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_pluie_cometes` | Parchemin de Rune : Pluie de Comètes | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_pluie_d_or` | Parchemin de Rune : Pluie d'Or | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_pluie_de_fleches` | Parchemin de Rune : Pluie de Flèches | Commun |  | 300 | 3 or | fixé | E |
+| `rune_page_point_faible` | Parchemin de Rune : Point Faible | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_poison_imbue` | Parchemin de Rune : Impregnation Toxique | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_pont_bifrost` | Parchemin de Rune : Pont du Bifröst | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `rune_page_porte_mondes` | Parchemin de Rune : Porte des Mondes | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `rune_page_porte_niflheim` | Parchemin de Rune : Porte de Niflheim | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_pot_de_vin` | Parchemin de Rune : Pot-de-Vin | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_presage` | Parchemin de Rune : Présage | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_prescience` | Parchemin de Rune : Prescience | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_priere_du_matin` | Parchemin de Rune : Prière du Matin | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_prison_de_glace` | Parchemin de Rune : Prison de Glace | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_projection_astrale` | Parchemin de Rune : Projection Astrale | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_prophetie` | Parchemin de Rune : Prophétie | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `rune_page_puits_d_ames` | Parchemin de Rune : Puits d'Âmes | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_puits_gravitationnel` | Parchemin de Rune : Puits Gravitationnel | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_quatre_cavaliers` | Parchemin de Rune : Quatre Cavaliers | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_racines` | Parchemin de Rune : Racines | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_rafale_du_ranger` | Parchemin de Rune : Rafale du Ranger | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_rayon_arcanique` | Parchemin de Rune : Rayon Arcanique | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_rayon_celeste` | Parchemin de Rune : Rayon Céleste | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_recit_heroique` | Parchemin de Rune : Récit Héroïque | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_reecriture` | Parchemin de Rune : Réécriture | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_reflexion` | Parchemin de Rune : Réflexion | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_refrain_du_voyageur` | Parchemin de Rune : Refrain du Voyageur | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_regard_du_faucon` | Parchemin de Rune : Regard du Faucon | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_reglement_de_comptes` | Parchemin de Rune : Règlement de Comptes | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_regne_de_l_ombre` | Parchemin de Rune : Règne de l'Ombre | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_regne_sauvage` | Parchemin de Rune : Règne Sauvage | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_releve_des_morts` | Parchemin de Rune : Relève des Morts | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_relique` | Parchemin de Rune : Relique | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_rempart` | Parchemin de Rune : Rempart | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_renommee_legendaire` | Parchemin de Rune : Renommée Légendaire | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_reperage` | Parchemin de Rune : Repérage | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_repli_sylvestre` | Parchemin de Rune : Repli Sylvestre | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_resurrection` | Parchemin de Rune : Résurrection | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_retour_en_arriere` | Parchemin de Rune : Retour en Arrière | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_reveil_gaia` | Parchemin de Rune : Réveil de Gaïa | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `rune_page_revelation` | Parchemin de Rune : Révélation | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_royaume_d_ombre` | Parchemin de Rune : Royaume d'Ombre | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_ruee` | Parchemin de Rune : Ruée | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_sables_mouvants` | Parchemin de Rune : Sables Mouvants | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_sablier_chronos` | Parchemin de Rune : Sablier de Chronos | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_saccage` | Parchemin de Rune : Saccage | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_sacrifice` | Parchemin de Rune : Sacrifice | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_saga_de_guerre` | Parchemin de Rune : Saga de Guerre | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_saltos` | Parchemin de Rune : Saltos | Commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_salve_arcanique` | Parchemin de Rune : Salve Arcanique | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_sanctuaire_apollon` | Parchemin de Rune : Sanctuaire d'Apollon | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_sanctuaire_des_betes` | Parchemin de Rune : Sanctuaire des Bêtes | Unique |  | **à fixer** |  | à fixer | E |
 | `rune_page_sanctuaire_mineur` | Parchemin de Rune : Sanctuaire Mineur | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_sanctuaire_taranis` | Parchemin de Rune : Sanctuaire de Taranis | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `rune_page_sansvisage` | Parchemin de Rune : Sans Visage | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_savoir_accelere` | Parchemin de Rune : Savoir Accéléré | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_sceau_du_templier` | Parchemin de Rune : Sceau du Templier | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_sculpteur_de_glace` | Parchemin de Rune : Sculpteur de Glace | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_sentence` | Parchemin de Rune : Sentence | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_sentencesilencieuse` | Parchemin de Rune : Sentence Silencieuse | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_sentier_d_hiver` | Parchemin de Rune : Sentier d'Hiver | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `rune_page_sentinelle_de_givre` | Parchemin de Rune : Sentinelle de Givre | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_serenade` | Parchemin de Rune : Sérénade | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_serres_aveuglantes` | Parchemin de Rune : Serres Aveuglantes | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_shuriken` | Parchemin de Rune : Shurikens | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_silence_neant` | Parchemin de Rune : Silence du Néant | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `rune_page_soin_mineur` | Parchemin de Rune : Soin Mineur | Commun |  | 300 | 3 or | fixé | E |
+| `rune_page_soins_de_campagne` | Parchemin de Rune : Soins de Campagne | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_supercellule` | Parchemin de Rune : Supercellule | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_supernova` | Parchemin de Rune : Supernova | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `rune_page_surregime` | Parchemin de Rune : Surrégime | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_taille_croisee` | Parchemin de Rune : Taille Croisée | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_taxe_de_sang` | Parchemin de Rune : Taxe de Sang | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_telekinesie` | Parchemin de Rune : Télékinésie | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `rune_page_tempete_feuilles` | Parchemin de Rune : Tempête de Feuilles | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `rune_page_tir_de_tete` | Parchemin de Rune : Tir de Tête | Rare |  | **à fixer** |  | à fixer | E |
+| `rune_page_tir_du_jugement` | Parchemin de Rune : Tir du Jugement | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_tir_impossible` | Parchemin de Rune : Tir Impossible | Légendaire |  | **à fixer** |  | à fixer | E |
+| `rune_page_tir_perforant` | Parchemin de Rune : Tir Perforant | Commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_totems_bestiaux` | Parchemin de Rune : Totems Bestiaux | Épique |  | **à fixer** |  | à fixer | E |
 | `rune_page_tourbillon_acier` | Parchemin de Rune : Tourbillon d'Acier | Peu commun |  | **à fixer** |  | à fixer | E |
+| `rune_page_tourelle` | Parchemin de Rune : Tourelle | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_transformation_arme` | Parchemin de Rune : Transformation d'Arme | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `rune_page_traque` | Parchemin de Rune : Traque | Rare |  | **à fixer** |  | à fixer | E |
 | `rune_page_tremblement_tectonique` | Parchemin de Rune : Tremblement Tectonique | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `rune_page_veille` | Parchemin de Rune : Veille | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_venin_royal` | Parchemin de Rune : Venin Royal | Unique |  | **à fixer** |  | à fixer | E |
+| `rune_page_verbe_tonnant` | Parchemin de Rune : Verbe Tonnant | Épique |  | **à fixer** |  | à fixer | E |
+| `rune_page_verdict_noir` | Parchemin de Rune : Verdict Noir | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_voile_de_fumee` | Parchemin de Rune : Voile de Fumée | Commun |  | 300 | 3 or | fixé | E |
 | `rune_page_voile_nyx` | Parchemin de Rune : Trône du Néant Éternel | Divin |  | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `rune_page_voix_du_continent` | Parchemin de Rune : Voix du Continent | Légendaire |  | **à fixer** |  | à fixer | E |
 | `rune_page_volee` | Parchemin de Rune : Volée | Peu commun |  | **à fixer** |  | à fixer | E |
 | `rune_page_wind_strike` | Parchemin de Rune : Frappe du Vent | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `rune_page_wyverne_de_guerre` | Parchemin de Rune : Wyverne de Guerre | Unique |  | **à fixer** |  | à fixer | E |
+| `Rune_PasDeLOmbre` | Rune du Pas de l'Ombre | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_PasDuRodeur` | Rune du Pas du Rôdeur | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_PasLeger` | Rune du Pas léger | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_PasMilleReflets` | Rune du Pas des Mille Reflets | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_PaumeDragonRevenant` | Rune de la Paume du Dragon Revenant | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_PaumeKi` | Rune de la Paume de Ki | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_PaumeOmbreSanglante` | Rune de la Paume de l'Ombre Sanglante | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_PeauDAirain` | Rune de la Peau d'Airain | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_Petrification` | Rune de la Pétrification | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_PhenixDevoreurCiel` | Rune du Phénix Dévoreur de Ciel | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_Phylactere` | Rune du Phylactère | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_PiedQilin` | Rune du Pied du Qilin | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_PiegeACollet` | Rune du Piège à Collet | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_PierrePhilosophale` | Rune de la Pierre Philosophale | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_PilierAscendant` | Rune du Pilier Ascendant | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_PilierDuMonde` | Rune du Pilier du Monde | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_PlanArchitecte` | Rune du Plan d'Architecte | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_PluieCeleste` | Rune de la Pluie Céleste | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_PluieCometes` | Rune de la Pluie de Comètes | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_PluieDeFleches` | Rune de Pluie de Flèches | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_PluieDOr` | Rune de la Pluie d'Or | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_PoingQilin` | Rune du Poing du Qilin | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_PointFaible` | Rune du Point Faible | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_PoisonImbue` | Imprégnation de poison | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_PontBifrost` | Rune du Pont du Bifröst | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Rune_PorteMondes` | Rune de la Porte des Mondes | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_PorteNiflheim` | Rune de la Porte de Niflheim | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_PotDeVin` | Rune du Pot-de-Vin | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_Presage` | Rune du Présage | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Prescience` | Rune de Prescience | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_PriereDuMatin` | Rune de la Prière du Matin | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_PrisonDeGlace` | Rune de la Prison de Glace | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_ProjectionAstrale` | Rune de Projection Astrale | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_ProjectionEpeeAura` | Rune de la Projection d'épée d'Aura | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_Prophetie` | Rune de la Prophétie | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_PuitsDAmes` | Rune du Puits d'Âmes | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_PuitsGravitationnel` | Rune du Puits Gravitationnel | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_QuatreCavaliers` | Rune des Quatre Cavaliers | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Racines` | Rune des Racines | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_RafaleDuRanger` | Rune de la Rafale du Ranger | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_RayonArcanique` | Rune du Rayon Arcanique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_RayonCeleste` | Rune du Rayon Céleste | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_RecitHeroique` | Rune du Récit Héroïque | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_Reecriture` | Rune de la Réécriture | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_Reflexion` | Rune de la Réflexion | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_RefrainDuVoyageur` | Rune du Refrain du Voyageur | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_RegardDuFaucon` | Rune du Regard du Faucon | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_ReglementDeComptes` | Rune du Règlement de Comptes | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_RegneDeLOmbre` | Rune du Règne de l'Ombre | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_RegneSauvage` | Rune du Règne Sauvage | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_ReleveDesMorts` | Rune de la Relève des Morts | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_Relique` | Rune de la Relique | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_Rempart` | Rune du Rempart | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_RempartDeGivre` | Rune du Rempart de Givre | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_RenforcementCorps` | Rune du Renforcement corporel | Peu commun | 25 | 800 | 8 or | fixé | E |
+| `Rune_RenommeeLegendaire` | Rune de la Renommée Légendaire | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_Reperage` | Rune du Repérage | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_RepliSylvestre` | Rune du Repli Sylvestre | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_Resurrection` | Rune de la Résurrection | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_RetourEnArriere` | Rune du Retour en Arrière | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_ReveilGaia` | Rune du Réveil de Gaïa | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
 | `Rune_Revelation` | Rune de la Révélation | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_RouteDeLaSoie` | Rune de la Route de la Soie | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_RoyaumeDOmbre` | Rune du Royaume d'Ombre | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_Ruee` | Rune de Ruée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_RugissementDragonRevenant` | Rune du Rugissement du Dragon Revenant | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_SablesMouvants` | Rune des Sables Mouvants | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_SablierChronos` | Rune du Sablier de Chronos | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_Saccage` | Rune du Saccage | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_Sacrifice` | Rune du Sacrifice | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_SagaDeGuerre` | Rune de la Saga de Guerre | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_Saltos` | Rune des Saltos | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Rune_SalveArcanique` | Rune de la Salve Arcanique | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_SanctuaireApollon` | Rune du Sanctuaire d'Apollon | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_SanctuaireDesBetes` | Rune du Sanctuaire des Bêtes | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_SanctuaireMineur` | Rune du Sanctuaire Mineur | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_SanctuaireTaranis` | Rune du Sanctuaire de Taranis | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_SangSauvage` | Rune du Sang Sauvage | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_SansVisage` | Rune Sans Visage | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_SavoirAccelere` | Rune du Savoir Accéléré | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_SceauDeuxLunes` | Rune du Sceau des Deux Lunes | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_SceauDuTemplier` | Rune du Sceau du Templier | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_SceauEspace` | Rune du Sceau de l'Espace | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_SceauVisageDemon` | Rune du Sceau du Visage Démoniaque | Unique | 75 | **à fixer** |  | à fixer | E |
 | `Rune_SculpteurDeGlace` | Rune du Sculpteur de Glace | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_SensMartial` | Rune du Sens martial | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_Sentence` | Rune de la Sentence | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_SentenceSilencieuse` | Rune Sentence Silencieuse | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_SentierDHiver` | Rune du Sentier d'Hiver | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
 | `Rune_SentinelleDeGivre` | Rune de la Sentinelle de Givre | Rare | 40 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_Serenade` | Rune de la Sérénade | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_SerresAveuglantes` | Rune des Serres Aveuglantes | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_Shuriken` | Rune des Shurikens | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_SilenceNeant` | Rune du Silence du Néant | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_SoinMineur` | Rune de Soin Mineur | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_SoinsDeCampagne` | Rune des Soins de Campagne | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_Supercellule` | Rune de la Supercellule | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Supernova` | Rune de la Supernova | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_Surregime` | Rune du Surrégime | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_TailleCroisee` | Rune de Taille Croisée | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_TaxeDeSang` | Rune de la Taxe de Sang | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Telekinesie` | Rune de Télékinésie | Épique | 60 | 8 000 | 8 diamants | fixé | E |
 | `Rune_TempeteFeuilles` | Rune de la Tempête de Feuilles | Épique | 60 | 8 000 | 8 diamants | fixé | E |
+| `Rune_TirDeTete` | Rune du Tir de Tête | Rare | 40 | **à fixer** |  | à fixer | E |
+| `Rune_TirDuJugement` | Rune du Tir du Jugement | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_TirImpossible` | Rune du Tir Impossible | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_TirPerforant` | Rune du Tir Perforant | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Rune_TotemsBestiaux` | Rune des Totems Bestiaux | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_ToucherDevorant` | Rune du Toucher Dévorant | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_TourbillonAcier` | Rune de Tourbillon d'Acier | Peu commun | 25 | **à fixer** |  | à fixer | E |
+| `Rune_Tourelle` | Rune de la Tourelle | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_TransformationArme` | Rune de Transformation d'Arme | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `Rune_TransformationHwakyung` | Rune de la Transformation Hwakyung | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Rune_Traque` | Rune de la Traque | Rare | 40 | **à fixer** |  | à fixer | E |
 | `Rune_TremblementTectonique` | Rune du Tremblement Tectonique | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
+| `Rune_TributMarquis` | Rune du Tribut du Marquis | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_UniteCielTerre` | Rune de l'Unité du Ciel et de la Terre | Légendaire | 90 | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `Rune_Veille` | Rune de la Veille | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_VeninRoyal` | Rune du Venin Royal | Unique | 75 | **à fixer** |  | à fixer | E |
+| `Rune_VerbeTonnant` | Rune du Verbe Tonnant | Épique | 60 | **à fixer** |  | à fixer | E |
+| `Rune_VerdictNoir` | Rune du Verdict Noir | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Rune_VoileDeFer` | Rune du Voile de Fer | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_VoileDeFumee` | Rune du Voile de Fumée | Commun | 10 | 300 | 3 or | fixé | E |
+| `Rune_VoileFleurs` | Rune du Voile des Fleurs Flottantes | Épique | 60 | **à fixer** |  | à fixer | E |
 | `Rune_VoileNyx` | Rune du Trône du Néant Éternel | Divin | 100 | 1 500 000 | 1 impériale 5 astrales | fixé | E |
+| `Rune_VoixDuContinent` | Rune de la Voix du Continent | Légendaire | 90 | **à fixer** |  | à fixer | E |
 | `Rune_Volee` | Rune de Volée | Peu commun | 25 | **à fixer** |  | à fixer | E |
 | `Rune_VolEpeeKi` | Rune du Vol sur épée de Ki | Unique | 75 | 30 000 | 3 zéniths | fixé | E |
 | `Rune_WindStrike` | Frappe de vent | Rare | 10 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Rune_WyverneDeGuerre` | Rune de la Wyverne de Guerre | Unique | 75 | **à fixer** |  | à fixer | E |
 | `skill_page_absolute_supremacy` | Puissance Débordante : Suprématie Absolue (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_abyss_blade` | Entaille Profonde : Lame de l'Abîme (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_acrobatic_poise` | Souplesse : Souplesse Acrobatique (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -3894,6 +5150,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_astral_cloak` | Voile Mystique : Cape Astrale (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_awakened_mind` | Esprit Éveillé (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_axe_mastery` | Maîtrise de la Hache (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_azure_flame_1` | Flamme Azur Primordiale : Étincelle Azur (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_azure_flame_2` | Flamme Azur Primordiale : Flamme Pâle (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_azure_flame_3` | Flamme Azur Primordiale : Flamme Bleue (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_azure_flame_4` | Flamme Azur Primordiale : Flamme Azur (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_azure_flame_5` | Flamme Azur Primordiale : Flamme Céleste (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_azure_flame_6` | Flamme Azur Primordiale : Flamme Primordiale (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_backstab_3` | Coup dans le Dos : Poignard Fantôme (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_backstab_5` | Coup dans le Dos : Assassinat (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_backstab_6` | Coup dans le Dos : Main de l'Ombre (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
@@ -3907,6 +5169,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_berserker_blood_6` | Sang du Berserker : Furie Immortelle (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_berserker_swiftness` | Élan du Chasseur : Ruée Sauvage (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_blood_frenzy` | Vigueur Combative : Frénésie Sanguinaire (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_blood_heart_1` | Cœur de Sang : Sang Chaud (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_blood_heart_2` | Cœur de Sang : Sang Vif (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_blood_heart_3` | Cœur de Sang : Sang Avide (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_blood_heart_4` | Cœur de Sang : Cœur Rouge (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_blood_heart_5` | Cœur de Sang : Cœur Pourpre (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_blood_heart_6` | Cœur de Sang (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_blood_hunt` | Traque : Traque Sanguinaire (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_bloodthirst_1` | Soif de Sang : Goût du Sang (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_bloodthirst_2` | Soif de Sang (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
@@ -3982,6 +5250,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_defiant_gaze_5` | Regard du Défi : Sans Peur (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_defiant_gaze_6` | Regard du Défi (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_demigod_swiftness` | Élan du Chasseur : Élan Foudroyant (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_demon_body_1` | Raffinement du Corps Démoniaque : Corps Trempé (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_demon_body_2` | Raffinement du Corps Démoniaque : Corps Raffiné (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_demon_body_3` | Raffinement du Corps Démoniaque : Os Démoniaques (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_demon_body_4` | Raffinement du Corps Démoniaque : Chair Démoniaque (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_demon_body_5` | Raffinement du Corps Démoniaque : Corps Démoniaque (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_demon_body_6` | Raffinement du Corps Démoniaque : Corps du Démon Céleste (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_destiny_strike` | Frappe Chanceuse : Frappe du Destin (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
 | `skill_page_detection_of_vital_points` | Coup dans le Dos : Ombre Mortelle (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_diamond_body` | Corps Robuste : Corps de Diamant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
@@ -4003,6 +5277,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_dodge_recovery_6` | Second Élan : Élan Vital (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_dragon_blood` | Sang Vital : Sang de Dragon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_dragon_lungs` | Souffle Inépuisable : Poumons de Dragon (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_dragon_scales_1` | Armure d'Écailles du Dragon : Peau Rêche (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_dragon_scales_2` | Armure d'Écailles du Dragon : Écailles Naissantes (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_dragon_scales_3` | Armure d'Écailles du Dragon : Écailles de Cuivre (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_dragon_scales_4` | Armure d'Écailles du Dragon : Écailles d'Or (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_dragon_scales_5` | Armure d'Écailles du Dragon : Écailles Inversées (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_dragon_scales_6` | Armure d'Écailles du Dragon : Armure du Dragon (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_dragon_slayer_guard` | Garde du Chasseur : Garde du Tueur de Dragon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_dragon_spear_mastery` | Maîtrise de la Lance : Maîtrise de la Lance Dragon (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_duelist_1` | Duelliste : Bretteur (Commun) | Commun |  | 300 | 3 or | fixé | E |
@@ -4119,6 +5399,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_heart_of_iron` | Cœur de Chêne : Coeur de Fer (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_heart_of_oak` | Cœur de Chêne : Coeur de Chêne (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_heart_of_steel` | Cœur de Chêne : Coeur d'Acier (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_heavenly_demon_art_1` | Grande Transformation du Démon Céleste : Souffle Démoniaque (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_heavenly_demon_art_2` | Grande Transformation du Démon Céleste : Veine Démoniaque (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_heavenly_demon_art_3` | Grande Transformation du Démon Céleste : Cœur Démoniaque (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_heavenly_demon_art_4` | Grande Transformation du Démon Céleste : Transformation Démoniaque (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_heavenly_demon_art_5` | Grande Transformation du Démon Céleste : Démon Éveillé (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_heavenly_demon_art_6` | Grande Transformation du Démon Céleste : Démon Céleste (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_heavy_armor_1` | Armure Lourde : Porteur de Mailles (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_heavy_armor_2` | Armure Lourde : Fantassin (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_heavy_armor_3` | Armure Lourde : Cuirassier (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -4235,6 +5521,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_purification_4` | Sang Pur : Antidote Vivant (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_purification_5` | Sang Pur : Sang Sacré (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
 | `skill_page_purification_6` | Sang Pur : Pureté Absolue (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_qilin_force_1` | Force du Qilin : Poing Ferme (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_qilin_force_2` | Force du Qilin : Poing de Pierre (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_qilin_force_3` | Force du Qilin : Poing de Fer (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_qilin_force_4` | Force du Qilin : Poing de Bronze (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_qilin_force_5` | Force du Qilin : Poing du Qilin (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_qilin_force_6` | Force du Qilin (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_quick_reflexes_1` | Réflexes Aiguisés : Vif (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_quick_reflexes_2` | Réflexes Aiguisés : Prompt (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_quick_reflexes_3` | Réflexes Aiguisés : Alerte (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -4322,6 +5614,12 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_suppleness` | Souplesse : Souplesse d'Eldanior (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_survival_instinct` | Instinct de Survie (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_survivor_spirit` | Second Souffle : Esprit du Survivant (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_sword_heart_1` | Cœur d'Épée : Lame Docile (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_sword_heart_2` | Cœur d'Épée : Lame Fidèle (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_sword_heart_3` | Cœur d'Épée : Lame Vivante (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_sword_heart_4` | Cœur d'Épée : Lame Sœur (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_sword_heart_5` | Cœur d'Épée : Lame de l'Âme (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_sword_heart_6` | Cœur d'Épée (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_sword_mastery` | Maîtrise de l'Épée (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
 | `skill_page_tenacity` | Ténacité (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_tenacity adaptive_shield pain_tolerance hardening steel_nerves robust_constitution life_force vital_blood heart_of_oak perseverance` | server.items.skill_page_tenacity adaptive_shield pain_tolerance hardening steel_nerves robust_constitution life_force vital_blood heart_of_oak perseverance.name | Commun |  | 300 | 3 or | fixé | E |
@@ -4340,6 +5638,18 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `skill_page_treasure_hunter` | Chasseur de Trésors (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_troll_blood` | Régénération Cellulaire : Sang de Troll (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_true_sight` | Érudit : Sage (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_two_souls_1` | Art des Deux Âmes : Âme Double (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_two_souls_2` | Art des Deux Âmes : Âme Jumelle (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_two_souls_3` | Art des Deux Âmes : Âme Sœur (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_two_souls_4` | Art des Deux Âmes : Seconde Âme (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_two_souls_5` | Art des Deux Âmes : Âme Gardienne (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_two_souls_6` | Art des Deux Âmes : Deux Âmes (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
+| `skill_page_tyrant_body_1` | Corps du Tyran Impérial : Corps Robuste (Commun) | Commun |  | 300 | 3 or | fixé | E |
+| `skill_page_tyrant_body_2` | Corps du Tyran Impérial : Corps d'Airain (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
+| `skill_page_tyrant_body_3` | Corps du Tyran Impérial : Corps Doré (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
+| `skill_page_tyrant_body_4` | Corps du Tyran Impérial : Corps Royal (Épique) | Épique |  | 8 000 | 8 diamants | fixé | E |
+| `skill_page_tyrant_body_5` | Corps du Tyran Impérial : Corps Impérial (Unique) | Unique |  | 30 000 | 3 zéniths | fixé | E |
+| `skill_page_tyrant_body_6` | Corps du Tyran Impérial : Corps du Tyran (Légendaire) | Légendaire |  | 150 000 | 1 astrale 5 zéniths | fixé | E |
 | `skill_page_unbending_soul_1` | Âme Inflexible : Âme Têtue (Commun) | Commun |  | 300 | 3 or | fixé | E |
 | `skill_page_unbending_soul_2` | Âme Inflexible : Âme Fière (Inhabituel) | Peu commun |  | 800 | 8 or | fixé | E |
 | `skill_page_unbending_soul_3` | Âme Inflexible (Rare) | Rare |  | 2 500 | 2 diamants 5 or | fixé | E |
@@ -5506,10 +6816,110 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 <a id="fam-divers"></a>
 ## Divers
 
-### Sans recette — prix fixés (86)
+### Sans recette — prix fixés (285)
 
 | ID | Nom | Qualité | Niv. | Prix | En pièces | Source | O |
 |---|---|---|---:|---:|---|---|---|
+| `Bijou_Bague_Amethyste_Reveuse` | Améthyste Rêveuse | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Apprenti` | Bague de l'Apprenti | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Bourreau` | Anneau du Bourreau | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Braise` | Anneau de Braise | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Chasseresse` | Bague de la Chasseresse | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Chasseur` | Anneau du Chasseur | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Chevaliere_Fortune` | Chevalière de la Bonne Fortune | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Couronne_Dieux` | Couronne des Dieux | Divin | 600 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Couronne_Prince` | Couronne du Prince | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Croissant_Assassin` | Croissant de l'Assassin | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Cuivre` | Anneau de Cuivre | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Emeraude_Vive` | Émeraude Vive | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Empereur` | Anneau de l'Empereur | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Etain` | Anneau d'Étain | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Eternite` | Anneau de l'Éternité | Divin | 600 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Etoile_Berger` | Étoile du Berger | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Etoile_Filante` | Étoile Filante | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Etoile_Polaire` | Étoile Polaire | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Fer_Forge` | Anneau de Fer Forgé | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Flamme_Bougie` | Flamme de Bougie | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Flamme_Primordiale` | Flamme Primordiale | Divin | 600 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Flamme_Vive` | Flamme Vive | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Fleur_Champs` | Bague Fleur des Champs | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Fleur_Eternelle` | Fleur Éternelle | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Gardien` | Anneau du Gardien | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Givre_Eternel` | Bague du Givre Éternel | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Grain_Ambre` | Bague au Grain d'Ambre | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Jaspe` | Anneau de Jaspe | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Jumeaux` | Anneau des Jumeaux | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Lion_Solaire` | Anneau du Lion Solaire | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Lotus` | Fleur de Lotus | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Mage_Errant` | Bague du Mage Errant | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Navigateur` | Étoile du Navigateur | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Ombre_Lumiere` | Anneau d'Ombre et de Lumière | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Os` | Anneau d'Os | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Perle_Simple` | Bague à la Perle | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Perle_Sirene` | Perle de Sirène | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Petite_Couronne` | Petite Couronne | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Pirate` | Bague du Pirate | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Roi_Ossements` | Sceau du Roi des Ossements | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Rubis_Ardent` | Rubis Ardent | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Rubis_Sang` | Rubis de Sang | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Saphir_Calme` | Saphir du Calme | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Saphir_Glacier` | Saphir du Glacier | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Topaze` | Bague de Topaze | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Tresse_Marin` | Tresse du Marin | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Triple_Arcane` | Triple Pierre Arcanique | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Triple_Sorcier` | Triple Sceau du Sorcier | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Trois_Elements` | Anneau des Trois Éléments | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Bague_Vipere` | Bague de la Vipère | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Ambre_Ancien` | Amulette d'Ambre Ancien | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Braise_Foyer` | Braise du Foyer | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Clef_Cachots` | Clé des Cachots | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Clef_Rouillee` | Clé Rouillée | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Clef_Royaume` | Clé du Royaume | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Clef_Sanctuaire` | Clé du Sanctuaire | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Coeur_Glace` | Cœur de Glace | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Coeur_Golem` | Cœur de Golem | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Coeur_Rubis` | Cœur de Rubis | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Coeur_Tempete` | Cœur de la Tempête | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Coeur_Titan` | Cœur du Titan | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Coquillages` | Collier de Coquillages | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Crane_Corbeau` | Petit Crâne de Corbeau | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Crane_Liche` | Crâne de la Liche | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Crane_Necromancien` | Crâne du Nécromancien | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Croc_Hurleur` | Collier du Croc Hurleur | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Croissant_Argent` | Croissant d'Argent | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Croissant_Deesse_Lune` | Croissant de la Déesse Lune | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Croissant_Nuit` | Croissant de la Nuit | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Emeraude_Druide` | Émeraude du Druide | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Fer_Beni` | Collier de Fer Béni | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Flamme_Eternelle` | Flamme Éternelle | Divin | 600 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Flamme_Forge` | Flamme de la Forge | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Flamme_Pure` | Flamme Pure | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Fleur_Givre` | Fleur de Givre | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Fleur_Sang` | Fleur de Sang | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Fleur_Sechee` | Collier de Fleur Séchée | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Goutte_Miel` | Goutte de Miel | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Jade_Purificateur` | Collier de Jade Purificateur | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Larme_Deesse` | Larme de la Déesse | Divin | 600 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Larme_Ocean` | Larme de l'Océan | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Oeil_Createur` | Œil du Créateur | Divin | 600 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Oeil_Dragon` | Œil du Dragon | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Oeil_Hibou` | Œil du Hibou | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Oeil_Serpent` | Œil du Serpent | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Os_Grave` | Pendentif d'Os Gravé | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Perle_Abysses` | Perle des Abysses | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Perle_Riviere` | Collier de Perle de Rivière | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Perles_Noires` | Collier de Perles Noires | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Pierre_Lune` | Pierre de Lune Pâle | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Plaque_Soldat` | Plaque du Soldat | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Plume_Corbeau` | Talisman de la Plume de Corbeau | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Plume_Phenix` | Plume du Phénix | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Plume_Pie` | Plume de Pie | Commun | 10 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Rune_Garde` | Rune de Garde | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Rune_Sylvestre` | Rune Sylvestre | Unique | 260 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Rune_Tonnerre` | Rune du Tonnerre | Épique | 150 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Saphir_Marin` | Saphir du Marin | Rare | 60 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Sceau_Astral` | Collier du Sceau Astral | Légendaire | 400 | **à fixer** |  | à fixer | E |
+| `Bijou_Collier_Voyageur` | Pendentif du Voyageur | Commun | 10 | **à fixer** |  | à fixer | E |
 | `Coffer_Key` | Clé du Voile | Épique | 51 | 3 000 | 3 diamants | fixé | V |
 | `Dead_Fish` | Poisson mort |  |  | 50 | 5 argent | fixé | V |
 | `Eldanior_Cle_Boss_A` | Clé de Boss - Rang A | Épique | 500 | 4 000 | 4 diamants | fixé | E |
@@ -5531,27 +6941,93 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Cle_Famille_Valmontis` | Clé du Trésor - Valmontis | Légendaire | 300 | 100 000 | 1 astrale | fixé | E |
 | `Eldanior_Cle_Famille_Warbane` | Clé du Trésor - Warbane | Légendaire | 300 | 100 000 | 1 astrale | fixé | E |
 | `Eldanior_Cle_Famille_Zippel` | Clé du Trésor - Zippel | Légendaire | 300 | 100 000 | 1 astrale | fixé | E |
+| `Eldanior_Elixir_EncensApaisant` | Encens Apaise-l'Esprit | Commun | 5 | 80 | 8 argent | fixé | E |
+| `Eldanior_Elixir_EncensLotus` | Encens du Lotus | Rare | 30 | 600 | 6 or | fixé | E |
+| `Eldanior_Elixir_JadeFuite` | Jade de Fuite | Épique | 50 | 3 000 | 3 diamants | fixé | E |
+| `Eldanior_Elixir_PoudreCinqVenins` | Poudre des Cinq Venins | Rare | 30 | 600 | 6 or | fixé | E |
+| `Eldanior_Elixir_RoseeLune` | Rosée de Lune | Rare | 30 | 300 | 3 or | fixé | E |
+| `Eldanior_Elixir_SouffleDragon` | Pilule du Souffle du Dragon | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Eldanior_Elixir_TalismanGarde` | Talisman de Garde | Rare | 30 | 500 | 5 or | fixé | E |
+| `Eldanior_Elixir_VerSerment` | Ver du Serment | Unique | 70 | 25 000 | 2 zéniths 5 diamants | fixé | E |
+| `Eldanior_Elixir_VinCentFruits` | Vin des Cent Fruits | Rare | 30 | 250 | 2 or 5 argent | fixé | E |
 | `Eldanior_Faille_Scellee_D` | Faille scellée (rang D) | Peu commun | 150 | 15 000 | 1 zénith 5 diamants | fixé | E |
 | `Eldanior_Faille_Scellee_E` | Faille scellée (rang E) | Peu commun | 60 | 6 000 | 6 diamants | fixé | E |
 | `Eldanior_Faille_Scellee_F` | Faille scellée (rang F) | Commun | 10 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Herbe_ChampignonYin` | Champignon Yin des Neuf Ombres | Épique | 50 | 2 200 | 2 diamants 2 or | fixé | E |
+| `Eldanior_Herbe_FleurAutreRive` | Fleur de l'Autre Rive | Unique | 70 | 6 000 | 6 diamants | fixé | E |
+| `Eldanior_Herbe_FruitEspritRouge` | Fruit de l'Esprit Rouge | Rare | 30 | 350 | 3 or 5 argent | fixé | E |
+| `Eldanior_Herbe_Ginseng100` | Ginseng de 100 ans | Rare | 30 | 300 | 3 or | fixé | E |
+| `Eldanior_Herbe_Ginseng1000` | Ginseng millénaire | Unique | 70 | 9 000 | 9 diamants | fixé | E |
+| `Eldanior_Herbe_Ginseng10000` | Ginseng de dix mille ans | Légendaire | 90 | 40 000 | 4 zéniths | fixé | E |
+| `Eldanior_Herbe_Ginseng500` | Ginseng de 500 ans | Épique | 50 | 1 500 | 1 diamant 5 or | fixé | E |
+| `Eldanior_Herbe_GraineLotusDore` | Graine de Lotus Doré | Légendaire | 90 | 35 000 | 3 zéniths 5 diamants | fixé | E |
+| `Eldanior_Herbe_LingzhiPourpre` | Lingzhi Pourpre | Épique | 50 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Herbe_LotusNeiges` | Lotus des Neiges | Épique | 50 | 1 800 | 1 diamant 8 or | fixé | E |
+| `Eldanior_Herbe_RacineBodhi` | Racine de jade Bodhi | Légendaire | 90 | 15 000 | 1 zénith 5 diamants | fixé | E |
+| `Eldanior_Herbe_SangDeDragon` | Herbe Sang-de-Dragon | Rare | 30 | 450 | 4 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_BalayageDragonTempete` | Manuel secret de la voie martiale — Balayage du Dragon-Tempête | Rare | 24 | 650 | 6 or 5 argent | fixé | E |
 | `Eldanior_Manuel_Luo_CroissantKi` | Manuel secret du clan Setsuka — Croissant de Ki | Rare | 32 | 660 | 6 or 6 argent | fixé | E |
+| `Eldanior_Manuel_Luo_DoigtDeLaMort` | Manuel secret de la voie martiale — Doigt de la Mort | Rare | 28 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_DoigtTonnerre` | Manuel secret de la voie martiale — Doigt du Tonnerre | Peu commun | 15 | 200 | 2 or | fixé | E |
 | `Eldanior_Manuel_Luo_DomaineDivin` | Manuel secret de la voie martiale — Domaine Divin | Légendaire | 80 | 95 000 | 9 zéniths 5 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_DomaineEpee` | Manuel secret du clan Hanazakura — Domaine de l'Épée | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_EcaillesDOr` | Manuel secret de la voie martiale — Écailles d'Or | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_EmbrasementPourpre` | Manuel secret de la voie martiale — Embrasement Pourpre | Rare | 28 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_EnvolDragonDemoniaque` | Manuel secret de la voie martiale — Envol du Dragon Démoniaque | Rare | 22 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_EnvolExplosif` | Manuel secret de la voie martiale — Envol Explosif | Épique | 42 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_FlammeDoreeBruleCiel` | Manuel secret de la voie martiale — Flamme Dorée Brûle-Ciel | Unique | 55 | 15 000 | 1 zénith 5 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_FleurPrunier` | Manuel secret du clan Hanazakura — Fleur de Prunier | Unique | 50 | 15 000 | 1 zénith 5 diamants | fixé | E |
+| `Eldanior_Manuel_Luo_FormationQuatrePoints` | Manuel secret de la voie martiale — Formation des Quatre Points Cardinaux | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_FoudrePourpre` | Manuel secret de la voie martiale — Foudre Pourpre | Épique | 30 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_FrappeBriseCiel` | Manuel secret de la voie martiale — Frappe Brise-Ciel | Rare | 30 | 650 | 6 or 5 argent | fixé | E |
 | `Eldanior_Manuel_Luo_FrappeMeridiens` | Manuel secret du clan Sama — Frappe des Méridiens | Peu commun | 20 | 180 | 1 or 8 argent | fixé | E |
 | `Eldanior_Manuel_Luo_GardeFleuve` | Manuel secret du clan Setsuka — Garde du Fleuve | Rare | 25 | 620 | 6 or 2 argent | fixé | E |
+| `Eldanior_Manuel_Luo_GriffeDragonDevorant` | Manuel secret de la voie martiale — Griffe du Dragon Dévorant | Rare | 26 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_GriffeDragonSpectral` | Manuel secret de la voie martiale — Griffe du Dragon Spectral | Peu commun | 14 | 200 | 2 or | fixé | E |
+| `Eldanior_Manuel_Luo_HurlementDragonSpectral` | Manuel secret de la voie martiale — Hurlement du Dragon Spectral | Épique | 36 | 2 800 | 2 diamants 8 or | fixé | E |
 | `Eldanior_Manuel_Luo_IncarnationAme` | Manuel secret de la voie martiale — Incarnation de l'Âme | Légendaire | 90 | 90 000 | 9 zéniths | fixé | E |
 | `Eldanior_Manuel_Luo_KiEpee` | Manuel secret de la voie martiale — Ki de l'Épée | Rare | 20 | 600 | 6 or | fixé | E |
+| `Eldanior_Manuel_Luo_LamePerceBarriere` | Manuel secret de la voie martiale — Lame Perce-Barrière | Rare | 25 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_LamesDeSang` | Manuel secret de la voie martiale — Lames de Sang | Peu commun | 16 | 200 | 2 or | fixé | E |
+| `Eldanior_Manuel_Luo_LameVoute` | Manuel secret de la voie martiale — Lame de la Voûte | Unique | 55 | 15 000 | 1 zénith 5 diamants | fixé | E |
+| `Eldanior_Manuel_Luo_MainFantome` | Manuel secret de la voie martiale — Main Fantôme | Rare | 25 | 650 | 6 or 5 argent | fixé | E |
 | `Eldanior_Manuel_Luo_MeditationMartiale` | Manuel secret de la voie martiale — Méditation martiale | Rare | 20 | 600 | 6 or | fixé | E |
+| `Eldanior_Manuel_Luo_MoissonDeSang` | Manuel secret de la voie martiale — Moisson de Sang | Épique | 42 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_NeufFormesFleuve` | Manuel secret de la voie martiale — Neuf Formes du Fleuve | Épique | 38 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_OeilDuVide` | Manuel secret de la voie martiale — Œil du Vide | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_OmbreDeSang` | Manuel secret de la voie martiale — Ombre de Sang | Rare | 20 | 650 | 6 or 5 argent | fixé | E |
 | `Eldanior_Manuel_Luo_PasLeger` | Manuel secret de la voie martiale — Pas léger | Rare | 40 | 700 | 7 or | fixé | E |
+| `Eldanior_Manuel_Luo_PasMilleReflets` | Manuel secret de la voie martiale — Pas des Mille Reflets | Rare | 22 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_PaumeDragonRevenant` | Manuel secret de la voie martiale — Paume du Dragon Revenant | Rare | 28 | 650 | 6 or 5 argent | fixé | E |
 | `Eldanior_Manuel_Luo_PaumeKi` | Manuel secret du clan Sama — Paume de Ki | Commun | 12 | 56 | 5 argent 6 cuivres | fixé | E |
+| `Eldanior_Manuel_Luo_PaumeOmbreSanglante` | Manuel secret de la voie martiale — Paume de l'Ombre Sanglante | Rare | 24 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_PhenixDevoreurCiel` | Manuel secret de la voie martiale — Phénix Dévoreur de Ciel | Unique | 55 | 15 000 | 1 zénith 5 diamants | fixé | E |
+| `Eldanior_Manuel_Luo_PiedQilin` | Manuel secret de la voie martiale — Pied du Qilin | Rare | 26 | 650 | 6 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_PoingQilin` | Manuel secret de la voie martiale — Poing du Qilin | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
 | `Eldanior_Manuel_Luo_ProjectionEpeeAura` | Manuel secret de la voie martiale — Projection d'épée d'Aura | Épique | 60 | 3 200 | 3 diamants 2 or | fixé | E |
 | `Eldanior_Manuel_Luo_RenforcementCorps` | Manuel secret de la voie martiale — Renforcement corporel | Peu commun | 30 | 200 | 2 or | fixé | E |
+| `Eldanior_Manuel_Luo_RugissementDragonRevenant` | Manuel secret de la voie martiale — Rugissement du Dragon Revenant | Épique | 38 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_SangSauvage` | Manuel secret de la voie martiale — Sang Sauvage | Épique | 35 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_SceauDeuxLunes` | Manuel secret de la voie martiale — Sceau des Deux Lunes | Épique | 45 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Manuel_Luo_SceauEspace` | Manuel secret de la voie martiale — Sceau de l'Espace | Légendaire | 75 | 80 000 | 8 zéniths | fixé | E |
+| `Eldanior_Manuel_Luo_SceauVisageDemon` | Manuel secret de la voie martiale — Sceau du Visage Démoniaque | Unique | 52 | 15 000 | 1 zénith 5 diamants | fixé | E |
 | `Eldanior_Manuel_Luo_SensMartial` | Manuel secret de la voie martiale — Sens martial | Rare | 50 | 750 | 7 or 5 argent | fixé | E |
+| `Eldanior_Manuel_Luo_ToucherDevorant` | Manuel secret de la voie martiale — Toucher Dévorant | Légendaire | 70 | 80 000 | 8 zéniths | fixé | E |
 | `Eldanior_Manuel_Luo_TransformationHwakyung` | Manuel secret du clan Sama — Transformation Hwakyung | Légendaire | 60 | 80 000 | 8 zéniths | fixé | E |
 | `Eldanior_Manuel_Luo_UniteCielTerre` | Manuel secret du clan Hanazakura — Unité du Ciel et de la Terre | Légendaire | 70 | 85 000 | 8 zéniths 5 diamants | fixé | E |
+| `Eldanior_Manuel_Luo_VoileFleurs` | Manuel secret de la voie martiale — Voile des Fleurs Flottantes | Épique | 32 | 2 800 | 2 diamants 8 or | fixé | E |
 | `Eldanior_Manuel_Luo_VolEpeeKi` | Manuel secret de la voie martiale — Vol sur épée de Ki | Unique | 70 | 17 000 | 1 zénith 7 diamants | fixé | E |
+| `Eldanior_Mouvement_Eldanior_01` | Manuel de la maison Eldanior — Édit de la Couronne | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Frostguard_01` | Manuel de la maison Frostguard — Rempart de Givre | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Goldcrest_01` | Manuel de la maison Goldcrest — Lettre de Crédit | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Ironveil_01` | Manuel de la maison Ironveil — Voile de Fer | Épique | 40 | 600 | 6 or | fixé | E |
 | `Eldanior_Mouvement_Luo_01` | Manuel de la famille Luo — 1er Mouvement : Exécution Céleste | Rare | 20 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Runkandel_01` | Manuel de la maison Runkandel — Lame d'Aura Céleste | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Silkroad_01` | Manuel de la maison Silkroad — Route de la Soie | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Spellweave_01` | Manuel de la maison Spellweave — Fils d'Arcane | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Valmontis_01` | Manuel de la maison Valmontis — Tribut du Marquis | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Warbane_01` | Manuel de la maison Warbane — Cri des Cent Lames | Épique | 40 | 600 | 6 or | fixé | E |
+| `Eldanior_Mouvement_Zippel_01` | Manuel de la maison Zippel — Orbes des Sources | Épique | 40 | 600 | 6 or | fixé | E |
 | `Eldanior_Oeuf_Chat` | Œuf de Chat | Commun | 5 | 52 | 5 argent 2 cuivres | fixé | E |
 | `Eldanior_Oeuf_Cheval` | Œuf de Cheval | Peu commun | 10 | 160 | 1 or 6 argent | fixé | E |
 | `Eldanior_Oeuf_Chien` | Œuf de Chien | Commun | 5 | 52 | 5 argent 2 cuivres | fixé | E |
@@ -5572,6 +7048,24 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Oeuf_Renard` | Œuf de Renard roux | Commun | 5 | 52 | 5 argent 2 cuivres | fixé | E |
 | `Eldanior_Oeuf_Tigre` | Œuf de Tigre à dents de sabre | Épique | 18 | 2 400 | 2 diamants 4 or | fixé | E |
 | `Eldanior_Parchemin_Voie_Martiale` | Rouleau de la Voie Martiale | Épique | 40 | 2 800 | 2 diamants 8 or | fixé | E |
+| `Eldanior_Pilule_AmeNaissante` | Pilule de l'Âme Naissante | Légendaire | 90 | 12 000 | 1 zénith 2 diamants | fixé | E |
+| `Eldanior_Pilule_AtteinteCiel` | Pilule de l'Atteinte du Ciel | Unique | 70 | 6 000 | 6 diamants | fixé | E |
+| `Eldanior_Pilule_CondensationAme` | Pilule de Condensation de l'Âme | Unique | 70 | 8 000 | 8 diamants | fixé | E |
+| `Eldanior_Pilule_Dissimulation` | Pilule de Dissimulation du Souffle | Épique | 50 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Pilule_DragonYang` | Pilule du Dragon Yang | Commun | 5 | 50 | 5 argent | fixé | E |
+| `Eldanior_Pilule_EspritOriginel` | Pilule de l'Esprit Originel | Épique | 50 | 1 200 | 1 diamant 2 or | fixé | E |
+| `Eldanior_Pilule_EveilMeridiens` | Pilule d'Éveil des Méridiens | Épique | 50 | 1 800 | 1 diamant 8 or | fixé | E |
+| `Eldanior_Pilule_Fondation` | Pilule de Fondation | Rare | 30 | 500 | 5 or | fixé | E |
+| `Eldanior_Pilule_PhenixRenaissant` | Pilule du Phénix Renaissant | Légendaire | 90 | 25 000 | 2 zéniths 5 diamants | fixé | E |
+| `Eldanior_Pilule_PurificationMoelle` | Pilule de Purification de la Moelle | Légendaire | 90 | 30 000 | 3 zéniths | fixé | E |
+| `Eldanior_Pilule_RetourAme` | Pilule du Retour de l'Âme | Épique | 50 | 1 500 | 1 diamant 5 or | fixé | E |
+| `Eldanior_Pilule_RetourYang` | Pilule du Retour du Yang | Rare | 30 | 350 | 3 or 5 argent | fixé | E |
+| `Eldanior_Pilule_SangAile` | Pilule du Sang Ailé | Commun | 5 | 60 | 6 argent | fixé | E |
+| `Eldanior_Pilule_SangDragon` | Pilule du Sang de Dragon | Unique | 70 | 7 000 | 7 diamants | fixé | E |
+| `Eldanior_Pilule_SangSauvage` | Pilule du Sang Sauvage | Épique | 50 | 900 | 9 or | fixé | E |
+| `Eldanior_Pilule_TrempeOs` | Pilule de Trempe des Os | Épique | 50 | 2 000 | 2 diamants | fixé | E |
+| `Eldanior_Pilule_Yang` | Pilule Yang | Rare | 30 | 400 | 4 or | fixé | E |
+| `Eldanior_Pilule_Yin` | Pilule Yin | Rare | 30 | 400 | 4 or | fixé | E |
 | `Eldanior_Plaque_Luo_Clan_Hanazakura` | Plaque d'identification — Clan Hanazakura | Rare | 80 | 900 | 9 or | fixé | E |
 | `Eldanior_Plaque_Luo_Clan_Kage` | Plaque d'identification — Clan Kage | Rare | 80 | 900 | 9 or | fixé | E |
 | `Eldanior_Plaque_Luo_Clan_Sama` | Plaque d'identification — Clan Sama | Rare | 80 | 900 | 9 or | fixé | E |
@@ -5584,6 +7078,21 @@ Objets sans prix : ressource absente de `prix.json` (relancer avec `--init` pour
 | `Eldanior_Plaque_Luo_Seigneur` | Plaque d'identification — Seigneur | Épique | 250 | 4 000 | 4 diamants | fixé | E |
 | `Eldanior_Plaque_Luo_Visiteur` | Plaque d'identification — Visiteur (laissez-passer) | Peu commun | 20 | 500 | 5 or | fixé | E |
 | `Eldanior_Poche_Dimensionnelle` | Poche dimensionnelle | Épique | 1 | 10 000 000 | 10 impériales | fixé | E |
+| `Eldanior_Tresor_EcailleInversee` | Écaille Inversée | Légendaire | 90 | **à fixer** |  | à fixer | E |
+| `Eldanior_Tresor_Flamme_Epique` | Flamme spirituelle des eaux | Épique | 50 | 4 000 | 4 diamants | fixé | E |
+| `Eldanior_Tresor_Flamme_Legendaire` | Flamme spirituelle céleste | Légendaire | 90 | 40 000 | 4 zéniths | fixé | E |
+| `Eldanior_Tresor_Flamme_Rare` | Flamme spirituelle du serpent | Rare | 30 | 800 | 8 or | fixé | E |
+| `Eldanior_Tresor_Flamme_Unique` | Flamme spirituelle du rapace | Unique | 70 | 12 000 | 1 zénith 2 diamants | fixé | E |
+| `Eldanior_Tresor_LaitPierre` | Lait de Pierre Spirituelle | Épique | 50 | 2 500 | 2 diamants 5 or | fixé | E |
+| `Eldanior_Tresor_NoyauBete_1` | Noyau de bête (petit) | Commun | 5 | 20 | 2 argent | fixé | E |
+| `Eldanior_Tresor_NoyauBete_2` | Noyau de bête (moyen) | Peu commun | 15 | 120 | 1 or 2 argent | fixé | E |
+| `Eldanior_Tresor_NoyauBete_3` | Noyau de bête (grand) | Rare | 30 | 800 | 8 or | fixé | E |
+| `Eldanior_Tresor_NoyauBete_4` | Noyau de bête (ancien) | Épique | 50 | 4 000 | 4 diamants | fixé | E |
+| `Eldanior_Tresor_NoyauBete_5` | Noyau de bête (primordial) | Légendaire | 90 | 20 000 | 2 zéniths | fixé | E |
+| `Eldanior_Tresor_PierreSpirituelle_Basse` | Pierre spirituelle basse | Commun | 5 | 30 | 3 argent | fixé | E |
+| `Eldanior_Tresor_PierreSpirituelle_Haute` | Pierre spirituelle haute | Épique | 50 | 3 000 | 3 diamants | fixé | E |
+| `Eldanior_Tresor_PierreSpirituelle_Moyenne` | Pierre spirituelle moyenne | Rare | 30 | 300 | 3 or | fixé | E |
+| `Eldanior_Tresor_SangDragonOr` | Sang de Dragon d'Or | Légendaire | 90 | 30 000 | 3 zéniths | fixé | E |
 | `Kweebec_Ancient` | Vénérable Kweebec |  |  | 50 | 5 argent | fixé | V |
 | `Luo_Onguent_Cerisier` | Onguent de fleur de cerisier | Rare | 80 | 900 | 9 or | fixé | E |
 | `Luo_Onguent_Dragon` | Onguent du Dragon d'Or | Unique | 380 | 20 000 | 2 zéniths | fixé | E |
@@ -6387,168 +7896,367 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 | `Eldanior_MobHead_Zombie_Frost` | Zombie Frost | qualité Developer | E |
 | `Eldanior_MobHead_Zombie_Sand` | Zombie Sand | qualité Developer | E |
 | `Eldanior_MobHead_Zombie_Werewolf` | Zombie Werewolf | qualité Developer | E |
+| `Eldanior_Portail_Butin` | Portail du butin | qualité Technical | E |
 | `Eldanior_Portail_Hub` | Portail du Hub | bloc d'admin : portail de sortie du Hub (scripts/portail/gen_portail_hub.py), jamais vendu | E |
 | `Eldanior_Poste_PNJ` | Poste de PNJ | qualité Technical | E |
 | `Eldanior_Route_PNJ` | Balise de route de PNJ | qualité Technical | E |
 | `Eldanior_SkIcon_Rune_AbimeChaos` | Rune de l'Abîme du Chaos | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Abordage` | Rune de l'Abordage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AbsolutionDeLOmbre` | Rune de l'Absolution de l'Ombre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Accelerando` | Rune de l'Accelerando | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AgeDOr` | Rune de l'Âge d'Or | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AilesDechues` | Rune des Ailes Déchues | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AilesDeClarte` | Rune des Ailes de Clarté | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_AmesErrantes` | Rune des Âmes Errantes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AppelDeLaGuilde` | Rune de l'Appel de la Guilde | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ArkiesDomini` | Rune Arkies Domini | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ArmeBenie` | Rune de l'Arme Bénie | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ArmeeDesTombes` | Rune de l'Armée des Tombes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ArmeeSauvage` | Rune de l'Armée Sauvage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ArretDuTemps` | Rune de l'Arrêt du Temps | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AubeEternelle` | Rune de l'Aube Éternelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AugureFavorable` | Rune de l'Augure Favorable | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Aura` | Rune d'Aura | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AuraBlade` | Rune d'Aura Tranchante | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_AuraDeBraise` | Rune de l'Aura de Braise | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_AutoriteGravitationnelle` | Rune de l'Autorité Gravitationnelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_AvatarDeLArc` | Rune de l'Avatar de l'Arc | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_AvatarDragon` | Rune de l'Avatar du Dragon Divin | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_AvatarOrage` | Rune de l'Avatar de l'Orage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_AvenementBahamut` | Rune de l'Avènement de Bahamut | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_BalayageDragonTempete` | Rune du Balayage du Dragon-Tempête | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_BalletDesLames` | Rune du Ballet des Lames | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_BanniereDuChampion` | Rune de la Bannière du Champion | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Bannissement` | Rune du Bannissement | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_BatDeMule` | Rune du Bât de Mule | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Blizzard` | Rune du Blizzard | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Bosquet` | Rune du Bosquet | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Bourrasque` | Rune de Bourrasque | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Breche` | Rune de la Brèche | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_BulleTemporelle` | Rune de la Bulle Temporelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CaissePiegee` | Rune de la Caisse Piégée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CarreauAssommant` | Rune du Carreau Assommant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CarreauColossal` | Rune de Carreau Colossal | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Cataclysme` | Rune du Cataclysme | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_CeintureAsteroides` | Rune de la Ceinture d'Astéroïdes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CercleDeGarde` | Rune du Cercle de Garde | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CercleRunique` | Rune du Cercle Runique | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ChaineDEclairs` | Rune de la Chaîne d'Éclairs | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ChainesNoires` | Rune des Chaînes Noires | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ChainHook` | Grappin à chaîne | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChantDesCouronnes` | Rune du Chant des Couronnes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChantDesHeros` | Rune du Chant des Héros | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChantEternel` | Rune du Chant Éternel | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ChargedShot` | Tir chargé | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ChausseTrappes` | Rune des Chausse-Trappes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Clonage` | Rune de Clonage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CoeurDuMonde` | Rune du Cœur du Monde | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ColereDuTitan` | Rune de la Colère du Titan | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ColossePierre` | Rune du Colosse de Pierre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Complainte` | Rune de la Complainte des Enfers | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ConcileSacre` | Rune du Concile Sacré | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Contagion` | Rune de la Contagion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Contrat` | Rune du Contrat | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ContratNoir` | Rune du Contrat Noir | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CorneDAbondance` | Rune de la Corne d'Abondance | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CoupDeTete` | Rune du Coup de Tête | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_CouronneAutorite` | Rune de la Couronne d'Autorité | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_CourrouxFujin` | Rune du Courroux de Fūjin | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_CourrouxMuspelheim` | Rune du Courroux de Muspelheim | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Creation` | Rune de la Création | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CrepusculeEternel` | Rune du Crépuscule Éternel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CriCentLames` | Rune du Cri des Cent Lames | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CriniereDeLAube` | Rune de la Crinière de l'Aube | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_CriSanguinaire` | Rune du Cri Sanguinaire | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_CroissantKi` | Rune du Croissant de Ki | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Curee` | Rune de la Curée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DagueEmpoisonnee` | Rune de la Dague Empoisonnée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DaguesDeFoire` | Rune des Dagues de Foire | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DanseDesLames` | Rune de la Danse des Lames | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_DanseDesVents` | Rune de la Danse des Vents | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Decapitation` | Rune de la Décapitation | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Decharge` | Rune de Décharge | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Decret` | Rune du Décret | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DecretAbsolu` | Rune du Décret Absolu | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DefiDeLArene` | Rune du Défi de l'Arène | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DestrierDeGuerre` | Rune du Destrier de Guerre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DevoreurDuVide` | Rune du Dévoreur du Vide | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Distorsion` | Rune de Distorsion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DoigtDeLaMort` | Rune du Doigt de la Mort | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_DoigtTonnerre` | Rune du Doigt du Tonnerre | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_DomaineDeLaMort` | Rune du Domaine de la Mort | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_DomaineDivin` | Rune du Domaine Divin | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_DomaineElementaire` | Rune du Domaine Élémentaire | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_DomaineEpee` | Rune du Domaine de l'Épée | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Doppelganger` | Rune du Doppelgänger | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EcaillesDOr` | Rune des Écailles d'Or | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EchoDeLEternite` | Rune de l'Écho de l'Éternité | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EchosDuPasse` | Rune des Échos du Passé | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EclatDeGivre` | Rune d'Éclat de Givre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EditCouronne` | Rune de l'Édit de la Couronne | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Effacement` | Rune de l'Effacement | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EgideRoyale` | Rune de l'Égide Royale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EmbrasementPourpre` | Rune de l'Embrasement Pourpre | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Enrage` | Rage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Enseignement` | Rune de l'Enseignement | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EnvolDragonDemoniaque` | Rune de l'Envol du Dragon Démoniaque | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EnvolExplosif` | Rune de l'Envol Explosif | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Epopee` | Rune de l'Épopée | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EruptionPrimordiale` | Rune de l'Éruption Primordiale | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EspritFollet` | Rune de l'Esprit Follet | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EspritForet` | Rune de l'Esprit de la Forêt | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Estocades` | Rune des Estocades | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Eternite` | Rune de l'Éternité | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_EtreinteDeLOurs` | Rune de l'Étreinte de l'Ours | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_EveilYggdrasil` | Rune de l'Éveil d'Yggdrasil | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ExecutionCeleste` | Rune de l'Exécution Céleste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ExecutionDesOmbres` | Rune de l'Exécution des Ombres | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Exorcisme` | Rune de l'Exorcisme | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Extinction` | Rune de l'Extinction | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Faconnage` | Rune du Façonnage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FauconDeChasse` | Rune du Faucon de Chasse | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FauvesDeLArene` | Rune des Fauves de l'Arène | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FauxDuFaucheur` | Rune de la Faux du Faucheur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Feinte` | Rune de la Feinte | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FiletDuChasseur` | Rune du Filet du Chasseur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Filon` | Rune du Filon | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FilsArcane` | Rune des Fils d'Arcane | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FinEtCommencement` | Rune de la Fin et du Commencement | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Fireball` | Rune de Boule de Feu | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_FissureVide` | Rune de la Fissure du Vide | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Flammeche` | Rune de Flammèche | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FlammeDoreeBruleCiel` | Rune de la Flamme Dorée Brûle-Ciel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FlecheDesAnciens` | Rune de la Flèche des Anciens | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FlecheDuCrepuscule` | Rune de la Flèche du Crépuscule | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FlechesElementaires` | Rune des Flèches Élémentaires | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FlecheTranslocation` | Rune de la Flèche de Translocation | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_FleurPrunier` | Rune de la Fleur de Prunier | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FluteDuCharmeur` | Rune de la Flûte du Charmeur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FoiEternelle` | Rune de la Foi Éternelle | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_FontaineDeVie` | Rune de la Fontaine de Vie | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ForgeDuMonde` | Rune de la Forge du Monde | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FormationQuatrePoints` | Rune de la Formation des Quatre Points Cardinaux | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_FormeSpectrale` | Rune de la Forme Spectrale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FoudrePourpre` | Rune de la Foudre Pourpre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Fracas` | Rune de Fracas | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FrappeBriseCiel` | Rune de la Frappe Brise-Ciel | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_FrappeMeridiens` | Rune de la Frappe des Méridiens | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_FrappeVortex` | Rune de Frappe Vortex | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GalerieDesGlaces` | Rune de la Galerie des Glaces | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GardeFleuve` | Rune de la Garde du Fleuve | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GardeParfaite` | Rune de la Garde Parfaite | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Garrot` | Rune du Garrot | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GilgameshBabylon` | Rune de Gilgamesh Babylon | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GlyphesFoudroyants` | Rune des Glyphes Foudroyants | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GolemDePierre` | Rune du Golem de Pierre | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GolemsCristal` | Rune des Golems de Cristal | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GriffeDragonDevorant` | Rune de la Griffe du Dragon Dévorant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_GriffeDragonSpectral` | Rune de la Griffe du Dragon Spectral | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_GroundSlam` | Frappe au sol | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Hallucination` | Rune de l'Hallucination | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_HaloProtecteur` | Rune du Halo Protecteur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Hantise` | Rune de la Hantise | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_HurlementDragonSpectral` | Rune du Hurlement du Dragon Spectral | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_HurlementDuNord` | Rune du Hurlement du Nord | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_HymneVivant` | Rune de l'Hymne Vivant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Iaijutsu` | Rune du Iaijutsu | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ImpositionDesMains` | Rune de l'Imposition des Mains | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_IncarnationAme` | Rune de l'Incarnation de l'Âme | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_InteretsComposes` | Rune des Intérêts Composés | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Interposition` | Rune d'Interposition | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Inversion` | Rune de l'Inversion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_JougDuTyran` | Rune du Joug du Tyran | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_JugementCeleste` | Rune du Jugement Céleste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_JugementDivin` | Rune du Jugement Divin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_JugementDuCroise` | Rune du Jugement du Croisé | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_KiEpee` | Rune du Ki de l'Épée | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Labyrinthe` | Rune du Labyrinthe | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameAuraCeleste` | Rune de la Lame d'Aura Céleste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameDuHeros` | Rune de la Lame du Héros | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameDuNeant` | Rune de la Lame du Néant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameEternelle` | Rune de la Lame Éternelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameFoudroyante` | Rune de la Lame Foudroyante | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameNoire` | Rune de la Lame Noire | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LamePerceBarriere` | Rune de la Lame Perce-Barrière | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameRasoir` | Rune de Lame Rasoir | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LamesDeSang` | Rune des Lames de Sang | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LamesFantomes` | Rune des Lames Fantômes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LameVoute` | Rune de la Lame de la Voûte | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_LanceDeCristal` | Rune de la Lance de Cristal | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_LanceDeLumiere` | Rune de la Lance de Lumière | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_LancerDePieces` | Rune du Lancer de Pièces | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Larcin` | Rune du Larcin | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_LentilleGravitationnelle` | Rune de la Lentille Gravitationnelle | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_LettreDeCredit` | Rune de la Lettre de Crédit | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_LienDAme` | Rune du Lien d'Âme | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_LoiArcanique` | Rune de la Loi Arcanique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MainFantome` | Rune de la Main Fantôme | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MareeGravitationnelle` | Rune de la Marée Gravitationnelle | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Marionnette` | Rune de la Marionnette | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MarqueFuneste` | Rune de la Marque Funeste | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MarqueInfernale` | Rune de la Marque Infernale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MasseConsacree` | Rune de la Masse Consacrée | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MatiereVive` | Rune de la Matière Vive | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Meditation` | Rune de la Méditation | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MeditationMartiale` | Rune de la Méditation martiale | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Meteore` | Rune du Météore | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MeuteSpectrale` | Rune de la Meute Spectrale | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MilleCoupes` | Rune des Mille Coupes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Miracle` | Rune du Miracle | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MiroirTrompeur` | Rune du Miroir Trompeur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MoissonDeSang` | Rune de la Moisson de Sang | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MoissonDuFleau` | Rune de la Moisson du Fléau | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_MurDeBoucliers` | Rune du Mur de Boucliers | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_MurDeFlammes` | Rune du Mur de Flammes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Murmure` | Rune du Murmure | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Mysteres` | Rune des Mystères Sacrés | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_NaineBlanche` | Rune de la Naine Blanche | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_NeufFormesFleuve` | Rune des Neuf Formes du Fleuve | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_NoteBrisante` | Rune de la Note Brisante | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_NuageOrage` | Rune du Nuage d'Orage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_NuageToxique` | Rune du Nuage Toxique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_NuitSansFin` | Rune de la Nuit sans Fin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OeilDivin` | Rune de l'Œil Divin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OeilDuVide` | Rune de l'Œil du Vide | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_OeilOmniscient` | Rune de l'Œil Omniscient | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OmbreDeSang` | Rune de l'Ombre de Sang | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_OndeOriginelle` | Rune de l'Onde Originelle | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_OndeRepulsion` | Rune d'Onde de Répulsion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OrbesSources` | Rune des Orbes des Sources | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_OrbeStatique` | Rune de l'Orbe Statique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OrdreDeCharge` | Rune de l'Ordre de Charge | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_OrdreDeTir` | Rune de l'Ordre de Tir | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PacteDeSang` | Rune du Pacte de Sang | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PasDeLOmbre` | Rune du Pas de l'Ombre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PasDuRodeur` | Rune du Pas du Rôdeur | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PasLeger` | Rune du Pas léger | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PasMilleReflets` | Rune du Pas des Mille Reflets | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PaumeDragonRevenant` | Rune de la Paume du Dragon Revenant | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PaumeKi` | Rune de la Paume de Ki | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PaumeOmbreSanglante` | Rune de la Paume de l'Ombre Sanglante | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PeauDAirain` | Rune de la Peau d'Airain | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Petrification` | Rune de la Pétrification | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PhenixDevoreurCiel` | Rune du Phénix Dévoreur de Ciel | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Phylactere` | Rune du Phylactère | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PiedQilin` | Rune du Pied du Qilin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PiegeACollet` | Rune du Piège à Collet | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PierrePhilosophale` | Rune de la Pierre Philosophale | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PilierAscendant` | Rune du Pilier Ascendant | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PilierDuMonde` | Rune du Pilier du Monde | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PlanArchitecte` | Rune du Plan d'Architecte | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PluieCeleste` | Rune de la Pluie Céleste | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PluieCometes` | Rune de la Pluie de Comètes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PluieDeFleches` | Rune de Pluie de Flèches | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PluieDOr` | Rune de la Pluie d'Or | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PoingQilin` | Rune du Poing du Qilin | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PointFaible` | Rune du Point Faible | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PoisonImbue` | Imprégnation de poison | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PontBifrost` | Rune du Pont du Bifröst | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PorteMondes` | Rune de la Porte des Mondes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PorteNiflheim` | Rune de la Porte de Niflheim | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PotDeVin` | Rune du Pot-de-Vin | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Presage` | Rune du Présage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Prescience` | Rune de Prescience | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_PriereDuMatin` | Rune de la Prière du Matin | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PrisonDeGlace` | Rune de la Prison de Glace | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ProjectionAstrale` | Rune de Projection Astrale | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ProjectionEpeeAura` | Rune de la Projection d'épée d'Aura | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Prophetie` | Rune de la Prophétie | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PuitsDAmes` | Rune du Puits d'Âmes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_PuitsGravitationnel` | Rune du Puits Gravitationnel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_QuatreCavaliers` | Rune des Quatre Cavaliers | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Racines` | Rune des Racines | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RafaleDuRanger` | Rune de la Rafale du Ranger | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_RayonArcanique` | Rune du Rayon Arcanique | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_RayonCeleste` | Rune du Rayon Céleste | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RecitHeroique` | Rune du Récit Héroïque | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Reecriture` | Rune de la Réécriture | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Reflexion` | Rune de la Réflexion | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RefrainDuVoyageur` | Rune du Refrain du Voyageur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RegardDuFaucon` | Rune du Regard du Faucon | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ReglementDeComptes` | Rune du Règlement de Comptes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RegneDeLOmbre` | Rune du Règne de l'Ombre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RegneSauvage` | Rune du Règne Sauvage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ReleveDesMorts` | Rune de la Relève des Morts | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Relique` | Rune de la Relique | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Rempart` | Rune du Rempart | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RempartDeGivre` | Rune du Rempart de Givre | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_RenforcementCorps` | Rune du Renforcement corporel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RenommeeLegendaire` | Rune de la Renommée Légendaire | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Reperage` | Rune du Repérage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RepliSylvestre` | Rune du Repli Sylvestre | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Resurrection` | Rune de la Résurrection | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_RetourEnArriere` | Rune du Retour en Arrière | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_ReveilGaia` | Rune du Réveil de Gaïa | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Revelation` | Rune de la Révélation | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RouteDeLaSoie` | Rune de la Route de la Soie | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RoyaumeDOmbre` | Rune du Royaume d'Ombre | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Ruee` | Rune de Ruée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_RugissementDragonRevenant` | Rune du Rugissement du Dragon Revenant | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SablesMouvants` | Rune des Sables Mouvants | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SablierChronos` | Rune du Sablier de Chronos | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Saccage` | Rune du Saccage | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Sacrifice` | Rune du Sacrifice | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SagaDeGuerre` | Rune de la Saga de Guerre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Saltos` | Rune des Saltos | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SalveArcanique` | Rune de la Salve Arcanique | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SanctuaireApollon` | Rune du Sanctuaire d'Apollon | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SanctuaireDesBetes` | Rune du Sanctuaire des Bêtes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SanctuaireMineur` | Rune du Sanctuaire Mineur | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SanctuaireTaranis` | Rune du Sanctuaire de Taranis | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SangSauvage` | Rune du Sang Sauvage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SansVisage` | Rune Sans Visage | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SavoirAccelere` | Rune du Savoir Accéléré | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SceauDeuxLunes` | Rune du Sceau des Deux Lunes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SceauDuTemplier` | Rune du Sceau du Templier | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SceauEspace` | Rune du Sceau de l'Espace | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SceauVisageDemon` | Rune du Sceau du Visage Démoniaque | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SculpteurDeGlace` | Rune du Sculpteur de Glace | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SensMartial` | Rune du Sens martial | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Sentence` | Rune de la Sentence | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SentenceSilencieuse` | Rune Sentence Silencieuse | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SentierDHiver` | Rune du Sentier d'Hiver | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SentinelleDeGivre` | Rune de la Sentinelle de Givre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Serenade` | Rune de la Sérénade | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SerresAveuglantes` | Rune des Serres Aveuglantes | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Shuriken` | Rune des Shurikens | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SilenceNeant` | Rune du Silence du Néant | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_SoinMineur` | Rune de Soin Mineur | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_SoinsDeCampagne` | Rune des Soins de Campagne | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Supercellule` | Rune de la Supercellule | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Supernova` | Rune de la Supernova | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Surregime` | Rune du Surrégime | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TailleCroisee` | Rune de Taille Croisée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TaxeDeSang` | Rune de la Taxe de Sang | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_Telekinesie` | Rune de Télékinésie | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_TempeteFeuilles` | Rune de la Tempête de Feuilles | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TirDeTete` | Rune du Tir de Tête | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TirDuJugement` | Rune du Tir du Jugement | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TirImpossible` | Rune du Tir Impossible | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TirPerforant` | Rune du Tir Perforant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TotemsBestiaux` | Rune des Totems Bestiaux | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_ToucherDevorant` | Rune du Toucher Dévorant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TourbillonAcier` | Rune de Tourbillon d'Acier | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Tourelle` | Rune de la Tourelle | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_TransformationArme` | Rune de Transformation d'Arme | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_TransformationHwakyung` | Rune de la Transformation Hwakyung | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Traque` | Rune de la Traque | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_TremblementTectonique` | Rune du Tremblement Tectonique | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_TributMarquis` | Rune du Tribut du Marquis | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_UniteCielTerre` | Rune de l'Unité du Ciel et de la Terre | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Veille` | Rune de la Veille | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VeninRoyal` | Rune du Venin Royal | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VerbeTonnant` | Rune du Verbe Tonnant | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VerdictNoir` | Rune du Verdict Noir | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VoileDeFer` | Rune du Voile de Fer | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_VoileDeFumee` | Rune du Voile de Fumée | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VoileFleurs` | Rune du Voile des Fleurs Flottantes | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_VoileNyx` | Rune du Trône du Néant Éternel | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_VoixDuContinent` | Rune de la Voix du Continent | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_Volee` | Rune de Volée | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_VolEpeeKi` | Rune du Vol sur épée de Ki | qualité Developer | E |
 | `Eldanior_SkIcon_Rune_WindStrike` | Frappe de vent | qualité Developer | E |
+| `Eldanior_SkIcon_Rune_WyverneDeGuerre` | Rune de la Wyverne de Guerre | qualité Developer | E |
 | `Eldanior_Spawner_Boss_Duc` | Ancien générateur (sans effet) | qualité Technical | E |
 | `Eldanior_Spawner_Boss_Roi_Squelette` | Ancien générateur (sans effet) | qualité Technical | E |
 | `Eldanior_Spawner_Chevalier_Squelette` | Ancien générateur (sans effet) | qualité Technical | E |
@@ -6679,6 +8387,14 @@ Objets techniques (debug, éditeur, effets visuels, prototypes, gabarits) : list
 | `Eldanior_Visage_Eldanior_Familier_Tigre_Adolescent` | Familier Tigre Adolescent | qualité Developer | E |
 | `Eldanior_Visage_Eldanior_Familier_Tigre_Adulte` | Familier Tigre Adulte | qualité Developer | E |
 | `Eldanior_Visage_Eldanior_Familier_Tigre_Jeune` | Familier Tigre Jeune | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Ambre` | Kitsune Ambre | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Amethyste` | Kitsune Amethyste | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Azur` | Kitsune Azur | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Emeraude` | Kitsune Emeraude | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Jade` | Kitsune Jade | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Or` | Kitsune Or | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Sakura` | Kitsune Sakura | qualité Developer | E |
+| `Eldanior_Visage_Eldanior_Kitsune_Vermillon` | Kitsune Vermillon | qualité Developer | E |
 | `Eldanior_Visage_Eldanior_Mannequin_Dojo` | Mannequin Dojo | qualité Developer | E |
 | `Eldanior_Visage_Emberwulf` | Eldanior_Visage_Emberwulf | qualité Developer | E |
 | `Eldanior_Visage_Eye_Void` | Eye Void | qualité Developer | E |

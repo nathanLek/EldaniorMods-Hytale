@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_JugementDuCroise",
+  "spell": "JugementDuCroise",
+  "javaClass": "JugementDuCroise",
+  "page": "rune_page_jugement_du_croise",
+  "name": "Rune du Jugement du Croisé",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "JugementCroise",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "bond jusqu'au point vise (12 blocs) : impact 320 (rayon 4, x1,5 morts-vivants) puis sol consacre 6 s.",
+  "description": "Rune épique de lumière (Guerrier, Dragon), rune du Croisé. Vous bondissez jusqu'au point visé (12 blocs) et frappez le sol : 320 dégâts sacrés à 4 blocs (480 contre les morts-vivants), puis le sol reste consacré 6 s (ennemis : 15 toutes les 0,5 s ; alliés : +2 % PV/s). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une bulle de croisade, au sceau de soleil. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Heal"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Sword_T2_Swing_Down",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "SwingLeftSpinJumpCharging",
+    "release": "SwingLeftSpinJumpCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "croise"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 2,
+      "mobility": 2,
+      "control": 0,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Flèche de Translocation",
+    "Description": "Rune rare d'espace (Archer, Dragon), rune de l'Arc Mystique. Vous tirez une flèche runique (30 blocs) et vous vous téléportez là où elle s'arrête ; si elle touche un ennemi, il subit 90 dégâts et vous apparaissez à côté de lui. Coût : 120 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_FlecheTranslocation.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Espace"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_FlecheTranslocation.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 120,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Damage",
+      "Projectile"
+    ],
+    "Cast": "Root_Ability_FlecheTranslocation"
+  }
+}

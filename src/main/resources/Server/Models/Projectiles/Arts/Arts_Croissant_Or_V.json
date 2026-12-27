@@ -1,0 +1,67 @@
+{
+  "$Comment": "Croissant d'or vertical (Frappe Brise-Ciel). Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Croissant_Or_V.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Croissant_Or_V.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "Arc0",
+      "TrailId": "Arts_Sillage_Or",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Arc5",
+      "TrailId": "Arts_Sillage_Or",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Arc10",
+      "TrailId": "Arts_Sillage_Or",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Light": {
+    "Color": "#ffd27a",
+    "Radius": 8
+  }
+}

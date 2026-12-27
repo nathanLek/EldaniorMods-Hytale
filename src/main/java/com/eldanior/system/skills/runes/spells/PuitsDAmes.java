@@ -58,7 +58,7 @@ public final class PuitsDAmes implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, RADIUS + 1, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, at) > RADIUS || Math.abs(p.y - at.y) > 3) continue;
-                SpellFx.damage(caster, e, "Poison", DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Poison", Degats.effet(DAMAGE), null, null, cb);
                 drained += DAMAGE;
                 if (cp != null && arcs++ < MAX_ARCS) SpellFx.arc(FX_DRAIN, p.add(0, 1, 0), new Vector3d(cp).add(0, 1.2, 0), 0.4f, store, cb);
             }

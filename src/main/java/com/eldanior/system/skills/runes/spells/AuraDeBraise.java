@@ -80,7 +80,7 @@ public final class AuraDeBraise implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, RADIUS, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || Math.abs(p.y - pos.y) > MAX_HEIGHT) continue;
-                    SpellFx.damage(caster, e, "Fire", DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Fire", Degats.effet(DAMAGE), null, null, cb);
                     SpellFx.effect(e, BURN, cb);
                 }
             }

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FoiEternelle",
+  "spell": "FoiEternelle",
+  "javaClass": "FoiEternelle",
+  "page": "rune_page_foi_eternelle",
+  "name": "Rune de la Foi Éternelle",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "FoiEternelle",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "20 s : vous et vos allies a 20 blocs regagnez 2 % de PV/s ; le premier coup mortel de chacun est annule (30 % de PV).",
+  "description": "Rune légendaire de lumière (Mage, Dragon), rune du Pontife Éternel. Tant que la foi demeure, nul ne tombe : pendant 20 s, vous et vos alliés à 20 blocs regagnez 2 % de PV par seconde, et le premier coup mortel que chacun subit est annulé (il reste avec 30 % de ses PV).",
+  "pageDescription": "Une flamme de cierge qui ne s'éteint pas, peinte en marge. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Heal",
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "pontife_eternel"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

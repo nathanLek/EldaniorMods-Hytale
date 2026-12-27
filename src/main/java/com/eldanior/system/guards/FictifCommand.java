@@ -42,8 +42,6 @@ public final class FictifCommand extends AbstractCommandCollection {
         this.addSubCommand(new Remove());
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     /** Joueurs fictifs par createur. */
     private static final int MAX_FAKES = 4;
 
@@ -86,8 +84,6 @@ public final class FictifCommand extends AbstractCommandCollection {
             this.levelArg = this.withOptionalArg("niveau", "20 a 600", ArgTypes.INTEGER);
         }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -126,13 +122,11 @@ public final class FictifCommand extends AbstractCommandCollection {
             this.whatArg = this.withOptionalArg("quoi", "groupe|duel|echange|guilde (defaut : duel)", ArgTypes.STRING);
         }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
             String what = whatArg.get(ctx) != null ? whatArg.get(ctx).toLowerCase() : "duel";
-            return onWorld(ctx, (sender, world, pos, yaw) -> {
+            return onWorld(ctx, (sender, _, _, _) -> {
                 UUID me = sender.getUuid();
                 List<GuardManager.Post> fakes = mine(me);
                 GuardManager.Post p = fakes.isEmpty() ? null : fakes.get(0);
@@ -156,12 +150,10 @@ public final class FictifCommand extends AbstractCommandCollection {
     private static final class Remove extends AbstractAsyncCommand {
         Remove() { super("retirer", "Retire vos joueurs fictifs"); }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
-            return onWorld(ctx, (sender, world, pos, yaw) -> {
+            return onWorld(ctx, (sender, world, _, _) -> {
                 List<GuardManager.Post> fakes = mine(sender.getUuid());
                 for (GuardManager.Post p : fakes) {
                     AdventurerSystem.dismiss(p);

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RenommeeLegendaire",
+  "spell": "RenommeeLegendaire",
+  "javaClass": "RenommeeLegendaire",
+  "page": "rune_page_renommee_legendaire",
+  "name": "Rune de la Renommée Légendaire",
+  "type": "Combat",
+  "rarity": "Legendaire",
+  "emblem": "Renommee",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "votre nom resonne a 20 blocs : ennemis 300 et peur 4 s ; vous et vos allies +30 % de degats, +20 % de resistance et hate 15 s.",
+  "description": "Rune légendaire de combat (Mage, Dragon), rune du Barde Légendaire. Vous déclamez votre propre nom : à 20 blocs, les ennemis subissent 300 dégâts et fuient 4 s, et vous et vos alliés gagnez 30 % de dégâts, 20 % de résistance et la hâte pendant 15 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une affiche de théâtre où votre nom est écrit en très grand. Classes : Barde, Dragon.",
+  "keywords": [
+    "Buff",
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "barde_legendaire"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 3,
+      "mobility": 1,
+      "control": 3,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,5 +1,6 @@
 package com.eldanior.system.shop;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 
 import java.util.*;
@@ -18,7 +19,7 @@ public class ShopManager {
         listings.clear();
         blackMarketListings.clear();
         pendingEarnings.clear();
-        System.out.println("[Eldanior] Systeme de Shop initialise.");
+        EldaniorLogger.info("Systeme de Shop initialise.");
     }
 
     public static void addListing(UUID sellerUUID, String sellerName, ItemStack item, long price) {

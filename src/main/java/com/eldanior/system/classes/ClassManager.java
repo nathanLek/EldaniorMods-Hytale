@@ -1,5 +1,6 @@
 package com.eldanior.system.classes;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.classes.catalog.ClassCatalog;
 import com.eldanior.system.classes.definitions.DragonAncestral;
 import com.eldanior.system.classes.definitions.Mousquetaire;
@@ -38,8 +39,8 @@ public class ClassManager {
             }
         }
 
-        System.out.println("[Eldanior] " + evolutionIds.size() + " evolutions detectees.");
-        System.out.println("[Eldanior] " + classes.size() + " classes RPG chargees.");
+        EldaniorLogger.info("" + evolutionIds.size() + " evolutions detectees.");
+        EldaniorLogger.info("" + classes.size() + " classes RPG chargees.");
     }
 
     /** Classe dont id est l'evolution, null pour une classe de base ou speciale. */
@@ -65,7 +66,7 @@ public class ClassManager {
     public static ClassModel get(String id) {
         ClassModel cls = classes.get(id);
         if (cls == null && id != null && !id.isEmpty()) {
-            System.err.println("[Eldanior] Classe introuvable: " + id + " — fallback vers novice");
+            EldaniorLogger.error("Classe introuvable: " + id + " — fallback vers novice");
             cls = classes.get("novice");
         }
         return cls;

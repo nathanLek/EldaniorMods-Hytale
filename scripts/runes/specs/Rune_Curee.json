@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Curee",
+  "spell": "Curee",
+  "javaClass": "Curee",
+  "page": "rune_page_curee",
+  "name": "Rune de la Curée",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Curee",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque deux chiens de chasse (120 PV) pour 6 s, lances sur l'ennemi vise (20 blocs) : 8 par morsure chaque seconde.",
+  "description": "Rune commune de combat (Marchand, Dragon), rune du Maître-Chien. Vous sifflez deux chiens de chasse (120 PV) pour 6 s : ils se jettent sur l'ennemi visé (20 blocs), puis sur les plus proches, et mordent chacun chaque seconde (8 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Un collier de cuir clouté, la boucle usée. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "maitre_chien"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

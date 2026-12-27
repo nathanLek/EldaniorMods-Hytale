@@ -364,16 +364,54 @@ public final class Pancartes {
         return null;
     }
 
-    /** Preavis echus : fin de la location (remise en etat comprise). */
+    // ============================================ fin de bail (2026-12-14) ============================================
+
+    /**
+     * Delai laisse au locataire apres la fin de son bail pour le prolonger (le prolongement part de maintenant, cf.
+     * ParcelManager.renewRent). Passe ce delai, il est expulse d'office comme a la fin d'un preavis.
+     */
+    static final long RENT_GRACE_MS = DAY_MS;
+
+    /** Biens dont le locataire a deja ete prevenu que son bail est echu (une fois par demarrage du serveur). */
+    private static final java.util.Set<String> GRACE_WARNED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Bail echu mais encore prolongeable : le locataire est dans son delai de grace. */
+    public static boolean inGrace(ParcelData p) {
+        return rented(p) && p.getRentEndTime() > 0 && System.currentTimeMillis() >= p.getRentEndTime();
+    }
+
+    /** Heure de l'expulsion d'office d'un bail echu. */
+    public static long graceEnd(ParcelData p) { return p.getRentEndTime() + RENT_GRACE_MS; }
+
+    /**
+     * Preavis echus et baux echus depuis plus de RENT_GRACE_MS : fin de la location (remise en etat comprise). Un locataire
+     * connecte dont le bail vient d'echoir est prevenu une fois du delai qu'il lui reste pour prolonger.
+     */
     private static void checkNotices() {
         long now = System.currentTimeMillis();
         for (ParcelData p : ParcelManager.getAll()) {
-            if (p.getEvictionAt() <= 0 || now < p.getEvictionAt()) continue;
-            if (!rented(p)) { p.setEvictionAt(0); ParcelManager.save(); continue; }
+            if (p.getEvictionAt() > 0 && now >= p.getEvictionAt()) {
+                if (!rented(p)) { p.setEvictionAt(0); ParcelManager.save(); continue; }
+                PlayerRef renter = Universe.get().getPlayer(p.getRenterUUID());
+                ParcelManager.quitRental(p.getId());
+                if (renter != null) renter.sendMessage(com.hypixel.hytale.server.core.Message.raw("Votre préavis est échu : vous ne louez plus « " + p.getName() + " »."));
+                EldaniorLogger.info("[Pancarte] preavis echu : " + p.getName());
+                continue;
+            }
+            if (!inGrace(p)) { GRACE_WARNED.remove(p.getId()); continue; }
             PlayerRef renter = Universe.get().getPlayer(p.getRenterUUID());
-            ParcelManager.quitRental(p.getId());
-            if (renter != null) renter.sendMessage(com.hypixel.hytale.server.core.Message.raw("Votre préavis est échu : vous ne louez plus « " + p.getName() + " »."));
-            EldaniorLogger.info("[Pancarte] preavis echu : " + p.getName());
+            if (now >= graceEnd(p)) {
+                GRACE_WARNED.remove(p.getId());
+                String name = p.getName(), id = p.getId();
+                ParcelManager.quitRental(id);
+                com.eldanior.system.economy.TransactionLogger.logRentEviction(name, id);
+                if (renter != null) renter.sendMessage(com.hypixel.hytale.server.core.Message.raw("Votre bail de « " + name
+                        + " » est échu depuis plus d'un jour : vous ne louez plus ce bien et ce que vous y aviez posé a été retiré."));
+                EldaniorLogger.info("[Pancarte] bail echu, locataire expulse : " + name);
+            } else if (renter != null && GRACE_WARNED.add(p.getId())) {
+                renter.sendMessage(com.hypixel.hytale.server.core.Message.raw("Votre bail de « " + p.getName() + " » est échu : prolongez-le à son affiche"
+                        + " dans les " + remaining(graceEnd(p)) + ", sinon vous devrez partir et ce que vous avez posé sera retiré."));
+            }
         }
     }
 

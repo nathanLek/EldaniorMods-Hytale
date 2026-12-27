@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Mur de Boucliers",
+    "Description": "Rune commune de combat (Guerrier, Dragon), rune du Fantassin. Vous levez votre garde 5 s : -30 % de dégâts subis, et les coups qui viennent de face (cône de 120°) sont encore réduits de moitié. Coût : 25 mana. Recharge : 15 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_MurDeBoucliers.png",
+  "Quality": "Common",
+  "ItemLevel": 10,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_MurDeBoucliers.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 15,
+    "Cost": 25,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Buff",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_MurDeBoucliers"
+  }
+}

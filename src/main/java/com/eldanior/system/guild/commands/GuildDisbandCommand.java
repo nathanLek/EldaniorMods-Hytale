@@ -1,5 +1,6 @@
 package com.eldanior.system.guild.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guild.Guild;
@@ -74,7 +75,7 @@ public class GuildDisbandCommand extends AbstractAsyncCommand {
                 GuildManager.disbandGuild(guild.getId());
 
                 Players.send(sender, Message.raw("La guilde " + guildName + " a ete dissoute."));
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) { EldaniorLogger.error("GuildDisbandCommand", e); }
         }, world);
     }
 

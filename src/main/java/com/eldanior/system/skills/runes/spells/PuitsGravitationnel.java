@@ -187,7 +187,7 @@ public final class PuitsGravitationnel implements RuneSpell {
             pin(now, store, cb);
             if (now - lastDamage >= TICK_DAMAGE_EVERY_MS) {
                 lastDamage = now;
-                for (Ref<EntityStore> e : pinned) if (e.isValid()) SpellFx.damage(caster, e, "Crush", DAMAGE_PER_SECOND, null, null, cb);
+                for (Ref<EntityStore> e : pinned) if (e.isValid()) SpellFx.damage(caster, e, "Crush", Degats.effet(DAMAGE_PER_SECOND), null, null, cb);
             }
             return false;
         }
@@ -214,7 +214,6 @@ public final class PuitsGravitationnel implements RuneSpell {
                 long left = Math.max(0, DURATION_MS - (now - startAt));                         // borne : rien ne survit a la zone
                 EffectsManager.applyCustomEffect(e, CRUSH_EFFECT, left / 1000f, OverlapBehavior.OVERWRITE, cb);
                 SpellFx.lockInPlace(e, left, store);
-                Vector3d p = SpellFx.position(e, store);
                 return false;
             });
         }

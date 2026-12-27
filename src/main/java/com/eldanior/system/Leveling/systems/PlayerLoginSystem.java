@@ -1,5 +1,6 @@
 package com.eldanior.system.Leveling.systems;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.StatCalculator;
 import com.eldanior.system.classement.ClassementManager;
@@ -108,7 +109,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
                     guildCleanData.setGuildRole("");
                     deferredStore.putComponent(playerRef, type, guildCleanData);
                 });
-                System.out.println("[PlayerLogin] Guilde dissoute, joueur nettoye: " + uuid);
+                EldaniorLogger.info("[PlayerLogin] Guilde dissoute, joueur nettoye: " + uuid);
             }
         }
 
@@ -122,7 +123,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
                     // Famille non prise : seul le Patriarche peut la restaurer
                     if ("PATRIARCH".equals(data.getStatus())) {
                         com.eldanior.system.titles.nobility.family.FamilyManager.claimFamily(loginFamId);
-                        System.out.println("[PlayerLogin] Famille " + loginFamId + " restauree pour " + uuid);
+                        EldaniorLogger.info("[PlayerLogin] Famille " + loginFamId + " restauree pour " + uuid);
                     } else {
                         // Famille dissoute (plus de Patriarche online) -> nettoyer le membre offline
                         final PlayerLevelData famCleanData = data;
@@ -131,7 +132,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
                             famCleanData.setStatus("");
                             deferredStore.putComponent(playerRef, type, famCleanData);
                         });
-                        System.out.println("[PlayerLogin] Famille " + loginFamId + " dissoute, membre nettoye: " + uuid);
+                        EldaniorLogger.info("[PlayerLogin] Famille " + loginFamId + " dissoute, membre nettoye: " + uuid);
                     }
                 }
             } else {
@@ -142,7 +143,7 @@ public class PlayerLoginSystem extends EntityTickingSystem<EntityStore> {
                     cleanData.setStatus("");
                     deferredStore.putComponent(playerRef, type, cleanData);
                 });
-                System.out.println("[PlayerLogin] Famille inconnue " + loginFamId + ", joueur nettoye: " + uuid);
+                EldaniorLogger.info("[PlayerLogin] Famille inconnue " + loginFamId + ", joueur nettoye: " + uuid);
             }
         }
 

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CriCentLames",
+  "spell": "CriCentLames",
+  "javaClass": "CriCentLames",
+  "page": "rune_page_cri_cent_lames",
+  "name": "Rune du Cri des Cent Lames",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "CentLames",
+  "classes": "all",
+  "persistent": true,
+  "summary": "cri a 10 blocs : 200 degats, ennemis entraves 3 s ; vous +25 % de degats 8 s, +5 % par ennemi touche (+50 % max).",
+  "description": "Rune épique de combat, rune de la maison Warbane. Vous poussez le cri de guerre qui mit fin à la Guerre des Cent Lames : les ennemis à 10 blocs subissent 200 dégâts et sont entravés 3 s par la terreur. Pendant 8 s, vous gagnez 25 % de dégâts, plus 5 % par ennemi touché par le cri (50 % au plus). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page arrachée à une chronique de guerre, tachée de sang sec. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Warbane_01"
+}

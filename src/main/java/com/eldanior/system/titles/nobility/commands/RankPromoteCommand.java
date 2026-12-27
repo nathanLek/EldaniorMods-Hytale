@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.nobility.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.nobility.NobilityManager;
@@ -34,8 +35,6 @@ public final class RankPromoteCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Joueur cible", ArgTypes.STRING);
         this.rankArg = this.withRequiredArg("rang", "baron|comte|duc|marquis", ArgTypes.STRING);
     }
-
-    protected boolean canGeneratePermission() { return true; }
 
     @Nonnull
     @Override
@@ -110,7 +109,7 @@ public final class RankPromoteCommand extends AbstractAsyncCommand {
                     targetPlayer.sendMessage(Message.raw("Choisissez votre maison : menu (touche d'inventaire), onglet Famille."));
                 else if (newRank == NobilityRank.DUC)
                     targetPlayer.sendMessage(Message.raw("Choisissez votre duché chez un intendant, catégorie Domaines (Terres à acquérir)."));
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) { EldaniorLogger.error("RankPromoteCommand", e); }
         }, world);
     }
 

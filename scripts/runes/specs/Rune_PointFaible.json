@@ -1,0 +1,60 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PointFaible",
+  "spell": "PointFaible",
+  "javaClass": "PointFaible",
+  "page": "rune_page_point_faible",
+  "name": "Rune du Point Faible",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "PointFaible",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "l'ennemi vise (20 blocs) subit +25 % de degats 6 s ; votre prochain coup sur lui +80.",
+  "description": "Rune rare de combat (Assassin, Dragon), rune de l'Espion. Vous étudiez l'ennemi visé (20 blocs) : son point faible est révélé 6 s, il subit 25 % de dégâts en plus de toutes les sources, et votre prochain coup sur lui inflige 80 dégâts de plus.",
+  "pageDescription": "Un rapport d'espion, la dernière ligne soulignée : « genou gauche ». Classes : Assassin, Dragon.",
+  "keywords": [
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing_Double",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "StabDoubleCharging",
+    "release": "StabDoubleCharged",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "espion"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

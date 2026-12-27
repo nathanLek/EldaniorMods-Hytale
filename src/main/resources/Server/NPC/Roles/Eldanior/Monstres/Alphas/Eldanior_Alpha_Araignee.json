@@ -1,0 +1,167 @@
+{
+  "$Comment": "Alpha « Araignée alpha » (gen_alphas.py) : Spider_Cave du jeu recolore, taille x1.3 (1.3), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Spider",
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Araignee.name",
+      "Description": "Translation key for NPC name display"
+    },
+    "IdleWanderWeight": {
+      "Value": 10,
+      "Description": "The weight of the wander behaviour"
+    },
+    "IdleNothingWeight": {
+      "Value": 0,
+      "Description": "The weight of the wander behaviour"
+    },
+    "DropList": {
+      "Value": "Drop_Spider_Cave",
+      "Description": "Drop Items."
+    }
+  },
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Araignee",
+    "DropList": {
+      "Compute": "DropList"
+    },
+    "KnockbackScale": 0.3,
+    "MaxHealth": 300,
+    "WebDetectionRange": 20,
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    },
+    "AfraidItems": [
+      "*Torch*",
+      "Flamethrower*"
+    ],
+    "ViewRange": 20,
+    "HearingRange": 16,
+    "AlertedTimeout": [
+      0.5,
+      1
+    ],
+    "IdleWanderWeight": {
+      "Compute": "IdleWanderWeight"
+    },
+    "IdleNothingWeight": {
+      "Compute": "IdleNothingWeight"
+    },
+    "IsMemory": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "Spider_Bite",
+            "$Comment": "Sets animations and delay before hit",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Spider_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.333
+          }
+        ]
+      },
+      "Bite_Damage": {
+        "Interactions": [
+          {
+            "Type": "CooldownCondition",
+            "Id": "Spider_Cave_Poison",
+            "Next": {
+              "Type": "Serial",
+              "Interactions": [
+                {
+                  "Type": "TriggerCooldown",
+                  "Cooldown": {
+                    "Id": "Spider_Cave_Poison",
+                    "Cooldown": 8
+                  }
+                },
+                {
+                  "Type": "Simple",
+                  "RunTime": 0.1,
+                  "Effects": {
+                    "Particles": [
+                      {
+                        "SystemId": "Placeholder_Poison_Melee_Slash",
+                        "TargetEntityPart": "Entity",
+                        "PositionOffset": {
+                          "X": 0,
+                          "Y": 0.75,
+                          "Z": 1.5
+                        },
+                        "RotationOffset": {
+                          "Pitch": -30,
+                          "Roll": 0,
+                          "Yaw": 90
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Parent": "Spider_Bite_Damage",
+                  "DamageCalculator": {
+                    "Type": "Absolute",
+                    "BaseDamage": {
+                      "Physical": 35
+                    },
+                    "RandomPercentageModifier": 0.1
+                  },
+                  "DamageEffects": {
+                    "Knockback": {
+                      "Type": "Radial",
+                      "Force": 0.5,
+                      "Angle": 180
+                    }
+                  },
+                  "Next": {
+                    "Type": "EffectCondition",
+                    "Entity": "Target",
+                    "EntityEffectIds": [
+                      "Antidote"
+                    ],
+                    "Match": "None",
+                    "Next": {
+                      "Type": "ClearEntityEffect",
+                      "Entity": "Target",
+                      "EntityEffectId": "Poison_T1",
+                      "Next": {
+                        "Type": "ApplyEffect",
+                        "Entity": "Target",
+                        "EffectId": "Poison_T1"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "Failed": {
+              "Parent": "Spider_Bite_Damage",
+              "DamageCalculator": {
+                "Type": "Absolute",
+                "BaseDamage": {
+                  "Physical": 35
+                },
+                "RandomPercentageModifier": 0.1
+              },
+              "DamageEffects": {
+                "Knockback": {
+                  "Type": "Radial",
+                  "Force": 0.5,
+                  "Angle": 180
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "_CombatConfig": {
+      "EntityEffects": [
+        "Immunity_Webs",
+        "Immunity_Poison"
+      ]
+    }
+  }
+}

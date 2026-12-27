@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AilesDechues",
+  "spell": "AilesDechues",
+  "javaClass": "AilesDechues",
+  "page": "rune_page_ailes_dechues",
+  "name": "Rune des Ailes Déchues",
+  "type": "Tenebres",
+  "rarity": "Epic",
+  "emblem": "AilesDechues",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "ailes noires : 10 blocs plus haut puis plongeon sur le point vise (20 blocs) : 380 a 4 blocs, aveugles et ralentis 3 s.",
+  "description": "Rune épique de ténèbres (Assassin, Dragon), rune de l'Ange Déchu. Des ailes noires vous portent 10 blocs plus haut, puis vous plongez sur le point visé (20 blocs) : 380 dégâts à 4 blocs, ennemis aveuglés et ralentis 3 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une plume noire glissée entre deux pages. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "Guard",
+    "release": "Backflip",
+    "chargeTime": 0.15,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.9
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "ange_dechu"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 0,
+      "mobility": 3,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

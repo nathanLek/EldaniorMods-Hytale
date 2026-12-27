@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PeauDAirain",
+  "spell": "PeauDAirain",
+  "javaClass": "PeauDAirain",
+  "page": "rune_page_peau_d_airain",
+  "name": "Rune de la Peau d'Airain",
+  "type": "Terre",
+  "rarity": "Epic",
+  "emblem": "PeauAirain",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "10 s : -50 % de degats subis, et 25 % de chaque coup recu au corps a corps renvoye a l'attaquant.",
+  "description": "Rune épique de terre (Guerrier, Dragon), rune du Colosse. Votre peau prend la dureté de l'airain 10 s : 50 % de dégâts subis en moins, et chaque coup reçu d'un ennemi à moins de 5 blocs lui renvoie 25 % des dégâts (avant réduction).",
+  "pageDescription": "Une plaque de bronze gravée, lourde comme un manuel de forgeron. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "colosse"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 0,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 1,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

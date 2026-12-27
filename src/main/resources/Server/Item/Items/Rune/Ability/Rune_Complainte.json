@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Complainte des Enfers",
+    "Description": "Rune unique de ténèbres (Mage, Dragon), rune de la Voix des Enfers. Pendant 12 s, votre complainte arrache les âmes à 12 blocs : les ennemis perdent 2 % de leurs PV max par seconde (80 au plus) et restent ralentis ; quand l'un d'eux meurt, son âme vous rend 5 % de PV et éclate : 150 dégâts à 4 blocs. Épargne votre groupe, votre guilde et votre famille. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_Complainte.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Tenebres"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_Complainte.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Damage",
+      "Duration",
+      "Aoe",
+      "Heal"
+    ],
+    "Cast": "Root_Ability_Complainte"
+  }
+}

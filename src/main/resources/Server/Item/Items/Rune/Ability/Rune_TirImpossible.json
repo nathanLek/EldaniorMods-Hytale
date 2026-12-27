@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Tir Impossible",
+    "Description": "Rune légendaire de combat (Archer, Dragon), rune de la Légende Archère. Vous tirez une flèche qui ne s'arrête pas : elle ricoche d'ennemi en ennemi (15 blocs au plus entre deux, 8 ennemis au plus) : 600 dégâts au premier, 400 aux suivants. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_TirImpossible.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_TirImpossible.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Projectile"
+    ],
+    "Cast": "Root_Ability_TirImpossible"
+  }
+}

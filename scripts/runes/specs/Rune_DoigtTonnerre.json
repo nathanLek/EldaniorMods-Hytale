@@ -1,0 +1,146 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DoigtTonnerre",
+  "spell": "DoigtTonnerre",
+  "javaClass": "DoigtTonnerre",
+  "page": "rune_page_doigt_tonnerre",
+  "name": "Rune du Doigt du Tonnerre",
+  "type": "Luo",
+  "rarity": "Uncommon",
+  "emblem": "DoigtTonnerre",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "l'index pointe : la foudre tombe du ciel sur la cible (20 blocs) : 120 degats de foudre + vulnerable a la foudre.",
+  "description": "Technique de Ki peu commune. Des étincelles courent le long de votre bras jusqu'à l'index ; le ciel s'éclaire au-dessus de l'ennemi visé (20 blocs), puis la foudre tombe sur lui tandis qu'un arc jaillit de votre doigt : 120 dégâts de foudre et Vulnérable à la foudre 15 s. Sans cible, la foudre tombe au point visé.",
+  "pageDescription": "Une tablette de bambou noircie, qui picote les doigts. Technique martiale : toutes les classes de la voie martiale, niveau 50.",
+  "keywords": [
+    "Damage",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "DoigtTendu",
+    "chargeTime": 0.2,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.2,
+        "HorizontalSpeedMultiplier": 0.5,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Goblin_Decorative_Lightning",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.35
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.45,
+                "HorizontalSpeedMultiplier": 0.7,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "DoigtTendu",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Foudre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Goblin_Decorative_Lightning",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.35
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.35
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 1,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_DoigtTonnerre"
+}

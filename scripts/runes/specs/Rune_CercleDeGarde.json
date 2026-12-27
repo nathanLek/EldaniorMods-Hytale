@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CercleDeGarde",
+  "spell": "CercleDeGarde",
+  "javaClass": "CercleDeGarde",
+  "page": "rune_page_cercle_de_garde",
+  "name": "Rune du Cercle de Garde",
+  "type": "Lumiere",
+  "rarity": "Rare",
+  "emblem": "CercleGarde",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "cercle sacre au point vise (15 blocs), rayon 5, 6 s : les ennemis qui y entrent sont repousses (30) ; allies dedans +20 % de resistance.",
+  "description": "Rune rare de lumière (Mage, Dragon), rune du Gardien du Sanctuaire. Vous tracez un cercle sacré au point visé (15 blocs, rayon 5) pour 6 s : tout ennemi qui y pénètre est repoussé hors du cercle (30 dégâts), et vos alliés à l'intérieur gagnent 20 % de résistance. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un cercle tracé au compas, parfaitement fermé. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 0.5,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "gardien_du_sanctuaire"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

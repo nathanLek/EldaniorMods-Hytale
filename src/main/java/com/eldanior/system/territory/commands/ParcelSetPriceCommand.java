@@ -32,8 +32,6 @@ public final class ParcelSetPriceCommand extends AbstractAsyncCommand {
         this.priceArg = this.withRequiredArg("prix", "Prix en Or", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -69,7 +67,7 @@ public final class ParcelSetPriceCommand extends AbstractAsyncCommand {
                 ParcelManager.save();
                 Players.send(sender, Message.raw("Prix de vente defini : " + price + " Or" + (price == 0 ? " (retire de la vente)" : "")));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelSetPriceCommand", e);
             }
         }, world);
     }

@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_EtreinteDeLOurs (remplace le parchemin rune_page_etreinte_de_l_ours).",
+  "TranslationProperties": {
+    "Name": "Manuel de Combat : Étreinte de l'Ours",
+    "Description": "Rune rare de combat (Marchand, Dragon), rune du Dresseur d'Ours. Votre grizzly (400 PV) s'abat près de l'ennemi visé (20 blocs) pour 10 s : 150 dégâts aux ennemis à 4 blocs, étourdis 1,5 s ; il se bat ensuite et frappe chaque seconde (35 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 120 mana. Recharge : 60 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Combat"
+  ],
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Combat_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Combat_EtreinteDeLOurs.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

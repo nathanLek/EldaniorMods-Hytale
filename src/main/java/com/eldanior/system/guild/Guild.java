@@ -90,7 +90,7 @@ public class Guild {
     /** Fiche du membre (creee au besoin) ; null si ce n'est pas un membre. */
     public MemberInfo info(UUID uuid) {
         if (uuid == null || !members.contains(uuid)) return null;
-        return roster.computeIfAbsent(uuid, k -> new MemberInfo());
+        return roster.computeIfAbsent(uuid, _ -> new MemberInfo());
     }
 
     /** Fiche deja connue, sans la creer. */
@@ -141,7 +141,7 @@ public class Guild {
             try {
                 UUID u = UUID.fromString(f[0]);
                 if (!members.contains(u)) continue;
-                MemberInfo m = roster.computeIfAbsent(u, k -> new MemberInfo());
+                MemberInfo m = roster.computeIfAbsent(u, _ -> new MemberInfo());
                 m.role = f[1];
                 m.level = Integer.parseInt(f[2]);
                 m.seen = Long.parseLong(f[3]);

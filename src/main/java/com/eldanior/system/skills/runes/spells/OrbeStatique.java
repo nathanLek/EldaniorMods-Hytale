@@ -78,7 +78,7 @@ public final class OrbeStatique implements RuneSpell {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null) continue;
                     SpellFx.arc(FX_ORB, pos, p.add(0, 1, 0), 0.35f, store, cb);
-                    SpellFx.damage(caster, e, "Lightning", PULSE_DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Lightning", Degats.effet(PULSE_DAMAGE), null, null, cb);
                 }
             }
             return false;
@@ -95,7 +95,7 @@ public final class OrbeStatique implements RuneSpell {
                 if (p == null) continue;
                 Vector3d out = new Vector3d(p.x - pos.x, 0, p.z - pos.z);
                 if (out.lengthSquared() > 0.25) out.normalize().mul(5);
-                SpellFx.damage(caster, e, "Lightning", BLAST_DAMAGE, out.add(0, 3, 0), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Lightning", Degats.zone(BLAST_DAMAGE), out.add(0, 3, 0), "Impact_Light", cb);
                 SpellFx.stun(e, STUN, STUN_MS, store, cb);
             }
         }

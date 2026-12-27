@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune des Intérêts Composés",
+    "Description": "Rune rare de combat (Marchand, Dragon), rune du Banquier. Pendant 6 s, chaque coup que vous portez ouvre une dette : à la fin, chaque ennemi touché paie 25 % des dégâts que vous lui avez faits, plus 10 % par coup reçu (300 dégâts au plus par ennemi). Coût : 120 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_InteretsComposes.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_InteretsComposes.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 120,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Duration",
+      "Buff"
+    ],
+    "Cast": "Root_Ability_InteretsComposes"
+  }
+}

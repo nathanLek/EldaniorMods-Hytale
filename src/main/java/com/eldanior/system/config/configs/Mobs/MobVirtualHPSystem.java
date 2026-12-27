@@ -83,6 +83,8 @@ public class MobVirtualHPSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Objects.requireNonNull(NPCComponent.getComponentType());
+        // 2026-12-23 : seuls les PNJ SANS niveau passent ici (MobLevelData est toujours pose avec StatsApplied = true et
+        // sauvegarde) : un monstre deja nivele ne coute plus rien a chaque tick.
+        return Query.and(NPCComponent.getComponentType(), Query.not(EldaniorSystem.get().getMobLevelDataType()));
     }
 }

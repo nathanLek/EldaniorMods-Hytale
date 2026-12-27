@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RoyaumeDOmbre",
+  "spell": "RoyaumeDOmbre",
+  "javaClass": "RoyaumeDOmbre",
+  "page": "rune_page_royaume_d_ombre",
+  "name": "Rune du Royaume d'Ombre",
+  "type": "Tenebres",
+  "rarity": "Epic",
+  "emblem": "RoyaumeOmbre",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "dome d'ombre de 8 blocs, 8 s : ennemis ralentis, sans trace de vous, 15 toutes les 0,5 s ; dedans vous etes invisible et +25 %.",
+  "description": "Rune épique de ténèbres (Assassin, Dragon), rune du Maître de l'Ombre. Vous déployez un dôme d'ombre de 8 blocs pendant 8 s là où vous êtes : les ennemis dedans sont ralentis, perdent votre trace et subissent 15 dégâts toutes les 0,5 s ; tant que vous y êtes, vous êtes invisible et infligez 25 % de dégâts en plus. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page qui assombrit la pièce quand on l'ouvre. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "maitre_ombre"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -72,7 +72,7 @@ public final class ColossePierre implements RuneSpell {
             if (p == null) continue;
             Vector3d out = new Vector3d(p.x - pos.x, 0, p.z - pos.z);
             if (out.lengthSquared() < 1e-4) out.set(SpellFx.forward(caster, store));
-            SpellFx.damage(caster, e, "Earth", BURST, out.normalize().mul(BURST_PUSH).add(0, 4, 0), "Impact_Strong", cb);
+            SpellFx.damage(caster, e, "Earth", Degats.zone(BURST), out.normalize().mul(BURST_PUSH).add(0, 4, 0), "Impact_Strong", cb);
         }
         SpellFx.fx(FX_DUST, pos, 3.0f, store, cb);
         SpellFx.sound(SFX_WAKE, pos, cb);
@@ -157,7 +157,7 @@ public final class ColossePierre implements RuneSpell {
                 if (SpellFx.horizontalDistance(pos, lastStepPos) >= MOVED) {
                     lastStepPos.set(pos);
                     for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, STEP_RADIUS, store))
-                        if (!RuneSpellRuntime.isSummon(e)) SpellFx.damage(caster, e, "Earth", STEP, null, null, cb);
+                        if (!RuneSpellRuntime.isSummon(e)) SpellFx.damage(caster, e, "Earth", Degats.effet(STEP), null, null, cb);
                     SpellFx.fx(FX_DUST, pos, 1.2f, store, cb);
                     SpellFx.sound(SFX_STEP, pos, cb);
                     SpellFx.shake(pos, 10, "Impact_Light", store);
@@ -171,7 +171,7 @@ public final class ColossePierre implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, CRATER_RADIUS, store)) {
                 if (RuneSpellRuntime.isSummon(e)) continue;
                 RuneSpellRuntime.markEcho(e, CRATER);
-                SpellFx.damage(caster, e, "Earth", CRATER, null, null, cb);
+                SpellFx.damage(caster, e, "Earth", Degats.zone(CRATER), null, null, cb);
             }
             SpellFx.fx(FX_DUST, at, 1.4f, store, cb);
             SpellFx.fx(FX_CRUMBS, new Vector3d(at).add(0, 0.5, 0), 1.2f, store, cb);

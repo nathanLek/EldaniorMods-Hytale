@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Saccage",
+  "spell": "Saccage",
+  "javaClass": "Saccage",
+  "page": "rune_page_saccage",
+  "name": "Rune du Saccage",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Saccage",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "trois frappes descendantes en avancant (cone 4 blocs, 70 chacune) ; la troisieme renverse et brise l'armure.",
+  "description": "Rune rare de combat (Guerrier, Dragon), rune du Ravageur. Trois frappes descendantes en avançant d'un pas à chacune : 70 dégâts dans un cône de 4 blocs. La troisième projette les ennemis et brise leur armure : +15 % de dégâts subis pendant 4 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un récit de pillage, écrit à la hache plus qu'à la plume. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Battleaxe_T2_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Battleaxe",
+    "charging": "DownstrikeCharging",
+    "release": "DownstrikeCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "ravageur"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 1,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "$Comment": "Alpha « Loup alpha » (gen_alphas.py) : Wolf_Black du jeu recolore, taille x1.3 (1.17), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Parameters": {
+    "Appearance": {
+      "Value": "Wolf_Black",
+      "Description": "Model to be used."
+    },
+    "DropList": {
+      "Value": "Drop_Wolf_Black",
+      "Description": "Drop Items."
+    },
+    "MaxHealth": {
+      "Value": 70,
+      "Description": "Max health for the NPC"
+    },
+    "FlockArray": {
+      "Value": [
+        "Wolf_Black"
+      ],
+      "Description": "The NPC's flock array"
+    },
+    "HardLeashDistance": {
+      "Value": 80,
+      "Description": "An absolute maximum from the the leash position the NPC can go before turning back."
+    },
+    "CombatTurnAttackWeight": {
+      "Value": 30,
+      "Description": "The number of NPCs that can simultaneously attack a target."
+    },
+    "MemoriesNameOverride": {
+      "Value": "Wolf_Black",
+      "Description": "Overrides the memory name if set"
+    },
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Loup.name",
+      "Description": "Translation key for NPC name display"
+    }
+  },
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Loup",
+    "FlockArray": [],
+    "AttitudeGroup": "PredatorsBig",
+    "DropList": {
+      "Compute": "DropList"
+    },
+    "MaxHealth": 258,
+    "MaxSpeed": 10,
+    "WanderRadius": 15,
+    "ViewRange": 20,
+    "HearingRange": 24.0,
+    "AbsoluteDetectionRange": 2,
+    "AlertedRange": 27.0,
+    "ChanceToBeAlertedWhenFlockAlerted": 70,
+    "IsMemory": false,
+    "AlertedTime": [
+      3,
+      3
+    ],
+    "MaintainDistanceWhileAlerted": false,
+    "ThreatenDelayRange": [
+      2,
+      2
+    ],
+    "ThreatenAnimation": "Howl",
+    "FleeIfNotThreatened": false,
+    "FleeRange": 0.5,
+    "HardLeashDistance": 100,
+    "LeashDistance": 60,
+    "LeashMinPlayerDistance": 7,
+    "LeashTimer": [
+      4,
+      5
+    ],
+    "CombatBehaviorDistance": 6,
+    "CombatDirectWeight": 0,
+    "CombatStrafeWeight": 10,
+    "CombatBackOffAfterAttack": true,
+    "CombatBackOffDistanceRange": [
+      3,
+      5
+    ],
+    "CombatTurns": true,
+    "CombatTurnAttackWeight": {
+      "Compute": "CombatTurnAttackWeight"
+    },
+    "Attack": "Root_NPC_Wolf_Attack",
+    "AttackDistance": 2.5,
+    "ChaseRelativeSpeed": 0.65,
+    "CombatMovingRelativeSpeed": 0.6,
+    "AlwaysSleepAtNight": false,
+    "NightFlavorAnimation": "Howl",
+    "DayTimeNapWeight": 4,
+    "DayTimeNapTimeRange": [
+      10,
+      12
+    ],
+    "TimidDuringDay": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "Wolf_Bite",
+            "$Comment": "Sets animations and delay before hit",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Wolf_Black_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.167
+          }
+        ]
+      },
+      "Bite_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Wolf_Bite_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 43
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 1,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  }
+}

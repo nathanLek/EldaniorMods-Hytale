@@ -5,7 +5,6 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import org.joml.Vector3d;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -49,16 +48,14 @@ public final class Faille {
     int[] anchor;
     List<String> snapshot;
     volatile long openAt;
-    volatile boolean revealed, restored, markersPlaced;
+    volatile boolean revealed, restored;
     volatile UUID bossDeadUuid;
-    final Set<String> activeRooms = new HashSet<>();
     /** Monstres de la faille (uuid -> salle) ; monstres etoiles (uuid -> etoiles) ; mini-boss et boss. */
     final Map<UUID, String> mobs = new ConcurrentHashMap<>();
     final Map<UUID, Integer> starred = new ConcurrentHashMap<>();
     final Map<UUID, String> titles = new ConcurrentHashMap<>();
-    volatile UUID miniboss, boss;
-    volatile Ref<EntityStore> bossRef, minibossRef;
-    volatile boolean barrierOpen, bossDead, reinforced, warned;
+    volatile UUID boss;
+    volatile boolean bossDead, reinforced, warned;
     volatile long bossAwakeAt, bossFightAt, closeInstanceAt;
     /** Mort du boss en attente : une nouvelle phase (nouvelle entite) a 3 s pour apparaitre, sinon c'est la victoire. */
     volatile long bossDeathAt;
@@ -69,7 +66,6 @@ public final class Faille {
     volatile String bossRole, bossName;
     /** Phase de boss adoptee, a habiller (niveau, taille, crane) au prochain passage. */
     volatile UUID dressBoss;
-    volatile boolean keyGiven;
     volatile long overflowAt;
     final com.eldanior.system.boards.BossBarView bossBar = new com.eldanior.system.boards.BossBarView();
     final com.eldanior.system.boards.BossBarView miniBar = new com.eldanior.system.boards.BossBarView();

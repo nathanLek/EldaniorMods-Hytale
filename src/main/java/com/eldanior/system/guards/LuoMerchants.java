@@ -272,7 +272,7 @@ public final class LuoMerchants {
      */
     static final String GUILD_SHOP = "Eldanior_Maitre_Guilde", GUILD_THEME = "#c9a24a";
     static final long GUILD_LOOT_RATE = 2;
-    static final ShopPage.Buys GUILD_BUYS = new ShopPage.Buys("tout, et les butins de monstres au double", id -> true);
+    static final ShopPage.Buys GUILD_BUYS = new ShopPage.Buys("tout, et les butins de monstres au double", _ -> true);
 
     private static String placeOf(GuardManager.Post p) {
         try {

@@ -1,0 +1,91 @@
+{
+  "TranslationProperties": {
+    "Name": "Harnois du Voile d'Aldric",
+    "Description": "Harnois d'Aldric. Une cuirasse en caisse gravée de tours, une pelisse de petit-gris et le long manteau aux armes du Voile de Fer."
+  },
+  "Quality": "Legendary",
+  "ItemLevel": 550,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "Eldanior_Familles.Ironveil",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Ironveil_Patriarche_Chest.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.3,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Ironveil/Patriarche/Chest.blockymodel",
+  "Texture": "Items/Armors/Ironveil/Patriarche/Chest_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Overtop",
+      "Cape"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 55,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 20,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.21,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.21,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Ironveil"
+    ]
+  },
+  "MaxDurability": 500,
+  "DurabilityLossOnHit": 0.5
+}

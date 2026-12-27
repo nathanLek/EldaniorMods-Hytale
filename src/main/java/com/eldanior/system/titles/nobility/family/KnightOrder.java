@@ -32,7 +32,6 @@ public class KnightOrder {
     /** Demandes d'entree en attente : joueur -> nom. */
     private final Map<UUID, String> candidates = new ConcurrentHashMap<>();
     private volatile String territoryId;
-    private final long createdAt;
 
     public KnightOrder(String name, String motto, String familyId, UUID capitaineUUID, String capitaineName) {
         this.id = UUID.randomUUID().toString();
@@ -41,7 +40,6 @@ public class KnightOrder {
         this.familyId = familyId;
         this.capitaineUUID = capitaineUUID;
         this.capitaineName = capitaineName;
-        this.createdAt = System.currentTimeMillis();
         this.members.add(capitaineUUID);
         if (capitaineName != null) names.put(capitaineUUID, capitaineName);
     }

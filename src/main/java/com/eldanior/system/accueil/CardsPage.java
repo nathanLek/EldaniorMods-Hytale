@@ -17,7 +17,6 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -317,9 +316,6 @@ public abstract class CardsPage extends InteractiveCustomUIPage<CardsPage.Data> 
     protected static int parse(String s) {
         try { return Integer.parseInt(s); } catch (Exception e) { return -1; }
     }
-
-    /** Copie modifiable d'une liste. */
-    protected static <T> List<T> list(List<T> in) { return new ArrayList<>(in); }
 
     public static class Data {
         public static final BuilderCodec<Data> CODEC = BuilderCodec.builder(Data.class, Data::new)

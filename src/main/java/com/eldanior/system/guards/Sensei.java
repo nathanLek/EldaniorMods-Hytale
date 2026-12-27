@@ -3,7 +3,6 @@ package com.eldanior.system.guards;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
-import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -20,8 +19,8 @@ import java.util.List;
  *    scripts/guards/gen_sensei.py), aux seuls membres de la famille (et aux admins) ;
  *  - Duel : duel d'entrainement sans mort (spells.SenseiDuel) ;
  *  - Quetes : a venir (les quetes des PNJ sont desactivees, NpcServices.QUESTS_ENABLED).
- * Tenue noble : clans de l'Empire Luo -> kimono de Doyen du clan ; Clan Luo -> kimono de la Cour ; Runkandel -> tenue de
- * Capitaine ; autres familles -> soie (en attendant leurs tenues nobles).
+ * Tenue noble : clans de l'Empire Luo -> kimono de Doyen du clan ; Clan Luo -> kimono de la Cour ; maisons nobles -> tenue
+ * de Chevalier royal (2026-12-15 ; les maisons nobles n'ont plus de Sensei, seul l'Empire Luo en a) ; sinon soie.
  */
 public final class Sensei {
 
@@ -39,8 +38,8 @@ public final class Sensei {
     /** Tenue hors de l'Empire Luo. */
     static List<String> armor(GuardManager.Post p) {
         String id = GuardManager.familyIdOf(p);
-        if ("runkandel".equals(id)) return List.of("Armor_Runkandel_Capitaine_Head", "Armor_Runkandel_Capitaine_Chest",
-                "Armor_Runkandel_Capitaine_Hands", "Armor_Runkandel_Capitaine_Legs");
+        List<String> royal = GuardManager.houseArmor(id, "ChevalierRoyal");
+        if (royal != null) return royal;
         return List.of("Armor_Cloth_Silk_Head", "Armor_Cloth_Silk_Chest", "Armor_Cloth_Silk_Hands", "Armor_Cloth_Silk_Legs");
     }
 
@@ -103,10 +102,7 @@ public final class Sensei {
         Player player = store.getComponent(playerRef, Player.getComponentType());
         PlayerRef pr = store.getComponent(playerRef, PlayerRef.getComponentType());
         if (player == null || pr == null) return;
-        String fam = GuardManager.familyIdOf(p);
         PlayerLevelData data = store.getComponent(playerRef, EldaniorSystem.get().getPlayerLevelDataType());
-        boolean admin = pr.hasPermission(EldaniorLogger.ADMIN_PERMISSION);
-        String mine = data != null && data.getNobleFamilyId() != null ? FamilyManager.migrateId(data.getNobleFamilyId()) : null;
         // 2026-11-13 (demande de l'utilisateur) : le Sensei ne vend plus que l'equipement du dojo (kimono de ronin, Bokken,
         // Parchemin de la Voie Martiale), a tous ; les manuels s'obtiennent par les quetes (Epreuves du Dojo).
         String shop = DOJO_SHOP;

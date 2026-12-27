@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FlecheDesAnciens",
+  "spell": "FlecheDesAnciens",
+  "javaClass": "FlecheDesAnciens",
+  "page": "rune_page_fleche_des_anciens",
+  "name": "Rune de la Flèche des Anciens",
+  "type": "Terre",
+  "rarity": "Unique",
+  "emblem": "FlecheAnciens",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "fleche de pierre (40 blocs) : 250 a chaque ennemi traverse ; au bout, eruption 400 a 5 blocs, etourdi 1,5 s.",
+  "description": "Rune unique de terre (Archer, Dragon), rune de l'Arc Ancien. Vous tirez une flèche de pierre ancienne (40 blocs) qui traverse les ennemis (250 dégâts à chacun) ; là où elle s'arrête, la terre éclate : 400 dégâts à 5 blocs, étourdis 1,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une pointe de silex fixée à la reliure. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.8,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.3
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "arc_ancien"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 0,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

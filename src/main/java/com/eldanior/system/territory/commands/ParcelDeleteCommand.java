@@ -31,8 +31,6 @@ public final class ParcelDeleteCommand extends AbstractAsyncCommand {
         this.idOrNameArg = this.withRequiredArg("id_ou_nom", "ID ou nom de la parcelle", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -70,7 +68,7 @@ public final class ParcelDeleteCommand extends AbstractAsyncCommand {
                 ParcelManager.deleteParcel(parcel.getId());
                 Players.send(sender, Message.raw("Parcelle supprimee : " + name));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelDeleteCommand", e);
             }
         }, world);
     }

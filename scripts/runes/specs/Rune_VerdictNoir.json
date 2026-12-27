@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_VerdictNoir",
+  "spell": "VerdictNoir",
+  "javaClass": "VerdictNoir",
+  "page": "rune_page_verdict_noir",
+  "name": "Rune du Verdict Noir",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "VerdictNoir",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "ennemis a 20 blocs etourdis 2 s, puis 500 + 20 % des PV manquants (1 000 au plus).",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune du Monarque Noir. Vous rendez votre verdict : les ennemis à 20 blocs s'agenouillent, étourdis 2 s, puis subissent 500 dégâts plus 20 % des PV qui leur manquent (1 000 au plus). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un parchemin de jugement, le sceau royal posé à l'envers. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "Guard",
+    "release": "GuardBash",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "monarque_noir"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

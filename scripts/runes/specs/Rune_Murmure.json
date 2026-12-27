@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Murmure",
+  "spell": "Murmure",
+  "javaClass": "Murmure",
+  "page": "rune_page_murmure",
+  "name": "Rune du Murmure",
+  "type": "Tenebres",
+  "rarity": "Epic",
+  "emblem": "Murmure",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "murmure a l'ennemi vise (20 blocs) : il passe d'ennemi en ennemi (6 blocs) toutes les 1,5 s, 6 au plus : 120 de tenebres et peur 2 s a chacun.",
+  "description": "Rune épique de ténèbres (Mage, Dragon), rune de la Voix de l'Éternel. Vous murmurez un secret à l'ennemi visé (20 blocs) : il subit 120 dégâts et fuit, saisi de peur 2 s, puis le murmure passe à l'ennemi le plus proche (6 blocs) toutes les 1,5 s, six victimes au plus, jamais deux fois la même. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Quelques mots écrits si petit qu'il faut approcher la page. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "voix_de_l_eternel"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

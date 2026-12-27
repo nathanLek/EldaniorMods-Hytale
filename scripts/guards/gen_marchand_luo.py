@@ -266,7 +266,7 @@ def furniture_shop():
 def role(rid="Eldanior_Npc_Marchand_Luo", comment="Marchand du Clan Luo (scripts/guards/gen_marchand_luo.py) : a l'interaction, LuoMerchants ouvre la boutique selon le client."):
     with open(os.path.join(RES, "Server/NPC/Roles/Eldanior/Npcs/Eldanior_Npc_Maitre_Guilde.json"), encoding="utf-8") as f:
         r = json.load(f)
-    r = json.loads(json.dumps(r).replace("server.interactionHints.eldanior_guildmaster", "server.interactionHints.trade")
+    r = json.loads(json.dumps(r).replace("server.interactionHints.eldanior_guildmaster", "server.interactionHints.eldanior_commercer")
                    .replace("server.npcRoles.Eldanior_Npc_Maitre_Guilde.name", "server.npcRoles.%s.name" % rid))
     r["$Comment"] = comment
     return r

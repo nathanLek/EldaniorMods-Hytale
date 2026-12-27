@@ -172,7 +172,7 @@ public final class PlaqueNom {
 
     static void forget(UUID owner, Ref<EntityStore> plate) {
         if (owner == null) return;
-        PLATES.computeIfPresent(owner, (k, p) -> plate.equals(p.ref) ? null : p);
+        PLATES.computeIfPresent(owner, (_, p) -> plate.equals(p.ref) ? null : p);
         BY_TARGET.values().remove(plate);
     }
 

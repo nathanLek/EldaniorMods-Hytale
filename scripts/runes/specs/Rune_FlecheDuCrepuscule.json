@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FlecheDuCrepuscule",
+  "spell": "FlecheDuCrepuscule",
+  "javaClass": "FlecheDuCrepuscule",
+  "page": "rune_page_fleche_du_crepuscule",
+  "name": "Rune de la Flèche du Crépuscule",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "FlecheCrepuscule",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "fleche (50 blocs) qui traverse : 800 a chacun et marque 5 s ; un marque qui meurt explose (400 a 5 blocs).",
+  "description": "Rune légendaire de ténèbres (Archer, Dragon), rune de l'Arc Divin. Vous tirez la flèche du crépuscule (50 blocs) : elle traverse les ennemis, 800 dégâts à chacun, et les marque 5 s. Un ennemi marqué qui meurt explose : 400 dégâts à 5 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un soleil couchant, coupé en deux par une flèche. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.8,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.3
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "arc_divin_leg"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

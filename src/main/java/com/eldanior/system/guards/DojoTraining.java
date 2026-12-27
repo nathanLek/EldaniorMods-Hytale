@@ -59,7 +59,7 @@ final class DojoTraining {
 
     /** Thread du monde. Renvoie false quand il est a son poste sans rien a faire (le poste reprend la main). */
     static boolean tick(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Vector3d at, World world, Store<EntityStore> store) {
-        State s = STATES.computeIfAbsent(p.id, k -> new State());
+        State s = STATES.computeIfAbsent(p.id, _ -> new State());
         long now = System.currentTimeMillis();
         try {
             if (s.mode != Mode.POST && s.mode != Mode.RETURN && (!calm(ref, store) || dueling(ref))) {   // attaque, duel : on arrete

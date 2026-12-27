@@ -128,7 +128,7 @@ public final class PlanArchitecte implements RuneSpell {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || hit.contains(e) || SpellFx.horizontalDistance(p, at) > COLLAPSE_RADIUS) continue;
                     hit.add(e);
-                    SpellFx.damage(caster, e, "Bludgeoning", COLLAPSE, null, "Impact_Strong", cb);
+                    SpellFx.damage(caster, e, "Bludgeoning", Degats.zone(COLLAPSE), null, "Impact_Strong", cb);
                 }
             }
             if (!columns.isEmpty()) { int[] c = columns.get(columns.size() / 2); SpellFx.sound(SFX_FALL, new Vector3d(c[0], c[1], c[2]), cb); }

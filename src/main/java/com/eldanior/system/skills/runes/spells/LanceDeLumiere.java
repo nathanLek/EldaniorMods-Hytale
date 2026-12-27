@@ -53,7 +53,7 @@ public final class LanceDeLumiere implements RuneSpell {
         for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, mid, reach, store)) {
             Vector3d p = SpellFx.position(e, store);
             if (p == null || !seen.add(e) || SpellFx.distanceToSegment(p.add(0, 1, 0), from, to) > WIDTH) continue;
-            SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, new Vector3d(dir).mul(3), "Impact_Light", cb);
+            SpellFx.damage(caster, e, "Elemental", Degats.rapport(SpellFx.isUndead(e, store) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, DAMAGE), new Vector3d(dir).mul(3), "Impact_Light", cb);
             SpellFx.fx(FX_BEAM, p, 0.6f, store, cb);
         }
         for (Ref<EntityStore> a : SpellFx.alliesAround(caster, mid, reach, store)) {

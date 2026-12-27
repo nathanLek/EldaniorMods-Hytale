@@ -21,7 +21,7 @@ from conception import COFFRES, PIECES, QUANTITES, QUALITES_EXCLUES, CATEGORIES_
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RES = os.path.join(ROOT, "src/main/resources")
-LOOT = os.path.join(ROOT, "src/main/java/com/eldanior/system/config/configs/LootTableConfig.java")
+LOOT = os.path.join(ROOT, "src/main/resources/eldanior/tables_butin.txt")   # 2026-12-23 : tables sorties de LootTableConfig.java
 SKILLS = os.path.join(ROOT, "src/main/java/com/eldanior/system/skills/SkillManager.java")
 VANILLA = os.path.expanduser("~/Desktop/Assets Hytale/Server/Item/Items")
 OUT = os.path.join(RES, "eldanior/coffres.json")
@@ -67,6 +67,8 @@ def famille_de(iid):
         return "metier"
     if iid.startswith("Eldanior_Manuel_Magie_"):
         return "manuel"
+    if iid.startswith("Bijou_"):
+        return "bijou"                                     # colliers et bagues (2026-12-14), rang = rarete
     if iid.startswith("Butin_"):
         return "butin"
     if iid.startswith("Artefact_"):

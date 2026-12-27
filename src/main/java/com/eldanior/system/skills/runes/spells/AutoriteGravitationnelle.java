@@ -107,7 +107,7 @@ public final class AutoriteGravitationnelle implements RuneSpell {
             if (now - lastDamage >= DAMAGE_EVERY_MS) {
                 lastDamage = now;
                 for (Map.Entry<Ref<EntityStore>, Well> en : wells.entrySet())
-                    if (en.getValue().pinned && en.getKey().isValid()) SpellFx.damage(caster, en.getKey(), "Crush", DAMAGE_PER_SECOND, null, null, cb);
+                    if (en.getValue().pinned && en.getKey().isValid()) SpellFx.damage(caster, en.getKey(), "Crush", Degats.effet(DAMAGE_PER_SECOND), null, null, cb);
             }
             return false;
         }

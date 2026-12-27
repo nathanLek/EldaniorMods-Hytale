@@ -248,7 +248,7 @@ public final class Telekinesie implements RuneSpell {
                 if (p == null) continue;
                 Vector3d out = new Vector3d(p.x - g.x, 0, p.z - g.z);
                 if (out.lengthSquared() < 1e-4) out.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Bludgeoning", SPLASH_DAMAGE, out.normalize().mul(SPLASH_PUSH).add(0, 6, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Bludgeoning", Degats.zone(SPLASH_DAMAGE), out.normalize().mul(SPLASH_PUSH).add(0, 6, 0), "Impact_Strong", cb);
             }
             crushed.clear();
             int gx = (int) Math.floor(g.x), gz = (int) Math.floor(g.z), baseY = (int) Math.floor(g.y) - 1;

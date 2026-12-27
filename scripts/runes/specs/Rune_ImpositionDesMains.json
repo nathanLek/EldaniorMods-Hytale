@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ImpositionDesMains",
+  "spell": "ImpositionDesMains",
+  "javaClass": "ImpositionDesMains",
+  "page": "rune_page_imposition_des_mains",
+  "name": "Rune de l'Imposition des Mains",
+  "type": "Lumiere",
+  "rarity": "Rare",
+  "emblem": "ImpositionMains",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "soin de 25 % sur l'allie vise (ou soi), purifie les statuts de combat, -20 % de degats 4 s.",
+  "description": "Rune rare de lumière (Guerrier, Dragon), rune du Paladin. Vous posez la main sur l'allié visé (20 blocs) ou sur vous : 25 % de ses PV rendus, ses statuts de combat purifiés et 20 % de dégâts subis en moins pendant 4 s.",
+  "pageDescription": "Une prière de paladin, enluminée d'une main ouverte. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Heal",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "paladin"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

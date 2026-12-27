@@ -145,7 +145,7 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
             return;
         }
         lastFight.put(me, now);
-        long since = fightSince.computeIfAbsent(me, k -> now);
+        long since = fightSince.computeIfAbsent(me, _ -> now);
         Long la = lastAura.get(me);
         if (la == null || now - la >= AURA_MS) {                               // aura de Ki du palier
             lastAura.put(me, now);
@@ -153,7 +153,7 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
         }
         if (now - since < FIRST_DELAY_MS) return;                              // il jauge d'abord son adversaire
         double dist = tp.distance(at);
-        Map<String, Long> cds = ready.computeIfAbsent(me, k -> new ConcurrentHashMap<>());
+        Map<String, Long> cds = ready.computeIfAbsent(me, _ -> new ConcurrentHashMap<>());
         if (b.tier() >= 7 && free(cds, "DomaineDivin", now) && !SpellFx.enemiesAround(me, at, 15, store).isEmpty()) {
             if (cast(me, "DomaineDivin", tp, store, cb)) { cds.put("DomaineDivin", now + DOMAIN_CD); return; }
         }
@@ -173,7 +173,7 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
                 String[] orients = {"H", "G", "D", "V"};
                 RuneSpell.Instance bl = KiEpee.launchBlade(me, b.tier(), dir.normalize(), orients[(int) Math.floorMod(now / 700, 4L)], 1f,
                         null, store, cb);
-                if (bl != null) blades.computeIfAbsent(me, k -> new CopyOnWriteArrayList<>()).add(bl);
+                if (bl != null) blades.computeIfAbsent(me, _ -> new CopyOnWriteArrayList<>()).add(bl);
                 SpellFx.sound("SFX_Ability_Wind_Strike_Slash", at, cb);
                 cds.put("lame", now + BLADE_CD);
             }
@@ -213,7 +213,7 @@ public class MartialNpcs extends EntityTickingSystem<EntityStore> {
         if (spell == null) return false;
         CloneFx.faceTowards(me, new Vector3d(tp).add(0, 1.0, 0), store);
         RuneSpell.Instance instance = spell.start(me, store, cb);
-        if (instance != null) instances.computeIfAbsent(me, k -> new CopyOnWriteArrayList<>()).add(instance);
+        if (instance != null) instances.computeIfAbsent(me, _ -> new CopyOnWriteArrayList<>()).add(instance);
         return true;
     }
 

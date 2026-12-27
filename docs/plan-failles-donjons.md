@@ -81,7 +81,7 @@ rencontres : campements, coffres, cryptes, araignées, ressources du Vide. Chaqu
 | Boss de donjon, porte à clé et gel de 15 s | `boards/DungeonBosses.java`, `locks/` | **lié à une zone `DUNGEON` du `ParcelManager`**, qui n'existera pas dans un monde d'instance (voir § 4) |
 | Montée en difficulté selon la taille du groupe | `dungeon/DungeonScaling.java`, `party/` | pour les donjons de groupe |
 | Coffres de donjon par palier | `LootTableConfig` `DUNGEON_TIER1-4_CHEST`, `DUNGEON_BOSS_CHEST` | récompenses |
-| Boss Mondiaux, marqueurs carte et boussole, panneau admin | `boards/WorldBosses`, `KingdomMap` | apparition dehors, annonces |
+| Boss Mondiaux, marqueurs carte et boussole, panneau admin | `boards/WorldBosses`, `ParcelMapSystem` | apparition dehors, annonces |
 
 ---
 

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Veille",
+  "spell": "Veille",
+  "javaClass": "Veille",
+  "page": "rune_page_veille",
+  "name": "Rune de la Veille",
+  "type": "Lumiere",
+  "rarity": "Unique",
+  "emblem": "Veille",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "l'allie vise (20 blocs, sinon vous), 15 s : +30 % de resistance ; le premier coup mortel est annule (30 % de PV).",
+  "description": "Rune unique de lumière (Mage, Dragon), rune de l'Ange Gardien. Vous veillez sur l'allié visé (20 blocs ; vous-même sinon) pendant 15 s : il gagne 30 % de résistance, et le premier coup qui devrait le tuer est annulé : il reste en vie avec 30 % de ses PV.",
+  "pageDescription": "Une aile unique repliée sur un nom. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "ange_gardien"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

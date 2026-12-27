@@ -69,8 +69,6 @@ public final class Familier {
         this.name = espece.label;
     }
 
-    public Espece espece() { return espece; }
-
     public String name() { return name; }
 
     public int level() { return level; }

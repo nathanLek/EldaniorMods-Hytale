@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_RegneSauvage (remplace le parchemin rune_page_regne_sauvage).",
+  "TranslationProperties": {
+    "Name": "Manuel d'Air : Règne Sauvage",
+    "Description": "Rune légendaire d'air (Marchand, Dragon), rune de l'Empereur Sauvage. Les forêts, les mers et les cieux répondent pour 25 s : un ours, un crocodile et un tigre (500 PV chacun) frappent chaque seconde (90 dégâts) — l'ours étourdit 1 s un coup sur trois, le crocodile immobilise 1 s sa proie — et un faucon pique toutes les 3 s sur l'ennemi le plus proche (90 dégâts, aveuglé 2 s). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 1200 mana. Recharge : 300 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Air"
+  ],
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Air_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Air_RegneSauvage.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

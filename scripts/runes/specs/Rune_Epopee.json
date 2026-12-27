@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Epopee",
+  "spell": "Epopee",
+  "javaClass": "Epopee",
+  "page": "rune_page_epopee",
+  "name": "Rune de l'Épopée",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "Epopee",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "25 s : allies a 15 blocs +25 % de degats et -20 % de degats subis ; toutes les 5 s, vague de bravoure (10 % PV, ennemis etourdis).",
+  "description": "Rune légendaire de lumière (Guerrier, Dragon), rune de la Légende Vivante. Pendant 25 s, votre épopée porte vos alliés à 15 blocs : +25 % de dégâts et 20 % de dégâts subis en moins. Toutes les 5 s, une vague de bravoure leur rend 10 % de leurs PV et étourdit 0,5 s les ennemis à 8 blocs de vous. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un chant de geste, dont vous êtes le héros. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "legende_vivante"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

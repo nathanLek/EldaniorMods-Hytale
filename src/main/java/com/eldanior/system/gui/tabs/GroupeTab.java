@@ -279,7 +279,7 @@ public class GroupeTab {
     }
 
     private static void populateInviteList(UICommandBuilder ui, Party party, UUID myUUID) {
-        List<String> cachedInviteNames = playerCachedInviteNames.computeIfAbsent(myUUID, k -> new ArrayList<>());
+        List<String> cachedInviteNames = playerCachedInviteNames.computeIfAbsent(myUUID, _ -> new ArrayList<>());
         cachedInviteNames.clear();
 
         List<PlayerRef> allPlayers = new ArrayList<>(Universe.get().getPlayers());

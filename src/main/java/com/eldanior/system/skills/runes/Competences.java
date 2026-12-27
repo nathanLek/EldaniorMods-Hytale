@@ -130,7 +130,7 @@ public final class Competences {
     /** Associe la rune a la touche (E, R ou T). Renvoie null si c'est fait, sinon la raison du refus. */
     public static String assign(Ref<EntityStore> ref, Store<EntityStore> store, PlayerLevelData data, String key, String runeId) {
         if (runeId == null || !isCore(runeId)) return "Ce n'est pas une compétence.";
-        if (!RuneManager.canUseRune(runeId, data)) return "Votre classe ne peut pas utiliser cette compétence.";
+        if (!RuneManager.canUseRune(runeId, data)) return RuneManager.refusal(runeId);
         InventoryComponent.AbilitySlots slots = store.getComponent(ref, InventoryComponent.AbilitySlots.getComponentType());
         InventoryComponent.RuneBag bag = store.getComponent(ref, InventoryComponent.RuneBag.getComponentType());
         if (slots == null || bag == null) return "Inventaire des compétences introuvable.";
@@ -227,6 +227,9 @@ public final class Competences {
     public static void register(EldaniorSystem plugin) {
         plugin.getEventRegistry().register((Class) LoadedAssetsEvent.class, Item.class,
                 (java.util.function.Consumer) e -> {
+                    // Objets du jeu charges avant les notres : la racine n'existe pas encore (« Missing root interaction ») ;
+                    // injectAll() les traite au start. L'evenement ne sert qu'aux rechargements.
+                    if (RootInteraction.getAssetMap().getAsset(ROOT_T) == null) return;
                     try { inject(((LoadedAssetsEvent<String, Item, ?>) e).getLoadedAssets().values()); }
                     catch (Exception ex) { EldaniorLogger.error("[Competences] touche T (chargement des objets)", ex); }
                 });
@@ -294,20 +297,17 @@ public final class Competences {
             var owner = context.getOwningEntity();
             if (owner == null || !owner.isValid()) return;
             PlayerRef pr = context.getCommandBuffer().getComponent(owner, PlayerRef.getComponentType());
-            if (pr != null) PENDING.putIfAbsent(pr.getUuid(), System.currentTimeMillis());
+            if (pr != null && PENDING.putIfAbsent(pr.getUuid(), System.currentTimeMillis()) == null)
+                EldaniorLogger.info("[Competences] T pressee par " + pr.getUsername());
         }
     }
 
     /** Joueur -> heure de la pression de T (ms). Lancer retente jusqu'a RETRY_MS (voir CastSystem). */
     private static final Map<UUID, Long> PENDING = new ConcurrentHashMap<>();
     private static final long RETRY_MS = 600;
-    /** Joueur -> fin de recharge de T (ms) : garde-fou si le moteur ne tient pas la recharge de ce lancer. */
-    private static final Map<UUID, Long> T_READY = new ConcurrentHashMap<>();
-
     public static void forget(UUID uuid) {
         if (uuid == null) return;
         PENDING.remove(uuid);
-        T_READY.remove(uuid);
     }
 
     /**
@@ -321,9 +321,16 @@ public final class Competences {
         @Override
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
-            if (PENDING.isEmpty()) return;
+            boolean fallback = com.eldanior.system.skills.runes.spells.RuneSpellRuntime.hasPendingT();
+            if (PENDING.isEmpty() && !fallback) return;
             Ref<EntityStore> ref = chunk.getReferenceTo(index);
             PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
+            if (fallback && pr != null) {
+                // la chaine de T n'a pas atteint son interaction RuneSpell a temps : le sort part quand meme
+                String fired = com.eldanior.system.skills.runes.spells.RuneSpellRuntime.fireExpiredT(pr.getUuid(), ref);
+                if (fired != null) EldaniorLogger.warn("[Competences] T : la chaine du moteur n'a pas lance " + fired
+                        + " ; sort lance directement par le mod");
+            }
             Long at = pr != null ? PENDING.get(pr.getUuid()) : null;
             if (at == null) return;
             boolean last = System.currentTimeMillis() - at > RETRY_MS;
@@ -374,13 +381,13 @@ public final class Competences {
             pr.sendMessage(Message.raw("Aucune compétence sur T : choisissez-en une dans le menu, onglet Classes."));
             return Cast.STOP;
         }
-        if (!RuneManager.canUseRune(rune, data)) { pr.sendMessage(Message.raw("Votre classe ne peut pas utiliser cette compétence.")); return Cast.STOP; }
+        if (!RuneManager.canUseRune(rune, data)) { pr.sendMessage(Message.raw(RuneManager.refusal(rune))); return Cast.STOP; }
         Item item = Item.getAssetMap().getAsset(rune);
         if (!(item != null && item.getAbility() instanceof CoreItemAbility ability)) return Cast.STOP;
         long now = System.currentTimeMillis();
-        Long ready = T_READY.get(pr.getUuid());
-        if (ready != null && ready > now) {
-            pr.sendMessage(Message.raw("Compétence T en recharge : " + (int) Math.ceil((ready - now) / 1000.0) + " s."));
+        long rest = com.eldanior.system.hud.SkillBarHud.remaining(pr.getUuid(), rune);   // recharge de CETTE competence (2026-12-20)
+        if (rest > 0) {
+            pr.sendMessage(Message.raw("Compétence T en recharge : " + (int) Math.ceil(rest / 1000.0) + " s."));
             return Cast.STOP;
         }
         EntityStatMap stats = store.getComponent(ref, EntityStatsModule.get().getEntityStatMapComponentType());
@@ -395,42 +402,46 @@ public final class Competences {
         InteractionManager manager = store.getComponent(ref, InteractionModule.get().getInteractionManagerComponent());
         if (root == null || manager == null) return Cast.STOP;
 
-        InventoryComponent.RuneBag bag = store.getComponent(ref, InventoryComponent.RuneBag.getComponentType());
-        ItemContainer bc = bag.getInventory();
-        int slot = find(bc, rune);
-        InteractionContext ctx = benchContext(manager, ref, bc, slot, bc.getItemStack((short) slot));
-        boolean engineCost = ctx != null;                                   // contexte « case de competence » : cout JSON
-        if (ctx == null) ctx = InteractionContext.forInteraction(manager, ref, InteractionType.Ability4, store);
-        if (!manager.tryStartChain(ref, cb, InteractionType.Ability4, ctx, root)) {
+        // Contexte simple (objet en main) : le moteur ne relit la capacite d'une rune que dans les cases -11
+        // (AbilityCastUtil.castAbility) ; le contexte « sac de runes » (-12) ne lui apportait ni cout ni recharge et
+        // le phenix sur T ne partait pas (2026-12-20). Le mod paie donc le cout et note la recharge lui-meme.
+        String spell = spellOf(ability.getCastRootId());
+        InteractionContext ctx = InteractionContext.forInteraction(manager, ref, InteractionType.Ability4, store);
+        boolean started = manager.tryStartChain(ref, cb, InteractionType.Ability4, ctx, root);
+        if (!started) {
             if (last) EldaniorLogger.warn("[Competences] la competence T " + rune + " n'a pas demarre");
             return Cast.RETRY;
         }
-        if (!engineCost && manaCost) stats.setStatValue(manaId, Math.max(0f, mana.get() - ability.getCost()));
+        if (manaCost) stats.setStatValue(manaId, Math.max(0f, mana.get() - ability.getCost()));
         float cd = ability.getCooldownS();
-        if (cd > 0.05f) {
-            T_READY.put(pr.getUuid(), now + (long) (cd * 1000));
-            com.eldanior.system.hud.SkillBarHud.onCast(pr.getUuid(), InteractionType.Ability4, cd);
-        }
+        if (cd > 0.05f) com.eldanior.system.hud.SkillBarHud.onCast(pr.getUuid(), ability.getCastRootId(), cd);
+        // le sort part au debut du geste de relance (~0,15 s) ; s'il n'est pas lance d'ici T_FALLBACK_MS, le mod le lance
+        if (spell != null) com.eldanior.system.skills.runes.spells.RuneSpellRuntime.expectT(pr.getUuid(), spell,
+                manaCost ? ability.getCost() : 0f, now + T_FALLBACK_MS);
+        EldaniorLogger.info("[Competences] T : " + rune + " lancee (sort " + (spell != null ? spell : "inconnu") + ")");
         return Cast.DONE;
     }
 
-    private static java.lang.reflect.Constructor<InteractionContext> ctor;
-    private static boolean ctorFailed;
+    private static final long T_FALLBACK_MS = 700;
+    private static final Map<String, String> SPELL_OF_ROOT = new ConcurrentHashMap<>();
+    private static final java.util.regex.Pattern SPELL_RE =
+            java.util.regex.Pattern.compile("\"Type\"\\s*:\\s*\"RuneSpell\"[^}]*?\"Spell\"\\s*:\\s*\"([^\"]+)\"");
 
-    /** Contexte du moteur pour une capacite lancee depuis une case de competence (section -11) : cout et recharge JSON. */
-    private static InteractionContext benchContext(InteractionManager manager, Ref<EntityStore> ref, ItemContainer c, int slot, ItemStack st) {
-        if (ctorFailed || slot < 0) return null;
-        try {
-            if (ctor == null) {
-                ctor = InteractionContext.class.getDeclaredConstructor(InteractionManager.class, Ref.class, int.class,
-                        ItemContainer.class, byte.class, ItemStack.class);
-                ctor.setAccessible(true);
+    /** Id du sort RuneSpell d'une incantation (lu dans son JSON, mis en cache), sinon null. */
+    static String spellOf(String castRoot) {
+        if (castRoot == null || !castRoot.startsWith("Root_Ability_")) return null;
+        String v = SPELL_OF_ROOT.computeIfAbsent(castRoot, r -> {
+            String x = r.substring("Root_Ability_".length());
+            String path = "/Server/Item/Interactions/Abilities/" + x + "/Ability_" + x + "_Cast.json";
+            try (var in = Competences.class.getResourceAsStream(path)) {
+                if (in == null) return "";
+                var m = SPELL_RE.matcher(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+                return m.find() ? m.group(1) : "";
+            } catch (java.io.IOException e) {
+                return "";
             }
-            return ctor.newInstance(manager, ref, -11, c, (byte) slot, st);
-        } catch (Exception e) {
-            ctorFailed = true;
-            EldaniorLogger.warn("[Competences] contexte de case de competence indisponible (" + e + ") : cout applique par le mod");
-            return null;
-        }
+        });
+        return v.isEmpty() || com.eldanior.system.skills.runes.spells.RuneSpellRuntime.get(v) == null ? null : v;
     }
+
 }

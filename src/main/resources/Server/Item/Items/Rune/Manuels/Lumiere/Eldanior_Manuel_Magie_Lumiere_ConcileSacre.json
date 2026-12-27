@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_ConcileSacre (remplace le parchemin rune_page_concile_sacre).",
+  "TranslationProperties": {
+    "Name": "Manuel de Lumière : Concile Sacré",
+    "Description": "Rune légendaire de lumière (Mage, Dragon), rune du Grand Pontife. Vous réunissez le concile au point visé (25 blocs) : pendant 20 s, sur 15 blocs, vos alliés regagnent 3 % de PV par seconde et sont purgés toutes les 5 s, et les ennemis subissent 60 dégâts par seconde et 20 % de dégâts en plus ; à la fin, le jugement tombe : 800 dégâts à tous les ennemis du domaine. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Lumiere_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Lumiere_ConcileSacre.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

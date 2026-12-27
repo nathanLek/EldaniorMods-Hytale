@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_PotDeVin (remplace le parchemin rune_page_pot_de_vin).",
+  "TranslationProperties": {
+    "Name": "Manuel de Combat : Pot-de-Vin",
+    "Description": "Rune commune de combat (Marchand, Dragon), rune du Négociant. Vous lancez une bourse bien garnie à l'ennemi visé (20 blocs) : il détourne les yeux et vous oublie pendant 4 s, et reste ralenti 2 s à compter ses pièces. Coût : 25 mana. Recharge : 15 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Combat"
+  ],
+  "Quality": "Common",
+  "ItemLevel": 10,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Combat_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Combat_PotDeVin.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

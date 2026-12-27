@@ -94,7 +94,7 @@ public final class OndeOriginelle implements RuneSpell {
                 double d = SpellFx.horizontalDistance(p, origin);
                 if (d > r || d < r - FRONT_WIDTH - 1 || Math.abs(p.y - origin.y) > HEIGHT) continue;
                 hit.add(e);
-                SpellFx.damage(caster, e, "Crush", WAVE, new Vector3d(0, RISE_MAX, 0), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Crush", Degats.zone(WAVE), new Vector3d(0, RISE_MAX, 0), "Impact_Light", cb);
                 lifted.put(e, new Lifted(p.y, now));
             }
         }

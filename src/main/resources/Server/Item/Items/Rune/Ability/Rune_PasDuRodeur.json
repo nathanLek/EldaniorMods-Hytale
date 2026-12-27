@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Pas du Rôdeur",
+    "Description": "Rune commune de combat (Assassin, Dragon), rune du Rôdeur. Vous vous fondez dans le décor 4 s : invisible, et les monstres à 15 blocs perdent votre trace. Votre premier coup rompt le camouflage et inflige 40 dégâts de plus. Coût : 25 mana. Recharge : 15 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_PasDuRodeur.png",
+  "Quality": "Common",
+  "ItemLevel": 10,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_PasDuRodeur.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 15,
+    "Cost": 25,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Buff",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_PasDuRodeur"
+  }
+}

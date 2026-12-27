@@ -106,7 +106,7 @@ public final class ArretDuTemps implements RuneSpell {
                 float amount = en.getValue() * CATCH_UP;
                 if (amount < 0.5f || SpellFx.position(caster, store) == null) continue;
                 RuneSpellRuntime.markEcho(e, amount);
-                SpellFx.damage(caster, e, "Elemental", amount, new Vector3d(0, 2, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.effet(amount), new Vector3d(0, 2, 0), "Impact_Strong", cb);
                 SpellFx.fx(FX_HIT, at, 1.2f, store, cb);
             }
         }

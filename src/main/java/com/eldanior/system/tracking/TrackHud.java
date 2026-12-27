@@ -48,7 +48,7 @@ public class TrackHud extends CustomUIHud {
     static final Map<UUID, List<TrackTarget>> TARGETS = new ConcurrentHashMap<>();
 
     /** Cibles actuelles d'un joueur (vide : rien a suivre). */
-    public static List<TrackTarget> targetsOf(UUID player) { return TARGETS.getOrDefault(player, List.of()); }
+    public static List<TrackTarget> targetsOf(UUID player) { return player == null ? List.of() : TARGETS.getOrDefault(player, List.of()); }
 
     // ce qui est affiche (pour n'envoyer que les changements)
     private boolean shown;
@@ -125,13 +125,13 @@ public class TrackHud extends CustomUIHud {
 
     /** Pose le HUD sur chaque joueur et le tient a jour. */
     public static class UpdateSystem extends EntityTickingSystem<EntityStore> {
-        private int tick;
+        private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(ARROW_TICKS);   // par joueur (2026-12-15)
+        private final com.eldanior.system.util.TickGate resolveGate = new com.eldanior.system.util.TickGate(RESOLVE_TICKS);
 
         @Override
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
-            if (index == 0) tick++;
-            if (tick % ARROW_TICKS != 0) return;
+            if (!gate.due(chunk.getReferenceTo(index))) return;
             try {
                 Ref<EntityStore> ref = chunk.getReferenceTo(index);
                 if (!ref.isValid()) return;
@@ -143,7 +143,7 @@ public class TrackHud extends CustomUIHud {
                 UUID me = pr.getUuid();
                 Vector3d feet = new Vector3d(tr.getPosition());
 
-                if (tick % RESOLVE_TICKS == 0 || !TARGETS.containsKey(me)) {
+                if (resolveGate.due(ref) || !TARGETS.containsKey(me)) {
                     PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
                     List<TrackTarget> found = TrackResolver.resolve(me, store, player, data, feet);
                     TARGETS.put(me, found);

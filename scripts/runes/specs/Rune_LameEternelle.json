@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameEternelle",
+  "spell": "LameEternelle",
+  "javaClass": "LameEternelle",
+  "page": "rune_page_lame_eternelle",
+  "name": "Rune de la Lame Éternelle",
+  "type": "Combat",
+  "rarity": "Unique",
+  "emblem": "LameEternelle",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "12 s : chaque clic gauche lance une lame (25 blocs, une toutes les 0,4 s, 10 au plus) : 70 a chaque ennemi traverse.",
+  "description": "Rune unique de combat (Assassin, Dragon), rune de la Lame Éternelle. Pendant 12 s, chaque clic gauche lance une lame éternelle droit devant (25 blocs, une toutes les 0,4 s, 10 au plus) : 70 dégâts à chaque ennemi traversé. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une lame gravée sur la couverture ; elle brille encore. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "RazorstrikeCharging",
+    "release": "RazorstrikeLunge",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "lame_eternelle"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

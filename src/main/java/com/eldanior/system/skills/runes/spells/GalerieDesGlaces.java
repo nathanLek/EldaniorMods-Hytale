@@ -97,7 +97,7 @@ public final class GalerieDesGlaces implements RuneSpell {
             for (SummonPack.Member m : pack.members) {
                 if (m.gone || m.ref() == null || !m.ref().isValid()) continue;
                 RuneSpellRuntime.markEcho(target, each);
-                SpellFx.damage(caster, target, "Elemental", each, null, null, cb);
+                SpellFx.damage(caster, target, "Elemental", Degats.zone(each), null, null, cb);
                 if (arcs++ < ARCS_PER_HIT) SpellFx.arc(FX_MIRROR, new Vector3d(m.lastPos).add(0, 1.2, 0), chest, 0.2f, store, cb);
             }
         }
@@ -112,7 +112,7 @@ public final class GalerieDesGlaces implements RuneSpell {
             SpellFx.fx(FX_SHARDS, chest, 1.5f, store, cb);
             SpellFx.sound(SFX_SHATTER, targetPos, cb);
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, targetPos, BURST_RADIUS, store))
-                SpellFx.damage(caster, e, "Elemental", BURST_DAMAGE * standing, null, "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.zone(BURST_DAMAGE * standing), null, "Impact_Light", cb);
             if (target.isValid()) SpellFx.stun(target, DAZZLE, DAZZLE_MS, store, cb);
         }
 

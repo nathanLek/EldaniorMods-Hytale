@@ -87,7 +87,7 @@ public final class Meteore implements RuneSpell {
                 if (d > OUTER || Math.abs(p.y - impact.y) > OUTER) continue;
                 Vector3d away = new Vector3d(p.x - impact.x, 0, p.z - impact.z);
                 if (away.lengthSquared() < 1e-6) away.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Fire", d <= INNER ? INNER_DAMAGE : OUTER_DAMAGE, away.normalize().mul(PUSH).add(0, PUSH_LIFT, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Fire", Degats.zone(d <= INNER ? INNER_DAMAGE : OUTER_DAMAGE), away.normalize().mul(PUSH).add(0, PUSH_LIFT, 0), "Impact_Strong", cb);
                 SpellFx.effect(e, BURN, cb);
             }
             crater();

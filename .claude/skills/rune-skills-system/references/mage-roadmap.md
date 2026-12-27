@@ -160,9 +160,9 @@ Invocations de créatures : `SummonPack` + rôles `Eldanior_Summon_*` (gabarit v
 - ✔ Créateur Cosmique — Pluie de comètes · Feu (E) `Rune_PluieCometes` / Naine blanche · Lumière (U) `Rune_NaineBlanche` / Supernova · Feu (L) `Rune_Supernova`
 - ✔ Architecte du Monde — Plan d'architecte · Terre (E) `Rune_PlanArchitecte` / Labyrinthe · Espace (U) `Rune_Labyrinthe` / Porte des mondes · Espace (L, 25 s, ancres = Cercles d'Ancrage posés et nommés, choix si plusieurs, sinon spawn — refonte 2026-11-04) `Rune_PorteMondes`
 - ✔ Prophète — Présage · Temps (E) `Rune_Presage` / Révélation · Lumière (U) `Rune_Revelation` / Prophétie · Temps (L) `Rune_Prophetie`
-- ☐ Prophète Absolu — Verbe tonnant · Foudre / Décret absolu · Temps / Jugement céleste · Lumière
-- ☐ Oracle Divin — Œil divin · Lumière / Fin et commencement · Temps / Supercellule · Foudre
-- ☐ Voix de l'Éternel — Murmure · Ténèbres / Chant éternel · Lumière / Écho de l'éternité · Temps
+- ✔ Prophète Absolu — Verbe tonnant · Foudre (E) `Rune_VerbeTonnant` / Décret absolu · Temps (U) `Rune_DecretAbsolu` / Jugement céleste · Lumière (L) `Rune_JugementCeleste`
+- ✔ Oracle Divin — Œil divin · Lumière (E) `Rune_OeilDivin` / Fin et commencement · Temps (U) `Rune_FinEtCommencement` / Supercellule · Foudre (L) `Rune_Supercellule`
+- ✔ Voix de l'Éternel — Murmure · Ténèbres (E) `Rune_Murmure` / Chant éternel · Lumière (U) `Rune_ChantEternel` / Écho de l'éternité · Temps (L) `Rune_EchoDeLEternite`
 
 ## Classes Divines (runes Divines existantes à assigner, pas de nouvelle)
-Avatar Arcanique, Demi-Arcane, Dieu des Arcanes, Demi-Mage.
+✔ (2026-12-15, scripts/runes/familles/mage.py) Avatar Arcanique → Courroux de Muspelheim, Dieu des Arcanes → Abîme du Chaos, Demi-Arcane → Porte de Niflheim, Demi-Mage → Sablier de Chronos.

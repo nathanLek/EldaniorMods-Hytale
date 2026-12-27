@@ -6,7 +6,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.entity.LivingEntity;
 import com.hypixel.hytale.server.core.inventory.ActiveSlotInventoryComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
-import com.hypixel.hytale.server.core.inventory.InventoryUtils;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
@@ -82,19 +81,10 @@ public final class Inv {
         return section(InventoryComponent.Backpack.getComponentType());
     }
 
-    /** Section par son identifiant (InventoryComponent.HOTBAR_SECTION_ID...). */
-    public ItemContainer getSectionById(int sectionId) {
-        return valid() ? InventoryUtils.getSectionById(ref, sectionId, acc) : null;
-    }
-
     // ---- sections combinees (meme ordre que l'ancienne classe) ----
 
     public CombinedItemContainer getCombinedHotbarFirst() {
         return combined(InventoryComponent.HOTBAR_FIRST);
-    }
-
-    public CombinedItemContainer getCombinedStorageFirst() {
-        return combined(InventoryComponent.STORAGE_FIRST);
     }
 
     public CombinedItemContainer getCombinedBackpackStorageHotbar() {
@@ -107,10 +97,6 @@ public final class Inv {
 
     public CombinedItemContainer getCombinedArmorHotbarUtilityStorage() {
         return combined(InventoryComponent.ARMOR_HOTBAR_UTILITY_STORAGE);
-    }
-
-    public CombinedItemContainer getCombinedHotbarUtilityConsumableStorage() {
-        return combined(InventoryComponent.HOTBAR_UTILITY_CONSUMABLE_STORAGE);
     }
 
     // ---- emplacements actifs ----

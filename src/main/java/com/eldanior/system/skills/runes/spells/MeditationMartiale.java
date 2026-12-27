@@ -289,8 +289,9 @@ public final class MeditationMartiale implements RuneSpell {
             }
             if (now - lastGain >= GAIN_MS) {
                 lastGain = now;
+                float boost = Elixirs.meditationMultiplier(caster, store);                  // Rosee de Lune, encens (2026-12-20)
                 for (int stat : new int[]{DefaultEntityStatTypes.getHealth(), DefaultEntityStatTypes.getMana(), DefaultEntityStatTypes.getStamina()})
-                    MartialKi.addStat(caster, stat, Math.max(POINTS[tier - 1], max(caster, stat, store) * PCT[tier - 1]), store);
+                    MartialKi.addStat(caster, stat, boost * Math.max(POINTS[tier - 1], max(caster, stat, store) * PCT[tier - 1]), store);
                 Vector3d pos = SpellFx.position(caster, store);
                 if (pos != null) {
                     SpellFx.fx(FX_GAIN, pos, 0.8f, store, cb);
@@ -299,7 +300,8 @@ public final class MeditationMartiale implements RuneSpell {
             }
             if (now - lastXp >= XP_MS) {
                 lastXp = now;
-                giveXp(caster, XP[tier - 1], XP_PCT[tier - 1], cb);
+                float boost = Elixirs.meditationMultiplier(caster, store);
+                giveXp(caster, Math.round(XP[tier - 1] * boost), XP_PCT[tier - 1] * boost, cb);
             }
             return false;
         }
@@ -354,6 +356,7 @@ public final class MeditationMartiale implements RuneSpell {
             if (copy == null) return;
             int before = copy.getLevel();
             copy.addExperience(Math.max(minimum, Math.round(copy.getRequiredExperience() * pct)));
+            com.eldanior.system.titles.Counters.add(copy, "meditation_s", XP_MS / 1000);   // titre Méridiens (2026-12-20)
             s.putComponent(caster, type, copy);
             PlayerRef player = s.getComponent(caster, PlayerRef.getComponentType());
             if (copy.getLevel() > before) {

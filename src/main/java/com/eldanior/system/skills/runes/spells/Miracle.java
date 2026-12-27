@@ -53,7 +53,7 @@ public final class Miracle implements RuneSpell {
             if (q == null) continue;
             Vector3d away = new Vector3d(q.x - p.x, 0, q.z - p.z);
             if (away.lengthSquared() < 1e-6) away.set(1, 0, 0);
-            SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? blast * UNDEAD_MULTIPLIER : blast, away.normalize().mul(6).add(0, 3, 0), "Impact_Light", cb);
+            SpellFx.damage(caster, e, "Elemental", Degats.zone(SpellFx.isUndead(e, store) ? blast * UNDEAD_MULTIPLIER : blast), away.normalize().mul(6).add(0, 3, 0), "Impact_Light", cb);
         }
         return null;
     }

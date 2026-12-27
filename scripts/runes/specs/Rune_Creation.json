@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Creation",
+  "spell": "Creation",
+  "javaClass": "Creation",
+  "page": "rune_page_creation",
+  "name": "Rune de la Création",
+  "type": "Terre",
+  "rarity": "Legendaire",
+  "emblem": "Creation",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "fragment de monde au point vise (30 blocs) : rochers jaillissant a 8 blocs, 800 et etourdis 3 s ; ils restent 10 s : 60 par seconde et ralenti a 8 blocs.",
+  "description": "Rune légendaire de terre (Marchand, Dragon), rune du Forgeur des Mondes. Vous faites surgir un fragment de monde au point visé (30 blocs) : des rochers jaillissent sur 8 blocs, 800 dégâts aux ennemis, étourdis 3 s ; le fragment reste 10 s, et les ennemis qui s'y trouvent subissent 60 dégâts par seconde et sont ralentis. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une carte d'un monde qui n'existe pas encore. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "forgeur_des_mondes"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 1,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

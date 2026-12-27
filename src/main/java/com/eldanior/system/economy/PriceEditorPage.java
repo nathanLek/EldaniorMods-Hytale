@@ -36,7 +36,7 @@ import java.util.Map;
 public class PriceEditorPage extends InteractiveCustomUIPage<PriceEditorPage.Data> {
 
     private static final int TABS = 21, ROWS = 12, ING = 5, ROW_COINS = 3, PRICE = 6;
-    private static final String OK = "#3fbf6a", KO = "#cc3361", GOLD = "#e8a93b", MUTED = "#878e9c", SLOT = "#1b2836";
+    private static final String OK = "#3fbf6a", KO = "#cc3361", GOLD = "#e8a93b", SLOT = "#1b2836";
     /** Onglets fixes avant les familles du bareme. */
     private static final int TAB_ALL = 0, TAB_GAME = 1, FIRST_FAMILY = 2;
 

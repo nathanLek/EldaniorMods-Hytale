@@ -149,7 +149,7 @@ public final class Faconnage implements RuneSpell {
                 SpellFx.fx(FX_CRUMBS, new Vector3d(at).add(0, 1, 0), 1.2f, store, cb);
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, CRUMBLE + 1, store)) {
                     Vector3d p = SpellFx.position(e, store);
-                    if (p != null && SpellFx.horizontalDistance(p, at) <= CRUMBLE) SpellFx.damage(caster, e, "Bludgeoning", COLLAPSE, null, null, cb);
+                    if (p != null && SpellFx.horizontalDistance(p, at) <= CRUMBLE) SpellFx.damage(caster, e, "Bludgeoning", Degats.zone(COLLAPSE), null, null, cb);
                 }
             }
             SpellFx.sound(SFX_COLLAPSE, center, cb);

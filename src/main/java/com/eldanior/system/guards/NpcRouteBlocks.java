@@ -110,7 +110,7 @@ public final class NpcRouteBlocks {
     /** Fait suivre la route au PNJ ; false s'il n'y a pas de route (moins de 2 balises dans son rayon d'action). */
     static boolean follow(GuardManager.Post p, NPCComponent npc, Vector3d at, long now) {
         if (blocks.isEmpty()) { routes.remove(p.id); return false; }
-        Route r = routes.computeIfAbsent(p.id, k -> new Route());
+        Route r = routes.computeIfAbsent(p.id, _ -> new Route());
         int v = version.get();
         if (r.version != v) {
             r.version = v;
@@ -270,7 +270,7 @@ public final class NpcRouteBlocks {
     private static void markers() {
         if (blocks.isEmpty()) return;
         Map<String, List<String>> byWorld = new ConcurrentHashMap<>();
-        for (String k : blocks.keySet()) byWorld.computeIfAbsent(NpcPostBlocks.world(k), w -> new ArrayList<>()).add(k);
+        for (String k : blocks.keySet()) byWorld.computeIfAbsent(NpcPostBlocks.world(k), _ -> new ArrayList<>()).add(k);
         for (Map.Entry<String, List<String>> e : byWorld.entrySet()) {
             World world = Universe.get().getWorld(e.getKey());
             if (world == null) continue;

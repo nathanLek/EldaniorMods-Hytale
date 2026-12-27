@@ -87,7 +87,7 @@ public final class MarqueInfernale implements RuneSpell {
                 if (p == null) continue;
                 Vector3d out = new Vector3d(p.x - pos.x, 0, p.z - pos.z);
                 if (out.lengthSquared() > 0.25) out.normalize().mul(6);
-                SpellFx.damage(caster, e, "Fire", BLAST_DAMAGE, out.add(0, 4, 0), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Fire", Degats.zone(BLAST_DAMAGE), out.add(0, 4, 0), "Impact_Light", cb);
                 SpellFx.effect(e, BURNING, cb);
             }
         }

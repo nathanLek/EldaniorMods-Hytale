@@ -23,18 +23,18 @@ import com.eldanior.system.util.Players;
  */
 public class DuelProtectionSystem extends EntityTickingSystem<EntityStore> {
 
-    private int tickCounter = 0;
+    private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(5);   // par joueur (2026-12-15)
 
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> archetypeChunk,
                      @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        // Check toutes les 5 ticks (~0.25s)
-        if (index == 0) tickCounter++;
-        if (tickCounter % 5 != 0) return;
+        // Fins de duel en attente : differees hors du traitement du Store (cb.run). Appelees ici directement, l'XP et
+        // l'historique du duel levaient « Store is currently processing! » et etaient perdus (logs du 2026-12-15)
+        if (DuelManager.hasPendingWork()) commandBuffer.run(_ -> DuelManager.processPendingEndDuels());
 
-        // Traiter les fins de duel en attente sur le thread serveur (thread-safe pour ECS)
-        DuelManager.processPendingEndDuels();
+        // Check toutes les 5 ticks (~0.25s), par joueur
+        if (!gate.due(archetypeChunk.getReferenceTo(index))) return;
 
         Ref<EntityStore> entityRef = archetypeChunk.getReferenceTo(index);
         if (!entityRef.isValid()) return;

@@ -23,24 +23,12 @@ import javax.annotation.Nonnull;
  */
 public class DragonicFearSystem extends EntityTickingSystem<EntityStore> {
 
-    private float updateTimer = 0;
-    private boolean shouldUpdate = false;
-
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk,
                      @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        if (index == 0) {
-            updateTimer += dt;
-            if (updateTimer >= 0.5f) {
-                shouldUpdate = true;
-                updateTimer = 0;
-            } else {
-                shouldUpdate = false;
-            }
-        }
-        if (!shouldUpdate) return;
+        if (!com.eldanior.system.util.TickGate.every(store, chunk.getReferenceTo(index), 0.5f)) return;
 
         Ref<EntityStore> mobRef = chunk.getReferenceTo(index);
         if (!mobRef.isValid()) return;

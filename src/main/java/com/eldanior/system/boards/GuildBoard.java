@@ -185,7 +185,7 @@ public final class GuildBoard {
         String id = mobTypeId.toLowerCase();
         Guild g = GuildManager.getPlayerGuild(killer);
         if (g != null) {
-            int[] p = progress.computeIfAbsent(g.getId(), k -> new int[WEEKLY]);
+            int[] p = progress.computeIfAbsent(g.getId(), _ -> new int[WEEKLY]);
             for (int i = 0; i < weekly.size(); i++) {
                 Contract c = weekly.get(i);
                 if (p[i] < 0 || !c.family().matches(id)) continue;

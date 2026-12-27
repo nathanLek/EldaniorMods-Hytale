@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ChantDesCouronnes",
+  "spell": "ChantDesCouronnes",
+  "javaClass": "ChantDesCouronnes",
+  "page": "rune_page_chant_des_couronnes",
+  "name": "Rune du Chant des Couronnes",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "ChantCouronnes",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "20 s : allies a 20 blocs +25 % de degats ; toutes les 4 s, l'ennemi le plus robuste a 25 blocs est detrone : 500, etourdi 1,5 s.",
+  "description": "Rune légendaire de lumière (Mage, Dragon), rune du Chantre des Rois. Votre chant fait et défait les couronnes pendant 20 s : vos alliés à 20 blocs (vous compris) gagnent 25 % de dégâts, et toutes les 4 s, l'ennemi le plus robuste à 25 blocs est détrôné : 500 dégâts et étourdi 1,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une couronne dessinée, puis barrée, puis redessinée. Classes : Barde, Dragon.",
+  "keywords": [
+    "Buff",
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "chantre_des_rois"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

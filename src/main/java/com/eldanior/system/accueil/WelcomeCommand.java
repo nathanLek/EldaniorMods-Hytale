@@ -32,8 +32,6 @@ public final class WelcomeCommand extends AbstractAsyncCommand {
         this.forgetFlag = this.withFlagArg("oublier", "Retire le point d'arrivée (retour au point d'apparition du monde)");
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

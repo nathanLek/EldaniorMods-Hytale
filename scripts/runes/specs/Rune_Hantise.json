@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Hantise",
+  "spell": "Hantise",
+  "javaClass": "Hantise",
+  "page": "rune_page_hantise",
+  "name": "Rune de la Hantise",
+  "type": "Tenebres",
+  "rarity": "Unique",
+  "emblem": "Hantise",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "6 s de spectre (intangible, invisible, rapide) : 150 et peur 1 s a chaque ennemi traverse ; fin : 250 a 4 blocs.",
+  "description": "Rune unique de ténèbres (Assassin, Dragon), rune du Spectre. Vous devenez spectre 6 s : intangible (aucun dégât subi), invisible et rapide. Chaque ennemi que vous traversez subit 150 dégâts et fuit, terrifié 1 s. À la fin, vous vous matérialisez dans un cri : 250 dégâts à 4 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page froide au toucher, même au soleil. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "spectre_assassin"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 2,
+      "mobility": 3,
+      "control": 2,
+      "defense": 3,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -523,7 +523,7 @@ public final class GilgameshBabylon {
         SpellFx.sound(SFX_HIT, pos, cb);
         if (!f.salvo) return;
         for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, SALVO_BLAST_RADIUS, store)) {
-            if (!e.equals(directHit)) SpellFx.damage(caster, e, "Physical", SALVO_BLAST_DAMAGE, null, "Impact_Light", cb);
+            if (!e.equals(directHit)) SpellFx.damage(caster, e, "Physical", Degats.zone(SALVO_BLAST_DAMAGE), null, "Impact_Light", cb);
         }
     }
 

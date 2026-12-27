@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LamesFantomes",
+  "spell": "LamesFantomes",
+  "javaClass": "LamesFantomes",
+  "page": "rune_page_lames_fantomes",
+  "name": "Rune des Lames Fantômes",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "LameFantome",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "six lames fantomes 8 s ; toutes les 0,5 s, l'une fond sur l'ennemi le plus proche (12 blocs) : 80.",
+  "description": "Rune épique de combat (Assassin, Dragon), rune de la Lame Fantôme. Six lames fantômes flottent autour de vous 8 s ; toutes les 0,5 s, l'une d'elles fond sur l'ennemi le plus proche (12 blocs) : 80 dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Six silhouettes de lames, si pâles qu'on les croirait effacées. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "RazorstrikeCharging",
+    "release": "RazorstrikeLunge",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "phantom_blade"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

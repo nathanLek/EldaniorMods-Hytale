@@ -1,0 +1,147 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SceauDeuxLunes",
+  "spell": "SceauDeuxLunes",
+  "javaClass": "SceauDeuxLunes",
+  "page": "rune_page_sceau_deux_lunes",
+  "name": "Rune du Sceau des Deux Lunes",
+  "type": "Luo",
+  "rarity": "Epic",
+  "emblem": "DeuxLunes",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "deux lunes de Ki (blanche et d'ombre) marquent la cible 6 s (120) ; frappee par un allie : figee 2 s + 250.",
+  "description": "Technique d'épée épique. La pointe trace un cercle : une lune blanche et une lune d'ombre s'en détachent et filent vers l'ennemi visé (12 blocs) — 120 dégâts — puis tournent au-dessus de sa tête pendant 6 s. Si un autre membre de votre groupe le frappe pendant ce temps, les deux lunes se referment sur lui et se brisent : figé 2 s et 250 dégâts.",
+  "pageDescription": "Un rouleau à deux sceaux, l'un d'argent, l'autre de jais. Technique martiale : toutes les classes de la voie martiale, niveau 350.",
+  "keywords": [
+    "Damage",
+    "Control",
+    "Group"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "Guard",
+    "chargeTime": 0.1,
+    "releaseTime": 0.1,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.3,
+        "HorizontalSpeedMultiplier": 0.5,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Sword",
+          "ItemAnimationId": "CastLeftCharging",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Sword_Charged_Trail_Blade",
+              "TargetNodeName": "Handle",
+              "Scale": 1.0,
+              "PositionOffset": {
+                "X": 0.0,
+                "Y": 0
+              },
+              "RotationOffset": {
+                "Pitch": 0,
+                "Roll": 0,
+                "Yaw": 0
+              }
+            }
+          ],
+          "CameraEffect": "Ability_Cast_Generic"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.5,
+                "HorizontalSpeedMultiplier": 0.6,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Sword",
+                  "ItemAnimationId": "CastLeft",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Arts_Lame_Lune"
+                    },
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Sword_Distortion"
+                    }
+                  ],
+                  "WorldSoundEventId": "SFX_Sword_T2_Swing",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_SceauDeuxLunes"
+}

@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_HymneVivant",
+  "spell": "HymneVivant",
+  "javaClass": "HymneVivant",
+  "page": "rune_page_hymne_vivant",
+  "name": "Rune de l'Hymne Vivant",
+  "type": "Espace",
+  "rarity": "Legendaire",
+  "emblem": "HymneVivant",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "20 s : quatre echos de vous chantent autour de vous (8 blocs) ; toutes les 2 s, chacun lance une onde : 150 a 5 blocs, allies +3 % de PV.",
+  "description": "Rune légendaire d'espace (Mage, Dragon), rune de l'Hymne Vivant. Vous devenez chanson pendant 20 s : quatre échos de vous apparaissent autour de vous (8 blocs) et vous suivent ; toutes les 2 s, chacun lance une onde de chant : 150 dégâts aux ennemis à 5 blocs, et vos alliés à 5 blocs regagnent 3 % de PV. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une portée qui se répète en écho jusqu'au bord de la page. Classes : Barde, Dragon.",
+  "keywords": [
+    "Damage",
+    "Heal",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "hymne_vivant"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

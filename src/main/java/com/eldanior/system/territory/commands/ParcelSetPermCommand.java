@@ -34,8 +34,6 @@ public final class ParcelSetPermCommand extends AbstractAsyncCommand {
         this.valueArg = this.withRequiredArg("valeur", "true|false", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -86,7 +84,7 @@ public final class ParcelSetPermCommand extends AbstractAsyncCommand {
                     Players.send(sender, Message.raw("Role ou permission invalide."));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelSetPermCommand", e);
             }
         }, world);
     }

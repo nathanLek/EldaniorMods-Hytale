@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Feinte",
+  "spell": "Feinte",
+  "javaClass": "Feinte",
+  "page": "rune_page_feinte",
+  "name": "Rune de la Feinte",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Feinte",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "pas de cote de 4 blocs (vers la gauche, ou la droite si accroupi) ; le prochain coup dans les 3 s inflige le double.",
+  "description": "Rune commune de combat (Guerrier, Dragon), rune du Duelliste. Vous feintez d'un pas de côté de 4 blocs, perpendiculaire au regard. Votre prochain coup dans les 3 s inflige le double de ses dégâts.",
+  "pageDescription": "Un traité de duel annoté : « Le premier coup est un mensonge. » Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Light_Melee_T2_Lunge",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "StabDashCharging",
+    "release": "StabDashCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "duelliste"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 2,
+      "control": 0,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

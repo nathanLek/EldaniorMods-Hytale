@@ -1,0 +1,91 @@
+{
+  "TranslationProperties": {
+    "Name": "Harnois de Grath",
+    "Description": "Harnois de Grath. Une cuirasse d'acier noir gravée de crocs, une peau d'ours sur l'épaule, le torque et le manteau d'ours."
+  },
+  "Quality": "Legendary",
+  "ItemLevel": 550,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "Eldanior_Familles.Warbane",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Warbane_Patriarche_Chest.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.3,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Warbane/Patriarche/Chest.blockymodel",
+  "Texture": "Items/Armors/Warbane/Patriarche/Chest_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Overtop",
+      "Cape"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 55,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 20,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.21,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.21,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Warbane"
+    ]
+  },
+  "MaxDurability": 500,
+  "DurabilityLossOnHit": 0.5
+}

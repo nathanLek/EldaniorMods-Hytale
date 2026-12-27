@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SerresAveuglantes",
+  "spell": "SerresAveuglantes",
+  "javaClass": "SerresAveuglantes",
+  "page": "rune_page_serres_aveuglantes",
+  "name": "Rune des Serres Aveuglantes",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Serres",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque un faucon pour 6 s : il pique toutes les 2 s sur l'ennemi le plus proche (20 blocs), 20 ; le premier pique aveugle 2 s.",
+  "description": "Rune commune de combat (Marchand, Dragon), rune du Fauconnier. Vous lancez votre faucon pour 6 s : toutes les 2 s, il pique sur l'ennemi le plus proche (20 blocs) et le lacère (20 dégâts) ; sa première proie reste aveuglée 2 s.",
+  "pageDescription": "Une serre de rapace dessinée à l'encre brune. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "fauconnier"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

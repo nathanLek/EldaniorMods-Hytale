@@ -48,7 +48,7 @@ public final class ClassCards {
         String id = m.getId();
         for (int depth = 0; id != null && depth < 6; depth++, id = ClassManager.parentOf(id)) {
             String base = ART_DIR + "Art_" + id;
-            boolean ok = ART_EXISTS.computeIfAbsent(id, k ->
+            boolean ok = ART_EXISTS.computeIfAbsent(id, _ ->
                     ClassCards.class.getResource("/Common/UI/Custom/" + base + "C.ui") != null
                             && ClassCards.class.getResource("/Common/UI/Custom/" + base + "G.ui") != null);
             if (ok) return base;

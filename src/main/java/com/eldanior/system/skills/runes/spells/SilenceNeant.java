@@ -93,7 +93,7 @@ public final class SilenceNeant implements RuneSpell {
                     for (Ref<EntityStore> w : witnesses) NpcAttitudes.force(e, w, Attitude.IGNORE, (PULSE_EVERY_MS + 300) / 1000.0, store);
                     CloneFx.mark(e, "LockedTarget", null, store);
                 }
-                SpellFx.damage(caster, e, "Elemental", DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.effet(DAMAGE), null, null, cb);
                 if (fx) SpellFx.fx(FX_VOID, new Vector3d(p).add(0, 0.3, 0), 0.6f, store, cb);
             }
             return false;

@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune des Totems Bestiaux",
+    "Description": "Rune épique de combat (Marchand, Dragon), rune du Métamorphe. Vous appelez vos trois formes : un ours (300 PV) et un loup (180 PV) combattent 12 s à vos côtés (40 dégâts par coup, chaque seconde) et un faucon tournoie au-dessus de vous. Tant que chaque bête vit, vous portez son aspect : ours, 20 % de résistance ; loup, hâte ; faucon, 15 % de dégâts. Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_TotemsBestiaux.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_TotemsBestiaux.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Buff",
+      "Damage",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_TotemsBestiaux"
+  }
+}

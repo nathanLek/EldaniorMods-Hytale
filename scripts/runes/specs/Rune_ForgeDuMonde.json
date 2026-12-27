@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ForgeDuMonde",
+  "spell": "ForgeDuMonde",
+  "javaClass": "ForgeDuMonde",
+  "page": "rune_page_forge_du_monde",
+  "name": "Rune de la Forge du Monde",
+  "type": "Feu",
+  "rarity": "Legendaire",
+  "emblem": "ForgeMonde",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "forge ardente au point vise (25 blocs) : trois coups de marteau en 3 s, 300 a 6 blocs chacun, le dernier 700 et etourdit 2 s ; le sol brule 6 s (30 toutes les 0,5 s).",
+  "description": "Rune légendaire de feu (Marchand, Dragon), rune du Forgeron des Mondes. Vous allumez une forge au point visé (25 blocs) et la frappez trois fois en 3 s : 300 dégâts à 6 blocs à chaque coup, 700 au dernier qui étourdit 2 s ; le sol reste en fusion 6 s (30 dégâts toutes les 0,5 s). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page roussie, marquée de l'empreinte d'une enclume. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Elemental",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Mace_T1_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Mace",
+    "charging": "SwingDownCharging",
+    "release": "SwingDownCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "world_forger"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

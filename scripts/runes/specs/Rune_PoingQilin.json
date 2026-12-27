@@ -1,0 +1,158 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PoingQilin",
+  "spell": "PoingQilin",
+  "javaClass": "PoingQilin",
+  "page": "rune_page_poing_qilin",
+  "name": "Rune du Poing du Qilin",
+  "type": "Luo",
+  "rarity": "Epic",
+  "emblem": "PoingQilin",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "bond puis poing au sol : 320 degats a 5 blocs + armure brisee ; un qilin sort de la faille et charge 10 blocs (160).",
+  "description": "Technique de Ki épique. Vous bondissez de 3 blocs et abattez le poing au sol à la retombée : la terre se fend en croix, les ennemis à 5 blocs subissent 320 dégâts, sont soulevés et ont l'Armure Brisée ; ceux sous 30 % de PV sont étourdis 1,5 s. Un qilin de jade aux sabots de feu sort alors de la faille et charge sur 10 blocs en fendant la terre : 160 dégâts et projection à ceux qu'il percute. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un rouleau d'un maître du poing, alourdi d'un poing de bronze en guise de fermoir. Technique martiale : toutes les classes de la voie martiale, niveau 300.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Control"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Battleaxe",
+    "charging": "DownstrikeCharging",
+    "release": "DownstrikeLeap",
+    "chargeTime": 0.25,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.6,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.25,
+        "HorizontalSpeedMultiplier": 0.6,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Battleaxe",
+          "ItemAnimationId": "DownstrikeCharging",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Braises",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.5
+            },
+            {
+              "SystemId": "Arts_Braises",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.5,
+                "HorizontalSpeedMultiplier": 0.8,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Battleaxe",
+                  "ItemAnimationId": "DownstrikeLeap",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Feu",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Hand",
+                      "TrailId": "Arts_Trace_Feu",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Braises",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.5
+                    },
+                    {
+                      "SystemId": "Arts_Braises",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.5
+                    }
+                  ],
+                  "CameraEffect": "Daggers_Jump",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 0,
+      "mobility": 1,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 1,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_PoingQilin"
+}

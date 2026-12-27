@@ -20,7 +20,6 @@ import com.hypixel.hytale.protocol.packets.worldmap.TintComponent;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -118,10 +117,6 @@ public final class WorldBosses {
         public int getCrowns() { return crowns; }
         public String coords() { return "X " + (int) Math.floor(x) + ", Z " + (int) Math.floor(z) + (Double.isNaN(y) ? "" : ", Y " + (int) y); }
         public String getPlace() { return place; }
-        /** Position et monde du Boss Mondial (carte du monde du menu, 2026-12-13). */
-        public double getX() { return x; }
-        public double getZ() { return z; }
-        public String getWorld() { return world; }
         public boolean isAlive() { return mob != null; }
 
         String title() {
@@ -232,6 +227,12 @@ public final class WorldBosses {
         end(e, null);
         broadcast(e.kind.name + " a disparu : le Boss Mondial est annulé.", C_ALERT);
         return e.kind.name + " retiré.";
+    }
+
+    /** Ce monstre est-il le Boss Mondial en cours (coffre de boss, TreasureChest/BossChests) ? */
+    public static boolean isBoss(UUID uuid) {
+        Event e = current;
+        return e != null && uuid != null && uuid.equals(e.mob);
     }
 
     /** Boss Mondial abattu par un joueur (DeathXPSystem). */
@@ -354,7 +355,7 @@ public final class WorldBosses {
         if (ref != null && ref.isValid()) {
             e.ref = ref;
             e.misses = 0;
-            store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(e.title()));
+            com.eldanior.system.util.Plates.set(store, ref, e.title());
             if (!e.dressed) { MonsterContracts.dress(ref, store, e.kind.scale, e.emblem()); e.dressed = true; }
             e.bar.update(ref, store, world, e.title(), true);
             return;
@@ -402,7 +403,7 @@ public final class WorldBosses {
             Ref<EntityStore> ref = pair != null ? pair.first() : null;
             if (ref == null || !ref.isValid()) { EldaniorLogger.warn("[Boss Mondial] apparition impossible : " + e.kind.role); return; }
             store.putComponent(ref, EldaniorSystem.get().getMobLevelDataType(), new MobLevelData(e.level, e.kind.role, true));
-            store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(e.title()));
+            com.eldanior.system.util.Plates.set(store, ref, e.title());
             MonsterContracts.dress(ref, store, e.kind.scale, e.emblem());
             e.dressed = true;
             UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());

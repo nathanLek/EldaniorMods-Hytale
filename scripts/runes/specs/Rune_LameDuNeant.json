@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameDuNeant",
+  "spell": "LameDuNeant",
+  "javaClass": "LameDuNeant",
+  "page": "rune_page_lame_du_neant",
+  "name": "Rune de la Lame du Néant",
+  "type": "Tenebres",
+  "rarity": "Epic",
+  "emblem": "LameNeant",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "10 s : vos coups volent 15 % de vie et posent une charge de neant ; a 5 charges, implosion de 300 (rayon 3).",
+  "description": "Rune épique de ténèbres (Guerrier, Dragon), rune du Chevalier Noir. Votre lame s'imprègne du néant 10 s : chaque coup vous rend 15 % des dégâts infligés et pose une charge sur la cible. À 5 charges, elle implose : 300 dégâts à elle et aux ennemis à 3 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un codex noir, froid comme une pierre tombale. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "chevalier_noir"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 0,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 1,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

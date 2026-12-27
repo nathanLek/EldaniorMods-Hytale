@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TributMarquis",
+  "spell": "TributMarquis",
+  "javaClass": "TributMarquis",
+  "page": "rune_page_tribut_marquis",
+  "name": "Rune du Tribut du Marquis",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "TributMarquis",
+  "classes": "all",
+  "persistent": true,
+  "summary": "marque 5 ennemis a 14 blocs 10 s : vos coups sur eux +30 % et vous rendent 20 % des degats ; fin : eclat d'or de 200 degats.",
+  "description": "Rune épique de combat, rune de la maison Valmontis. Vous imposez un tribut aux cinq ennemis les plus proches (14 blocs) pendant 10 s : vos coups sur eux infligent 30 % de dégâts en plus et vous rendent 20 % des dégâts infligés en PV. À la fin, chaque ennemi encore marqué paie sa dette : un éclat d'or de 200 dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un registre de comptoir Valmontis. Chaque nom y est suivi d'une somme, et d'une date. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Sword_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "SwingLeftCharging",
+    "release": "SwingLeftCharged",
+    "chargeTime": 0.25,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.7
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Valmontis_01"
+}

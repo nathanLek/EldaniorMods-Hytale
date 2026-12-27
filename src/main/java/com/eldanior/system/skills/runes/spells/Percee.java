@@ -356,7 +356,7 @@ public final class Percee implements RuneSpell {
                 boolean last = pushLast && i == n - 1;
                 impact(e, s, b, 0.8f + tier * 0.12f);
                 Vector3d push = new Vector3d(flat).mul(last ? 9 : kb).add(0, last ? 2 : 0.5, 0);
-                SpellFx.damage(c, e, "Physical", dmg() * factor, push, "Impact_Strong", b);
+                SpellFx.damage(c, e, "Physical", Degats.rapport(dmg() * factor, dmg()), push, "Impact_Strong", b);
             }
         }
 
@@ -389,18 +389,18 @@ public final class Percee implements RuneSpell {
             for (Ref<EntityStore> e : hits) {                                             // 60 % au passage
                 Vector3d p = SpellFx.position(e, s);
                 if (p != null) SpellFx.fx(FX_HIT + tier, new Vector3d(p).add(0, 1.1, 0), 0.8f, s, b);
-                SpellFx.damage(c, e, "Physical", dmg() * 0.6f, new Vector3d(flat).mul(1).add(0, 0.3, 0), "Impact_Light", b);
+                SpellFx.damage(c, e, "Physical", Degats.rapport(dmg() * 0.6f, dmg()), new Vector3d(flat).mul(1).add(0, 0.3, 0), "Impact_Light", b);
             }
             for (int i = 1; i <= 2; i++) {                                               // images remanentes le long de la ruee
                 final double d = i * 2.2;
-                later(i * 110L, (c2, s2, b2) -> SpellFx.fx(FX_SOUL + tier, new Vector3d(start).add(new Vector3d(dir).mul(d)), 0.9f, s2, b2));
+                later(i * 110L, (_, s2, b2) -> SpellFx.fx(FX_SOUL + tier, new Vector3d(start).add(new Vector3d(dir).mul(d)), 0.9f, s2, b2));
             }
             later(RUEE_CUT_MS, (c2, s2, b2) -> {                                          // la coupe eclate : 40 %
                 for (Ref<EntityStore> e : hits) {
                     Vector3d p = SpellFx.position(e, s2);
                     if (p == null) continue;
                     SpellFx.fx(FX_CUT + tier, new Vector3d(p).add(0, 1.1, 0), 1.1f, s2, b2);
-                    SpellFx.damage(c2, e, "Physical", dmg() * 0.4f, new Vector3d(dir).mul(4).add(0, 1.5, 0), "Impact_Strong", b2);
+                    SpellFx.damage(c2, e, "Physical", Degats.rapport(dmg() * 0.4f, dmg()), new Vector3d(dir).mul(4).add(0, 1.5, 0), "Impact_Strong", b2);
                 }
                 if (!hits.isEmpty()) SpellFx.sound("SFX_Ability_Wind_Strike_Slash", new Vector3d(start).add(new Vector3d(dir).mul(3)), b2);
             });
@@ -427,7 +427,7 @@ public final class Percee implements RuneSpell {
             for (Ref<EntityStore> e : line(c, eye, look, 4.5, 1.1, s)) {
                 Vector3d p = SpellFx.position(e, s);
                 if (p != null) SpellFx.fx(FX_HIT + tier, new Vector3d(p).add(0, 1.1, 0), 0.6f, s, b);
-                SpellFx.damage(c, e, "Physical", dmg() * 0.25f, new Vector3d(look).mul(0.6), "Impact_Light", b);
+                SpellFx.damage(c, e, "Physical", Degats.rapport(dmg() * 0.25f, dmg()), new Vector3d(look).mul(0.6), "Impact_Light", b);
             }
         }
 
@@ -453,7 +453,7 @@ public final class Percee implements RuneSpell {
                 for (Ref<EntityStore> e : line(c, eye, dir, len, 0.9, s)) {
                     if (!fanHit.add(e)) continue;
                     impact(e, s, b, 0.8f);
-                    SpellFx.damage(c, e, "Physical", dmg() * 0.3f, new Vector3d(dir).mul(2).add(0, 0.5, 0), "Impact_Light", b);
+                    SpellFx.damage(c, e, "Physical", Degats.rapport(dmg() * 0.3f, dmg()), new Vector3d(dir).mul(2).add(0, 0.5, 0), "Impact_Light", b);
                 }
             }
         }
@@ -483,9 +483,9 @@ public final class Percee implements RuneSpell {
             List<Ref<EntityStore>> hits = line(c, from, dir, len, 1.0, s);
             for (Ref<EntityStore> e : hits) {
                 impact(e, s, b, 1.1f);
-                SpellFx.damage(c, e, "Physical", dmg() * scale, new Vector3d(dir).mul(3).add(0, 1, 0), "Impact_Strong", b);
+                SpellFx.damage(c, e, "Physical", Degats.rapport(dmg() * scale, dmg()), new Vector3d(dir).mul(3).add(0, 1, 0), "Impact_Strong", b);
             }
-            if (plum && !hits.isEmpty()) later(BLOOM_MS, (c2, s2, b2) -> {                 // les fleurs eclosent sur les ennemis
+            if (plum && !hits.isEmpty()) later(BLOOM_MS, (_, s2, b2) -> {                 // les fleurs eclosent sur les ennemis
                 for (Ref<EntityStore> e : hits) {
                     Vector3d p = SpellFx.position(e, s2);
                     if (p == null) continue;
@@ -616,7 +616,7 @@ public final class Percee implements RuneSpell {
                 SpellFx.sound("SFX_Longsword_Special_Impact", tip, b);
                 SpellFx.shake(tip, 30, "Impact_Strong", s);
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(c, tip, 5.0, s))
-                    if (hit.add(e)) SpellFx.damage(c, e, "Physical", damage * 0.5f, new Vector3d(look).mul(6).add(0, 6, 0), "Impact_Strong", b);
+                    if (hit.add(e)) SpellFx.damage(c, e, "Physical", Degats.rapport(damage * 0.5f, damage), new Vector3d(look).mul(6).add(0, 6, 0), "Impact_Strong", b);
                 phase = 2;
                 endAt = now + CANNON_LINGER_MS;
             }

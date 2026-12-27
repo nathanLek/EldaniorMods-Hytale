@@ -146,7 +146,7 @@ public final class ChronosHourglass {
         PlayerSkinComponent skin = store.getComponent(caster, PlayerSkinComponent.getComponentType());
         s.model = mc != null ? mc.getModel() : null;
         s.skin = skin != null ? skin.getPlayerSkin() : null;
-        stops.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(s);
+        stops.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(s);
     }
 
     private static float health(Ref<EntityStore> ref, Store<EntityStore> store) {
@@ -461,7 +461,7 @@ public final class ChronosHourglass {
         frozen.remove(target, s);                                         // ce coup-ci ne doit plus etre absorbe
         if (!target.isValid()) return;
         float total = s.stored.getOrDefault(target, 0f) * RELEASE_MULTIPLIER + TIME_SHOCK_DAMAGE;
-        SpellFx.damage(caster, target, "Physical", total, null, "Impact_Strong", cb);
+        SpellFx.damage(caster, target, "Physical", Degats.effet(total), null, "Impact_Strong", cb);
         Vector3d p = SpellFx.position(target, store);
         if (p != null) {
             SpellFx.fx(FX_TIME, new Vector3d(p).add(0, 1, 0), 2.5f, store, cb);

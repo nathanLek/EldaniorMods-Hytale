@@ -1,0 +1,174 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PhenixDevoreurCiel",
+  "spell": "PhenixDevoreurCiel",
+  "javaClass": "PhenixDevoreurCiel",
+  "page": "rune_page_phenix_devoreur_ciel",
+  "name": "Rune du Phénix Dévoreur de Ciel",
+  "type": "Luo",
+  "rarity": "Unique",
+  "emblem": "PhenixDevoreur",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "un phenix de feu jaillit de votre dos, fond sur les ennemis (450 degats chacun) et explose en gerbe de feu (250 a 4,5 blocs).",
+  "description": "Technique de Ki unique. Accroupi, une paume au sol, vous appelez le feu : les braises montent autour de vous (vous encaissez moitié moins pendant l'appel). Vous vous redressez bras au ciel et un phénix de feu jaillit de votre dos dans un cri, monte au-dessus de vous puis pique et file au ras du sol sur 26 blocs en s'incurvant vers les ennemis. Chacun de ceux qu'il traverse subit 450 dégâts de feu, est projeté en l'air, brûle 4 s et devient Vulnérable au feu 15 s. Sa traînée laisse le sol en flammes 6 s. Au bout de sa course, il se cabre et explose : 250 dégâts à 4,5 blocs.",
+  "pageDescription": "La dernière tablette du chef des bandits, ornée d'un oiseau de foudre. Technique martiale : toutes les classes de la voie martiale, niveau 450.",
+  "keywords": [
+    "Damage",
+    "Dash",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "AppelPhenix",
+    "chargeTime": 0.1,
+    "releaseTime": 1.75,
+    "moveSpeed": 0.0,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.1,
+        "HorizontalSpeedMultiplier": 0.0,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Braises",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.5
+            },
+            {
+              "SystemId": "Arts_Braises",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.5
+            }
+          ],
+          "CameraEffect": "Ability_Cast_Generic"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 1.75,
+                "HorizontalSpeedMultiplier": 0.2,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "AppelPhenix",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Feu",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Hand",
+                      "TrailId": "Arts_Trace_Feu",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Braises",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.5
+                    },
+                    {
+                      "SystemId": "Arts_Braises",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.5
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.82
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact_Strong"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "ligne",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 0,
+      "mobility": 3,
+      "control": 0,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_PhenixDevoreurCiel"
+}

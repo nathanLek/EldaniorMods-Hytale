@@ -79,8 +79,8 @@ public final class Amis {
     }
 
     private static void link(UUID a, UUID b) {
-        FRIENDS.computeIfAbsent(a, k -> ConcurrentHashMap.newKeySet()).add(b);
-        FRIENDS.computeIfAbsent(b, k -> ConcurrentHashMap.newKeySet()).add(a);
+        FRIENDS.computeIfAbsent(a, _ -> ConcurrentHashMap.newKeySet()).add(b);
+        FRIENDS.computeIfAbsent(b, _ -> ConcurrentHashMap.newKeySet()).add(a);
     }
 
     private static void unlink(UUID a, UUID b) {
@@ -176,7 +176,7 @@ public final class Amis {
             return Outcome.yes("(Essai) " + name(to) + " accepte : vous êtes amis.");
         }
         if (hasRequest(to, from)) return Outcome.no("Demande déjà envoyée à " + name(to) + ".");
-        REQUESTS.computeIfAbsent(to, k -> new ConcurrentHashMap<>()).put(from, System.currentTimeMillis());
+        REQUESTS.computeIfAbsent(to, _ -> new ConcurrentHashMap<>()).put(from, System.currentTimeMillis());
         return Outcome.yes("Demande d'ami envoyée à " + name(to) + ".");
     }
 

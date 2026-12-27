@@ -1,0 +1,64 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_BalletDesLames",
+  "spell": "BalletDesLames",
+  "javaClass": "BalletDesLames",
+  "page": "rune_page_ballet_des_lames",
+  "name": "Rune du Ballet des Lames",
+  "type": "Air",
+  "rarity": "Epic",
+  "emblem": "BalletLames",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "8 s : toutes les 0,5 s, tourbillon de lames a 4 blocs (40) ; hate et -30 % de degats subis.",
+  "description": "Rune épique d'air (Mage, Dragon), rune du Danseur de Guerre. Vous dansez pendant 8 s : toutes les 0,5 s, vos lames tourbillonnent autour de vous (40 dégâts aux ennemis à 4 blocs) ; vous gagnez la hâte et chaque pas esquive en partie les coups (30 % de dégâts subis en moins). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page couverte de pas de danse, comme une partition. Classes : Barde, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Buff",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing_Double",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "StabDoubleSpinCharging",
+    "release": "KickTornadoRight",
+    "chargeTime": 0.25,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "danseur_de_guerre"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 3,
+      "mobility": 2,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

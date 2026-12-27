@@ -36,6 +36,13 @@ public class DuelManager {
         pendingEndDuels.add(loserUUID);
     }
 
+    /** Fins de duel ou invitations a traiter (evite de differer pour rien a chaque passage). */
+    public static boolean hasPendingWork() {
+        return !pendingEndDuels.isEmpty() || (!pendingDuels.isEmpty() && CLEAN_GATE.dueGlobal());   // invitations : 1 fois/s
+    }
+
+    private static final com.eldanior.system.util.TickGate CLEAN_GATE = new com.eldanior.system.util.TickGate(20);
+
     /** Appele depuis un endroit sur (pas un tick) pour traiter les fins de duel */
     public static void processPendingEndDuels() {
         UUID loser;
@@ -49,7 +56,7 @@ public class DuelManager {
     public static void init() {
         // processPendingEndDuels() est maintenant appele depuis DuelProtectionSystem.tick()
         // pour garantir l'execution sur le thread serveur (acces ECS thread-safe)
-        System.out.println("[Eldanior] Systeme de Duels initialise.");
+        EldaniorLogger.info("Systeme de Duels initialise.");
     }
 
     // ==================== INVITATIONS ====================
@@ -236,7 +243,7 @@ public class DuelManager {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            EldaniorLogger.error("DuelManager", e);
         }
     }
 

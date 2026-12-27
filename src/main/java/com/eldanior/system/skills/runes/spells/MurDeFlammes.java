@@ -73,7 +73,7 @@ public final class MurDeFlammes implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, center, HALF_LENGTH + THICKNESS + 1, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || !touches(p)) continue;
-                    SpellFx.damage(caster, e, "Fire", DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Fire", Degats.effet(DAMAGE), null, null, cb);
                     SpellFx.effect(e, BURN, cb);
                     SpellFx.fx(FX_HIT, new Vector3d(p).add(0, 1, 0), 0.6f, store, cb);
                 }

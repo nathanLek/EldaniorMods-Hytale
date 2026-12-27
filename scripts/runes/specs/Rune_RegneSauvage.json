@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RegneSauvage",
+  "spell": "RegneSauvage",
+  "javaClass": "RegneSauvage",
+  "page": "rune_page_regne_sauvage",
+  "name": "Rune du Règne Sauvage",
+  "type": "Air",
+  "rarity": "Legendaire",
+  "emblem": "RegneSauvage",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque pour 25 s un ours, un crocodile et un tigre (500 PV) et un faucon : 90 par coup chaque seconde ; l'ours etourdit (1 s, un coup sur trois), le crocodile immobilise (1 s), le faucon aveugle (2 s, toutes les 3 s).",
+  "description": "Rune légendaire d'air (Marchand, Dragon), rune de l'Empereur Sauvage. Les forêts, les mers et les cieux répondent pour 25 s : un ours, un crocodile et un tigre (500 PV chacun) frappent chaque seconde (90 dégâts) — l'ours étourdit 1 s un coup sur trois, le crocodile immobilise 1 s sa proie — et un faucon pique toutes les 3 s sur l'ennemi le plus proche (90 dégâts, aveuglé 2 s). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Trois sceaux : une plume, un croc, une écaille. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "empereur_sauvage"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 3,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

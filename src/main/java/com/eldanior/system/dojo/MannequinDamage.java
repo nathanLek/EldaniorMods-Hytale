@@ -12,7 +12,6 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
@@ -65,10 +64,13 @@ public final class MannequinDamage {
             try {
                 UUIDComponent u = store.getComponent(target, UUIDComponent.getComponentType());
                 String plate = u != null ? Mannequins.recordHit(u.getUuid(), damage.getAmount()) : null;
-                if (plate != null) cb.putComponent(target, Nameplate.getComponentType(), new Nameplate(plate));
+                if (plate != null) com.eldanior.system.util.Plates.set(store, cb, target, plate);
                 Ref<EntityStore> attacker = damage.getSource() instanceof Damage.EntitySource es ? es.getRef() : null;
-                if (attacker != null && attacker.isValid() && store.getComponent(attacker, Player.getComponentType()) != null)
+                if (attacker != null && attacker.isValid() && store.getComponent(attacker, Player.getComponentType()) != null) {
                     signature(attacker, store);
+                    var data = store.getComponent(attacker, com.eldanior.system.EldaniorSystem.get().getPlayerLevelDataType());
+                    if (data != null) com.eldanior.system.titles.Counters.max(data, "mannequin_max", Math.round(damage.getAmount()));   // titres (2026-12-20)
+                }
             } catch (Exception e) {
                 EldaniorLogger.error("[Mannequin] coup", e);
             }

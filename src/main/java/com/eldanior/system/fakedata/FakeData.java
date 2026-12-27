@@ -153,7 +153,6 @@ public final class FakeData {
         root.put("Data", PlayerLevelData.CODEC.encode((PlayerLevelData) data.clone(), new ExtraInfo()));
         root.put("Runes", saveContainer(bag(ref, store)));
         root.put("Slots", saveContainer(slots(ref, store)));
-        List<String> log = new ArrayList<>();
         try {
             Files.createDirectories(dir());
             BsonUtil.writeDocument(file(me), root).join();       // ecrit avant tout changement
@@ -184,7 +183,7 @@ public final class FakeData {
         List<TitleModel> titles = new ArrayList<>(TitleManager.getAll());
         titles.sort(Comparator.comparing(TitleModel::getId));
         int nt = 0;
-        for (TitleModel t : titles) { if (nt++ >= 12) break; data.addTitle(t.getId()); }
+        for (TitleModel t : titles) { if (nt++ >= 12) break; data.setTitleRank(t.getId(), 1 + (nt % Math.max(1, t.maxRank()))); }
         if (!titles.isEmpty()) data.setCurrentTitle(titles.get(Math.min(3, titles.size() - 1)).getId());
 
         // ---- 4. passifs, metiers, talents

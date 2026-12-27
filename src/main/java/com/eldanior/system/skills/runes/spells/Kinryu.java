@@ -45,7 +45,6 @@ public final class Kinryu {
         final java.util.List<Ref<EntityStore>> beams;
         final float head, tail;
 
-        @SuppressWarnings("unchecked")
         Body(int segments, float head, float tail) {
             this.beams = new java.util.ArrayList<>(java.util.Collections.nCopies(segments, (Ref<EntityStore>) null));
             this.head = head;
@@ -105,8 +104,6 @@ public final class Kinryu {
         static final long COOLDOWN_MS = 4_000, FX_MS = 70;
 
         final Vector3d origin, dir, side, up;
-        final long startAt;
-        final List<Vector3d> trail = new ArrayList<>();               // positions de la tete, la plus recente en premier
         final Set<Ref<EntityStore>> hit = new HashSet<>();
         final Body body = new Body(SEGMENTS, 1.7f, 0.5f);
         double travelled;
@@ -119,7 +116,6 @@ public final class Kinryu {
             if (s.lengthSquared() < 1e-4) s.set(1, 0, 0);
             this.side = s.normalize();
             this.up = new Vector3d(side).cross(dir).normalize();
-            this.startAt = now;
             this.last = now;
         }
 

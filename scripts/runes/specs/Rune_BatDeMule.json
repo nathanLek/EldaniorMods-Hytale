@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_BatDeMule",
+  "spell": "BatDeMule",
+  "javaClass": "BatDeMule",
+  "page": "rune_page_bat_de_mule",
+  "name": "Rune du Bât de Mule",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "BatMule",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "vous et vos allies a 8 blocs : hate et +10 % de resistance 4 s.",
+  "description": "Rune commune de combat (Marchand, Dragon), rune du Caravanier. Vous sanglez le convoi : vous et vos alliés à 8 blocs gagnez la hâte et 10 % de résistance aux dégâts pendant 4 s.",
+  "pageDescription": "Une sangle de bât passée entre deux pages. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "caravanier"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 1,
+      "duration": 2,
+      "mobility": 2,
+      "control": 0,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

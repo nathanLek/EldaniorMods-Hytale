@@ -132,7 +132,7 @@ public final class RetourEnArriere implements RuneSpell {
                 float echo = h.amount() * ECHO;
                 if (p == null || echo < 0.5f) continue;
                 RuneSpellRuntime.markEcho(h.target(), echo);
-                SpellFx.damage(caster, h.target(), "Elemental", echo, null, "Impact_Light", cb);
+                SpellFx.damage(caster, h.target(), "Elemental", Degats.zone(echo), null, "Impact_Light", cb);
                 SpellFx.fx(FX_GHOST, new Vector3d(p).add(0, 1, 0), 0.8f, store, cb);
             }
         }

@@ -18,7 +18,7 @@ import sprites  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 RES = os.path.join(ROOT, "src", "main", "resources")
-JAVA = os.path.join(ROOT, "src", "main", "java", "com", "eldanior", "system", "monsterloot", "MonsterLootTable.java")
+JAVA = os.path.join(ROOT, "src", "main", "resources", "eldanior", "butin_monstres.json")   # 2026-12-23 : JSON au lieu de MonsterLootTable.java
 VANILLA = os.path.expanduser("~/Desktop/Assets Hytale/Server")
 
 # Accents des noms affiches (le catalogue reste en ASCII pour les identifiants)
@@ -35,7 +35,8 @@ ACCENTS = {"Coeur": "Cœur", "Oeil": "Œil", "Oeuf": "Œuf", "Ecaille": "Écaill
            "Scarabee": "Scarabée", "Bete": "Bête", "Betail": "Bétail", "Goule": "Goule", "Reine": "Reine", "Brule": "Brûlé", "Maitre": "Maître",
            "Mystique": "Mystique", "Clee": "Clé", "Cle": "Clé", "Voute": "Voûte", "Tricorne": "Tricorne", "Rouille": "Rouillé", "Mort-vivant": "Mort-vivant",
            "Morts-vivants": "Morts-vivants", "Murene": "Murène", "Radicelle": "Radicelle", "Peche": "Pêche", "Dechiree": "Déchirée", "Serree": "Serrée",
-           "a": "à", "Glacee": "Glacée", "Mutante": "Mutante", "Interdite": "Interdite", "Graisseux": "Graisseux", "Armure": "Armure", "Rampant": "Rampant"}
+           "a": "à", "Panthere": "Panthère", "Elan": "Élan", "Belier": "Bélier", "Chevre": "Chèvre", "Phacochere": "Phacochère",
+           "Ecailles": "Écailles", "Dore": "Doré", "Glacee": "Glacée", "Mutante": "Mutante", "Interdite": "Interdite", "Graisseux": "Graisseux", "Armure": "Armure", "Rampant": "Rampant"}
 
 
 def pretty(s):
@@ -248,7 +249,7 @@ def item_json(it):
 
 
 def drop_json(f, mineur=False):
-    rates = RATES[f["boss"] and not mineur]
+    rates = f.get("rates") or RATES[f["boss"] and not mineur]
     cont = []
     for rank, it in enumerate(f["items"][:len(rates)]):
         iid = it[0] if it[1] == "existing" else slug(it[0])
@@ -275,8 +276,13 @@ def vanilla_roles():
     return sorted(out)
 
 
+def mod_roles():
+    """Roles du mod qui ont leur butin (Alphas, scripts/monstres/gen_alphas.py)."""
+    return sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(RES, "Server", "NPC", "Roles", "Eldanior", "Monstres", "Alphas", "*.json")))
+
+
 def role_table():
-    roles = vanilla_roles()
+    roles = vanilla_roles() + mod_roles()
     table = {}
     for f in FAMILIES:
         hit = [r for r in roles if re.fullmatch(f["regex"], norm(r))]
@@ -289,35 +295,10 @@ def role_table():
 
 
 def write_java(table):
-    rows = "\n".join('        LISTS.put("%s", "%s");' % kv for kv in sorted(table.items()))
-    src = """package com.eldanior.system.monsterloot;
-
-import java.util.HashMap;
-import java.util.Map;
-
-/** GENERE par scripts/butin/gen_butin.py, ne pas modifier a la main : role exact du monstre -> sa table de butin. */
-final class MonsterLootTable {
-
-    private static final Map<String, String> LISTS = new HashMap<>();
-
-    private MonsterLootTable() {
-    }
-
-    static String listFor(String roleId) {
-        return LISTS.get(roleId);
-    }
-
-    static int size() {
-        return LISTS.size();
-    }
-
-    static {
-%s
-    }
-}
-""" % rows
+    """Role exact du monstre -> sa table de butin, lu par MonsterLootTable.java (un role par ligne)."""
+    rows = ",\n".join('"%s":"%s"' % kv for kv in sorted(table.items()))
     os.makedirs(os.path.dirname(JAVA), exist_ok=True)
-    open(JAVA, "w", encoding="utf-8").write(src)
+    open(JAVA, "w", encoding="utf-8").write("{\n" + rows + "\n}\n")
 
 
 def write_all():

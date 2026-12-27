@@ -61,7 +61,7 @@ public final class Sentence implements RuneSpell {
 
         @Override
         public void onOwnerHit(Ref<EntityStore> target, float amount) {
-            if (amount > 0) doomed.computeIfPresent(target, (k, v) -> v + amount);
+            if (amount > 0) doomed.computeIfPresent(target, (_, v) -> v + amount);
         }
 
         @Override
@@ -91,7 +91,7 @@ public final class Sentence implements RuneSpell {
                 if (p == null) continue;
                 float amount = Math.max(MIN_DAMAGE, Math.min(MAX_DAMAGE, en.getValue()));
                 RuneSpellRuntime.markEcho(en.getKey(), amount);
-                SpellFx.damage(caster, en.getKey(), "Elemental", amount, new Vector3d(0, 2, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, en.getKey(), "Elemental", Degats.effet(amount), new Vector3d(0, 2, 0), "Impact_Strong", cb);
                 Vector3d at = new Vector3d(p).add(0, 1, 0);
                 SpellFx.fx(FX_SHATTER, at, 1.4f, store, cb);
                 SpellFx.fx(FX_HIT, at, 1.2f, store, cb);

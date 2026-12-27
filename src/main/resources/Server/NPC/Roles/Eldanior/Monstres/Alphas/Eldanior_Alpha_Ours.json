@@ -1,0 +1,193 @@
+{
+  "$Comment": "Alpha « Ours alpha » (gen_alphas.py) : Bear_Grizzly du jeu recolore, taille x1.3 (1.62), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Parameters": {
+    "Appearance": {
+      "Value": "Bear_Grizzly",
+      "Description": "Model to be used."
+    },
+    "DropList": {
+      "Value": "Drop_Bear_Grizzly",
+      "Description": "Drop Items."
+    },
+    "Attack": {
+      "Value": "Root_NPC_Bear_Grizzly_Attack",
+      "Description": "Attack Root Interaction."
+    },
+    "MaxHealth": {
+      "Value": 124,
+      "Description": "Max Health."
+    },
+    "ViewRange": {
+      "Value": 12,
+      "Description": "View Range."
+    },
+    "HearingRange": {
+      "Value": 8,
+      "Description": "Hearing Range."
+    },
+    "MaxSpeed": {
+      "Value": 6,
+      "Description": "Max Speed."
+    },
+    "LeashDistance": {
+      "Value": 50,
+      "Description": "Leash Distance."
+    },
+    "HardLeashDistance": {
+      "Value": 80,
+      "Description": "Hard Leash Distance."
+    },
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Ours.name",
+      "Description": "Translation key for NPC name display"
+    }
+  },
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Ours",
+    "AttitudeGroup": "PredatorsBig",
+    "DropList": {
+      "Compute": "DropList"
+    },
+    "HitInterruptEnabled": false,
+    "MaxHealth": 310,
+    "MaxSpeed": {
+      "Compute": "MaxSpeed"
+    },
+    "WanderRadius": 8,
+    "ViewRange": 24.0,
+    "HearingRange": 16,
+    "AbsoluteDetectionRange": 2,
+    "AlertedRange": 27.0,
+    "AlertedTime": [
+      4,
+      4
+    ],
+    "MaintainDistanceWhileAlerted": false,
+    "ThreatenDelayRange": [
+      2,
+      2
+    ],
+    "ThreatenAnimation": "Roar",
+    "FleeIfNotThreatened": false,
+    "FleeRange": 0.5,
+    "LeashDistance": 60,
+    "HardLeashDistance": 100,
+    "LeashMinPlayerDistance": 7,
+    "LeashTimer": [
+      3,
+      4
+    ],
+    "CombatBehaviorDistance": 6.5,
+    "CombatRelativeTurnSpeed": 0.5,
+    "CombatDirectWeight": 10,
+    "CombatStrafeWeight": 0,
+    "CombatBackOffAfterAttack": true,
+    "CombatBackOffDurationRange": [
+      3,
+      4
+    ],
+    "CombatBackOffDistanceRange": [
+      3,
+      4
+    ],
+    "CombatStrafingFrequencyRange": [
+      2,
+      2
+    ],
+    "CombatStrafingDurationRange": [
+      2,
+      3
+    ],
+    "CombatMovingRelativeSpeed": 0.2,
+    "CombatFleeIfTooCloseDistance": 2,
+    "Attack": {
+      "Compute": "Attack"
+    },
+    "AttackDistance": 3.25,
+    "TargetRange": 3.25,
+    "ChaseRelativeSpeed": 1,
+    "AlwaysSleepAtNight": true,
+    "DayFlavorAnimation": "Eat",
+    "DayTimeNapWeight": 4,
+    "DayTimeNapTimeRange": [
+      10,
+      12
+    ],
+    "TimidDuringDay": false,
+    "AttackPauseRange": [
+      3,
+      4
+    ],
+    "IsMemory": false,
+    "_InteractionVars": {
+      "Swipe_Left_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Bear_Grizzly_Swipe_Left_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 54
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 0.5,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      },
+      "Swipe_Right_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Bear_Grizzly_Swipe_Right_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 58
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 0.5,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      },
+      "Stomp_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Bear_Grizzly_Stomp_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 61
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 5,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  }
+}

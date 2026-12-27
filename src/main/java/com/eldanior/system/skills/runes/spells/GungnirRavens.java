@@ -42,7 +42,6 @@ public class GungnirRavens extends EntityTickingSystem<EntityStore> {
     private static final class Pair {
         final List<Ref<EntityStore>> ravens;
         final long spawnedAt;
-        @SuppressWarnings("unchecked")
         Pair(Ref<EntityStore> a, Ref<EntityStore> b, long at) { ravens = Arrays.asList(a, b); spawnedAt = at; }
     }
 

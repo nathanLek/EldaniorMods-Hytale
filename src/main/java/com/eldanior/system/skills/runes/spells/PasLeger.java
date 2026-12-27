@@ -46,7 +46,7 @@ public final class PasLeger implements RuneSpell {
 
     // ===== Assets =====
     static final String SPEED_EFFECT = "Pas_Leger_";
-    private static final String FX_DUST = "Gaia_Dust_Burst" /* plus utilise */, FX_CUT = "Impact_Sword_Charged", TRAIL_EFFECT = "Pas_Leger_Sillage_";
+    private static final String FX_CUT = "Impact_Sword_Charged", TRAIL_EFFECT = "Pas_Leger_Sillage_";
     private static final String SFX_STEP = "SFX_Light_Melee_T2_Lunge", SFX_CUT = "SFX_Ability_Wind_Strike_Slash";
 
     @Override public String id() { return "PasLeger"; }

@@ -34,16 +34,33 @@ dégâts/soins, portée+rayon, durée, mobilité, contrôle, défense, nombre de
 | Legendaire | 16–21 | 4 |
 | Divin | 19–26 | libre, mais limites explicites (durée, zone, contre-jeu) |
 
+## Dégâts fixés par la rareté (décision de l'utilisateur, 2026-12-21)
+
+Voir docs/plan-degats-rarete.md.
+
+- **Coup direct** = coefficient de rareté × 5 (`Degats.UNITE`) : Commun 1, Peu commune 1,5, Rare 2, Épique 3, Unique 4, Légendaire 6, Divin 10.
+  - Le Divin fait donc 50.
+  - L'unité est passée de 10 à 5 le 2026-12-21, avec les PV des monstres × 0,5 (`MobsWorldConfig.HP_SCALE`).
+  - Chaque coup d'une compétence à plusieurs coups vaut cette valeur.
+- **Le code l'applique seul** (`Degats.java`, table `eldanior/degats_runes.json` générée par scripts/equilibrage/gen_degats_runes.py).
+  - La constante `DAMAGE` d'un sort n'est plus qu'une valeur par défaut hors rune.
+  - Ne pas mettre de gros chiffres.
+- **Explosion, onde, éruption** : envelopper le montant dans `Degats.zone(x)` (plafond 1,5 coup direct).
+- **Brûlure, saignement, part de PV, dégâts stockés, exécution** : `Degats.effet(x)` (inchangé).
+- **Bonus de mécanique** (mort-vivant, dans le dos, cible gelée…) : `Degats.rapport(x, base)`.
+- **Stats** : Force pour les runes de Combat et les techniques martiales, Intelligence pour la magie.
+- **Une compétence se distingue par sa mécanique**, pas par ses chiffres.
+
 ## Fourchettes indicatives (à ajuster après tests)
-| Rareté | Dégâts mono-cible | Dégâts de zone (par cible) | Rayon / portée | Durée persistante | Contrôle dur max | Terrain |
+| Rareté | Coup direct (×5) | Zone / explosion | Rayon / portée | Durée persistante | Contrôle dur max | Terrain |
 |---|---|---|---|---|---|---|
-| Common | 40–80 | 25–50 | ≤ 8 | — | 0,5 s | aucun |
-| Uncommon | 80–150 | 50–100 | ≤ 12 | ≤ 4 s | 1 s | cosmétique |
-| Rare | 150–300 | 100–200 | ≤ 16 | ≤ 6 s | 1,5 s | petit, restauré (≤ 50 blocs) |
-| Epic | 300–500 | 200–350 | ≤ 20 | ≤ 10 s | 2 s | moyen (≤ 300 blocs) |
-| Unique | 500–800 | 300–500 | ≤ 25 | ≤ 15 s | 3 s | domaine (≤ 1 500 blocs) |
-| Legendaire | 800–1 200 | 400–700 | ≤ 30 | ≤ 25 s | 4 s | grand (≤ 5 000 blocs) |
-| Divin | 1 000+ | 500–1 200 | 35 (`DIVINE_ZONE_RADIUS`) et plus | 30–60 s | zone de contrôle | massif, toujours restauré |
+| Common | 5 (×1) | ≤ 5 ×1,5 (zone plafonnée) | ≤ 8 | — | 0,5 s | aucun |
+| Uncommon | 7,5 (×1,5) | ≤ 7,5 ×1,5 (zone plafonnée) | ≤ 12 | ≤ 4 s | 1 s | cosmétique |
+| Rare | 10 (×2) | ≤ 10 ×1,5 (zone plafonnée) | ≤ 16 | ≤ 6 s | 1,5 s | petit, restauré (≤ 50 blocs) |
+| Epic | 15 (×3) | ≤ 15 ×1,5 (zone plafonnée) | ≤ 20 | ≤ 10 s | 2 s | moyen (≤ 300 blocs) |
+| Unique | 20 (×4) | ≤ 20 ×1,5 (zone plafonnée) | ≤ 25 | ≤ 15 s | 3 s | domaine (≤ 1 500 blocs) |
+| Legendaire | 30 (×6) | ≤ 30 ×1,5 (zone plafonnée) | ≤ 30 | ≤ 25 s | 4 s | grand (≤ 5 000 blocs) |
+| Divin | 50 (×10) | ≤ 50 ×1,5 (zone plafonnée) | 35 (`DIVINE_ZONE_RADIUS`) et plus | 30–60 s | zone de contrôle | massif, toujours restauré |
 
 Repères du projet : Bourrasque (Common) 40 dégâts / cône 8 ; wind strike des tornades de Fujin 350 ; impact du Bifrost 900 ;
 lame de Fujin 700. Les monstres ont des PV virtuels élevés (logs `HP virtuels`), à prendre en compte pour l'impression de puissance.

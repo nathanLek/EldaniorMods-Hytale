@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_OrbesSources",
+  "spell": "OrbesSources",
+  "javaClass": "OrbesSources",
+  "page": "rune_page_orbes_sources",
+  "name": "Rune des Orbes des Sources",
+  "type": "Espace",
+  "rarity": "Epic",
+  "emblem": "OrbesSources",
+  "classes": "all",
+  "persistent": true,
+  "summary": "5 orbes arcaniques en orbite 12 s ; chacun fond sur un ennemi a 12 blocs (110 degats) et rend 3 % de mana.",
+  "description": "Rune épique d'espace, rune de la maison Zippel. Cinq orbes puisés aux Sources Arcanes gravitent autour de vous pendant 12 s. Toutes les 0,8 s, un orbe fond sur l'ennemi le plus proche à 12 blocs : 110 dégâts, et l'orbe consumé vous rend 3 % de votre mana. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un traité de l'Académie de Magie, ses marges couvertes de calculs d'orbites. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Projectile",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 0.5,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Zippel_01"
+}

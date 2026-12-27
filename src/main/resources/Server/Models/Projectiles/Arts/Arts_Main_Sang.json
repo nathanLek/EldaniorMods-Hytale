@@ -1,0 +1,74 @@
+{
+  "$Comment": "Main geante de sang (Paume de l'Ombre Sanglante, Moisson de Sang). Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Main_Sang.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Main_Sang.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "Poignet",
+      "TrailId": "Arts_Sillage_Sang",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Ongle1",
+      "TrailId": "Arts_Sillage_Sang",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Ongle3",
+      "TrailId": "Arts_Sillage_Sang",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Particles": [
+    {
+      "SystemId": "Arts_Braises",
+      "TargetNodeName": "Paume",
+      "Scale": 1.0
+    }
+  ],
+  "Light": {
+    "Color": "#ff2a2a",
+    "Radius": 8
+  }
+}

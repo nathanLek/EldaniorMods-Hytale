@@ -1,0 +1,90 @@
+{
+  "TranslationProperties": {
+    "Name": "Mitaines de Seraphina",
+    "Description": "Regalia de Seraphina. Des mitaines de soie et les anneaux de fil lumineux."
+  },
+  "Quality": "Legendary",
+  "ItemLevel": 550,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Cloth",
+  "Categories": [
+    "Eldanior_Familles.Spellweave",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Spellweave_Patriarche_Hands.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.5,
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "Model": "Items/Armors/Spellweave/Patriarche/Hands.blockymodel",
+  "Texture": "Items/Armors/Spellweave/Patriarche/Hands_Texture.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Gloves"
+    ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 18,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "Amount": 16,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.075,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.075,
+          "CalculationType": "Percent"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Plate_Spellweave"
+    ]
+  },
+  "MaxDurability": 500,
+  "DurabilityLossOnHit": 0.5
+}

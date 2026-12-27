@@ -1,0 +1,166 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FrappeBriseCiel",
+  "spell": "FrappeBriseCiel",
+  "javaClass": "FrappeBriseCiel",
+  "page": "rune_page_frappe_brise_ciel",
+  "name": "Rune de la Frappe Brise-Ciel",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "BriseCiel",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "taille abattue : un croissant d'or geant file au ras du sol sur 10 blocs en fendant la terre : 240 degats + armure brisee.",
+  "description": "Technique d'épée rare. Vous levez la lame, le Ki d'or y monte, puis vous l'abattez : un croissant d'or vertical plus haut que vous s'en détache et file au ras du sol sur 10 blocs en fendant la terre. Chaque ennemi qu'il traverse subit 240 dégâts et a l'Armure Brisée 8 s ; au bout de sa course, il se brise en éclats d'or.",
+  "pageDescription": "Un traité fendu en deux, recousu au fil de cuivre. Technique martiale : toutes les classes de la voie martiale, niveau 200.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Debuff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "Guard",
+    "chargeTime": 0.1,
+    "releaseTime": 0.1,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.6,
+        "HorizontalSpeedMultiplier": 0.25,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "LameLevee",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Sword_Charged_Trail_Blade",
+              "TargetNodeName": "Handle",
+              "Scale": 1.0,
+              "PositionOffset": {
+                "X": 0.0,
+                "Y": 0
+              },
+              "RotationOffset": {
+                "Pitch": 0,
+                "Roll": 0,
+                "Yaw": 0
+              }
+            },
+            {
+              "SystemId": "Feu_Or",
+              "TargetNodeName": "Handle",
+              "Scale": 0.45,
+              "PositionOffset": {
+                "X": 0.7,
+                "Y": 0
+              },
+              "RotationOffset": {
+                "Pitch": 0,
+                "Roll": 0,
+                "Yaw": 0
+              }
+            }
+          ],
+          "WorldSoundEventId": "SFX_Ability_Charged_Shot_Charge"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.1
+              },
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.85,
+                "HorizontalSpeedMultiplier": 0.2,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "LameAbattue",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Arts_Lame_Or"
+                    },
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Sword_Distortion"
+                    }
+                  ],
+                  "CameraEffect": "Sword_Swing_Vertical",
+                  "WorldSoundEventId": "SFX_Sword_T2_Swing_Down",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "ligne",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_FrappeBriseCiel"
+}

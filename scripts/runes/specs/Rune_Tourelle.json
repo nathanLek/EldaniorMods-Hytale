@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Tourelle",
+  "spell": "Tourelle",
+  "javaClass": "Tourelle",
+  "page": "rune_page_tourelle",
+  "name": "Rune de la Tourelle",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Tourelle",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "tourelle d'arbalete posee au point vise (10 blocs), 6 s : un carreau guide toutes les 0,5 s vers l'ennemi le plus proche (15 blocs) : 30.",
+  "description": "Rune rare de combat (Marchand, Dragon), rune du Maître Artisan. Vous déployez une tourelle d'arbalète au point visé (10 blocs) pour 6 s : toutes les 0,5 s, elle tire un carreau guidé vers l'ennemi le plus proche (15 blocs), 30 dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un plan de montage plié en huit, une vis encore coincée dans le pli. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "master_artisan"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

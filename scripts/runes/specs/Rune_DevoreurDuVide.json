@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DevoreurDuVide",
+  "spell": "DevoreurDuVide",
+  "javaClass": "DevoreurDuVide",
+  "page": "rune_page_devoreur_du_vide",
+  "name": "Rune du Dévoreur du Vide",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "DevoreurVide",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "15 s : chaque coup devore 8 % des PV max de la cible (200 au plus) et vous les rend ; un kill ouvre une faille (400 a 5 blocs).",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune du Vide Suprême. Pendant 15 s, chacun de vos coups dévore 8 % des PV max de la cible (200 au plus) et vous rend autant de PV ; chaque ennemi tué ouvre une faille qui inflige 400 dégâts à 5 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page trouée en son centre ; le trou est plus grand chaque fois qu'on regarde. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Heal",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "RazorstrikeCharging",
+    "release": "RazorstrikeLunge",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "void_supreme"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 0,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 1,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

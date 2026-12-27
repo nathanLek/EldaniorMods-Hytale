@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Chant Éternel",
+    "Description": "Rune unique de lumière (Mage, Dragon), rune de la Voix de l'Éternel. Vous entonnez le chant éternel pendant 15 s : vos alliés à 15 blocs (vous compris) regagnent 1 % de PV par seconde, et toutes les 3 s un couplet s'élève, toujours dans le même ordre : le premier purge et soigne de 8 %, le deuxième frappe les ennemis à 10 blocs (150), le troisième donne 20 % de dégâts pendant 3 s. Épargne votre groupe, votre guilde et votre famille. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_ChantEternel.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_ChantEternel.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Buff",
+      "Heal",
+      "Damage",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_ChantEternel"
+  }
+}

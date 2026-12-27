@@ -36,8 +36,6 @@ public final class ContractCommand extends AbstractCommandCollection {
         this.addSubCommand(new Reroll());
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     private interface Action {
         void run(PlayerRef sender, World world, Vector3d pos);
     }
@@ -73,8 +71,6 @@ public final class ContractCommand extends AbstractCommandCollection {
             this.levelArg = this.withOptionalArg("niveau", "Niveau de base des monstres (x1,2 pour l'elite)", ArgTypes.INTEGER);
         }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -91,8 +87,6 @@ public final class ContractCommand extends AbstractCommandCollection {
     private static final class Remove extends AbstractAsyncCommand {
         Remove() { super("retirer", "Retire la zone de contrat la plus proche (10 blocs)"); }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -106,12 +100,10 @@ public final class ContractCommand extends AbstractCommandCollection {
     private static final class ListAll extends AbstractAsyncCommand {
         ListAll() { super("liste", "Zones et contrats du jour"); }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
-            return onWorld(ctx, (sender, world, pos) -> {
+            return onWorld(ctx, (sender, _, _) -> {
                 if (MonsterContracts.getZones().isEmpty()) { sender.sendMessage(Message.raw("Aucune zone de contrat (/es contrat zone <nom>).")); return; }
                 for (MonsterContracts.Zone z : MonsterContracts.getZones())
                     sender.sendMessage(Message.raw(z.id() + " - " + z.name() + " (niv. " + z.level() + ") - " + z.world() + " "
@@ -126,12 +118,10 @@ public final class ContractCommand extends AbstractCommandCollection {
     private static final class Reroll extends AbstractAsyncCommand {
         Reroll() { super("relancer", "Tire de nouveaux contrats pour aujourd'hui"); }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
-            return onWorld(ctx, (sender, world, pos) -> {
+            return onWorld(ctx, (sender, _, _) -> {
                 MonsterContracts.roll();
                 sender.sendMessage(Message.raw(MonsterContracts.getContracts().size() + " contrat(s) tiré(s) pour aujourd'hui."));
             });

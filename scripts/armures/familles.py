@@ -35,6 +35,10 @@ def category(fid):
 # Tenues de famille, par prefixe d'ID (armor_kit.item_json) : le plus long prefixe gagne.
 ARMOR_PREFIXES = {
     "Armor_Eldanior_Roi_": "Eldanior",
+    # tenues des maisons nobles (gen_maisons.py, 2026-12-15) : Armor_<Maison>_<Tenue>_<Piece>
+    "Armor_Eldanior_": "Eldanior", "Armor_Zippel_": "Zippel", "Armor_Valmontis_": "Valmontis", "Armor_Ironveil_": "Ironveil",
+    "Armor_Warbane_": "Warbane", "Armor_Frostguard_": "Frostguard", "Armor_Spellweave_": "Spellweave", "Armor_Goldcrest_": "Goldcrest",
+    "Armor_Silkroad_": "Silkroad",
     "Armor_Runkandel_": "Runkandel",
     "Armor_Kimono_": "Luo",            # kimonos du Clan Luo (Vagabond, Empereur, Dieu-Dragon, Recrue, Seigneur...)
     # tenues des quatre clans de l'Empire Luo (2026-11-10) : membres et kimono de Doyen

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Cataclysme",
+  "spell": "Cataclysme",
+  "javaClass": "Cataclysme",
+  "page": "rune_page_cataclysme",
+  "name": "Rune du Cataclysme",
+  "type": "Terre",
+  "rarity": "Legendaire",
+  "emblem": "Cataclysme",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "12 s, 25 blocs : 5 vagues d'eruptions sous les ennemis (450, projection, etourdi 1 s), debris de roche.",
+  "description": "Rune légendaire de terre (Guerrier, Dragon), rune du Cataclysme. Le sol se rompt 12 s autour de vous (25 blocs) : 5 vagues d'éruptions jaillissent sous les ennemis, 450 dégâts chacune, projection et étourdissement 1 s, dans une pluie de débris de roche. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une carte du monde, déchirée en cinq morceaux. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Mace_T1_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Mace",
+    "charging": "SwingDownCharging",
+    "release": "SwingDownCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "cataclysme"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 1,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$Comment": "Masque de demon (Sceau du Visage Demoniaque). Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Visage_Demon.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Visage_Demon.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "Machoire",
+      "TrailId": "Arts_Sillage_Sang",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Arcade",
+      "TrailId": "Arts_Sillage_Ombre",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Particles": [
+    {
+      "SystemId": "Arts_Ki_Spectral",
+      "TargetNodeName": "Visage",
+      "Scale": 1.8
+    },
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "Oeil",
+      "Scale": 0.5
+    }
+  ],
+  "Light": {
+    "Color": "#ff3b2a",
+    "Radius": 9
+  }
+}

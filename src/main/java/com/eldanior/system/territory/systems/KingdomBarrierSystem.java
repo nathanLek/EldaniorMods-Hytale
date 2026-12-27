@@ -70,9 +70,6 @@ public class KingdomBarrierSystem extends EntityTickingSystem<EntityStore> {
     private static final Map<String, Set<Long>> done = new ConcurrentHashMap<>();
     private static Path file;
 
-    private float timer = 0;
-    private boolean shouldUpdate = false;
-
     // ==================== ETAT ====================
 
     public static void init(Path dataDir) {
@@ -122,12 +119,7 @@ public class KingdomBarrierSystem extends EntityTickingSystem<EntityStore> {
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk,
                      @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
-        if (index == 0) {
-            timer += dt;
-            shouldUpdate = timer >= 1.0f;
-            if (shouldUpdate) timer = 0;
-        }
-        if (!shouldUpdate || enabled.isEmpty()) return;
+        if (enabled.isEmpty() || !com.eldanior.system.util.TickGate.every(store, chunk.getReferenceTo(index), 1.0f)) return;
 
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (!ref.isValid()) return;
@@ -159,7 +151,7 @@ public class KingdomBarrierSystem extends EntityTickingSystem<EntityStore> {
         if (px < minX - BUILD_RANGE || px > maxX + BUILD_RANGE || pz < minZ - BUILD_RANGE || pz > maxZ + BUILD_RANGE) return;
 
         boolean build = isEnabled(k.getId());
-        Set<Long> cols = done.computeIfAbsent(k.getId(), id -> ConcurrentHashMap.newKeySet());
+        Set<Long> cols = done.computeIfAbsent(k.getId(), _ -> ConcurrentHashMap.newKeySet());
 
         // Ouest / Est : colonnes x fixes, z de minZ-1 a maxZ+1 (coins inclus) ; particules en x = minX / maxX
         if (Math.abs(px - (minX - 1)) <= BUILD_RANGE)

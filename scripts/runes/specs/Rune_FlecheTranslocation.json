@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FlecheTranslocation",
+  "spell": "FlecheTranslocation",
+  "javaClass": "FlecheTranslocation",
+  "page": "rune_page_fleche_translocation",
+  "name": "Rune de la Flèche de Translocation",
+  "type": "Espace",
+  "rarity": "Rare",
+  "emblem": "FlecheTranslocation",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "fleche (30 blocs) : vous vous teleportez la ou elle s'arrete ; 90 si elle touche un ennemi.",
+  "description": "Rune rare d'espace (Archer, Dragon), rune de l'Arc Mystique. Vous tirez une flèche runique (30 blocs) et vous vous téléportez là où elle s'arrête ; si elle touche un ennemi, il subit 90 dégâts et vous apparaissez à côté de lui.",
+  "pageDescription": "Une page qui n'est jamais au même endroit dans le livre. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Shortbow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "arc_mystique"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 3,
+      "duration": 0,
+      "mobility": 3,
+      "control": 0,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AbsolutionDeLOmbre",
+  "spell": "AbsolutionDeLOmbre",
+  "javaClass": "AbsolutionDeLOmbre",
+  "page": "rune_page_absolution_de_l_ombre",
+  "name": "Rune de l'Absolution de l'Ombre",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "AbsolutionOmbre",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "12 s : toutes les 1,2 s, vous surgissez dans le dos de l'ennemi le plus proche (20 blocs) : 260 ; -40 % de degats subis.",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune de l'Ombre Absolue. Pendant 12 s, toutes les 1,2 s, vous surgissez dans le dos de l'ennemi le plus proche (20 blocs) et le frappez : 260 dégâts. Vous subissez 40 % de dégâts en moins pendant toute la durée. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une silhouette découpée dans la page, et rien derrière. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T1_Pounce",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "PounceStabCharging",
+    "release": "PounceStab",
+    "chargeTime": 0.25,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "ombre_absolue"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 3,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

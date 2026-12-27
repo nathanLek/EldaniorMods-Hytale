@@ -30,8 +30,6 @@ public final class BackupCommand extends AbstractAsyncCommand {
         this.actionArg = this.withRequiredArg("action", "save ou restore", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

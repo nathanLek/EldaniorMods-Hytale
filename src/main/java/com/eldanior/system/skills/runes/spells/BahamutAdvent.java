@@ -111,7 +111,7 @@ public final class BahamutAdvent {
         Vector3d center = SpellFx.targetPoint(caster, store, TARGET_RANGE, FALLBACK_DISTANCE);
         Advent a = new Advent(center, System.currentTimeMillis());
         planPath(caster, a, casterPos, store);
-        advents.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(a);
+        advents.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(a);
 
         // Rugissement : terreur sur les ennemis proches
         SpellFx.sound(SFX_ROAR, casterPos, store);
@@ -299,7 +299,7 @@ public final class BahamutAdvent {
             Vector3d push = new Vector3d(p.x - c.x, 0, p.z - c.z);
             if (push.lengthSquared() < 1e-4) push.set(1, 0, 0);
             push.normalize().mul(MEGAFLARE_PUSH * ratio).add(0, MEGAFLARE_LIFT * ratio, 0);
-            SpellFx.damage(caster, target, "Fire", (float) (MEGAFLARE_DAMAGE * ratio), push, "Impact_Strong", cb);
+            SpellFx.damage(caster, target, "Fire", Degats.rapport((float) (MEGAFLARE_DAMAGE * ratio), MEGAFLARE_DAMAGE), push, "Impact_Strong", cb);
             SpellFx.effect(target, BURN_EFFECT, cb);
         }
     }

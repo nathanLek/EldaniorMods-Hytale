@@ -82,7 +82,7 @@ public final class SentinelleDeGivre implements RuneSpell {
             SpellFx.arc(FX_SHOT, muzzle, tp, 0.5f, store, cb);
             SpellFx.fx(FX_HIT, tp, 0.8f, store, cb);
             SpellFx.sound(SFX_SHOT, muzzle, cb);
-            SpellFx.damage(caster, target, "Ice", DAMAGE, null, null, cb);
+            SpellFx.damage(caster, target, "Ice", Degats.effet(DAMAGE), null, null, cb);
             SpellFx.effect(target, SLOW, cb);
             return false;
         }

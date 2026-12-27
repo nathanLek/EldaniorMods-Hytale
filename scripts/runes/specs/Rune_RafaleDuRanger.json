@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RafaleDuRanger",
+  "spell": "RafaleDuRanger",
+  "javaClass": "RafaleDuRanger",
+  "page": "rune_page_rafale_du_ranger",
+  "name": "Rune de la Rafale du Ranger",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "RafaleRanger",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "cinq fleches en 1 s vers la cible visee (25 blocs), legerement guidees : 40 chacune.",
+  "description": "Rune rare de combat (Archer, Dragon), rune du Ranger d'Élite. Vous décochez cinq flèches en 1 s vers l'ennemi visé (25 blocs), légèrement guidées : 40 dégâts chacune.",
+  "pageDescription": "Cinq encoches gravées sur la tranche. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Shortbow",
+    "charging": "ShootChargingHold",
+    "release": "ShootBurst",
+    "chargeTime": 0.3,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "ranger_elite"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

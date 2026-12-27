@@ -30,8 +30,6 @@ public class TaxAuditCommand extends AbstractAsyncCommand {
         super("taxaudit", "Audit des taxes collectees par parcelle (admin)");
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

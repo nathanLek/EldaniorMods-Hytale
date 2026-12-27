@@ -142,7 +142,11 @@ public class FamilleTab {
 
         // 4. Competences de famille : les Mouvements (2026-11-12, titles.nobility.family.FamilyMovements)
         var movements = com.eldanior.system.titles.nobility.family.FamilyMovements.of(familyId);
-        if (!movements.isEmpty()) {
+        if (!movements.isEmpty() && !"luo".equals(movements.get(0).familyId())) {     // maison noble : une seule rune (2026-12-15)
+            ui.set("#FamPassiveName.Text", movements.get(0).title());
+            ui.set("#FamPassiveDesc.Text", "Son manuel est remis à l'entrée dans la maison. Réservée aux membres, "
+                    + "quelle que soit leur classe.");
+        } else if (!movements.isEmpty()) {
             ui.set("#FamPassiveName.Text", "Les " + movements.size() + " Mouvements");
             ui.set("#FamPassiveDesc.Text", "Le manuel du " + movements.get(0).title() + " est remis à l'entrée dans la famille ; "
                     + "les suivants s'apprennent auprès du Sensei, selon votre rang martial.");
@@ -264,7 +268,7 @@ public class FamilleTab {
                 : "CHOISIR VOTRE FAMILLE (" + rank.getDisplayName() + ")");
 
         List<NobleFamilyModel> available = FamilyManager.getAvailableFamiliesForRank(rank);
-        List<String> cachedFamilyIds = playerCachedFamilyIds.computeIfAbsent(uuid, k -> new ArrayList<>());
+        List<String> cachedFamilyIds = playerCachedFamilyIds.computeIfAbsent(uuid, _ -> new ArrayList<>());
         cachedFamilyIds.clear();
 
         for (int i = 0; i < MAX_FAMILY_SLOTS; i++) {
@@ -514,7 +518,6 @@ public class FamilleTab {
                 String roleLabel = role != null ? role.getDisplayName() : "Membre";
                 ui.set("#OMemberRole" + i + ".Text", roleLabel);
 
-                String roleColor = role != null ? role.getColorCode() : "#7d8fa3";
 
                 // Action buttons (Captain only, not on self)
                 boolean isSelf = memberUUID.equals(viewerUUID);
@@ -534,7 +537,7 @@ public class FamilleTab {
 
     private static void populateInviteList(UICommandBuilder ui, PlayerLevelData ownerData, UUID uuid) {
         ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-        List<String> cachedInviteNames = playerCachedInviteNames.computeIfAbsent(uuid, k -> new ArrayList<>());
+        List<String> cachedInviteNames = playerCachedInviteNames.computeIfAbsent(uuid, _ -> new ArrayList<>());
         cachedInviteNames.clear();
 
         String famId = ownerData.getNobleFamilyId();
@@ -625,7 +628,7 @@ public class FamilleTab {
     }
 
     public static void handleMemberPrev(UUID playerUUID) {
-        memberPages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
+        memberPages.compute(playerUUID, (_, v) -> v != null && v > 0 ? v - 1 : 0);
     }
 
     // ==================== INVITE PAGINATION ====================
@@ -635,7 +638,7 @@ public class FamilleTab {
     }
 
     public static void handleInvitePrev(UUID playerUUID) {
-        invitePages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
+        invitePages.compute(playerUUID, (_, v) -> v != null && v > 0 ? v - 1 : 0);
     }
 
     // ==================== ORDER MEMBER PAGINATION ====================
@@ -645,7 +648,7 @@ public class FamilleTab {
     }
 
     public static void handleOrdreMemberPrev(UUID playerUUID) {
-        ordreMemberPages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
+        ordreMemberPages.compute(playerUUID, (_, v) -> v != null && v > 0 ? v - 1 : 0);
     }
 
     // ==================== ORDER DETAIL NAVIGATION ====================
@@ -1255,13 +1258,6 @@ public class FamilleTab {
                 tData.getLevel(), tData.getPlayerClassId());
         com.eldanior.system.titles.nobility.family.FamilyRegistry.log(family.getId(), targetName + " entre dans la maison");
         return Outcome.yes(targetName + " a rejoint la famille !");
-    }
-
-    /** Depot (deposit) ou retrait (Patriarche) d'un montant a la tresorerie de la famille. */
-    public static Outcome treasury(boolean deposit, long amount, Ref<EntityStore> ref, Store<EntityStore> store) {
-        PlayerLevelData data = store.getComponent(ref, EldaniorSystem.get().getPlayerLevelDataType());
-        if (data == null) return Outcome.no("Joueur introuvable.");
-        return treasury(deposit, amount, data.getNobleFamilyId(), data.isPatriarch() ? FamilyRole.PATRIARCH : data.getFamilyRole(), ref, store);
     }
 
     /** Depot ou retrait a la tresorerie de famId, avec la bourse de l'auteur (de rang actor). */

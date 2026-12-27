@@ -1,0 +1,38 @@
+{
+  "$Comment": "Consommables de cultivation (gen_elixirs.py) : maintenir le clic droit 1 s (geste de boire), puis le sort Java Elixir applique l'effet de l'objet tenu et le consomme (un refus le laisse).",
+  "Type": "Charging",
+  "DisplayProgress": true,
+  "HorizontalSpeedMultiplier": 0.6,
+  "Effects": {
+    "ItemAnimationId": "Consume",
+    "LocalSoundEventId": "SFX_Health_Potion_Low_Drink"
+  },
+  "Next": {
+    "0": {
+      "Type": "Simple",
+      "RunTime": 0.1,
+      "Effects": {
+        "ClearAnimationOnFinish": true,
+        "ClearSoundEventOnFinish": true
+      }
+    },
+    "1.0": {
+      "Type": "Serial",
+      "Interactions": [
+        {
+          "Type": "RuneSpell",
+          "RunTime": 0.05,
+          "Spell": "Elixir"
+        },
+        {
+          "Type": "Simple",
+          "RunTime": 0.25,
+          "Effects": {
+            "ClearAnimationOnFinish": true,
+            "ClearSoundEventOnFinish": true
+          }
+        }
+      ]
+    }
+  }
+}

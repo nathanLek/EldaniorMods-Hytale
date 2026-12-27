@@ -46,6 +46,7 @@ def load_items():
     return items
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "consommables"))
 ITEMS = load_items()
 
 
@@ -128,7 +129,7 @@ LAYOUT = {
     "ALCHIMIE": [("Potions", "Potion_Health", "CRAFT_ALCHIMIE",
                   ["Potions de vie", "Potions d'endurance", "Potions de mana", "Régénération", "Potions d'Eldanior",
                    "Poisons et remèdes", "Métamorphoses", "Fioles", "Bombes"]),
-                 ("Pilules", "Eldanior_Pilule_Vitalite", "CRAFT_ALCHIMIE", ["Pilules"])],
+                 ("Pilules", "Eldanior_Pilule_Vitalite", "CRAFT_ALCHIMIE", ["Pilules", "Pilules martiales", "Poudres et encens"])],
     # 2026-12-06 : Arcaniste (capture « Arcana ») ; les recettes de l'etabli arcanique du jeu quittent l'Alchimie
     "ARCANES": [("Arcanes", "Weapon_Staff_Crystal_Flame", "CRAFT_ARCANES", ["Bâtons", "Baguettes", "Grimoires", "Totems"]),
                 ("Portails", "Portal_Device", "CRAFT_ARCANES", ["Clés de portail", "Portails"]),
@@ -834,7 +835,7 @@ PILLS = [  # (suffixe, nom, effet, description, ingredients, qualite, teinte)
     ("Force_Vitale", "Pilule de Force vitale", "Eld_Effet_Force_Vitale", "Avaler : une force vitale intense vous envahit.",
      [("Ingredient_Life_Essence_Concentrated", 1), ("Plant_Petals_White", 2), ("Ingredient_Flour", 1)], "Legendary", (245, 235, 200)),
 ]
-PILL_LEVEL = {"Common": 3, "Uncommon": 8, "Rare": 15, "Epic": 23, "Legendary": 30}
+PILL_LEVEL = {"Common": 3, "Uncommon": 8, "Rare": 15, "Epic": 23, "Unique": 27, "Legendary": 30}
 
 
 def make_new_items(write):
@@ -942,7 +943,9 @@ EXTRA = [  # recettes d'intermediaires : (atelier, onglet, categorie, sortie, qu
 ] + [("TISSAGE", "Tissage", "Chutes", f"Ingredient_Fabric_Scrap_{m}", 4, [(f"Ingredient_Bolt_{m}", 1)], 4)
      for m in ("Linen", "Cotton", "Wool", "Silk", "Cindercloth", "Shadoweave", "Stormsilk", "Prismaloom")] + [
     ("PECHERIE", "Poissons", "Pêche", "Ingredient_Fishbone", 2, [("#Fish", 1)], 4),
-] + [("ALCHIMIE", "Pilules", "Pilules", "Eldanior_Pilule_" + p[0], 2, p[4], 12) for p in PILLS]
+] + [("ALCHIMIE", "Pilules", "Pilules", "Eldanior_Pilule_" + p[0], 2, p[4], 12) for p in PILLS] + [
+    # consommables de cultivation (2026-12-20, scripts/consommables/elixirs_catalogue.py)
+    (r[0], r[1], r[2], e["id"], r[3], r[4], r[5]) for e in __import__("elixirs_catalogue").ELIXIRS if (r := e["recette"])]
 
 POTION_GEN = {  # potions du jeu sans recette : (fiole, ingredients)
     "Health": [("Plant_Fruit_Berries_Red", 6), ("Plant_Petals_Blood", 3)],
@@ -994,7 +997,7 @@ def build():
                 return
         if out in entries[key] or not exists(out) or out in BLOCKED:
             return
-        if out.startswith(("Eldanior_", "VFX_", "Elda_")) and out not in NEW_ITEMS and not out.startswith("Eldanior_Pilule_"):
+        if out.startswith(("Eldanior_", "VFX_", "Elda_")) and out not in NEW_ITEMS and not out.startswith(("Eldanior_Pilule_", "Eldanior_Elixir_")):
             return                                                          # blocs et objets propres au mod : pas chez les artisans
         lvl = LEVEL_OVERRIDE.get(out) or (divine_level(out) if a == "FORGE_DIVINE" else level_of(out, inputs))
         if out.startswith("PortalKey_"):

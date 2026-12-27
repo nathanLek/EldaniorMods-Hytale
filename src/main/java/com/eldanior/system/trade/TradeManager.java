@@ -1,5 +1,6 @@
 package com.eldanior.system.trade;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
@@ -27,7 +28,7 @@ public class TradeManager {
         pendingInvites.clear();
         activeSessions.clear();
         activeScreens.clear();
-        System.out.println("[Eldanior] TradeManager initialise.");
+        EldaniorLogger.info("TradeManager initialise.");
     }
 
     public static void registerScreen(UUID playerUUID, TradeScreen screen) {
@@ -153,12 +154,12 @@ public class TradeManager {
                 if (item != null && !item.isEmpty()) {
                     var transaction = hotbar.addItemStack(item);
                     if (transaction != null && !transaction.succeeded()) {
-                        System.err.println("[Trade] ALERTE: hotbar pleine pour " + targetUUID + ", items non ajoutes !");
+                        EldaniorLogger.error("[Trade] ALERTE: hotbar pleine pour " + targetUUID + ", items non ajoutes !");
                     }
                 }
             }
         } catch (Exception e) {
-            System.err.println("[Trade] Erreur transfert items: " + e.getMessage());
+            EldaniorLogger.error("[Trade] Erreur transfert items: " + e.getMessage());
         }
     }
 

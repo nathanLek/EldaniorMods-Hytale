@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_EditCouronne",
+  "spell": "EditCouronne",
+  "javaClass": "EditCouronne",
+  "page": "rune_page_edit_couronne",
+  "name": "Rune de l'Édit de la Couronne",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "EditCouronne",
+  "classes": "all",
+  "persistent": true,
+  "summary": "decret royal a 10 blocs : ennemis 250 degats sacres et ralentis 3 s ; allies +20 % de degats et -20 % de degats subis 8 s.",
+  "description": "Rune épique de lumière, rune de la maison Eldanior. Vous proclamez un édit de la Couronne d'Aube : les ennemis à 10 blocs subissent 250 dégâts sacrés et sont ralentis 3 s ; vous et vos alliés à 10 blocs gagnez 20 % de dégâts et 20 % de dégâts subis en moins pendant 8 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un rouleau scellé de pourpre, frappé de la couronne. Le sceau est encore tiède. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Eldanior_01"
+}

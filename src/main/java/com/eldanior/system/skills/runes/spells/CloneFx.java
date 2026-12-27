@@ -92,7 +92,7 @@ public final class CloneFx {
     private static void dress(Ref<EntityStore> ref, Look look, ItemStack weapon, float maxHealth, String effectId, Store<EntityStore> store) {
         if (look.model() != null) store.putComponent(ref, ModelComponent.getComponentType(), new ModelComponent(look.model()));
         if (look.skin() != null) store.putComponent(ref, PlayerSkinComponent.getComponentType(), new PlayerSkinComponent(look.skin()));
-        if (look.nameplate() != null) store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(look.nameplate()));
+        if (look.nameplate() != null) com.eldanior.system.util.Plates.set(store, ref, look.nameplate());
         setWeapon(ref, weapon, store);
         EntityStatMap stats = store.getComponent(ref, EntityStatsModule.get().getEntityStatMapComponentType());
         if (stats != null) {

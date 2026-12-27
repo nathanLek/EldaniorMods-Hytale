@@ -104,9 +104,16 @@ public enum GuardType {
         return null;
     }
 
+    /** Type d'apres le role, deja resolu (2026-12-23) : appele pour chaque PNJ a chaque tick par une dizaine de systemes. */
+    private static final java.util.Map<String, java.util.Optional<GuardType>> ROLE_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
     /** Type d'apres l'identifiant de role du PNJ (tous les roles d'aventurier / de chasseur comptent), null sinon. */
     public static GuardType fromRole(String roleId) {
         if (roleId == null || !roleId.startsWith("Eldanior_")) return null;
+        return ROLE_CACHE.computeIfAbsent(roleId, r -> java.util.Optional.ofNullable(resolveRole(r))).orElse(null);
+    }
+
+    private static GuardType resolveRole(String roleId) {
         if (roleId.endsWith(LuoNpcs.LUO_SUFFIX)) {                    // variante du territoire Luo (pas le marchand Eldanior_Npc_Marchand_Luo)
             String base = roleId.substring(0, roleId.length() - LuoNpcs.LUO_SUFFIX.length());
             if (LuoNpcs.LUO_ROLES.contains(base)) roleId = base;

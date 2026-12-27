@@ -14,7 +14,7 @@ public class PartyManager {
     private static final Map<UUID, UUID> pendingInvites = new ConcurrentHashMap<>();
 
     public static void init() {
-        System.out.println("[Eldanior] Systeme de Groupe initialise.");
+        EldaniorLogger.info("Systeme de Groupe initialise.");
     }
 
     // ==================== CREATION ====================
@@ -110,19 +110,19 @@ public class PartyManager {
         try {
             var ref = player.getReference();
             if (ref == null) {
-                System.out.println("[Party] HUD: player.getReference() est null");
+                EldaniorLogger.info("[Party] HUD: player.getReference() est null");
                 return;
             }
             var store = ref.getStore();
             PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
             if (playerRef == null) {
-                System.out.println("[Party] HUD: PlayerRef component est null");
+                EldaniorLogger.info("[Party] HUD: PlayerRef component est null");
                 return;
             }
 
             var hudManager = player.getHudManager();
             if (hudManager == null) {
-                System.out.println("[Party] HUD: hudManager est null");
+                EldaniorLogger.info("[Party] HUD: hudManager est null");
                 return;
             }
 
@@ -132,10 +132,10 @@ public class PartyManager {
             if (currentHud instanceof com.eldanior.system.hud.CombinedHud) {
                 currentHud.show();
             }
-            System.out.println("[Party] Groupe rejoint pour " + Players.name(player) + " (HUD gere par CombinedHud)");
+            EldaniorLogger.info("[Party] Groupe rejoint pour " + Players.name(player) + " (HUD gere par CombinedHud)");
         } catch (Exception e) {
-            System.out.println("[Party] Erreur HUD: " + e.getMessage());
-            e.printStackTrace();
+            EldaniorLogger.info("[Party] Erreur HUD: " + e.getMessage());
+            EldaniorLogger.error("PartyManager", e);
         }
     }
 
@@ -143,7 +143,7 @@ public class PartyManager {
         try {
             // Le CombinedHud sera supprime automatiquement par QuestHudUpdateSystem au prochain tick
             // quand hasParty retourne false pour ce joueur
-            System.out.println("[Party] removeHudByUUID: HUD sera nettoyé au prochain tick pour " + playerUUID);
+            EldaniorLogger.info("[Party] removeHudByUUID: HUD sera nettoyé au prochain tick pour " + playerUUID);
         } catch (Exception e) { EldaniorLogger.error("PartyManager", e); }
     }
 }

@@ -244,7 +244,7 @@ public final class Doppelganger implements RuneSpell {
                     push.y = 0;
                     if (push.lengthSquared() > 1e-4) push.normalize().mul(3).add(0, 2, 0);
                     RuneSpellRuntime.markEcho(e, dmg);                                          // ce coup ne sera pas recopie
-                    SpellFx.damage(caster, e, "Physical", dmg, push, "Impact_Light", cb);
+                    SpellFx.damage(caster, e, "Physical", Degats.effet(dmg), push, "Impact_Light", cb);
                     SpellFx.fx(FX_HIT, new Vector3d(ep).add(0, 1, 0), 1.0f, store, cb);
                 }
                 SpellFx.fx(FX_SMOKE, new Vector3d(q).add(0, 1.2, 0).add(new Vector3d(fwd).mul(0.8)), 0.6f, store, cb);

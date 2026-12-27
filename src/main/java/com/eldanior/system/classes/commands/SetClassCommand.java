@@ -1,5 +1,6 @@
 package com.eldanior.system.classes.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.classes.ClassManager;
@@ -35,8 +36,6 @@ public final class SetClassCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Nom du joueur", ArgTypes.STRING);
         this.classIdArg = this.withRequiredArg("classId", "ID de la classe (ex: warrior)", ArgTypes.STRING);
     }
-
-    protected boolean canGeneratePermission() { return true; }
 
     @Nonnull
     @Override
@@ -109,7 +108,7 @@ public final class SetClassCommand extends AbstractAsyncCommand {
                 targetPlayer.sendMessage(Message.raw("Votre classe a été changée en : " + model.getDisplayName()));
 
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("SetClassCommand", e);
             }
         }, world);
     }

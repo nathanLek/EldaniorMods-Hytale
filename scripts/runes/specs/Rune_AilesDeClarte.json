@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AilesDeClarte",
+  "spell": "AilesDeClarte",
+  "javaClass": "AilesDeClarte",
+  "page": "rune_page_ailes_de_clarte",
+  "name": "Rune des Ailes de Clarté",
+  "type": "Lumiere",
+  "rarity": "Unique",
+  "emblem": "AilesClarte",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "15 s : allies a 15 blocs +20 % de degats et hate ; toutes les 3 s, eclat : allies +5 % de PV, ennemis a 8 blocs 150.",
+  "description": "Rune unique de lumière (Mage, Dragon), rune du Héraut Céleste. Des ailes de clarté s'ouvrent dans votre dos pendant 15 s : vos alliés à 15 blocs (vous compris) gagnent 20 % de dégâts et la hâte ; toutes les 3 s, vos ailes battent : alliés +5 % de PV, et 150 dégâts aux ennemis à 8 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Deux ailes de lumière dessinées à la feuille d'or. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "heraut_celeste"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 1,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

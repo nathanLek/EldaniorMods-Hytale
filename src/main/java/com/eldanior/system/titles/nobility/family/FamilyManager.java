@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.nobility.family;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.eldanior.system.titles.nobility.family.definitions.duc.*;
 import com.eldanior.system.titles.nobility.family.definitions.marquis.*;
@@ -20,7 +21,7 @@ public class FamilyManager {
     private static final Map<String, FamilyRuntimeData> runtimeData = new ConcurrentHashMap<>();
 
     public static FamilyRuntimeData getRuntimeData(String familyId) {
-        return runtimeData.computeIfAbsent(familyId, k -> {
+        return runtimeData.computeIfAbsent(familyId, _ -> {
             FamilyRuntimeData data = new FamilyRuntimeData();
             // Tresorerie de depart selon le rang minimum de la famille
             NobleFamilyModel family = families.get(familyId);
@@ -91,7 +92,7 @@ public class FamilyManager {
         register(new Goldcrest());      // Marchand — fortune doree
         register(new Silkroad());       // Marchand — routes du commerce
 
-        System.out.println("[Eldanior] " + families.size() + " familles nobles chargees.");
+        EldaniorLogger.info("" + families.size() + " familles nobles chargees.");
     }
 
     public static void register(NobleFamilyModel family) {
@@ -165,7 +166,7 @@ public class FamilyManager {
 
     /** Inscrit un Doyen ; false si la famille en compte deja FamilyRole.MAX_ELDERS. */
     public static synchronized boolean addElder(String familyId, UUID uuid) {
-        Set<UUID> set = elders.computeIfAbsent(familyId, k -> ConcurrentHashMap.newKeySet());
+        Set<UUID> set = elders.computeIfAbsent(familyId, _ -> ConcurrentHashMap.newKeySet());
         if (set.contains(uuid)) return true;
         if (set.size() >= FamilyRole.MAX_ELDERS) return false;
         set.add(uuid);
@@ -174,7 +175,7 @@ public class FamilyManager {
 
     /** Chargement : inscrit sans controle de limite. */
     public static void restoreElder(String familyId, UUID uuid) {
-        elders.computeIfAbsent(familyId, k -> ConcurrentHashMap.newKeySet()).add(uuid);
+        elders.computeIfAbsent(familyId, _ -> ConcurrentHashMap.newKeySet()).add(uuid);
     }
 
     public static void removeElder(String familyId, UUID uuid) {
@@ -207,7 +208,7 @@ public class FamilyManager {
 
     /** Agree un marchand ; false s'il l'etait deja (le nom est tout de meme mis a jour). */
     public static boolean addMerchant(String familyId, UUID uuid, String name) {
-        return merchants.computeIfAbsent(familyId, k -> new ConcurrentHashMap<>()).put(uuid, name == null ? "" : name) == null;
+        return merchants.computeIfAbsent(familyId, _ -> new ConcurrentHashMap<>()).put(uuid, name == null ? "" : name) == null;
     }
 
     /** Retire l'agrement d'un marchand, par nom (insensible a la casse) ; renvoie son uuid, ou null s'il n'etait pas agree. */

@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Griffe du Dragon Dévorant",
+    "Description": "Technique de Ki rare. Votre main s'abat en griffe et un dragon d'or en jaillit : il fond sur l'ennemi visé (6 blocs), le mord (200 dégâts) et revient vers vous en le traînant ; la cible finit à vos pieds, Affaiblie 6 s (-15 % de dégâts infligés). Les joueurs et les boss sont mordus mais pas traînés. Coût : 120 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_GriffeDragonDevorant.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_GriffeDragonDevorant.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 120,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Control"
+    ],
+    "Cast": "Root_Ability_GriffeDragonDevorant"
+  }
+}

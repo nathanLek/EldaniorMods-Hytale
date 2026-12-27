@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Estocades",
+  "spell": "Estocades",
+  "javaClass": "Estocades",
+  "page": "rune_page_estocades",
+  "name": "Rune des Estocades",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Estocades",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "5 estocades eclair sur l'ennemi devant (32 chacune) ; la derniere l'expose : +15 % de degats subis 5 s.",
+  "description": "Rune rare de combat (Guerrier, Dragon), rune du Bretteur. Cinq estocades éclair sur l'ennemi devant vous (4 blocs) : 32 dégâts chacune. La dernière ouvre sa garde : il subit 15 % de dégâts en plus de toutes les sources pendant 5 s.",
+  "pageDescription": "Un manuel d'escrime de salle, à la reliure fine comme une rapière. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Light_Melee_T2_Lunge",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "StabDashCharging",
+    "release": "StabDashCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "bretteur"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

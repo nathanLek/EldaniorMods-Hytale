@@ -41,10 +41,6 @@ public final class FailleDungeon {
         public int stars;
         public Champion miniboss, boss;
 
-        boolean contains(double x, double y, double z, int margin) {
-            return x >= min[0] - margin && x <= max[0] + 1 + margin && y >= min[1] - margin && y <= max[1] + 1 + margin
-                    && z >= min[2] - margin && z <= max[2] + 1 + margin;
-        }
     }
 
     public String id, name, theme, instance, overlay, markersPrefab, keyName, bossRole, bossName;

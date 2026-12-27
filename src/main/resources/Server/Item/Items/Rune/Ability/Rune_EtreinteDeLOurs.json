@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de l'Étreinte de l'Ours",
+    "Description": "Rune rare de combat (Marchand, Dragon), rune du Dresseur d'Ours. Votre grizzly (400 PV) s'abat près de l'ennemi visé (20 blocs) pour 10 s : 150 dégâts aux ennemis à 4 blocs, étourdis 1,5 s ; il se bat ensuite et frappe chaque seconde (35 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 120 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_EtreinteDeLOurs.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_EtreinteDeLOurs.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 120,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_EtreinteDeLOurs"
+  }
+}

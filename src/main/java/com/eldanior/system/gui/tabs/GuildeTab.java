@@ -388,7 +388,7 @@ public class GuildeTab {
 
     private static void populateOpenGuilds(UICommandBuilder ui, UUID myUUID) {
         List<Guild> openGuilds = GuildManager.getOpenGuilds();
-        List<String> cachedIds = playerCachedOpenGuilds.computeIfAbsent(myUUID, k -> new ArrayList<>());
+        List<String> cachedIds = playerCachedOpenGuilds.computeIfAbsent(myUUID, _ -> new ArrayList<>());
         cachedIds.clear();
 
         // Pagination
@@ -425,7 +425,7 @@ public class GuildeTab {
     }
 
     public static void handleOpenPrev(UUID playerUUID) {
-        openGuildPages.compute(playerUUID, (k, v) -> v != null && v > 0 ? v - 1 : 0);
+        openGuildPages.compute(playerUUID, (_, v) -> v != null && v > 0 ? v - 1 : 0);
     }
 
     // ==================== EXISTING HANDLERS (kept) ====================

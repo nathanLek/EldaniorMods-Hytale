@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Cœur du Monde",
+    "Description": "Rune légendaire de terre (Marchand, Dragon), rune du Cœur de la Nature. Deux cerfs sacrés (500 PV) naissent des racines pour 20 s et le monde bat avec vous : toutes les 2 s, vos alliés à 20 blocs (vous compris) regagnent 8 % de leurs PV, 4 % de plus près d'un cerf, et les racines saisissent les ennemis à 20 blocs (40 dégâts, enracinés 1 s) ; une fois pendant la durée, un coup mortel vous laisse à 40 % de PV. Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_CoeurDuMonde.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Terre"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_CoeurDuMonde.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Earth",
+      "Heal",
+      "Damage",
+      "Duration",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_CoeurDuMonde"
+  }
+}

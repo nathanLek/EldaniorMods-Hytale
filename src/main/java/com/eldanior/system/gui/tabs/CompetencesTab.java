@@ -23,7 +23,7 @@ public class CompetencesTab {
     private static final java.util.concurrent.ConcurrentHashMap<java.util.UUID, PlayerSkillState> playerStates = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static PlayerSkillState getState(java.util.UUID uuid) {
-        return playerStates.computeIfAbsent(uuid, k -> new PlayerSkillState());
+        return playerStates.computeIfAbsent(uuid, _ -> new PlayerSkillState());
     }
 
     private static class PlayerSkillState {
@@ -33,7 +33,6 @@ public class CompetencesTab {
         String selected = null;                        // competence choisie dans la liste (null = celle de la touche)
         int listPage = 0;                              // page de la liste des competences
         boolean hasCooldownActive = false;
-        final Map<Integer, CooldownEntry> activeCooldowns = new HashMap<>();
         String pendingForget = null;                   // passif en attente de confirmation d'oubli
         int filter = 0;                                // filtre par theme (0 = tout)
     }
@@ -94,7 +93,6 @@ public class CompetencesTab {
         java.util.UUID playerUUID = Players.uuidOrNil(ref, store);
         PlayerSkillState state = getState(playerUUID);
         state.hasCooldownActive = false;
-        state.activeCooldowns.clear();
 
         // Onglet « Classes » (2026-12-01) : build, emplacements A / E / R / P, fiche de la capacite (ClassesView)
         int activePassives = 0;
@@ -237,22 +235,11 @@ public class CompetencesTab {
         return false;
     }
 
-    public static boolean hasCooldownActive(java.util.UUID uuid) {
-        PlayerSkillState state = playerStates.get(uuid);
-        return state != null && state.hasCooldownActive;
-    }
-
     /** Les fiches n'affichent plus de recharge (2026-12-03) : rien a mettre a jour. */
     public static void updateCooldownTimers(UICommandBuilder ui, java.util.UUID uuid) {
         PlayerSkillState state = playerStates.get(uuid);
         if (state == null) return;
-        state.activeCooldowns.clear();
         state.hasCooldownActive = false;
-    }
-
-    private static class CooldownEntry {
-        final long endTime;
-        CooldownEntry(long endTime) { this.endTime = endTime; }
     }
 
     public static void switchToPassives(java.util.UUID uuid) { selectKey(uuid, "P"); }
@@ -335,7 +322,6 @@ public class CompetencesTab {
         com.hypixel.hytale.server.core.universe.PlayerRef pr = store.getComponent(ref, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
         if (pr != null) pr.sendMessage(com.hypixel.hytale.server.core.Message.raw(text));
     }
-
 
     private static String getSkillRarityColor(String rarity) {
         return switch (rarity) {

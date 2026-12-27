@@ -1,0 +1,161 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameVoute",
+  "spell": "LameVoute",
+  "javaClass": "LameVoute",
+  "page": "rune_page_lame_voute",
+  "name": "Rune de la Lame de la Voûte",
+  "type": "Luo",
+  "rarity": "Unique",
+  "emblem": "LameVoute",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "garde 2 s : les coups recus nourrissent un croissant pourpre qui grandit, puis part sur 12 blocs (reserve x 1,5).",
+  "description": "Technique d'épée unique. Vous tenez la garde haute 2 s : les dégâts reçus sont annulés et mis en réserve (800 au plus) ; la force retenue prend forme devant votre lame en un croissant pourpre qui grandit à chaque tiers de la réserve. Puis vous ripostez d'une coupe horizontale : le croissant file en ligne droite sur 12 blocs et chaque ennemi qu'il traverse subit la réserve × 1,5 (150 au moins).",
+  "pageDescription": "Un rouleau scellé d'un maître de l'épée, frappé d'une voûte étoilée. Technique martiale : toutes les classes de la voie martiale, niveau 450.",
+  "keywords": [
+    "Damage",
+    "Defense",
+    "Counter"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "Guard",
+    "chargeTime": 0.1,
+    "releaseTime": 0.1,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 2.0,
+                "HorizontalSpeedMultiplier": 0.25,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Sword",
+                  "ItemAnimationId": "Guard",
+                  "WaitForAnimationToFinish": false,
+                  "Particles": [
+                    {
+                      "SystemId": "Sword_Charged_Trail_Blade",
+                      "TargetNodeName": "Handle",
+                      "Scale": 1.0,
+                      "PositionOffset": {
+                        "X": 0.0,
+                        "Y": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 0,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetNodeName": "Handle",
+                      "Scale": 0.5,
+                      "PositionOffset": {
+                        "X": 0.6,
+                        "Y": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 0,
+                        "Yaw": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.45,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Sword",
+                  "ItemAnimationId": "SwingLeftCharged",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Arts_Lame_Pourpre"
+                    },
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Sword_Distortion"
+                    }
+                  ],
+                  "CameraEffect": "Sword_Swing_Diagonal_Right",
+                  "WorldSoundEventId": "SFX_Longsword_Special_Swing",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "ligne",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_LameVoute"
+}

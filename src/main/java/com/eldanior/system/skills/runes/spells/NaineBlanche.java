@@ -67,7 +67,7 @@ public final class NaineBlanche implements RuneSpell {
                     if (p == null || RuneSpellRuntime.isSummon(e) || SpellFx.horizontalDistance(p, ground) > RADIUS) continue;
                     Vector3d in = new Vector3d(ground.x - p.x, 0, ground.z - p.z);
                     if (in.lengthSquared() > 1.0) SpellFx.push(e, in.normalize().mul(PULL), true, cb);     // la masse de l'etoile attire
-                    if (pulse) SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? BURN * UNDEAD_MULTIPLIER : BURN, null, null, cb);
+                    if (pulse) SpellFx.damage(caster, e, "Elemental", Degats.effet(SpellFx.isUndead(e, store) ? BURN * UNDEAD_MULTIPLIER : BURN), null, null, cb);
                 }
             }
             if (pulse) for (Ref<EntityStore> a : SpellFx.alliesAround(caster, ground, RADIUS + HEIGHT, store)) {
@@ -88,7 +88,7 @@ public final class NaineBlanche implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, star, COLLAPSE_RADIUS + HEIGHT, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || RuneSpellRuntime.isSummon(e) || SpellFx.horizontalDistance(p, ground) > COLLAPSE_RADIUS) continue;
-                SpellFx.damage(caster, e, "Elemental", COLLAPSE, null, "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.zone(COLLAPSE), null, "Impact_Strong", cb);
             }
         }
 

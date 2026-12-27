@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CriniereDeLAube",
+  "spell": "CriniereDeLAube",
+  "javaClass": "CriniereDeLAube",
+  "page": "rune_page_criniere_de_l_aube",
+  "name": "Rune de la Crinière de l'Aube",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "CriniereAube",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque le Lion de l'Aube (800 PV) pour 20 s : rugissement a l'arrivee, 400 et peur 4 s a 15 blocs ; tant qu'il vit, allies a 15 blocs +30 % de degats ; il frappe 120 chaque seconde (eclat de lumiere a 3 blocs).",
+  "description": "Rune légendaire de lumière (Marchand, Dragon), rune du Lion de l'Aube. Le Lion de l'Aube (800 PV) surgit dans un éclat de lumière pour 20 s : son rugissement inflige 400 dégâts aux ennemis à 15 blocs et les fait fuir 4 s ; tant qu'il vit, vos alliés à 15 blocs de lui (vous compris) gagnent 30 % de dégâts, et chacun de ses coups (120 dégâts, chaque seconde) éclate de lumière à 3 blocs. Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Un soleil levant dont les rayons sont une crinière. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Aoe",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "lion_de_l_aube"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 3,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

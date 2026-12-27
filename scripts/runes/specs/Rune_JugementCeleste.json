@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_JugementCeleste",
+  "spell": "JugementCeleste",
+  "javaClass": "JugementCeleste",
+  "page": "rune_page_jugement_celeste",
+  "name": "Rune du Jugement Céleste",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "JugementCeleste",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "colonne celeste 10 s au point vise (30 blocs), que vous guidez du regard : 120 toutes les 0,5 s a 3,5 blocs et aveugles ; a la fin, 800 a 8 blocs.",
+  "description": "Rune légendaire de lumière (Mage, Dragon), rune du Prophète Absolu. Une colonne céleste descend au point visé (30 blocs) pendant 10 s et suit votre regard (8 blocs par seconde) : toutes les 0,5 s, 120 dégâts aux ennemis à 3,5 blocs, aveuglés au passage ; quand elle s'éteint, le ciel s'abat : 800 dégâts à 8 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un rayon tiré à la règle du haut au bas de la page. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "prophete_absolu"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

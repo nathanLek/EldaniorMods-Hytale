@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "Flamme spirituelle du rapace",
+    "Description": "Flamme spirituelle captive, qui ne brûle pas la main. Ingrédient de pilules."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Tresor_Flamme_Unique.png",
+  "Quality": "Unique",
+  "ItemLevel": 70,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Tresor_Flamme_Unique.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Tresor_Flamme_Unique.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Ingredient"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": "Item"
+}

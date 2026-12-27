@@ -96,7 +96,7 @@ public final class PrisonDeGlace implements RuneSpell {
             SpellFx.fx(FX_SHARDS, mid, 1.2f, store, cb);
             SpellFx.sound(SFX_SHATTER, at, cb);
             if (!dead) {
-                SpellFx.damage(caster, target, "Ice", SHATTER_DAMAGE, null, "Impact_Light", cb);
+                SpellFx.damage(caster, target, "Ice", Degats.zone(SHATTER_DAMAGE), null, "Impact_Light", cb);
                 SpellFx.effect(target, SLOW, cb);
             }
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, SPLASH_RADIUS, store)) {
@@ -105,7 +105,7 @@ public final class PrisonDeGlace implements RuneSpell {
                 if (p == null) continue;
                 Vector3d out = new Vector3d(p.x - at.x, 0, p.z - at.z);
                 if (out.lengthSquared() > 0.25) out.normalize().mul(5);
-                SpellFx.damage(caster, e, "Ice", SPLASH_DAMAGE, out.add(0, 3, 0), null, cb);
+                SpellFx.damage(caster, e, "Ice", Degats.zone(SPLASH_DAMAGE), out.add(0, 3, 0), null, cb);
             }
         }
 

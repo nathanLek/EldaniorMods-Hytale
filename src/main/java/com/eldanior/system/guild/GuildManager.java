@@ -1,5 +1,6 @@
 package com.eldanior.system.guild;
 
+import com.eldanior.system.config.EldaniorLogger;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -17,7 +18,7 @@ public class GuildManager {
         nameIndex.clear();
         playerGuildMap.clear();
         pendingInvites.clear();
-        System.out.println("[Eldanior] Systeme de Guildes initialise.");
+        EldaniorLogger.info("Systeme de Guildes initialise.");
     }
 
     // ==================== CREATION ====================

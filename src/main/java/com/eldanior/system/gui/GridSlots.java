@@ -56,7 +56,7 @@ public final class GridSlots {
             if (orig == null) return false;
             if (Proxy.isProxyClass(orig.getClass())) return true;                    // deja installe (rechargement)
             Codec wrapped = (Codec) Proxy.newProxyInstance(GridSlots.class.getClassLoader(), new Class[]{Codec.class},
-                    (proxy, method, args) -> {
+                    (_, method, args) -> {
                         Object out;
                         try {
                             out = method.invoke(orig, args);

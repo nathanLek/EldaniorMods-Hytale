@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TirDuJugement",
+  "spell": "TirDuJugement",
+  "javaClass": "TirDuJugement",
+  "page": "rune_page_tir_du_jugement",
+  "name": "Rune du Tir du Jugement",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "TirJugement",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "1 s de visee puis rayon de lumiere sur 60 blocs : 400 a chaque ennemi sur la ligne.",
+  "description": "Rune épique de lumière (Archer, Dragon), rune du Sniper Divin. Vous visez 1 s, puis votre flèche devient un rayon de lumière qui traverse 60 blocs : 400 dégâts à chaque ennemi sur la ligne. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une ligne d'or tracée à la règle d'un bord à l'autre. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Elemental",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.8,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.3
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "sniper_divin"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 0,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

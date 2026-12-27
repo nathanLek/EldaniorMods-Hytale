@@ -113,7 +113,7 @@ public final class LuoClans {
                                       com.eldanior.system.config.Player.PlayerLevelData data, java.util.UUID uuid) {
         Clan clan = data != null ? of(data.getNobleFamilyId()) : null;
         if (clan == null || uuid == null) return 0;
-        java.util.Set<String> given = GIVEN.computeIfAbsent(uuid, k -> java.util.concurrent.ConcurrentHashMap.newKeySet());
+        java.util.Set<String> given = GIVEN.computeIfAbsent(uuid, _ -> java.util.concurrent.ConcurrentHashMap.newKeySet());
         int count = 0;
         for (Technique t : TECHNIQUES) {
             if (t.clan() != clan || data.getLevel() < t.level() || given.contains(t.rune())) continue;

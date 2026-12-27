@@ -46,7 +46,7 @@ public class GiveRelicCommand extends CommandBase {
             // Message d'erreur si le JSON est mal chargé ou l'ID incorrect
             Players.send(player, Message.raw("ERREUR : Impossible de trouver l'item '" + fullId + "'").color(Color.RED));
             // Affiche l'erreur dans la console pour debug
-            e.printStackTrace();
+            EldaniorLogger.error("GiveRelicCommand", e);
         }
     }
 }

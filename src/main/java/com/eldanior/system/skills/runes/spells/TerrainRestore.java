@@ -39,6 +39,12 @@ public final class TerrainRestore {
 
     static final String EMPTY = "Empty";
     private static final int RESTORE_PER_TICK = 400;
+    /** Temps max d'une etape de restauration sur le thread du monde (2026-12-15 : 400 blocs d'un coup = jusqu'a 104 ms). */
+    private static final long RESTORE_BUDGET_NS = 4_000_000L;
+    /** Sauvegarde regroupee : au plus une ecriture du fichier par SAVE_DELAY_MS, hors du thread du monde. */
+    private static final long SAVE_DELAY_MS = 3_000;
+    /** Entree reprise par un autre lot (marquee au lieu d'etre retiree de sa liste : retrait O(n) evite). */
+    static final String SUPERSEDED = "~";
     /** Lot dont une partie est dans une section non chargee : nouvel essai apres ce delai. */
     private static final long RETRY_MS = 5_000;
     /** Restauration planifiee mais jamais executee (monde ferme entre-temps, ex. instance) : on replanifie apres ce delai. */
@@ -105,13 +111,48 @@ public final class TerrainRestore {
         return r;
     }
 
+    /**
+     * Demande une sauvegarde. Le fichier (plus d'1 Mo apres quelques sorts divins) etait reecrit en entier sur le thread du
+     * monde a chaque appel : 20 a 170 ms de gel pour tous les joueurs (logs du 2026-12-15). Desormais les demandes sont
+     * regroupees et l'ecriture se fait en arriere-plan, au plus une fois toutes les SAVE_DELAY_MS.
+     */
     static void save() {
+        if (saveFile == null || !saveQueued.compareAndSet(false, true)) return;
+        try {
+            EldaniorLogger.SCHEDULER.schedule(TerrainRestore::flush, SAVE_DELAY_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (Exception e) {                                                         // planificateur arrete (fin du serveur)
+            flush();
+        }
+    }
+
+    private static final java.util.concurrent.atomic.AtomicBoolean saveQueued = new java.util.concurrent.atomic.AtomicBoolean();
+
+    /** Ecrit le fichier maintenant (arret du serveur, ou fin du delai de regroupement). */
+    public static synchronized void flush() {
+        saveQueued.set(false);
         if (saveFile == null) return;
         try {
-            Files.writeString(saveFile, GSON.toJson(new ArrayList<>(pending)));
+            Files.writeString(saveFile, GSON.toJson(snapshot()));
         } catch (Exception e) {
             EldaniorLogger.error("TerrainRestore: sauvegarde des restaurations", e);
         }
+    }
+
+    /**
+     * Copie des lots pour l'ecriture. Les listes sont modifiees par le thread du monde pendant ce temps : toArray ne
+     * leve rien, au pire une entree est en double ou absente (une entree en double est sans effet a la restauration,
+     * une absente est reprise a la sauvegarde suivante).
+     */
+    private static List<Restore> snapshot() {
+        List<Restore> copy = new ArrayList<>();
+        for (Restore r : pending) {
+            Restore c = new Restore(r.world, r.restoreAt);
+            for (Object o : r.blocks.toArray()) {
+                if (o instanceof String[] b && b.length > 4 && !SUPERSEDED.equals(b[4])) c.blocks.add(b);
+            }
+            if (!c.blocks.isEmpty()) copy.add(c);
+        }
+        return copy;
     }
 
     /**
@@ -127,7 +168,7 @@ public final class TerrainRestore {
         if (previous != null) {                       // deja transformee : on herite de son vrai bloc d'origine
             entry[3] = previous.entry()[3];
             entry[5] = previous.entry().length > 5 ? previous.entry()[5] : "0";
-            previous.restore().blocks.remove(previous.entry());
+            supersede(previous.entry());
         }
         r.blocks.add(entry);
         owners.put(key(r.world, entry), new Owner(r, entry));
@@ -139,6 +180,11 @@ public final class TerrainRestore {
     private static String key(String world, String[] b) {
         boolean fluid = b.length > 4 && b[4].startsWith("fluid:");
         return world + ":" + b[0] + ":" + b[1] + ":" + b[2] + (fluid ? ":f" : ":b");
+    }
+
+    /** L'entree n'a plus rien a restaurer (un autre lot a repris la case) ; elle sera ignoree puis jetee. */
+    private static void supersede(String[] b) {
+        if (b.length > 4) b[4] = SUPERSEDED;
     }
 
     /** Retire l'entree de l'index si elle en est toujours la proprietaire. */
@@ -155,7 +201,7 @@ public final class TerrainRestore {
         if (!WorldBlockUtil.setFluid(world, x, y, z, fluidId)) return false;
         String[] entry = {String.valueOf(x), String.valueOf(y), String.valueOf(z), EMPTY, FLUID_PREFIX + fluidId, "0"};
         Owner previous = owners.get(key(r.world, entry));
-        if (previous != null) previous.restore().blocks.remove(previous.entry());
+        if (previous != null) supersede(previous.entry());
         r.blocks.add(entry);
         owners.put(key(r.world, entry), new Owner(r, entry));
         return true;
@@ -184,6 +230,7 @@ public final class TerrainRestore {
 
     /** Remet un bloc (ou retire un fluide) s'il est toujours celui pose par le sort. False si la section n'est pas chargee. */
     private static boolean restoreEntry(World world, String[] b) {
+        if (b.length > 4 && SUPERSEDED.equals(b[4])) return true;              // reprise par un autre lot : rien a faire
         int x = Integer.parseInt(b[0]), y = Integer.parseInt(b[1]), z = Integer.parseInt(b[2]);
         if (b.length > 4 && b[4].startsWith(FLUID_PREFIX)) {
             int current = WorldBlockUtil.getFluidIndex(world, x, y, z);
@@ -259,19 +306,21 @@ public final class TerrainRestore {
      */
     private static void restoreStep(World world) {
         long now = System.currentTimeMillis();
+        long deadline = System.nanoTime() + RESTORE_BUDGET_NS;
         int budget = RESTORE_PER_TICK;
         boolean finished = false;
         for (Restore r : pending) {
-            if (budget <= 0) break;
+            if (budget <= 0 || System.nanoTime() > deadline) break;
             if (now < r.restoreAt || now < r.retryAt || !world.getName().equals(r.world)) continue;
             boolean skipped = false;
             int i = r.blocks.size() - 1;
             for (; i >= 0 && budget > 0; i--) {
+                if ((i & 31) == 0 && System.nanoTime() > deadline) break;      // le reste a l'etape suivante (tick d'apres)
                 String[] b = r.blocks.get(i);
                 if (!restoreEntry(world, b)) { skipped = true; continue; } // section non chargee : plus tard
                 r.blocks.remove(i);
                 release(r, b);
-                budget--;
+                if (b.length <= 4 || !SUPERSEDED.equals(b[4])) budget--;
             }
             if (r.blocks.isEmpty()) { pending.remove(r); finished = true; }
             else if (skipped && i < 0) r.retryAt = now + RETRY_MS;          // tout le reste attend un chargement

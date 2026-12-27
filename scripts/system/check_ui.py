@@ -21,9 +21,14 @@ CUSTOM = os.path.join(ROOT, "src", "main", "resources", "Common", "UI", "Custom"
 GAME = os.path.expanduser("~/Library/Application Support/Hytale/install/release/package/game/latest")
 
 
+GAME_IMAGES = set()                                          # images du jeu de base (Common/UI/Custom), sans @2x ni extension
+
+
 def reference_text():
     parts = []
     with zipfile.ZipFile(os.path.join(GAME, "Assets.zip")) as z:
+        GAME_IMAGES.update(re.sub(r"(@2x)?\.png$", "", n[len("Common/UI/Custom/"):]) for n in z.namelist()
+                           if n.startswith("Common/UI/Custom/") and n.endswith(".png"))
         for n in z.namelist():
             if n.startswith("Common/UI/") and n.endswith(".ui"):
                 parts.append(z.read(n).decode("utf-8", "ignore"))
@@ -53,7 +58,7 @@ def check_doc(rel, keys, pairs, elems):
     folder = os.path.dirname(os.path.join(CUSTOM, rel))
     for t in set(re.findall(r'"([^"]+\.png)"', raw)):
         p = os.path.normpath(os.path.join(folder, t))
-        if not t.startswith("Common/") and not (os.path.exists(p) or os.path.exists(p[:-4] + "@2x.png")):
+        if not t.startswith("Common/") and os.path.relpath(p, CUSTOM)[:-4] not in GAME_IMAGES and not (os.path.exists(p) or os.path.exists(p[:-4] + "@2x.png")):
             bad.add("image " + t)
     t = re.sub(r"//[^\n]*", "", re.sub(r'"(\\.|[^"\\])*"', "", raw))
     if t.count("{") != t.count("}") or t.count("(") != t.count(")"):

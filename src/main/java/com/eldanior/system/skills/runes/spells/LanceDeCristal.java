@@ -97,7 +97,7 @@ public final class LanceDeCristal implements RuneSpell {
         /** Traverse la cible sans s'arreter ; une cible gelee vole en eclats (degats doubles). */
         private void pierce(Ref<EntityStore> e, Vector3d at, Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
             boolean shatter = frozen(e, store);
-            SpellFx.damage(caster, e, "Ice", shatter ? DAMAGE * FROZEN_MULTIPLIER : DAMAGE, new Vector3d(dir).mul(3).add(0, 1.5, 0), "Impact_Light", cb);
+            SpellFx.damage(caster, e, "Ice", Degats.rapport(shatter ? DAMAGE * FROZEN_MULTIPLIER : DAMAGE, DAMAGE), new Vector3d(dir).mul(3).add(0, 1.5, 0), "Impact_Light", cb);
             SpellFx.effect(e, SLOW, cb);
             SpellFx.fx(shatter ? FX_SHATTER : FX_HIT, at, shatter ? 1.0f : 0.8f, store, cb);
             SpellFx.sound(shatter ? SFX_SHATTER : SFX_HIT, at, cb);

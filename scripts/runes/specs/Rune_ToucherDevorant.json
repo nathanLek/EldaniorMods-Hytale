@@ -1,0 +1,147 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ToucherDevorant",
+  "spell": "ToucherDevorant",
+  "javaClass": "ToucherDevorant",
+  "page": "rune_page_toucher_devorant",
+  "name": "Rune du Toucher Dévorant",
+  "type": "Luo",
+  "rarity": "Legendaire",
+  "emblem": "ToucherDevorant",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "une main d'ombre geante sort de terre et etreint l'ennemi 3 s : vol de mana/endurance, 6 % de PV par seconde rendus.",
+  "description": "Technique de Ki légendaire. Le sol se fend d'ombre sous l'ennemi visé (8 blocs) et une main d'ombre géante en sort dans son dos pour l'envelopper. Pendant 3 s, elle le tient immobile et se serre à chaque seconde : à la prise, 30 % de son mana et de son endurance vous reviennent ; à chaque serrement, il perd 6 % de ses PV max (900 au plus en tout), qui remontent jusqu'à vous en un filet d'ombre. Puis la main replonge dans le sol. Un coup reçu de plus de 10 % de vos PV max rompt la prise.",
+  "pageDescription": "Un livre relié de peau sombre, froid au toucher, qui semble boire la chaleur des mains. Technique martiale : toutes les classes de la voie martiale, niveau 600.",
+  "keywords": [
+    "Damage",
+    "Control",
+    "Drain"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "Etreinte",
+    "chargeTime": 0.05,
+    "releaseTime": 3.5,
+    "moveSpeed": 0.15,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "HorizontalSpeedMultiplier": 0.15,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.45
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 3.5,
+                "HorizontalSpeedMultiplier": 0.35,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "Etreinte",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.45
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.4
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_ToucherDevorant"
+}

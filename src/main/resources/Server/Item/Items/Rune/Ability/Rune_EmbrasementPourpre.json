@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de l'Embrasement Pourpre",
+    "Description": "Technique de Ki rare. Paumes aux hanches, vous condensez une boule de foudre pourpre qui grossit en crépitant, puis la poussez droit devant : elle file sur 20 blocs en tournoyant, lançant des arcs vers les ennemis qu'elle frôle. Au premier ennemi, contre un mur ou au bout de sa course, elle éclate : 160 dégâts de foudre et Ralenti 3 s à 3 blocs. Coût : 120 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_EmbrasementPourpre.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_EmbrasementPourpre.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 120,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Projectile",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_EmbrasementPourpre"
+  }
+}

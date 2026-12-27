@@ -113,7 +113,7 @@ public final class EruptionPrimordiale implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, g.at, BLAST + 2, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, g.at) > BLAST || Math.abs(p.y - g.at.y) > 3) continue;
-                SpellFx.damage(caster, e, "Fire", GEYSER, new Vector3d(0, LIFT, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Fire", Degats.zone(GEYSER), new Vector3d(0, LIFT, 0), "Impact_Strong", cb);
                 SpellFx.effect(e, BURN, cb);
             }
             pools.add(new Vector3d(g.at));
@@ -145,7 +145,7 @@ public final class EruptionPrimordiale implements RuneSpell {
                 if (p == null) continue;
                 for (Vector3d pool : pools) {
                     if (SpellFx.horizontalDistance(p, pool) > POOL || Math.abs(p.y - pool.y) > 2.5) continue;
-                    SpellFx.damage(caster, e, "Fire", POOL_DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Fire", Degats.effet(POOL_DAMAGE), null, null, cb);
                     SpellFx.effect(e, BURN, cb);
                     SpellFx.fx(FX_FIRE, new Vector3d(p).add(0, 0.5, 0), 0.6f, store, cb);
                     break;

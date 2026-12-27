@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_MurDeBoucliers",
+  "spell": "MurDeBoucliers",
+  "javaClass": "MurDeBoucliers",
+  "page": "rune_page_mur_de_boucliers",
+  "name": "Rune du Mur de Boucliers",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "MurBoucliers",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "5 s de garde : -30 % de degats subis, et les coups venus de face sont encore divises par deux.",
+  "description": "Rune commune de combat (Guerrier, Dragon), rune du Fantassin. Vous levez votre garde 5 s : -30 % de dégâts subis, et les coups qui viennent de face (cône de 120°) sont encore réduits de moitié.",
+  "pageDescription": "Un manuel de caserne : « Tiens ta ligne, et la ligne te tiendra. » Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Shield_T2_Impact",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "GuardBash",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "fantassin"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 0,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

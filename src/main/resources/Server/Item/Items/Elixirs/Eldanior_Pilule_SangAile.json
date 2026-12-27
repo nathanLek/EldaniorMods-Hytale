@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Pilule du Sang Ailé",
+    "Description": "Avaler : rend 30 % de l'endurance, saut +20 % pendant 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Pilule_SangAile.png",
+  "Quality": "Common",
+  "ItemLevel": 5,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Pilule_SangAile.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Pilule_SangAile.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

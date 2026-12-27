@@ -28,7 +28,7 @@ public class PersistenceManager {
         try {
             Files.createDirectories(dataDir);
         } catch (IOException e) {
-            System.err.println("[Persistence] Impossible de creer le dossier: " + e.getMessage());
+            EldaniorLogger.error("[Persistence] Impossible de creer le dossier: " + e.getMessage());
         }
         load();
 
@@ -44,7 +44,7 @@ public class PersistenceManager {
             }
         }, 5 * 60 * 1000L, 5 * 60 * 1000L);
 
-        System.out.println("[Eldanior] Persistence initialisee (" + dataDir + ") - Autosave: 5min");
+        EldaniorLogger.info("Persistence initialisee (" + dataDir + ") - Autosave: 5min");
     }
 
     public static void shutdown() {
@@ -65,10 +65,10 @@ public class PersistenceManager {
             saveShop();
             saveHierarchies();
             com.eldanior.system.territory.ParcelManager.saveAll();
-            System.out.println("[Persistence] Donnees sauvegardees !");
+            EldaniorLogger.info("[Persistence] Donnees sauvegardees !");
         } catch (Exception e) {
-            System.err.println("[Persistence] Erreur de sauvegarde: " + e.getMessage());
-            e.printStackTrace();
+            EldaniorLogger.error("[Persistence] Erreur de sauvegarde: " + e.getMessage());
+            EldaniorLogger.error("PersistenceManager", e);
         }
     }
 
@@ -225,22 +225,22 @@ public class PersistenceManager {
 
     public static void load() {
         try { loadShop(); } catch (Exception e) {
-            System.out.println("[Persistence] Shop: " + e.getMessage());
+            EldaniorLogger.info("[Persistence] Shop: " + e.getMessage());
         }
         try { loadGuilds(); } catch (Exception e) {
-            System.out.println("[Persistence] Guildes: " + e.getMessage());
+            EldaniorLogger.info("[Persistence] Guildes: " + e.getMessage());
         }
         try { loadFamilies(); } catch (Exception e) {
-            System.out.println("[Persistence] Familles: " + e.getMessage());
+            EldaniorLogger.info("[Persistence] Familles: " + e.getMessage());
         }
         try { loadKnightOrders(); } catch (Exception e) {
-            System.out.println("[Persistence] Ordres: " + e.getMessage());
+            EldaniorLogger.info("[Persistence] Ordres: " + e.getMessage());
         }
         try { loadClassements(); } catch (Exception e) {
-            System.out.println("[Persistence] Classements: " + e.getMessage());
+            EldaniorLogger.info("[Persistence] Classements: " + e.getMessage());
         }
         try { loadHierarchies(); } catch (Exception e) {
-            System.out.println("[Persistence] Hierarchies: " + e.getMessage());
+            EldaniorLogger.info("[Persistence] Hierarchies: " + e.getMessage());
         }
     }
 
@@ -252,7 +252,7 @@ public class PersistenceManager {
     private static String checkVersion(Properties props, String filename) {
         String version = props.getProperty("_version");
         if (version == null) {
-            System.out.println("[Persistence] WARNING: " + filename + " n'a pas de _version — fichier ancien, migration future possible.");
+            EldaniorLogger.info("[Persistence] WARNING: " + filename + " n'a pas de _version — fichier ancien, migration future possible.");
             return "0";
         }
         return version;
@@ -316,7 +316,7 @@ public class PersistenceManager {
             }
             guild.rosterFromString(props.getProperty(guildId + ".roster", ""));
 
-            System.out.println("[Persistence] Guilde restauree: " + name + " [" + tag + "] treasury=" + guild.getTreasury() + " contrib=" + guild.getContribution());
+            EldaniorLogger.info("[Persistence] Guilde restauree: " + name + " [" + tag + "] treasury=" + guild.getTreasury() + " contrib=" + guild.getContribution());
         }
     }
 
@@ -358,7 +358,7 @@ public class PersistenceManager {
                 try { FamilyManager.addMerchant(familyId, UUID.fromString(e.substring(0, colon).trim()), e.substring(colon + 1).trim()); }
                 catch (IllegalArgumentException ignored) { /* uuid illisible */ }
             }
-            System.out.println("[Persistence] Famille restauree: " + familyId + " treasury=" + treasury + " contrib=" + contribution);
+            EldaniorLogger.info("[Persistence] Famille restauree: " + familyId + " treasury=" + treasury + " contrib=" + contribution);
         }
 
         // Restaurer les familles prises
@@ -370,7 +370,7 @@ public class PersistenceManager {
                     FamilyManager.claimFamily(familyId);
                 }
             }
-            System.out.println("[Persistence] Familles prises restaurees: " + takenStr);
+            EldaniorLogger.info("[Persistence] Familles prises restaurees: " + takenStr);
         }
     }
 
@@ -477,7 +477,7 @@ public class PersistenceManager {
                 } catch (Exception ignored) { }
             }
 
-            System.out.println("[Persistence] Ordre restaure: " + name + " (famille=" + familyId + ", cap=" + capitaineName + ", membres=" + order.getMemberCount() + ", kills=" + kills + ")");
+            EldaniorLogger.info("[Persistence] Ordre restaure: " + name + " (famille=" + familyId + ", cap=" + capitaineName + ", membres=" + order.getMemberCount() + ", kills=" + kills + ")");
         }
     }
 
@@ -501,7 +501,7 @@ public class PersistenceManager {
         checkVersion(props, "hierarchies.properties");
         com.eldanior.system.titles.nobility.NobilityManager.loadFrom(props);
         com.eldanior.system.titles.church.ChurchManager.loadFrom(props);
-        System.out.println("[Persistence] Hierarchies restaurees.");
+        EldaniorLogger.info("[Persistence] Hierarchies restaurees.");
     }
 
     // ==================== SHOP ====================
@@ -614,10 +614,10 @@ public class PersistenceManager {
 
                 ShopManager.loadListing(sellerUUID, sellerName != null ? sellerName : "?", item, price, timestamp, blackMarket);
             } catch (Exception e) {
-                System.out.println("[Persistence] " + filename + " item " + i + " skip: " + e.getMessage());
+                EldaniorLogger.info("[Persistence] " + filename + " item " + i + " skip: " + e.getMessage());
             }
         }
-        System.out.println("[Persistence] " + filename + " restaure: " + count + " annonces");
+        EldaniorLogger.info("[Persistence] " + filename + " restaure: " + count + " annonces");
     }
 
     /** Ameliorations d'une guilde : niveaux separes par des virgules, dans l'ordre de GuildUpgrade. */

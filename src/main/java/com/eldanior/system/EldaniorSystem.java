@@ -53,7 +53,6 @@ public class EldaniorSystem extends JavaPlugin {
 
     // --- Types de Données ---
     private ComponentType<EntityStore, PlayerLevelData> playerLevelDataType;
-    private ComponentType<EntityStore, PlayerPersonalChestData> playerPersonalChestDataType;
     private ComponentType<EntityStore, MobLevelData> mobLevelDataType;
 
     // Nouveaux Types pour TreasureChest
@@ -96,6 +95,7 @@ public class EldaniorSystem extends JavaPlugin {
 
         // Annuler les timers et schedulers
         com.eldanior.system.skills.runes.RuneStats.save();   // lancers de runes
+        com.eldanior.system.skills.runes.spells.TerrainRestore.flush();   // terrain des sorts : la sauvegarde est differee (2026-12-15)
         com.eldanior.system.persistence.PersistenceManager.shutdown();
         EldaniorLogger.SCHEDULER.shutdown();
     }
@@ -104,6 +104,7 @@ public class EldaniorSystem extends JavaPlugin {
     protected void start() {
         com.eldanior.system.locks.DoorLockManager.init(this.getDataDirectory());   // portes a cle : refermer celles restees ouvertes
         com.eldanior.system.skills.runes.Competences.injectAll();   // touche T sur les armes deja chargees (2026-12-01)
+        EldaniorLogger.SCHEDULER.execute(com.eldanior.system.ateliers.AtelierRecipes::preload);   // recettes lues hors du thread du monde (2026-12-15)
         com.eldanior.system.presentoir.PresentoirManager.init(this.getDataDirectory());   // apres le chargement des assets : decode des objets exposes
         com.eldanior.system.boards.BoardNotices.init(this.getDataDirectory());   // affiches cloues sur les tableaux sur pieds (2026-12-07)
         com.eldanior.system.anchors.AnchorManager.init(this.getDataDirectory());
@@ -141,7 +142,7 @@ public class EldaniorSystem extends JavaPlugin {
             SkillManager.init();
             ClassManager.init();
             com.eldanior.system.skills.interaction.StatsItemRegistry.init();
-            TitleManager.init();
+            TitleManager.init(this.getDataDirectory());
             NobilityManager.init();
             FamilyManager.init();
             ChurchManager.init();
@@ -159,7 +160,6 @@ public class EldaniorSystem extends JavaPlugin {
             com.eldanior.system.territory.ArenaManager.init(this.getDataDirectory());
             com.eldanior.system.shop.ShopManager.init();
             com.eldanior.system.persistence.PersistenceManager.init(this.getDataDirectory());
-            com.eldanior.system.hologram.HologramManager.init(this.getDataDirectory());
             com.eldanior.system.skills.runes.spells.TerrainRestore.init(this.getDataDirectory());
             com.eldanior.system.guards.GuardManager.init(this.getDataDirectory());
             com.eldanior.system.guards.NpcPostBlocks.init(this.getDataDirectory());
@@ -174,12 +174,11 @@ public class EldaniorSystem extends JavaPlugin {
             com.eldanior.system.territory.pancarte.Pancartes.init();                 // affiches : etat a vendre / a louer / occupe
             com.eldanior.system.boards.MonsterContracts.init(this.getDataDirectory());   // contrats de monstres du jour
             com.eldanior.system.boards.DungeonBosses.init(this.getDataDirectory());      // boss de donjon (2026-11-16)
+            com.eldanior.system.TreasureChest.BossChests.init(this.getDataDirectory());   // coffres des boss par un portail (2026-12-14)
             com.eldanior.system.boards.WorldBosses.init(this.getDataDirectory());        // Boss Mondial (2026-11-19)
             com.eldanior.system.territory.laws.Invasions.init(this.getDataDirectory());  // failles d'invasion (2026-11-19)
             com.eldanior.system.failles.FailleManager.init(this, this.getDataDirectory());     // failles-donjons (2026-11-23)
             com.eldanior.system.failles.Generateurs.init(this.getDataDirectory());           // generateurs de monstres (2026-11-23)
-            com.eldanior.system.territory.systems.KingdomMap.init(this.getDataDirectory());  // carte du royaume entier (2026-11-19)
-            com.eldanior.system.territory.systems.WorldMapExport.init(this.getDataDirectory());  // terrain de la carte peinte (2026-12-13)
             com.eldanior.system.poche.PocheDimensionnelle.init(this.getDataDirectory());  // poches dimensionnelles (2026-11-16)
             com.eldanior.system.bijoux.Bijoux.init(this.getDataDirectory());            // cases de bijoux (2026-12-01)
             com.eldanior.system.corps.CorpsManager.init(this.getDataDirectory());         // corps laisses a la mort (2026-11-29)
@@ -195,7 +194,7 @@ public class EldaniorSystem extends JavaPlugin {
                     PlayerLevelData.class, "PlayerLevelData", PlayerLevelData.CODEC);
             PlayerLevelData.TYPE = this.playerLevelDataType;
 
-            this.playerPersonalChestDataType = this.getEntityStoreRegistry().registerComponent(
+            this.getEntityStoreRegistry().registerComponent(
                     PlayerPersonalChestData.class, "PlayerPersonalChestData", PlayerPersonalChestData.CODEC);
 
             // ENREGISTREMENT : PlayerChestData
@@ -267,6 +266,7 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new MobDeathCheckSystem());
             this.getEntityStoreRegistry().registerSystem(new MobNameplateColorSystem());
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.boards.EmblemOrphanSystem());   // monstres a embleme sans contrat ni boss
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.boards.AlphaSpawns());          // Alphas paisibles : 1 apparition sur 100
 
             this.getEntityStoreRegistry().registerSystem(new DetectionSystem());
 
@@ -380,7 +380,6 @@ public class EldaniorSystem extends JavaPlugin {
                     com.eldanior.system.gui.tabs.WikiTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.EchangesTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.TerritoiresTab.cleanupPlayer(uuid);
-                    com.eldanior.system.gui.tabs.ProprietesTab.cleanupPlayer(uuid);
                     com.eldanior.system.gui.tabs.AdminTab.cleanupPlayer(uuid);
 
                     // Memory leak cleanup — static maps
@@ -421,6 +420,7 @@ public class EldaniorSystem extends JavaPlugin {
                     // RuneAuraSystem (runeEmitters)
                     com.eldanior.system.titles.nobility.systems.RuneAuraSystem.handleDisconnect(uuid);
                     com.eldanior.system.statuts.Statuts.forget(uuid);   // effets de statut : etat non sauvegarde
+                    com.eldanior.system.skills.runes.spells.Elixirs.forget(uuid);   // consommables : immunites, encens
 
                     // RuneManager (cache Rune d'Aura)
                     com.eldanior.system.skills.runes.RuneManager.handleDisconnect(uuid);
@@ -469,6 +469,7 @@ public class EldaniorSystem extends JavaPlugin {
                 EldaniorLogger.error("PrivateVisibility: enregistrement", e);
             }
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.duel.DuelProtectionSystem());
+            this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.duel.DuelDamageFilter());   // duel : un coup ne tue jamais (2026-12-15)
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.quest.QuestHudUpdateSystem());
             // HUD facon MMO (2026-11-29) : profil + groupe en haut a gauche, barre de competences au centre
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.hud.ProfileHud.UpdateSystem());
@@ -507,7 +508,7 @@ public class EldaniorSystem extends JavaPlugin {
             this.getEntityStoreRegistry().registerSystem(new com.eldanior.system.territory.systems.FarmRegenSystem());
 
             // Fabrication rapide desactivee (2026-11-25) : reappliquee au demarrage de chaque monde (ordre des plugins)
-            this.getEventRegistry().registerGlobal(StartWorldEvent.class, event -> com.eldanior.system.config.NoPocketCrafting.apply());
+            this.getEventRegistry().registerGlobal(StartWorldEvent.class, _ -> com.eldanior.system.config.NoPocketCrafting.apply());
 
             // Carte du monde : zones colorees
             this.getEventRegistry().registerGlobal(StartWorldEvent.class,
@@ -532,29 +533,6 @@ public class EldaniorSystem extends JavaPlugin {
         // 6. Commandes
         this.getCommandRegistry().registerCommand(new ESCommand());
         this.getCommandRegistry().registerCommand(new com.eldanior.system.luo.InclinerCommand());
-
-        // Spawn hologrammes (delai pour attendre que les mondes soient prets)
-        new java.util.Timer("EldaniorHologramSpawn", true).schedule(new java.util.TimerTask() {
-            @Override
-            public void run() {
-                try {
-                    // Attendre que le monde default soit disponible
-                    for (int attempt = 0; attempt < 30; attempt++) {
-                        var world = com.hypixel.hytale.server.core.universe.Universe.get().getWorld("default");
-                        if (world != null) {
-                            com.eldanior.system.hologram.HologramManager.spawnAll();
-                            // Demarrer les hologrammes dynamiques (classements arene)
-                            com.eldanior.system.hologram.DynamicHologramManager.startUpdateTimer();
-                            return;
-                        }
-                        Thread.sleep(1000);
-                    }
-                    System.err.println("[Hologram] World 'default' jamais trouve apres 30 tentatives.");
-                } catch (Exception e) {
-                    System.err.println("[Hologram] Erreur spawn au demarrage: " + e.getMessage());
-                }
-            }
-        }, 3000L);
 
         LOGGER.atInfo().log(">>> ELDANIOR SYSTEM : SETUP TERMINÉ <<<");
     }

@@ -37,8 +37,9 @@ public final class FamilyMovements {
 
         public boolean ready() { return rune != null; }
 
-        /** « 1er Mouvement : Exécution Céleste », « 4e Mouvement ». */
+        /** « 1er Mouvement : Exécution Céleste », « 4e Mouvement » ; maisons nobles : « Rune de famille : Édit de la Couronne ». */
         public String title() {
+            if (!"luo".equals(familyId)) return "Rune de famille" + (name != null ? " : " + name : "");
             return ordinal(number) + " Mouvement" + (name != null ? " : " + name : "");
         }
     }
@@ -47,7 +48,24 @@ public final class FamilyMovements {
 
     private static final int[] LUO_TIERS = {1, 2, 3, 4, 5, 6, 6, 7, 7, 7, 8, 8};
 
-    private static final Map<String, List<Movement>> BY_FAMILY = Map.of("luo", luo());
+    private static final Map<String, List<Movement>> BY_FAMILY = Map.ofEntries(
+            Map.entry("luo", luo()),
+            // maisons nobles (2026-12-15, docs/plan-familles.md) : une seule rune chacune, sans Sensei, toutes classes
+            house("eldanior", "Rune_EditCouronne", "Édit de la Couronne"),
+            house("runkandel", "Rune_LameAuraCeleste", "Lame d'Aura Céleste"),
+            house("zippel", "Rune_OrbesSources", "Orbes des Sources"),
+            house("valmontis", "Rune_TributMarquis", "Tribut du Marquis"),
+            house("ironveil", "Rune_VoileDeFer", "Voile de Fer"),
+            house("warbane", "Rune_CriCentLames", "Cri des Cent Lames"),
+            house("frostguard", "Rune_RempartDeGivre", "Rempart de Givre"),
+            house("spellweave", "Rune_FilsArcane", "Fils d'Arcane"),
+            house("goldcrest", "Rune_LettreDeCredit", "Lettre de Crédit"),
+            house("silkroad", "Rune_RouteDeLaSoie", "Route de la Soie"));
+
+    /** Maison noble : un seul manuel (Eldanior_Mouvement_&lt;Maison>_01), sans rang martial requis. */
+    private static Map.Entry<String, List<Movement>> house(String id, String rune, String name) {
+        return Map.entry(id, List.of(new Movement(id, 1, 1, rune, name)));
+    }
 
     private static List<Movement> luo() {
         List<Movement> out = new ArrayList<>();

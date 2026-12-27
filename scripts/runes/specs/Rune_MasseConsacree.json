@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_MasseConsacree",
+  "spell": "MasseConsacree",
+  "javaClass": "MasseConsacree",
+  "page": "rune_page_masse_consacree",
+  "name": "Rune de la Masse Consacrée",
+  "type": "Lumiere",
+  "rarity": "Rare",
+  "emblem": "MasseConsacree",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "6 s : chacun de vos coups inflige 25 de lumiere en plus et soigne de 2 % vos allies a 6 blocs.",
+  "description": "Rune rare de lumière (Mage, Dragon), rune du Prêtre de Guerre. Pendant 6 s, chacun de vos coups frappe aussi de lumière (25 dégâts) et bénit vos alliés à 6 blocs (vous compris) : 2 % de PV rendus à chaque coup.",
+  "pageDescription": "Une masse gravée d'une prière sur toute la tête. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Mace_T1_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Mace",
+    "charging": "SwingDownCharging",
+    "release": "SwingDownCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "pretre_de_guerre"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

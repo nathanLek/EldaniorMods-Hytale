@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Poing du Qilin",
+    "Description": "Technique de Ki épique. Vous bondissez de 3 blocs et abattez le poing au sol à la retombée : la terre se fend en croix, les ennemis à 5 blocs subissent 320 dégâts, sont soulevés et ont l'Armure Brisée ; ceux sous 30 % de PV sont étourdis 1,5 s. Un qilin de jade aux sabots de feu sort alors de la faille et charge sur 10 blocs en fendant la terre : 160 dégâts et projection à ceux qu'il percute. Épargne votre groupe, votre guilde et votre famille. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_PoingQilin.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_PoingQilin.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Aoe",
+      "Control"
+    ],
+    "Cast": "Root_Ability_PoingQilin"
+  }
+}

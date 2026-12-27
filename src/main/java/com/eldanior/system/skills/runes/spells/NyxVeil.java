@@ -213,7 +213,7 @@ public final class NyxVeil {
         r.seenPrimary = SpellFx.chains(caster, store, InteractionType.Primary);
         r.seenSecondary = SpellFx.chains(caster, store, InteractionType.Secondary);
         plan(r);
-        realms.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(r);
+        realms.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(r);
         clicks.remove(uuid);
         SpellFx.protectFromFall(caster, END_MS + 5_000, store);
         SpellFx.sound(SFX_CAST, center, store);
@@ -229,7 +229,7 @@ public final class NyxVeil {
             if (mb.mouseButtonType == MouseButtonType.Left && target != null && shadowIndex.containsKey(target)) shadowHits.merge(target, 1, Integer::sum);
             UUID uuid = e.getPlayerRefComponent().getUuid();
             if (uuid != null && realms.containsKey(uuid) && (mb.mouseButtonType == MouseButtonType.Left || mb.mouseButtonType == MouseButtonType.Right)) {
-                clicks.computeIfAbsent(uuid, k -> new ConcurrentLinkedQueue<>()).add(new Click(mb.mouseButtonType, target));
+                clicks.computeIfAbsent(uuid, _ -> new ConcurrentLinkedQueue<>()).add(new Click(mb.mouseButtonType, target));
             }
         } catch (Exception ex) {
             EldaniorLogger.error("NyxVeil: clic", ex);
@@ -492,7 +492,7 @@ public final class NyxVeil {
     private static void pushBack(Ref<EntityStore> caster, Realm r, Ref<EntityStore> e, Vector3d p, CommandBuffer<EntityStore> cb) {
         Vector3d in = new Vector3d(r.center.x - p.x, 0, r.center.z - p.z);
         if (in.lengthSquared() < 1e-4) return;
-        SpellFx.damage(caster, e, "Physical", 0.01f, in.normalize().mul(8).add(0, 2, 0), null, cb);
+        SpellFx.damage(caster, e, "Physical", Degats.effet(0.01f), in.normalize().mul(8).add(0, 2, 0), null, cb);
     }
 
     private static void pullIn(Realm r, Ref<EntityStore> e, Vector3d p, World world, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
@@ -955,7 +955,7 @@ public final class NyxVeil {
             if (!alive || now - s.startAt >= VOID_MS) {
                 if (alive) {
                     SpellFx.teleport(s.target, new Vector3d(s.at).add(0, 0.5, 0), store, cb);
-                    SpellFx.damage(caster, s.target, "Physical", 0.01f, new Vector3d(0, 6, 0), null, cb);
+                    SpellFx.damage(caster, s.target, "Physical", Degats.effet(0.01f), new Vector3d(0, 6, 0), null, cb);
                 }
                 closePit(world, r, s);
                 SpellFx.fx(FX_SMOKE, new Vector3d(s.at).add(0, 0.5, 0), 1.5f, store, cb);

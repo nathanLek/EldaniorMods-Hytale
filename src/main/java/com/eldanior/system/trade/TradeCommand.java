@@ -1,5 +1,6 @@
 package com.eldanior.system.trade;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -57,7 +58,7 @@ public final class TradeCommand extends AbstractAsyncCommand {
                     default -> senderRef.sendMessage(Message.raw("Usage : /es trade <accept|decline|cancel>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("TradeCommand", e);
             }
         }, world);
     }
@@ -158,7 +159,7 @@ public final class TradeCommand extends AbstractAsyncCommand {
             player.getPageManager().openCustomPage(ref, store,
                     new TradeScreen(playerRef, playerUUID, session));
         } catch (Exception e) {
-            System.err.println("[Trade] Erreur ouverture fenetre: " + e.getMessage());
+            EldaniorLogger.error("[Trade] Erreur ouverture fenetre: " + e.getMessage());
         }
     }
 
@@ -173,7 +174,7 @@ public final class TradeCommand extends AbstractAsyncCommand {
             player.getPageManager().openCustomPage(ref, store,
                     new TradeScreen(targetRef, targetUUID, session));
         } catch (Exception e) {
-            System.err.println("[Trade] Erreur ouverture fenetre cible: " + e.getMessage());
+            EldaniorLogger.error("[Trade] Erreur ouverture fenetre cible: " + e.getMessage());
         }
     }
 

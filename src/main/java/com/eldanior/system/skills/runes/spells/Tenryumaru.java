@@ -600,7 +600,7 @@ public final class Tenryumaru {
             SpellFx.fx("Nyx_Void", new Vector3d(pos).add(0, 1, 0), 0.9f, store, cb);
             SpellFx.teleport(caster, behind, SpellFx.facing(new Vector3d(dir).negate(), false), store, cb);
             SpellFx.fx("Nyx_Void", new Vector3d(behind).add(0, 1, 0), 0.9f, store, cb);
-            SpellFx.damage(caster, best, "Physical", k.iaiDamage() * 1.5f, new Vector3d(dir).mul(-4).add(0, 1.5, 0), "Impact_Strong", cb);
+            SpellFx.damage(caster, best, "Physical", Degats.rapport(k.iaiDamage() * 1.5f, k.iaiDamage()), new Vector3d(dir).mul(-4).add(0, 1.5, 0), "Impact_Strong", cb);
             SpellFx.effect(best, "Arme_Givre", cb);
             SpellFx.fx(FX_SLASH, new Vector3d(p).add(0, 1.1, 0), 1.2f, store, cb);
             SpellFx.sound(SFX_SLASH, p, cb);
@@ -637,7 +637,6 @@ public final class Tenryumaru {
         final long startAt = System.currentTimeMillis();
         final java.util.Set<Ref<EntityStore>> hit = new HashSet<>();
         long lastTrail;
-        boolean done;
 
         Hirondelle(Ref<EntityStore> caster, LuoKatanas.Katana katana, Vector3d origin, Vector3d fwd) {
             this.katana = katana; this.origin = origin;

@@ -1,0 +1,3549 @@
+{
+ "_genere_par": "scripts/bijoux/gen_bijoux.py (ne pas editer)",
+ "bijoux": [
+  {
+   "id": "Bijou_Collier_Jade_Purificateur",
+   "nom": "Collier de Jade Purificateur",
+   "rarete": 1,
+   "texte": "Le jade boit le mal avant qu'il n'atteigne le sang.",
+   "bonus": "VIT:15,RES_POISON:8",
+   "resist": {
+    "SANG_MAUDIT": 50,
+    "PESTE": 50,
+    "SAIGNEMENT": 25
+   },
+   "dureeMal": 15,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 10,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Protection contre le poison",
+     "g": "prot"
+    },
+    {
+     "t": "50 % de résister à Sang Maudit",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Peste",
+     "g": "resist"
+    },
+    {
+     "t": "25 % de résister à Saignement",
+     "g": "resist"
+    },
+    {
+     "t": "Malédictions subies : -15 % de durée",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Croc_Hurleur",
+   "nom": "Collier du Croc Hurleur",
+   "rarete": 2,
+   "texte": "Arraché au chef de meute qui n'avait jamais reculé.",
+   "bonus": "FOR:20,DMG:3,CRIT:1.5",
+   "resist": {
+    "PEUR": 100,
+    "AFFAIBLI": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 20,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Peur",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Affaibli",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -20 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Sceau_Astral",
+   "nom": "Collier du Sceau Astral",
+   "rarete": 4,
+   "texte": "Les étoiles y ont gravé un nom que nulle voix ne peut taire.",
+   "bonus": "INT:35,SPELL:6",
+   "resist": {
+    "SILENCE": 100,
+    "MANA_FELE": 60,
+    "EMBRUME": 60,
+    "MALEDICTIONS": 15
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 20,
+   "coutRunes": 10,
+   "lignes": [
+    {
+     "t": "+35 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+6 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Mana Fêlé",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Esprit Embrumé",
+     "g": "resist"
+    },
+    {
+     "t": "15 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "+20 % de régénération de mana",
+     "g": "special"
+    },
+    {
+     "t": "Runes : -10 % de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Braise",
+   "nom": "Anneau de Braise",
+   "rarete": 0,
+   "texte": "Toujours tiède, même au cœur de l'hiver.",
+   "bonus": "END:8,RES_FEU:10",
+   "resist": {
+    "VULN_FEU": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Givre_Eternel",
+   "nom": "Bague du Givre Éternel",
+   "rarete": 2,
+   "texte": "Le froid qu'elle renferme ne mord que les autres.",
+   "bonus": "AGI:18,DODGE:1.5,RES_GIVRE:12",
+   "resist": {
+    "GEL": 100,
+    "VULN_GLACE": 100,
+    "RALENTI": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "+12 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Gel progressif",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Vulnérable au froid",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Ralenti",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Chevaliere_Fortune",
+   "nom": "Chevalière de la Bonne Fortune",
+   "rarete": 3,
+   "texte": "Son porteur trouve toujours une pièce au fond de sa poche.",
+   "bonus": "CHA:30,CRIT:2",
+   "resist": {
+    "MALCHANCE": 100,
+    "OUBLI": 50,
+    "PILLARD": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 10,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+30 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Malédiction de Malchance",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Malédiction de l'Oubli",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Malédiction du Pillard",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % d'expérience gagnée",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Coquillages",
+   "nom": "Collier de Coquillages",
+   "rarete": 0,
+   "texte": "Ramassés un matin de marée basse, ils sentent encore le sel.",
+   "bonus": "VIT:6,END:4",
+   "resist": {
+    "RALENTI": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+4 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Ralenti",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Voyageur",
+   "nom": "Pendentif du Voyageur",
+   "rarete": 0,
+   "texte": "L'aiguille ne montre pas le nord, mais la route suivante.",
+   "bonus": "AGI:8,RES_CHUTE:10",
+   "resist": {
+    "FARDEAU": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Protection contre les chutes",
+     "g": "prot"
+    },
+    {
+     "t": "30 % de résister à Malédiction du Fardeau",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Ambre_Ancien",
+   "nom": "Amulette d'Ambre Ancien",
+   "rarete": 1,
+   "texte": "Un insecte d'un autre âge y dort, figé dans une goutte de soleil.",
+   "bonus": "END:15,DEF:1.5",
+   "resist": {
+    "EPUISE": 40,
+    "ARMURE_BRISEE": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Épuisé",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Armure Brisée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Plume_Corbeau",
+   "nom": "Talisman de la Plume de Corbeau",
+   "rarete": 1,
+   "texte": "Le corbeau voit tout, même ce qu'on lui cache.",
+   "bonus": "AGI:12,CHA:8,DODGE:1",
+   "resist": {
+    "AVEUGLE": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+8 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+1 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Aveuglé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Fer_Beni",
+   "nom": "Collier de Fer Béni",
+   "rarete": 2,
+   "texte": "Forgé dans un temple, trempé dans l'eau des prières.",
+   "bonus": "VIT:25,DEF:2.5",
+   "resist": {
+    "FAIBLESSE": 40,
+    "FRAGILITE": 40
+   },
+   "dureeMal": 20,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+2,5 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Malédiction de Faiblesse",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Malédiction de Fragilité",
+     "g": "resist"
+    },
+    {
+     "t": "Malédictions subies : -20 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Coeur_Tempete",
+   "nom": "Cœur de la Tempête",
+   "rarete": 3,
+   "texte": "Un éclair y tourne en rond, cherchant toujours une sortie.",
+   "bonus": "INT:20,AGI:15,SPELL:3,RES_FOUDRE:15",
+   "resist": {
+    "VULN_FOUDRE": 100,
+    "EMBRUME": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+15 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "+15 % Protection contre la foudre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable à la foudre",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Esprit Embrumé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Larme_Deesse",
+   "nom": "Larme de la Déesse",
+   "rarete": 5,
+   "texte": "Versée pour un mortel ; elle n'a jamais séché.",
+   "bonus": "VIT:60,INT:40",
+   "resist": {
+    "SCEAU_MORT": 100,
+    "MALEDICTIONS": 40
+   },
+   "dureeMal": 30,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 25,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+60 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+40 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Sceau de Mort",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "Malédictions subies : -30 % de durée",
+     "g": "resist"
+    },
+    {
+     "t": "+25 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Cuivre",
+   "nom": "Anneau de Cuivre",
+   "rarete": 0,
+   "texte": "Simple, solide, et un peu de rouge pour le courage.",
+   "bonus": "FOR:6,CRIT:0.5",
+   "resist": {
+    "AFFAIBLI": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+0,5 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Affaibli",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Apprenti",
+   "nom": "Bague de l'Apprenti",
+   "rarete": 0,
+   "texte": "Offerte le premier jour de l'académie ; on la garde toute sa vie.",
+   "bonus": "INT:8",
+   "resist": {
+    "EMBRUME": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 5,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Esprit Embrumé",
+     "g": "resist"
+    },
+    {
+     "t": "+5 % de régénération de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Chasseur",
+   "nom": "Anneau du Chasseur",
+   "rarete": 1,
+   "texte": "Une griffe d'ours y tient la place d'une pierre.",
+   "bonus": "AGI:10,DMG:2,RES_PROJ:6",
+   "resist": {
+    "DESARME": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "+6 % Protection contre les projectiles",
+     "g": "prot"
+    },
+    {
+     "t": "50 % de résister à Désarmé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Vipere",
+   "nom": "Bague de la Vipère",
+   "rarete": 1,
+   "texte": "Qui porte le serpent ne craint plus son venin.",
+   "bonus": "FOR:10,RES_POISON:15",
+   "resist": {
+    "PESTE": 60,
+    "SAIGNEMENT": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+15 % Protection contre le poison",
+     "g": "prot"
+    },
+    {
+     "t": "60 % de résister à Peste",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Saignement",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Gardien",
+   "nom": "Anneau du Gardien",
+   "rarete": 2,
+   "texte": "Remis aux gardes de la capitale qui ont tenu la porte.",
+   "bonus": "END:20,VIT:10,DEF:3",
+   "resist": {
+    "EXPOSE": 100,
+    "ARMURE_BRISEE": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 15,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+10 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Exposé",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Armure Brisée",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -15 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Mage_Errant",
+   "nom": "Bague du Mage Errant",
+   "rarete": 2,
+   "texte": "Elle a appartenu à cent mages, et retenu un sort de chacun.",
+   "bonus": "INT:20,SPELL:4",
+   "resist": {
+    "SILENCE": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 10,
+   "coutRunes": 8,
+   "lignes": [
+    {
+     "t": "+20 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+4 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % de régénération de mana",
+     "g": "special"
+    },
+    {
+     "t": "Runes : -8 % de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Lion_Solaire",
+   "nom": "Anneau du Lion Solaire",
+   "rarete": 4,
+   "texte": "Le roi des bêtes ne baisse jamais les yeux.",
+   "bonus": "FOR:30,CRIT:3,DMG:5",
+   "resist": {
+    "PEUR": 100,
+    "AFFAIBLI": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 20,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+30 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "+5 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Peur",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Affaibli",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -20 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Eternite",
+   "nom": "Anneau de l'Éternité",
+   "rarete": 5,
+   "texte": "Sans début ni fin, comme le temps qu'il a vu passer.",
+   "bonus": "FOR:25,VIT:25,END:25,AGI:25,INT:25,CHA:25",
+   "resist": {
+    "COMBAT": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 15,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+25 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+25 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+25 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+25 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+25 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à tous les effets de combat",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % d'expérience gagnée",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Perle_Riviere",
+   "nom": "Collier de Perle de Rivière",
+   "rarete": 0,
+   "texte": "Pêchée par un enfant, offerte à sa mère.",
+   "bonus": "VIT:6,RES_GIVRE:5",
+   "resist": {
+    "GEL": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+5 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "25 % de résister à Gel progressif",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Os_Grave",
+   "nom": "Pendentif d'Os Gravé",
+   "rarete": 0,
+   "texte": "Des marques de chasseur, une par bête abattue.",
+   "bonus": "FOR:6,END:4",
+   "resist": {
+    "PEUR": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+4 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Peur",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Fleur_Sechee",
+   "nom": "Collier de Fleur Séchée",
+   "rarete": 0,
+   "texte": "Cueillie le jour d'un mariage, elle porte encore bonheur.",
+   "bonus": "CHA:8",
+   "resist": {
+    "SANG_MAUDIT": 20
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 5,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "20 % de résister à Sang Maudit",
+     "g": "resist"
+    },
+    {
+     "t": "+5 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Clef_Rouillee",
+   "nom": "Clé Rouillée",
+   "rarete": 0,
+   "texte": "Elle n'ouvre plus aucune porte connue.",
+   "bonus": "CHA:6,AGI:4",
+   "resist": {
+    "PILLARD": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+4 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Malédiction du Pillard",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Pierre_Lune",
+   "nom": "Pierre de Lune Pâle",
+   "rarete": 0,
+   "texte": "Elle brille un peu plus les nuits sans nuages.",
+   "bonus": "INT:8",
+   "resist": {
+    "EMBRUME": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Esprit Embrumé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Plaque_Soldat",
+   "nom": "Plaque du Soldat",
+   "rarete": 0,
+   "texte": "Un nom gravé, un régiment, et beaucoup de kilomètres.",
+   "bonus": "END:8,DEF:0.5",
+   "resist": {
+    "EPUISE": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+0,5 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Épuisé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Goutte_Miel",
+   "nom": "Goutte de Miel",
+   "rarete": 0,
+   "texte": "Une abeille y dort depuis plus longtemps que le royaume.",
+   "bonus": "VIT:5",
+   "resist": {
+    "SAIGNEMENT": 20
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 5,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+5 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "20 % de résister à Saignement",
+     "g": "resist"
+    },
+    {
+     "t": "+5 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Plume_Pie",
+   "nom": "Plume de Pie",
+   "rarete": 0,
+   "texte": "La pie l'a laissée tomber en volant une bague.",
+   "bonus": "CHA:6,DODGE:0.5",
+   "resist": {
+    "MALCHANCE": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+0,5 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Malédiction de Malchance",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Braise_Foyer",
+   "nom": "Braise du Foyer",
+   "rarete": 0,
+   "texte": "Prise au feu de la maison avant le premier voyage.",
+   "bonus": "END:6,RES_FEU:5",
+   "resist": {
+    "VULN_FEU": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+5 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "25 % de résister à Vulnérable au feu",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Saphir_Marin",
+   "nom": "Saphir du Marin",
+   "rarete": 1,
+   "texte": "Le bleu de la mer un jour de calme plat.",
+   "bonus": "INT:12,RES_GIVRE:8",
+   "resist": {
+    "GEL": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "40 % de résister à Gel progressif",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Oeil_Hibou",
+   "nom": "Œil du Hibou",
+   "rarete": 1,
+   "texte": "Rien ne lui échappe, surtout pas dans le noir.",
+   "bonus": "AGI:10,CRIT:1",
+   "resist": {
+    "AVEUGLE": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+1 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "60 % de résister à Aveuglé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Croissant_Argent",
+   "nom": "Croissant d'Argent",
+   "rarete": 1,
+   "texte": "Le premier quartier de lune, celui des départs.",
+   "bonus": "AGI:8,DODGE:1.2",
+   "resist": {
+    "PEUR": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+1,2 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Peur",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Coeur_Rubis",
+   "nom": "Cœur de Rubis",
+   "rarete": 1,
+   "texte": "Il bat un peu, dit-on, quand son porteur a peur.",
+   "bonus": "VIT:14",
+   "resist": {
+    "SAIGNEMENT": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 8,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+14 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Saignement",
+     "g": "resist"
+    },
+    {
+     "t": "+8 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Rune_Garde",
+   "nom": "Rune de Garde",
+   "rarete": 1,
+   "texte": "Gravée sur la pierre d'un rempart qui n'est jamais tombé.",
+   "bonus": "END:12,DEF:1.5",
+   "resist": {
+    "ARMURE_BRISEE": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Armure Brisée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Crane_Corbeau",
+   "nom": "Petit Crâne de Corbeau",
+   "rarete": 1,
+   "texte": "Les sorcières en portent pour écouter les morts.",
+   "bonus": "INT:10,SPELL:1.5",
+   "resist": {
+    "MALEDICTIONS": 10
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "10 % de résister à toutes les malédictions",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Fleur_Givre",
+   "nom": "Fleur de Givre",
+   "rarete": 1,
+   "texte": "Elle ne fond pas, même tenue dans la main.",
+   "bonus": "AGI:8,RES_GIVRE:10",
+   "resist": {
+    "RALENTI": 40,
+    "VULN_GLACE": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "40 % de résister à Ralenti",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Vulnérable au froid",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Clef_Cachots",
+   "nom": "Clé des Cachots",
+   "rarete": 1,
+   "texte": "Volée au geôlier la nuit de la grande évasion.",
+   "bonus": "FOR:10,AGI:6",
+   "resist": {
+    "DESARME": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+6 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Désarmé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Perles_Noires",
+   "nom": "Collier de Perles Noires",
+   "rarete": 1,
+   "texte": "Rares comme la chance, et aussi capricieuses.",
+   "bonus": "CHA:12",
+   "resist": {
+    "MALCHANCE": 40,
+    "OUBLI": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Malédiction de Malchance",
+     "g": "resist"
+    },
+    {
+     "t": "30 % de résister à Malédiction de l'Oubli",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Flamme_Forge",
+   "nom": "Flamme de la Forge",
+   "rarete": 1,
+   "texte": "Tirée du foyer d'un maître forgeron à sa retraite.",
+   "bonus": "FOR:12,RES_FEU:10",
+   "resist": {
+    "VULN_FEU": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "60 % de résister à Vulnérable au feu",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Emeraude_Druide",
+   "nom": "Émeraude du Druide",
+   "rarete": 2,
+   "texte": "La forêt y a mis un peu de sa patience.",
+   "bonus": "VIT:20,RES_POISON:12",
+   "resist": {
+    "PESTE": 50,
+    "SANG_MAUDIT": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 10,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+12 % Protection contre le poison",
+     "g": "prot"
+    },
+    {
+     "t": "50 % de résister à Peste",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Sang Maudit",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Oeil_Serpent",
+   "nom": "Œil du Serpent",
+   "rarete": 2,
+   "texte": "Il ne cligne jamais.",
+   "bonus": "AGI:18,CRIT:2",
+   "resist": {
+    "AVEUGLE": 100,
+    "PESTE": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Aveuglé",
+     "g": "resist"
+    },
+    {
+     "t": "30 % de résister à Peste",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Crane_Necromancien",
+   "nom": "Crâne du Nécromancien",
+   "rarete": 2,
+   "texte": "Son ancien propriétaire murmure encore des formules.",
+   "bonus": "INT:22,SPELL:3",
+   "resist": {
+    "MALEDICTIONS": 20,
+    "FRAGILITE": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+22 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "20 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Malédiction de Fragilité",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Coeur_Glace",
+   "nom": "Cœur de Glace",
+   "rarete": 2,
+   "texte": "Taillé dans le lac gelé où dort une reine.",
+   "bonus": "END:15,RES_GIVRE:15",
+   "resist": {
+    "GEL": 100,
+    "VULN_GLACE": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+15 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Gel progressif",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Vulnérable au froid",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Rune_Tonnerre",
+   "nom": "Rune du Tonnerre",
+   "rarete": 2,
+   "texte": "Elle grésille quand l'orage approche.",
+   "bonus": "FOR:15,AGI:10,RES_FOUDRE:12",
+   "resist": {
+    "VULN_FOUDRE": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+10 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+12 % Protection contre la foudre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable à la foudre",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Croissant_Nuit",
+   "nom": "Croissant de la Nuit",
+   "rarete": 2,
+   "texte": "La nuit ne fait pas peur à ceux qui la portent.",
+   "bonus": "AGI:15,DODGE:2",
+   "resist": {
+    "PEUR": 60,
+    "AVEUGLE": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "60 % de résister à Peur",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Aveuglé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Clef_Sanctuaire",
+   "nom": "Clé du Sanctuaire",
+   "rarete": 2,
+   "texte": "Elle ouvre une porte que les morts ne franchissent pas.",
+   "bonus": "VIT:15,DEF:2",
+   "resist": {
+    "SCEAU_MORT": 50
+   },
+   "dureeMal": 15,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Sceau de Mort",
+     "g": "resist"
+    },
+    {
+     "t": "Malédictions subies : -15 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Perle_Abysses",
+   "nom": "Perle des Abysses",
+   "rarete": 2,
+   "texte": "Remontée de si loin que la lumière n'y va pas.",
+   "bonus": "INT:18",
+   "resist": {
+    "MANA_FELE": 50,
+    "EMBRUME": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 10,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Mana Fêlé",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Esprit Embrumé",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % de régénération de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Fleur_Sang",
+   "nom": "Fleur de Sang",
+   "rarete": 2,
+   "texte": "Elle n'a poussé que sur un champ de bataille.",
+   "bonus": "FOR:18,DMG:3",
+   "resist": {
+    "SAIGNEMENT": 70
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 5,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "70 % de résister à Saignement",
+     "g": "resist"
+    },
+    {
+     "t": "+5 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Larme_Ocean",
+   "nom": "Larme de l'Océan",
+   "rarete": 3,
+   "texte": "L'océan n'a pleuré qu'une fois, et l'a regretté.",
+   "bonus": "INT:25,VIT:15,RES_GIVRE:15",
+   "resist": {
+    "GEL": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 15,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+15 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+15 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Gel progressif",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % de régénération de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Oeil_Dragon",
+   "nom": "Œil du Dragon",
+   "rarete": 3,
+   "texte": "Il regarde encore celui qui a tué son maître.",
+   "bonus": "FOR:25,CRIT:2.5,RES_FEU:15",
+   "resist": {
+    "PEUR": 100,
+    "VULN_FEU": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+2,5 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "+15 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Peur",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Coeur_Golem",
+   "nom": "Cœur de Golem",
+   "rarete": 3,
+   "texte": "Une pierre qui a appris à battre.",
+   "bonus": "END:30,DEF:4",
+   "resist": {
+    "ARMURE_BRISEE": 100,
+    "EPUISE": 60,
+    "FARDEAU": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+30 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+4 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Armure Brisée",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Épuisé",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Malédiction du Fardeau",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Rune_Sylvestre",
+   "nom": "Rune Sylvestre",
+   "rarete": 3,
+   "texte": "Le premier mot que les arbres ont appris aux hommes.",
+   "bonus": "VIT:20,AGI:15,RES_POISON:15",
+   "resist": {
+    "PESTE": 70
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 15,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+15 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+15 % Protection contre le poison",
+     "g": "prot"
+    },
+    {
+     "t": "70 % de résister à Peste",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Plume_Phenix",
+   "nom": "Plume du Phénix",
+   "rarete": 3,
+   "texte": "Encore tiède d'une renaissance.",
+   "bonus": "VIT:25,RES_FEU:20",
+   "resist": {
+    "SCEAU_MORT": 60,
+    "VULN_FEU": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 15,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+20 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "60 % de résister à Sceau de Mort",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Flamme_Pure",
+   "nom": "Flamme Pure",
+   "rarete": 3,
+   "texte": "Allumée au cierge d'un temple, elle brûle le mal.",
+   "bonus": "INT:20,SPELL:5",
+   "resist": {
+    "MALEDICTIONS": 25
+   },
+   "dureeMal": 20,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+5 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "Malédictions subies : -20 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Crane_Liche",
+   "nom": "Crâne de la Liche",
+   "rarete": 4,
+   "texte": "Il sait mille sorts et n'en oublie aucun.",
+   "bonus": "INT:40,SPELL:7",
+   "resist": {
+    "SILENCE": 100,
+    "MALEDICTIONS": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 15,
+   "coutRunes": 10,
+   "lignes": [
+    {
+     "t": "+40 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+7 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "30 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % de régénération de mana",
+     "g": "special"
+    },
+    {
+     "t": "Runes : -10 % de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Croissant_Deesse_Lune",
+   "nom": "Croissant de la Déesse Lune",
+   "rarete": 4,
+   "texte": "La lune veille sur ceux qui marchent seuls.",
+   "bonus": "AGI:35,DODGE:3,CRIT:2",
+   "resist": {
+    "AVEUGLE": 100,
+    "PEUR": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 20,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+35 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Aveuglé",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Peur",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -20 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Coeur_Titan",
+   "nom": "Cœur du Titan",
+   "rarete": 4,
+   "texte": "Il a soutenu le ciel pendant mille ans.",
+   "bonus": "VIT:45,END:30,DEF:4",
+   "resist": {
+    "FAIBLESSE": 70,
+    "FRAGILITE": 70
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 15,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+45 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+30 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+4 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "70 % de résister à Malédiction de Faiblesse",
+     "g": "resist"
+    },
+    {
+     "t": "70 % de résister à Malédiction de Fragilité",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Clef_Royaume",
+   "nom": "Clé du Royaume",
+   "rarete": 4,
+   "texte": "Celle qui ouvre le trésor royal… et quelques autres.",
+   "bonus": "CHA:40,CRIT:3",
+   "resist": {
+    "MALCHANCE": 100,
+    "PILLARD": 100,
+    "OUBLI": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 10,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+40 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Malédiction de Malchance",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Malédiction du Pillard",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Malédiction de l'Oubli",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % d'expérience gagnée",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Oeil_Createur",
+   "nom": "Œil du Créateur",
+   "rarete": 5,
+   "texte": "Il a vu le monde naître, et le regarde encore.",
+   "bonus": "INT:60,SPELL:10,CHA:30",
+   "resist": {
+    "SILENCE": 100,
+    "MANA_FELE": 100,
+    "MALEDICTIONS": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 25,
+   "coutRunes": 15,
+   "lignes": [
+    {
+     "t": "+60 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "+30 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Mana Fêlé",
+     "g": "resist"
+    },
+    {
+     "t": "30 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "+25 % de régénération de mana",
+     "g": "special"
+    },
+    {
+     "t": "Runes : -15 % de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Collier_Flamme_Eternelle",
+   "nom": "Flamme Éternelle",
+   "rarete": 5,
+   "texte": "Le premier feu du monde, jamais éteint.",
+   "bonus": "FOR:60,VIT:40,DMG:8,RES_FEU:30",
+   "resist": {
+    "VULN_FEU": 100,
+    "COMBAT": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 30,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+60 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+40 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "+30 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    },
+    {
+     "t": "30 % de résister à tous les effets de combat",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -30 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Fer_Forge",
+   "nom": "Anneau de Fer Forgé",
+   "rarete": 0,
+   "texte": "Tordu à la main par un apprenti forgeron.",
+   "bonus": "END:6,DEF:0.5",
+   "resist": {
+    "EPUISE": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+0,5 % Défense",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Épuisé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Os",
+   "nom": "Anneau d'Os",
+   "rarete": 0,
+   "texte": "Sculpté dans l'os d'une bête qui faisait peur aux autres.",
+   "bonus": "FOR:6",
+   "resist": {
+    "PEUR": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Force",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Peur",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Perle_Simple",
+   "nom": "Bague à la Perle",
+   "rarete": 0,
+   "texte": "Un cadeau modeste, porté avec fierté.",
+   "bonus": "VIT:6,CHA:4",
+   "resist": {
+    "SANG_MAUDIT": 20
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+4 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "20 % de résister à Sang Maudit",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Fleur_Champs",
+   "nom": "Bague Fleur des Champs",
+   "rarete": 0,
+   "texte": "Les enfants du village en tressent tout l'été.",
+   "bonus": "CHA:8",
+   "resist": {
+    "MALCHANCE": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Malédiction de Malchance",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Etoile_Berger",
+   "nom": "Étoile du Berger",
+   "rarete": 0,
+   "texte": "Elle montre le chemin du retour.",
+   "bonus": "AGI:6,RES_CHUTE:8",
+   "resist": {
+    "FARDEAU": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Protection contre les chutes",
+     "g": "prot"
+    },
+    {
+     "t": "25 % de résister à Malédiction du Fardeau",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Jaspe",
+   "nom": "Anneau de Jaspe",
+   "rarete": 0,
+   "texte": "Une pierre de guerrier, rouge comme la terre.",
+   "bonus": "FOR:5,END:4",
+   "resist": {
+    "AFFAIBLI": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+5 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+4 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Affaibli",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Grain_Ambre",
+   "nom": "Bague au Grain d'Ambre",
+   "rarete": 0,
+   "texte": "Elle réchauffe le doigt et éclaircit l'esprit.",
+   "bonus": "INT:6",
+   "resist": {
+    "EMBRUME": 20
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 5,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "20 % de résister à Esprit Embrumé",
+     "g": "resist"
+    },
+    {
+     "t": "+5 % de régénération de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Topaze",
+   "nom": "Bague de Topaze",
+   "rarete": 0,
+   "texte": "Une étincelle de soleil sertie dans le bronze.",
+   "bonus": "AGI:6,CRIT:0.5",
+   "resist": {
+    "RALENTI": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+6 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+0,5 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "25 % de résister à Ralenti",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Etain",
+   "nom": "Anneau d'Étain",
+   "rarete": 0,
+   "texte": "Deux petites pierres, une pour chaque œil de l'ennemi.",
+   "bonus": "VIT:5,RES_PROJ:5",
+   "resist": {
+    "EXPOSE": 25
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+5 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+5 % Protection contre les projectiles",
+     "g": "prot"
+    },
+    {
+     "t": "25 % de résister à Exposé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Rubis_Ardent",
+   "nom": "Rubis Ardent",
+   "rarete": 1,
+   "texte": "Il chauffe quand son porteur se met en colère.",
+   "bonus": "FOR:12,DMG:1.5",
+   "resist": {
+    "VULN_FEU": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Vulnérable au feu",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Saphir_Calme",
+   "nom": "Saphir du Calme",
+   "rarete": 1,
+   "texte": "Le porter, c'est respirer plus lentement.",
+   "bonus": "INT:12",
+   "resist": {
+    "EMBRUME": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 8,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Esprit Embrumé",
+     "g": "resist"
+    },
+    {
+     "t": "+8 % de régénération de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Emeraude_Vive",
+   "nom": "Émeraude Vive",
+   "rarete": 1,
+   "texte": "Verte comme une feuille au printemps.",
+   "bonus": "VIT:12,RES_POISON:10",
+   "resist": {
+    "PESTE": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Protection contre le poison",
+     "g": "prot"
+    },
+    {
+     "t": "40 % de résister à Peste",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Amethyste_Reveuse",
+   "nom": "Améthyste Rêveuse",
+   "rarete": 1,
+   "texte": "Elle donne des rêves où l'on apprend des sorts.",
+   "bonus": "INT:10,SPELL:1.5",
+   "resist": {
+    "SILENCE": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "30 % de résister à Malédiction du Silence",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Chasseresse",
+   "nom": "Bague de la Chasseresse",
+   "rarete": 1,
+   "texte": "La lune guide ses flèches.",
+   "bonus": "AGI:12,RES_PROJ:8",
+   "resist": {
+    "RALENTI": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Protection contre les projectiles",
+     "g": "prot"
+    },
+    {
+     "t": "40 % de résister à Ralenti",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Pirate",
+   "nom": "Bague du Pirate",
+   "rarete": 1,
+   "texte": "Gagnée aux dés, perdue aux dés, regagnée à l'épée.",
+   "bonus": "CHA:12,FOR:6",
+   "resist": {
+    "PILLARD": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+6 Force",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Malédiction du Pillard",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Flamme_Bougie",
+   "nom": "Flamme de Bougie",
+   "rarete": 1,
+   "texte": "Pour lire tard, et ne jamais avoir froid.",
+   "bonus": "INT:8,END:6,RES_FEU:8",
+   "resist": {
+    "VULN_FEU": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+6 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "40 % de résister à Vulnérable au feu",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Jumeaux",
+   "nom": "Anneau des Jumeaux",
+   "rarete": 1,
+   "texte": "Deux frères, deux pierres, un seul anneau.",
+   "bonus": "FOR:8,INT:8",
+   "resist": {
+    "AFFAIBLI": 30,
+    "EMBRUME": 30
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+8 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+8 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "30 % de résister à Affaibli",
+     "g": "resist"
+    },
+    {
+     "t": "30 % de résister à Esprit Embrumé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Tresse_Marin",
+   "nom": "Tresse du Marin",
+   "rarete": 1,
+   "texte": "Nouée avec la corde d'un navire qui a passé le cap.",
+   "bonus": "END:10,RES_GIVRE:8",
+   "resist": {
+    "GEL": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Endurance",
+     "g": "stat"
+    },
+    {
+     "t": "+8 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "40 % de résister à Gel progressif",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Etoile_Filante",
+   "nom": "Étoile Filante",
+   "rarete": 1,
+   "texte": "Un vœu fait dessus finit toujours par s'exaucer.",
+   "bonus": "CHA:10,CRIT:1",
+   "resist": {
+    "OUBLI": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+10 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+1 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Malédiction de l'Oubli",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Rubis_Sang",
+   "nom": "Rubis de Sang",
+   "rarete": 2,
+   "texte": "Il boit le sang qui coule, pour qu'il ne coule plus.",
+   "bonus": "FOR:20,DMG:3",
+   "resist": {
+    "SAIGNEMENT": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 5,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Dégâts",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Saignement",
+     "g": "resist"
+    },
+    {
+     "t": "+5 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Saphir_Glacier",
+   "nom": "Saphir du Glacier",
+   "rarete": 2,
+   "texte": "Arraché au cœur d'un glacier qui n'a jamais fondu.",
+   "bonus": "INT:18,RES_GIVRE:14",
+   "resist": {
+    "GEL": 100,
+    "RALENTI": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+14 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Gel progressif",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Ralenti",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Petite_Couronne",
+   "nom": "Petite Couronne",
+   "rarete": 2,
+   "texte": "Un roi sans royaume reste un roi.",
+   "bonus": "CHA:18,CRIT:1.5",
+   "resist": {
+    "PEUR": 50,
+    "MALCHANCE": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+1,5 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Peur",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Malédiction de Malchance",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Lotus",
+   "nom": "Fleur de Lotus",
+   "rarete": 2,
+   "texte": "Elle pousse dans la boue et reste pure.",
+   "bonus": "INT:15,VIT:10",
+   "resist": {
+    "MANA_FELE": 50,
+    "SANG_MAUDIT": 50
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 8,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+10 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "50 % de résister à Mana Fêlé",
+     "g": "resist"
+    },
+    {
+     "t": "50 % de résister à Sang Maudit",
+     "g": "resist"
+    },
+    {
+     "t": "+8 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Triple_Arcane",
+   "nom": "Triple Pierre Arcanique",
+   "rarete": 2,
+   "texte": "Trois pierres, trois écoles de magie.",
+   "bonus": "INT:20,SPELL:4",
+   "resist": {
+    "SILENCE": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 8,
+   "lignes": [
+    {
+     "t": "+20 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+4 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "40 % de résister à Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "Runes : -8 % de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Bourreau",
+   "nom": "Anneau du Bourreau",
+   "rarete": 2,
+   "texte": "Celui qui le portait n'a jamais hésité.",
+   "bonus": "FOR:22,CRIT:2",
+   "resist": {
+    "PEUR": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+22 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Peur",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Navigateur",
+   "nom": "Étoile du Navigateur",
+   "rarete": 2,
+   "texte": "Elle guide à travers les tempêtes.",
+   "bonus": "AGI:18,RES_FOUDRE:12",
+   "resist": {
+    "VULN_FOUDRE": 100,
+    "FARDEAU": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+12 % Protection contre la foudre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable à la foudre",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Malédiction du Fardeau",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Perle_Sirene",
+   "nom": "Perle de Sirène",
+   "rarete": 2,
+   "texte": "On y entend encore chanter.",
+   "bonus": "CHA:15,INT:10",
+   "resist": {
+    "AVEUGLE": 60,
+    "EMBRUME": 40
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+15 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+10 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "60 % de résister à Aveuglé",
+     "g": "resist"
+    },
+    {
+     "t": "40 % de résister à Esprit Embrumé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Flamme_Vive",
+   "nom": "Flamme Vive",
+   "rarete": 2,
+   "texte": "Un feu qui danse au rythme du combat.",
+   "bonus": "FOR:18,RES_FEU:14",
+   "resist": {
+    "VULN_FEU": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 10,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+18 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+14 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -10 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Croissant_Assassin",
+   "nom": "Croissant de l'Assassin",
+   "rarete": 3,
+   "texte": "On ne le voit qu'au moment où il est trop tard.",
+   "bonus": "AGI:25,CRIT:3,DODGE:2",
+   "resist": {
+    "EXPOSE": 100,
+    "AVEUGLE": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "+2 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Exposé",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Aveuglé",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Couronne_Prince",
+   "nom": "Couronne du Prince",
+   "rarete": 3,
+   "texte": "Le prince l'a jouée et perdue ; la chance l'a suivie.",
+   "bonus": "CHA:25,VIT:15",
+   "resist": {
+    "MALCHANCE": 70,
+    "OUBLI": 70
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 8,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+15 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "70 % de résister à Malédiction de Malchance",
+     "g": "resist"
+    },
+    {
+     "t": "70 % de résister à Malédiction de l'Oubli",
+     "g": "resist"
+    },
+    {
+     "t": "+8 % d'expérience gagnée",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Trois_Elements",
+   "nom": "Anneau des Trois Éléments",
+   "rarete": 3,
+   "texte": "Le feu, la glace et la foudre y font la paix.",
+   "bonus": "RES_FEU:12,RES_GIVRE:12,RES_FOUDRE:12",
+   "resist": {
+    "VULN_FEU": 100,
+    "VULN_GLACE": 100,
+    "VULN_FOUDRE": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+12 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "+12 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "+12 % Protection contre la foudre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Vulnérable au froid",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Vulnérable à la foudre",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Ombre_Lumiere",
+   "nom": "Anneau d'Ombre et de Lumière",
+   "rarete": 3,
+   "texte": "L'une ne va pas sans l'autre.",
+   "bonus": "INT:20,FOR:20",
+   "resist": {
+    "MALEDICTIONS": 20,
+    "COMBAT": 15
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+20 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+20 Force",
+     "g": "stat"
+    },
+    {
+     "t": "20 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "15 % de résister à tous les effets de combat",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Fleur_Eternelle",
+   "nom": "Fleur Éternelle",
+   "rarete": 3,
+   "texte": "Elle n'a jamais fané, même sur une tombe.",
+   "bonus": "VIT:30",
+   "resist": {
+    "SANG_MAUDIT": 100,
+    "PESTE": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 20,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+30 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Sang Maudit",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Peste",
+     "g": "resist"
+    },
+    {
+     "t": "+20 % de régénération de vie",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Roi_Ossements",
+   "nom": "Sceau du Roi des Ossements",
+   "rarete": 3,
+   "texte": "Les morts s'inclinent devant lui.",
+   "bonus": "INT:25,SPELL:4",
+   "resist": {
+    "SCEAU_MORT": 80,
+    "FRAGILITE": 60
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+25 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+4 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "80 % de résister à Sceau de Mort",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Malédiction de Fragilité",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Empereur",
+   "nom": "Anneau de l'Empereur",
+   "rarete": 4,
+   "texte": "Porté par sept empereurs, aucun n'a perdu de guerre.",
+   "bonus": "CHA:35,FOR:20,CRIT:3",
+   "resist": {
+    "PEUR": 100,
+    "FAIBLESSE": 60,
+    "MALCHANCE": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 10,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+35 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+20 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Peur",
+     "g": "resist"
+    },
+    {
+     "t": "60 % de résister à Malédiction de Faiblesse",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Malédiction de Malchance",
+     "g": "resist"
+    },
+    {
+     "t": "+10 % d'expérience gagnée",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Etoile_Polaire",
+   "nom": "Étoile Polaire",
+   "rarete": 4,
+   "texte": "Elle ne bouge jamais ; tout tourne autour d'elle.",
+   "bonus": "AGI:35,DODGE:3,RES_GIVRE:20",
+   "resist": {
+    "GEL": 100,
+    "RALENTI": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 20,
+   "xp": 0,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+35 Agilité",
+     "g": "stat"
+    },
+    {
+     "t": "+3 % Esquive",
+     "g": "stat"
+    },
+    {
+     "t": "+20 % Protection contre le givre",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Gel progressif",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Ralenti",
+     "g": "resist"
+    },
+    {
+     "t": "Effets de combat subis : -20 % de durée",
+     "g": "resist"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Triple_Sorcier",
+   "nom": "Triple Sceau du Sorcier",
+   "rarete": 4,
+   "texte": "Trois sceaux, trois sorts que nul ne peut défaire.",
+   "bonus": "INT:40,SPELL:7",
+   "resist": {
+    "SILENCE": 100,
+    "MANA_FELE": 80
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 20,
+   "coutRunes": 12,
+   "lignes": [
+    {
+     "t": "+40 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+7 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "Immunité : Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "80 % de résister à Mana Fêlé",
+     "g": "resist"
+    },
+    {
+     "t": "+20 % de régénération de mana",
+     "g": "special"
+    },
+    {
+     "t": "Runes : -12 % de mana",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Couronne_Dieux",
+   "nom": "Couronne des Dieux",
+   "rarete": 5,
+   "texte": "Forgée pour un dieu qui ne l'a jamais réclamée.",
+   "bonus": "FOR:40,VIT:40,CHA:40,CRIT:4",
+   "resist": {
+    "MALEDICTIONS": 35,
+    "COMBAT": 20
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 15,
+   "soins": 0,
+   "mana": 0,
+   "coutRunes": 0,
+   "lignes": [
+    {
+     "t": "+40 Force",
+     "g": "stat"
+    },
+    {
+     "t": "+40 Vitalité",
+     "g": "stat"
+    },
+    {
+     "t": "+40 Chance",
+     "g": "stat"
+    },
+    {
+     "t": "+4 % Critique",
+     "g": "stat"
+    },
+    {
+     "t": "35 % de résister à toutes les malédictions",
+     "g": "resist"
+    },
+    {
+     "t": "20 % de résister à tous les effets de combat",
+     "g": "resist"
+    },
+    {
+     "t": "+15 % d'expérience gagnée",
+     "g": "special"
+    }
+   ]
+  },
+  {
+   "id": "Bijou_Bague_Flamme_Primordiale",
+   "nom": "Flamme Primordiale",
+   "rarete": 5,
+   "texte": "La flamme d'où sont nées toutes les magies.",
+   "bonus": "INT:60,SPELL:10,RES_FEU:30",
+   "resist": {
+    "VULN_FEU": 100,
+    "SILENCE": 100
+   },
+   "dureeMal": 0,
+   "dureeCombat": 0,
+   "xp": 0,
+   "soins": 0,
+   "mana": 20,
+   "coutRunes": 15,
+   "lignes": [
+    {
+     "t": "+60 Intelligence",
+     "g": "stat"
+    },
+    {
+     "t": "+10 % Puissance des sorts",
+     "g": "stat"
+    },
+    {
+     "t": "+30 % Protection contre le feu",
+     "g": "prot"
+    },
+    {
+     "t": "Immunité : Vulnérable au feu",
+     "g": "resist"
+    },
+    {
+     "t": "Immunité : Malédiction du Silence",
+     "g": "resist"
+    },
+    {
+     "t": "+20 % de régénération de mana",
+     "g": "special"
+    },
+    {
+     "t": "Runes : -15 % de mana",
+     "g": "special"
+    }
+   ]
+  }
+ ]
+}

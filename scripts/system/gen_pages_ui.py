@@ -1787,176 +1787,222 @@ def replace_competences(s):
 
 
 
-# =================================================================== TITRES (refait le 2026-12-03, « refais le design de la page titres »)
-# En haut : le titre affiche (nom a la couleur de sa rarete, rarete et categorie, description, « Ne rien afficher ») et les
-# bonus cumules de TOUS les titres obtenus (6 tuiles) ; la collection par rarete (6 tuiles « obtenus / total ») ; dessous la
-# liste en cartes sur 2 colonnes, qui DEFILE (plus de pages) : vue Obtenus / A decouvrir, filtre par rarete.
-# Rempli par gui/tabs/TitresTab.java (TT_CARDS = TitresTab.MAX_TITLE_SLOTS).
-TT_CARDS = 60
+# =================================================================== TITRES (refonte du 2026-12-20, docs/plan-titres.md)
+# Design v2 (2026-12-20, « c'est mal agence ») : PAS de categories, et le joueur ne voit QUE ses titres obtenus (il ne doit
+# pas savoir ce qu'il peut debloquer : ni titres verrouilles, ni totaux, ni condition du rang suivant).
+#  - en haut : titre equipe (seul a donner ses effets) + nombre de titres obtenus par rarete ;
+#  - a gauche : liste des titres obtenus, une ligne par titre, qui defile, avec recherche ;
+#  - a droite : fiche du titre choisi (comment il a ete obtenu, effets en pastilles, particularites, rangs obtenus,
+#    bouton Equiper). Rempli par gui/tabs/TitresTab.java.
+import json as _json
+_TT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources", "eldanior", "titres.json")
+TT_ROWS = 160                                             # = TitresTab.MAX_ROWS (au moins le nombre de titres du catalogue)
+TT_RANKS = 7                                              # = TitresTab.MAX_RANKS (rangs max d'un titre)
+TT_FX = 10                                                # = TitresTab.MAX_FX (pastilles d'effets, 2 par ligne)
+if os.path.exists(_TT_JSON):
+    _tt = _json.load(open(_TT_JSON, encoding="utf-8"))["titres"]
+    assert len(_tt) <= TT_ROWS, "plus de titres que de lignes : monter TT_ROWS"
+    assert max(len(t["ranks"]) for t in _tt) <= TT_RANKS, "plus de rangs que de lignes : monter TT_RANKS"
 TT_RARITIES = [("Commun", "#c9d2dd"), ("Rare", "#4fa3ff"), ("Épique", "#c58cff"), ("Unique", "#ff6b6b"),
                ("Légendaire", "#f2c45e"), ("Divin", "#5fe6ff")]
-TT_STATS = ["Force", "Vitalité", "Intelligence", "Endurance", "Agilité", "Chance"]
-TT_CARD_W = (W - 28 - 10 - 10) // 2                       # 2 colonnes dans la carte (marges 14, barre de defilement)
+TT_TOP = 124
+TT_COLL = 330
+TT_LIST = 520
+TT_DET = W - TT_LIST - 12
+TT_ROW_H = 58
+GOLD_LINE = "#e8b34f(0.85)"
 
 
-def tt_chip(id_, text, width, on_id, left=True):
-    """Bouton de filtre (comme les filtres du Marche) : fond NavButton, fond or allume quand il est actif."""
-    gap = ", Left: 6" if left else ""
-    return f'''Button #{id_} {{
-  Anchor: (Width: {width}, Height: 32{gap});
-  Style: (Default: (Background: (TexturePath: "NavButton.png", Border: 8)), Hovered: (Background: (TexturePath: "NavButtonHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
-  Group #{on_id} {{ Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0); Background: (TexturePath: "NavTabActive.png", Border: 8); Visible: false; }}
-  {lbl(text, 11, "#e9eef7", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 8", "Left: 0, Top: 0, Right: 0, Bottom: 0", on_id + "Lbl")}
+def tt_row(i):
+    """Ligne de la liste : barre de rarete, nom, rang + comment il a ete obtenu, rarete et etat a droite (ancres Right :
+    rien ne deborde quelle que soit la barre de defilement)."""
+    return f'''Button #TtRow{i} {{
+  Anchor: (Height: {TT_ROW_H}, Bottom: 6);
+  Visible: false;
+  Style: (Default: (Background: (TexturePath: "ApTile.png", Border: 8)), Hovered: (Background: (TexturePath: "NavButtonHover.png", Border: 8)), Sounds: $C.@ButtonSounds);
+  Group #TtSel{i} {{
+    Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0);
+    Background: #e8b34f(0.10);
+    Visible: false;
+    Group {{ Anchor: (Left: 0, Top: 0, Right: 0, Height: 1); Background: {GOLD_LINE}; }}
+    Group {{ Anchor: (Left: 0, Bottom: 0, Right: 0, Height: 1); Background: {GOLD_LINE}; }}
+    Group {{ Anchor: (Right: 0, Top: 0, Width: 1, Bottom: 0); Background: {GOLD_LINE}; }}
+  }}
+  Group #TtBar{i} {{ Anchor: (Left: 0, Top: 0, Width: 4, Bottom: 0); Background: #c9d2dd; }}
+  {lbl(None, 14, "#eef2f8", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9", "Left: 18, Top: 8, Right: 128, Height: 20", f"TtName{i}")}
+  {lbl(None, 10, "#9aa4b8", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Left: 18, Top: 31, Right: 128, Height: 16", f"TtSub{i}")}
+  {lbl(None, 9, "#c9d2dd", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Right: 14, Top: 8, Width: 110, Height: 20", f"TtRar{i}")}
+  {lbl(None, 9, "#f2c45e", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Right: 14, Top: 31, Width: 110, Height: 16", f"TtState{i}")}
 }}'''
 
 
-def tt_card(i):
-    gap = ", Left: 8" if i % 2 else ""
-    return f'''Group #TitleRow{i} {{
-  Anchor: (Width: {TT_CARD_W}, Height: 112{gap});
-  Visible: false;
-  Background: (TexturePath: "ApTile.png", Border: 8);
+def tt_sec(title, id_=None):
+    """Intertitre de la fiche : texte or, losange, filet."""
+    i = f" #{id_}" if id_ else ""
+    return f'''Group{i} {{
+  Anchor: (Top: 10, Height: 20);
   LayoutMode: Left;
-  Group #TtBar{i} {{ Anchor: (Width: 4); Background: #c9d2dd; }}
-  Group {{
-    FlexWeight: 1;
-    LayoutMode: Top;
-    Padding: (Left: 12, Right: 8, Top: 8, Bottom: 6);
-    Group {{
-      Anchor: (Height: 22);
-      LayoutMode: Left;
-      Label #TitleName{i} {{ FlexWeight: 1; Style: (FontSize: 15, RenderBold: true, TextColor: #eef2f8, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9); }}
-      {lbl(None, 10, "#c9d2dd", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: End, VerticalAlignment: Center", "Width: 96", f"TitleRarity{i}")}
-    }}
-    {lbl(None, 10, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center", "Height: 15", f"TtCat{i}")}
-    Label #TitleDesc{i} {{ Anchor: (Top: 3, Height: 34); Style: (FontSize: 12, TextColor: #c4ccd8, Wrap: true); }}
-    Group {{
-      Anchor: (Height: 26);
-      LayoutMode: Left;
-      {lbl(None, 11, "#8fe0a0", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 8", "", f"TitleBonus{i}")[:-2]} FlexWeight: 1; }}
-      {tbtn(f"TitleBtn{i}", "Afficher", 100, 26, "gold", "", None, 10)}
-      {lbl("Affiché", 11, "#f2c45e", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: Center, VerticalAlignment: Center", "Width: 100", f"TtOn{i}")[:-2]} Visible: false; }}
-      {lbl("À découvrir", 10, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: Center, VerticalAlignment: Center", "Width: 100", f"TtLock{i}")[:-2]} Visible: false; }}
-    }}
-  }}
+  {lbl(title, 10, "#e8b34f", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center", f"Width: {len(title) * 9 + 10}")}
+  Group {{ Anchor: (Width: 8, Height: 8, Top: 6); Background: "CardOrn.png"; }}
+  Group {{ Anchor: (Left: 8, Height: 1, Top: 10); FlexWeight: 1; Background: #e8b34f(0.16); }}
+}}'''
+
+
+def tt_emblem(size, bar_id):
+    """Embleme : case, losange d'or, liseret de la couleur de la rarete en bas (couleur posee par le Java)."""
+    d = size * 5 // 10
+    return f'''Group {{
+  Anchor: (Width: {size}, Height: {size});
+  Background: "ApSlot.png";
+  Group {{ Anchor: (Left: {(size - d) // 2}, Top: {(size - d) // 2}, Width: {d}, Height: {d}); Background: "PgDiamond.png"; }}
+  Group #{bar_id} {{ Anchor: (Left: 6, Right: 6, Bottom: 4, Height: 3); Background: #c9d2dd; }}
 }}'''
 
 
 def titres():
-    half = (W - 12) // 2
-    # --- titre affiche
+    # ---------------------------------------------------------------- en haut : titre equipe
+    eq_w = W - TT_COLL - 12
     current = f'''Group {{
   LayoutMode: Left;
   FlexWeight: 1;
-  Group {{
-    Anchor: (Width: 84, Height: 84, Top: 10);
-    Background: "ApSlot.png";
-    LayoutMode: CenterMiddle;
-    Group {{ Anchor: (Width: 40, Height: 40); Background: "PgDiamond.png"; }}
+  Group {{ Anchor: (Width: 60); LayoutMode: CenterMiddle;
+{indent(tt_emblem(58, "TtCurBar"), 4)}
   }}
   Group {{
     FlexWeight: 1;
     LayoutMode: Top;
-    Padding: (Left: 14);
-    {lbl(None, 20, "#f2c45e", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11", "Height: 28", "TitreActuelName")}
-    {lbl(None, 10, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center", "Height: 16", "TtCurMeta")}
-    Label #TitreActuelDesc {{ Anchor: (Top: 4, Height: 36); Style: (FontSize: 12, TextColor: #c4ccd8, Wrap: true); }}
-    Group {{ FlexWeight: 1; }}
-    Group {{
-      Anchor: (Height: 30);
-      LayoutMode: Left;
-      {lbl(None, 11, "#8fe0a0", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 8", "", "TitreActuelBonus")[:-2]} FlexWeight: 1; }}
-      {tbtn("TtClear", "Ne rien afficher", 160, 28, "plain", "", None, 10)}
+    Padding: (Left: 14, Top: 2);
+    {lbl(None, 18, "#f2c45e", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11", "Height: 24", "TitreActuelName")}
+    {lbl(None, 9, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Height: 15", "TtCurMeta")}
+    {lbl(None, 11, "#8fe0a0", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 8", "Top: 4, Height: 18", "TitreActuelBonus")}
+  }}
+  Group {{
+    Anchor: (Width: 176);
+    LayoutMode: Top;
+    Padding: (Top: 2);
+    Label #TtCurState {{ Anchor: (Height: 30); Style: (FontSize: 9, RenderBold: true, TextColor: #9aa4b8, HorizontalAlignment: End, VerticalAlignment: Center, Wrap: true); }}
+    Group {{ Anchor: (Top: 4, Height: 26); LayoutMode: Right;
+      {tbtn("TtClear", "Retirer le titre", 160, 26, "plain", "", None, 10)}
     }}
   }}
 }}'''
-    tw = (half - 32 - 16) // 3
-    stat_rows = []
-    for r in range(2):
-        cells = []
-        for c in range(3):
-            k = r * 3 + c
-            cells.append(f'''Group {{
-  Anchor: (Width: {tw}, Height: 56{", Left: 8" if c else ""});
-  Background: (TexturePath: "ApTile.png", Border: 8);
-  LayoutMode: Top;
-  Padding: (Top: 7, Horizontal: 6);
-  {lbl(TT_STATS[k], 9, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: Center, VerticalAlignment: Center", "Height: 13")}
-  {lbl("+0", 17, "#eef2f8", "HorizontalAlignment: Center, VerticalAlignment: Center", "Top: 4, Height: 24", f"TtB{k}")}
-}}''')
-        stat_rows.append(f'''Group {{
-  Anchor: (Height: 56{", Top: 8" if r else ""});
-  LayoutMode: Left;
-{indent(chr(10).join(cells), 2)}
-}}''')
-    bonus = "\n".join(stat_rows) + "\n" + lbl("Tous vos titres comptent, même ceux qui ne sont pas affichés.", 11, "#8a94a8",
-                                               "HorizontalAlignment: Center, VerticalAlignment: Center", "Top: 6, Height: 18")
-    top = f'''Group {{
-  Anchor: (Height: 206);
-  LayoutMode: Left;
-{indent(card("Titre affiché", current, f"Width: {half}, Height: 206", pad="Horizontal: 16, Top: 6, Bottom: 10"), 2)}
-  Group {{ Anchor: (Width: 12); }}
-{indent(card("Bonus de vos titres", bonus, f"Width: {half}, Height: 206", pad="Horizontal: 16, Top: 10, Bottom: 8"), 2)}
-}}'''
-    # --- collection par rarete
-    rw = (W - 5 * 10) // 6
-    rar = []
+    pw = (TT_COLL - 28 - 5 * 4) // 6
+    pills = []
     for k, (name, color) in enumerate(TT_RARITIES):
-        rar.append(f'''Group {{
-  Anchor: (Width: {rw}, Height: 70{", Left: 10" if k else ""});
+        pills.append(f'''Group {{
+  Anchor: (Width: {pw}, Height: 40{", Left: 4" if k else ""});
   Background: (TexturePath: "ApTile.png", Border: 8);
   LayoutMode: Top;
-  Group {{ Anchor: (Height: 3); Background: {color}; }}
-  {lbl(name, 10, color, "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: Center, VerticalAlignment: Center", "Top: 8, Height: 15")}
-  {lbl("0 / 0", 16, "#eef2f8", "HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9", "Top: 4, Height: 24", f"TtR{k}")}
+  Group {{ Anchor: (Height: 2); Background: {color}; }}
+  {lbl("0", 15, "#eef2f8", "HorizontalAlignment: Center, VerticalAlignment: Center", "Top: 2, Height: 20", f"TtR{k}")}
+  {lbl(name, 6, color, "RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 5", "Height: 12")}
 }}''')
-    collection = f'''Group {{
-  Anchor: (Height: 70);
-  LayoutMode: Left;
-{indent(chr(10).join(rar), 2)}
+    coll = f'''{lbl(None, 11, "#efe6cf", "HorizontalAlignment: Center, VerticalAlignment: Center", "Height: 18", "TtTotal")}
+Group {{ Anchor: (Top: 6, Height: 40); LayoutMode: Left;
+{indent(chr(10).join(pills), 2)}
 }}'''
-    # --- liste
-    chips = [tt_chip("TtView0", "Obtenus", 150, "TtView0On", False), tt_chip("TtView1", "À découvrir", 150, "TtView1On")]
-    rar_chips = [tt_chip("TtRar0", "Toutes", 84, "TtRar0On", False)] + \
-                [tt_chip(f"TtRar{k + 1}", name, 84, f"TtRar{k + 1}On") for k, (name, _c) in enumerate(TT_RARITIES)]
-    lines = []
-    for r in range(TT_CARDS // 2):
-        lines.append(f'''Group #TtLine{r} {{
-  Anchor: (Height: 112, Bottom: 8);
+    top = f'''Group {{
+  Anchor: (Height: {TT_TOP});
   LayoutMode: Left;
-  Visible: false;
-{indent(tt_card(2 * r), 2)}
-{indent(tt_card(2 * r + 1), 2)}
-}}''')
-    list_body = f'''Group {{
-  Anchor: (Height: 34);
+{indent(card("Titre équipé", current, f"Width: {eq_w}, Height: {TT_TOP}", pad="Horizontal: 16, Top: 12, Bottom: 10"), 2)}
+  Group {{ Anchor: (Width: 12); }}
+{indent(card("Vos titres", coll, f"Width: {TT_COLL}, Height: {TT_TOP}", pad="Horizontal: 14, Top: 10, Bottom: 8"), 2)}
+}}'''
+    body_h = 860 - TT_TOP - 12
+
+    # ---------------------------------------------------------------- liste
+    rows = "\n".join(tt_row(i) for i in range(TT_ROWS))
+    lst = f'''Group {{
+  Anchor: (Height: 32);
   LayoutMode: Left;
-{indent(chr(10).join(chips), 2)}
-  Group {{ FlexWeight: 1; }}
-{indent(chr(10).join(rar_chips), 2)}
+  $C.@TextField #TtSearch {{
+    FlexWeight: 1;
+    Anchor: (Height: 32);
+    PlaceholderText: "Rechercher parmi vos titres...";
+  }}
+  {lbl(None, 10, "#9aa4b8", "HorizontalAlignment: End, VerticalAlignment: Center", "Width: 110, Height: 32", "TtCount")}
 }}
 Group {{ Anchor: (Height: 10); }}
-{lbl(None, 13, "#8a94a8", "HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true", "Top: 60, Height: 50", "TtEmpty")[:-2]} Visible: false; }}
+{lbl(None, 12, "#8a94a8", "HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true", "Top: 40, Height: 60", "TtEmpty")[:-2]} Visible: false; }}
 Group {{
   FlexWeight: 1;
   LayoutMode: TopScrolling;
   ScrollbarStyle: $C.@DefaultScrollbarStyle;
   Padding: (Right: 10);
-{indent(chr(10).join(lines), 2)}
+{indent(rows, 2)}
 }}'''
-    right = f'''
-    {lbl(None, 12, "#9aa4b8", "HorizontalAlignment: End, VerticalAlignment: Center", "Right: 16, Top: 0, Width: 300, Height: 38", "TtCount")}'''
-    titles_card = card("Collection", list_body, f"Height: {860 - 206 - 12 - 70 - 12 - 8}", right=right,
-                       pad="Horizontal: 14, Top: 10, Bottom: 8")
+
+    # ---------------------------------------------------------------- fiche
+    fx_w = (TT_DET - 32 - 6) // 2
+    fx_rows = []
+    for r in range((TT_FX + 1) // 2):
+        cells = []
+        for c in range(2):
+            k = r * 2 + c
+            cells.append(f'''Group #TtFx{k} {{
+  Anchor: (Width: {fx_w}, Height: 28{", Left: 6" if c else ""});
+  Background: (TexturePath: "ApTile.png", Border: 8);
+  {lbl(None, 11, "#8fe0a0", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Left: 10, Right: 8, Top: 0, Bottom: 0", f"TtFxT{k}")}
+}}''')
+        fx_rows.append(f'''Group #TtFxL{r} {{ Anchor: (Top: 6, Height: 28); LayoutMode: Left;
+{indent(chr(10).join(cells), 2)}
+}}''')
+    ranks = "\n".join(f'''Group #TtRk{j} {{
+  Anchor: (Top: 4, Height: 24);
+  Background: (TexturePath: "ApTile.png", Border: 8);
+  Group #TtRkBar{j} {{ Anchor: (Left: 0, Top: 0, Width: 3, Bottom: 0); Background: #c9d2dd; }}
+  {lbl(None, 11, "#e9eef7", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Left: 12, Top: 0, Right: 110, Bottom: 0", f"TtRkN{j}")}
+  {lbl(None, 8, "#c9d2dd", "RenderUppercase: true, LetterSpacing: 1, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 6", "Right: 10, Top: 0, Width: 100, Bottom: 0", f"TtRkR{j}")}
+}}''' for j in range(TT_RANKS))
+    det = f'''Group #TtDBody {{
+  FlexWeight: 1;
+  LayoutMode: Top;
+  Group {{
+    Anchor: (Height: 62);
+    LayoutMode: Left;
+{indent(tt_emblem(60, "TtDGem"), 4)}
+    Group {{
+      FlexWeight: 1;
+      LayoutMode: Top;
+      Padding: (Left: 12, Top: 6);
+      {lbl(None, 17, "#f2c45e", "VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10", "Height: 26", "TtDName")}
+      {lbl(None, 9, "#8a94a8", "RenderUppercase: true, LetterSpacing: 1, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 7", "Height: 16", "TtDMeta")}
+    }}
+  }}
+  Label #TtDLore {{ Anchor: (Top: 8, Height: 34); Style: (FontSize: 10, TextColor: #aeb7c6, Wrap: true); }}
+{indent(tt_sec("Obtenu"), 2)}
+  Label #TtDCond {{ Anchor: (Top: 4, Height: 34); Style: (FontSize: 11, TextColor: #e9eef7, Wrap: true); }}
+{indent(tt_sec("Effets une fois équipé"), 2)}
+{indent(chr(10).join(fx_rows), 2)}
+  {lbl(None, 11, "#8a94a8", "VerticalAlignment: Center", "Top: 6, Height: 20", "TtDNoFx")[:-2]} Visible: false; }}
+{indent(tt_sec("Particularités", "TtDFlagsSec"), 2)}
+  Label #TtDFlags {{ Anchor: (Top: 4, Height: 48); Style: (FontSize: 10, TextColor: #c4ccd8, Wrap: true); }}
+{indent(tt_sec("Rangs obtenus", "TtDRanksSec"), 2)}
+{indent(ranks, 2)}
+  Group {{ FlexWeight: 1; }}
+  {lbl(None, 10, "#ff8a65", "HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true", "Height: 28", "TtMsg")}
+  Group {{
+    Anchor: (Height: 36);
+    LayoutMode: Left;
+    {tbtn("TtEquip", "Équiper ce titre", TT_DET - 32, 36, "gold", "", None, 12)}
+    {lbl("Titre équipé", 11, "#f2c45e", "RenderUppercase: true, LetterSpacing: 2, HorizontalAlignment: Center, VerticalAlignment: Center", f"Width: {TT_DET - 32}, Height: 36", "TtEquipped")[:-2]} Visible: false; }}
+  }}
+}}
+{lbl("Choisissez un titre dans la liste.", 12, "#8a94a8", "HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true", "Top: 80, Height: 40", "TtDNone")[:-2]} Visible: false; }}'''
+    body = f'''Group {{
+  Anchor: (Height: {body_h});
+  LayoutMode: Left;
+{indent(card("Titres obtenus", lst, f"Width: {TT_LIST}, Height: {body_h}", pad="Horizontal: 14, Top: 12, Bottom: 10"), 2)}
+  Group {{ Anchor: (Width: 12); }}
+{indent(card("Fiche du titre", det, f"Width: {TT_DET}, Height: {body_h}", id_="TtDetail", pad="Horizontal: 16, Top: 12, Bottom: 14"), 2)}
+}}'''
     return f'''                    // >>> Titres (scripts/system/gen_pages_ui.py : modifier le script, pas ce bloc)
                     Group #TabTitres {{
   LayoutMode: Top;
   Visible: false;
 {indent(top, 2)}
   Group {{ Anchor: (Height: 12); }}
-{indent(collection, 2)}
-  Group {{ Anchor: (Height: 12); }}
-{indent(titles_card, 2)}
+{indent(body, 2)}
                     }}
                     // <<< Titres
 '''

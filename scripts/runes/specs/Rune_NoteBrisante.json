@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_NoteBrisante",
+  "spell": "NoteBrisante",
+  "javaClass": "NoteBrisante",
+  "page": "rune_page_note_brisante",
+  "name": "Rune de la Note Brisante",
+  "type": "Air",
+  "rarity": "Epic",
+  "emblem": "NoteBrisante",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "note de pouvoir en cone sur 15 blocs : 350, etourdis 1 s, +25 % de degats subis 6 s.",
+  "description": "Rune épique d'air (Mage, Dragon), rune du Maître Chanteur. Vous lancez une seule note, si pure qu'elle brise l'acier : en cône sur 15 blocs devant vous, 350 dégâts, étourdis 1 s, et les ennemis touchés subissent 25 % de dégâts en plus pendant 6 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une note unique, fendue en deux. Classes : Barde, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastPushCharging",
+    "release": "CastPushCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "maitre_chanteur"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -125,10 +125,8 @@ public final class FujinWrath implements RuneSpell {
     private static final class FlyingTree {
         final List<Ref<EntityStore>> refs = new ArrayList<>();
         final List<Vector3d> offsets = new ArrayList<>();                     // position de chaque bloc par rapport au pied
-        final long born;
         double angle, radius, height, spin, tilt;
         boolean inbound = true;
-        FlyingTree(long born) { this.born = born; }
     }
 
     private static final class Blade {
@@ -257,7 +255,7 @@ public final class FujinWrath implements RuneSpell {
                 Long hit = lastSpinHit.get(e);
                 if (hit == null || now - hit >= SPIN_HIT_EVERY_MS) {
                     lastSpinHit.put(e, now);
-                    SpellFx.damage(caster, e, "Wind", SPIN_DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Wind", Degats.effet(SPIN_DAMAGE), null, null, cb);
                 }
                 return false;
             });
@@ -412,7 +410,7 @@ public final class FujinWrath implements RuneSpell {
             }
             if (cells.size() < 3) return;
             Vector3d pivot = new Vector3d(x0 + 0.5, baseY, z0 + 0.5);
-            FlyingTree tree = new FlyingTree(lastTick);
+            FlyingTree tree = new FlyingTree();
             int leaves = 0;
             for (int i = 0; i < cells.size(); i++) if (!ids.get(i).startsWith("Wood_")) leaves++;
             int woods = cells.size() - leaves, leafBudget = Math.max(0, TREE_PIECES_MAX - woods), leafStride = Math.max(1, (int) Math.ceil(leaves / (double) Math.max(1, leafBudget)));

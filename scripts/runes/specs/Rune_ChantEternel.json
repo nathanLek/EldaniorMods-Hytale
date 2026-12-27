@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ChantEternel",
+  "spell": "ChantEternel",
+  "javaClass": "ChantEternel",
+  "page": "rune_page_chant_eternel",
+  "name": "Rune du Chant Éternel",
+  "type": "Lumiere",
+  "rarity": "Unique",
+  "emblem": "ChantEternel",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "15 s, allies a 15 blocs +1 % de PV/s ; un couplet toutes les 3 s, en boucle : purge et +8 % de PV, puis 150 aux ennemis a 10 blocs, puis +20 % de degats 3 s.",
+  "description": "Rune unique de lumière (Mage, Dragon), rune de la Voix de l'Éternel. Vous entonnez le chant éternel pendant 15 s : vos alliés à 15 blocs (vous compris) regagnent 1 % de PV par seconde, et toutes les 3 s un couplet s'élève, toujours dans le même ordre : le premier purge et soigne de 8 %, le deuxième frappe les ennemis à 10 blocs (150), le troisième donne 20 % de dégâts pendant 3 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une portée sans fin qui fait le tour de la page. Classes : Mage, Dragon.",
+  "keywords": [
+    "Heal",
+    "Buff",
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "voix_de_l_eternel"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

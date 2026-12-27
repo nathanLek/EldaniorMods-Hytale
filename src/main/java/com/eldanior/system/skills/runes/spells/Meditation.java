@@ -83,7 +83,7 @@ public final class Meditation implements RuneSpell {
                 if (p == null) continue;
                 Vector3d away = new Vector3d(p.x - pos.x, 0, p.z - pos.z);
                 if (away.lengthSquared() < 1e-6) away.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Elemental", WAVE_DAMAGE, away.normalize().mul(PUSH).add(0, PUSH_LIFT, 0), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.zone(WAVE_DAMAGE), away.normalize().mul(PUSH).add(0, PUSH_LIFT, 0), "Impact_Light", cb);
             }
         }
     }

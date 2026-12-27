@@ -1,0 +1,173 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SangSauvage",
+  "spell": "SangSauvage",
+  "javaClass": "SangSauvage",
+  "page": "rune_page_sang_sauvage",
+  "name": "Rune du Sang Sauvage",
+  "type": "Luo",
+  "rarity": "Epic",
+  "emblem": "SangSauvage",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "bascule : votre sang bout (+40 % de degats), 1,5 % de PV par seconde ; epuise a l'extinction.",
+  "description": "Technique de renforcement épique, payée de votre sang. Vous inspirez et poussez un cri : votre sang bout et jaillit, le sol se fend sous vos pieds. Tant qu'elle brûle, +30 % de dégâts, plus 10 % à la place de la vitesse d'attaque, une vapeur de sang s'échappe de vos épaules et chacun de vos coups fait gicler le sang ; elle coûte 1,5 % de vos PV max par seconde et s'éteint sous 20 % de PV. Relancez-la pour l'éteindre : vous êtes alors Épuisé 15 s.",
+  "pageDescription": "Un manuel aux pages rougies, comme cuites au soleil. Technique martiale : toutes les classes de la voie martiale, niveau 250.",
+  "keywords": [
+    "Buff",
+    "Toggle"
+  ],
+  "overrides": {
+    "mana": 0,
+    "cooldown": 1,
+    "reason": "bascule (rallumer = eteindre) payee en PV chaque seconde, comme Renforcement du Corps"
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "Cri",
+    "chargeTime": 0.05,
+    "releaseTime": 1.25,
+    "moveSpeed": 0.2,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "HorizontalSpeedMultiplier": 0.2,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Blood_Effect_Daggers",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.6
+            },
+            {
+              "SystemId": "Blood_Effect_Daggers",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.6
+            }
+          ],
+          "CameraEffect": "Ability_Cast_Generic"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 1.25,
+                "HorizontalSpeedMultiplier": 0.4,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "Cri",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Sang",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Hand",
+                      "TrailId": "Arts_Trace_Sang",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Blood_Effect_Daggers",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.6
+                    },
+                    {
+                      "SystemId": "Blood_Effect_Daggers",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.6
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.47
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact_Strong"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 0,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_SangSauvage"
+}

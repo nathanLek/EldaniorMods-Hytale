@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_VeninRoyal",
+  "spell": "VeninRoyal",
+  "javaClass": "VeninRoyal",
+  "page": "rune_page_venin_royal",
+  "name": "Rune du Venin Royal",
+  "type": "Combat",
+  "rarity": "Unique",
+  "emblem": "VeninRoyal",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "vague de venin (10 blocs) : poison 10 s (25 / 0,5 s), ralentis et Affaiblis.",
+  "description": "Rune unique de combat (Assassin, Dragon), rune du Seigneur du Poison. Une vague de venin royal jaillit de vous (10 blocs) : les ennemis touchés sont empoisonnés 10 s (25 dégâts toutes les 0,5 s), ralentis, et le venin les affaiblit (statut Affaibli). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un sceau de cire verte, une couronne de serpents. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Poison",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "seigneur_poison"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

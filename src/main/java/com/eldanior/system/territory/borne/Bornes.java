@@ -123,7 +123,7 @@ public final class Bornes {
     private static void checkStanding() {
         Map<String, List<ParcelData>> byWorld = new ConcurrentHashMap<>();
         for (ParcelData p : ParcelManager.getAll())
-            if (!p.getBorne().isEmpty()) byWorld.computeIfAbsent(world(p.getBorne()), w -> new ArrayList<>()).add(p);
+            if (!p.getBorne().isEmpty()) byWorld.computeIfAbsent(world(p.getBorne()), _ -> new ArrayList<>()).add(p);
         for (var e : byWorld.entrySet()) {
             World world = Universe.get().getWorld(e.getKey());
             if (world == null) continue;

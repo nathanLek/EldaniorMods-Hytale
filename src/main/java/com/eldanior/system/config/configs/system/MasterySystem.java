@@ -23,7 +23,6 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import com.eldanior.system.util.Inv;
 
-@SuppressWarnings("removal")
 public class MasterySystem extends EntityTickingSystem<EntityStore> {
 
     private final Map<Ref<EntityStore>, Integer> lastValidSlot = new WeakHashMap<>();

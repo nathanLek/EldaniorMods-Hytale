@@ -29,8 +29,6 @@ public final class FakeDataCommand extends AbstractAsyncCommand {
         this.playerArg = this.withOptionalArg("joueur", "Joueur connecte (defaut : vous)", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

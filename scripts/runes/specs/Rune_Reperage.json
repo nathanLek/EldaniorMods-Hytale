@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Reperage",
+  "spell": "Reperage",
+  "javaClass": "Reperage",
+  "page": "rune_page_reperage",
+  "name": "Rune du Repérage",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Reperage",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "les ennemis a 20 blocs sont reperes 6 s : +10 % de degats subis de toutes les sources.",
+  "description": "Rune commune de combat (Assassin, Dragon), rune de l'Éclaireur. Vous scrutez les environs : les ennemis à 20 blocs sont repérés 6 s et subissent 10 % de dégâts en plus de toutes les sources. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une carte où chaque buisson porte une croix. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Duration",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "eclaireur"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

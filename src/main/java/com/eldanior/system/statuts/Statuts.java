@@ -94,7 +94,7 @@ public final class Statuts {
     public static float regenMultiplier(PlayerLevelData data, String statName) {
         boolean life = "VITALITY".equals(statName), mana = "INTELLIGENCE".equals(statName);
         if (!life && !mana) return 1f;
-        float mult = 1f;
+        float mult = 1f + bijou(data, life ? BijouStat.SOINS : BijouStat.MANA) / 100f;   // bijoux (2026-12-14)
         for (Active a : actives(data)) {
             float pct = life ? a.type.def().soins : a.type.def().manaRegen;
             if (pct != 0f) mult *= Math.max(0f, 1f + pct * a.stacks / 100f);
@@ -105,7 +105,7 @@ public final class Statuts {
     /** Degats recus (Fragilite, Armure Brisee, Expose, vulnerabilites). Appele par CombatStatsSystem. */
     public static float damageTakenMultiplier(Ref<EntityStore> victim, PlayerLevelData data, UUID attacker, String causeId,
                                               ComponentAccessor<EntityStore> store) {
-        float mult = 1f;
+        float mult = com.eldanior.system.skills.runes.spells.Elixirs.damageTakenMultiplier(data, causeId);   // Pilule Yin (2026-12-20)
         for (Active a : actives(data)) {
             StatutDef d = a.type.def();
             if (d.recus != 0f) {
@@ -130,14 +130,15 @@ public final class Statuts {
     }
 
     public static float xpMultiplier(PlayerLevelData data) {
-        float mult = 1f;
+        float mult = 1f + bijou(data, BijouStat.XP) / 100f;                          // bijoux (2026-12-14)
         for (Active a : actives(data)) if (a.type.def().xp != 0f) mult *= Math.max(0f, 1f + a.type.def().xp * a.stacks / 100f);
         return mult;
     }
 
-    /** Part de mana en plus a payer pour une rune (Mana Fele), en fraction du cout. */
+    /** Part de mana en plus a payer pour une rune (Mana Fele), en fraction du cout ; negative = mana rendu (bijoux). */
     public static float runeCostExtra(PlayerLevelData data) {
-        float extra = 0f;
+        float extra = -bijou(data, BijouStat.COUT_RUNES) / 100f;                     // bijoux (2026-12-14)
+        extra += com.eldanior.system.skills.runes.spells.Elixirs.runeCostExtra(data);  // Eveil des Meridiens (2026-12-20)
         for (Active a : actives(data)) extra += a.type.def().coutRunes * a.stacks / 100f;
         return extra;
     }
@@ -157,6 +158,20 @@ public final class Statuts {
     public static boolean cannotAttack(PlayerLevelData data) {
         for (Active a : actives(data)) if (a.type.def().sansAttaque) return true;
         return false;
+    }
+
+    private enum BijouStat { XP, SOINS, MANA, COUT_RUNES }
+
+    /** Effet des bijoux portes en % (0 sans bijou). */
+    private static float bijou(PlayerLevelData data, BijouStat k) {
+        com.eldanior.system.bijoux.BijouCatalog.Effects fx = data != null ? data.getBijouEffects() : null;
+        if (fx == null) return 0f;
+        return switch (k) {
+            case XP -> fx.xp;
+            case SOINS -> fx.soins;
+            case MANA -> fx.mana;
+            case COUT_RUNES -> fx.coutRunes;
+        };
     }
 
     /** Statut actif et ses cumuls. */
@@ -182,6 +197,7 @@ public final class Statuts {
     static String statSignature(PlayerLevelData data) {
         StringBuilder sb = new StringBuilder();
         for (Active a : actives(data)) if (!a.type.def().stats.isEmpty()) sb.append(a.type.name()).append(a.stacks).append(';');
+        sb.append(com.eldanior.system.skills.runes.spells.Elixirs.signature(data));        // consommables (2026-12-20)
         return sb.toString();
     }
 
@@ -207,6 +223,18 @@ public final class Statuts {
 
         Long immuneUntil = uuid != null ? IMMUNE.getOrDefault(uuid, Map.of()).get(t) : null;
         if (immuneUntil != null && immuneUntil > System.currentTimeMillis()) return Result.IMMUNE;
+        if (com.eldanior.system.skills.runes.spells.Elixirs.immune(uuid, t)) return Result.IMMUNE;   // pilules et herbes (2026-12-20)
+
+        // Bijoux portes (2026-12-14, bijoux/BijouCatalog) : chance de resister (100 % = immunite), puis duree reduite
+        com.eldanior.system.bijoux.BijouCatalog.Effects bij = data.getBijouEffects();
+        if (bij != null) {
+            float chance = bij.resistChance(t);
+            if (chance > 0f && ThreadLocalRandom.current().nextFloat() < chance) {
+                if (pr != null) NotificationHelper.sendSuccess(pr, bij.resistSource(t) + " : vous résistez à " + d.nom + ".");
+                return Result.RESISTED;
+            }
+            dur *= 1f - bij.durationCut(d.malediction);
+        }
 
         if (d.malediction) {
             float ignore = PassiveHooks.value(data, PassiveSkill.UNBENDING_SOUL);
@@ -235,6 +263,14 @@ public final class Statuts {
             }
             if (defy > 0) { dur *= 1f - defy / 100f; data.addSkillProc(PassiveSkill.DEFIANT_GAZE.name()); }
         }
+        if (t == StatutType.PEUR || t == StatutType.AVEUGLE) {                      // Art des Deux Ames (2026-12-19)
+            float two = PassiveHooks.value(data, PassiveSkill.TWO_SOULS);
+            if (two > 0) { dur *= 1f - Math.min(0.9f, two / 100f); data.addSkillProc(PassiveSkill.TWO_SOULS.name()); }
+        }
+        if (t == StatutType.EMBRUME) {                                               // Flamme Azur Primordiale (2026-12-19)
+            float azure = PassiveHooks.value(data, PassiveSkill.AZURE_FLAME);
+            if (azure > 0) { dur *= 1f - Math.min(0.9f, azure / 100f); data.addSkillProc(PassiveSkill.AZURE_FLAME.name()); }
+        }
 
         long now = System.currentTimeMillis();
         long[] cur = data.getStatuts().get(t.name());
@@ -242,7 +278,7 @@ public final class Statuts {
         int total = Math.min(d.cumulsMax, prev + Math.max(1, stacks));
         long end = Math.max(cur != null && cur[0] > now ? cur[0] : 0L, now + (long) (dur * 1000));
         data.getStatuts().put(t.name(), new long[]{end, total});
-        if (uuid != null && src != null) SOURCES.computeIfAbsent(uuid, k -> new ConcurrentHashMap<>()).put(t, src);
+        if (uuid != null && src != null) SOURCES.computeIfAbsent(uuid, _ -> new ConcurrentHashMap<>()).put(t, src);
 
         if (d.gel > 0 && total >= d.gel) {                                            // Gel progressif : gele net
             data.getStatuts().remove(t.name());
@@ -296,7 +332,7 @@ public final class Statuts {
         if (uuid == null) return;
         float v = PassiveHooks.value(data, PassiveSkill.RESILIENCE);
         if (v <= 0) return;
-        IMMUNE.computeIfAbsent(uuid, k -> new ConcurrentHashMap<>()).put(t, System.currentTimeMillis() + (long) (v * 1000));
+        IMMUNE.computeIfAbsent(uuid, _ -> new ConcurrentHashMap<>()).put(t, System.currentTimeMillis() + (long) (v * 1000));
         data.addSkillProc(PassiveSkill.RESILIENCE.name());
     }
 

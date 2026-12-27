@@ -32,8 +32,6 @@ public final class ParcelSetRegenCommand extends AbstractAsyncCommand {
         this.delayArg = this.withRequiredArg("secondes", "Delai en secondes", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -82,7 +80,7 @@ public final class ParcelSetRegenCommand extends AbstractAsyncCommand {
                 ParcelManager.save();
                 Players.send(sender, Message.raw("Delai de regeneration de " + parcel.getName() + " defini a " + delaySec + "s"));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelSetRegenCommand", e);
             }
         }, world);
     }

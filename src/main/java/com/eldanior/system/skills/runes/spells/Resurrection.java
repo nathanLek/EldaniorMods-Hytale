@@ -121,7 +121,7 @@ public final class Resurrection implements RuneSpell {
                 if (q == null) continue;
                 Vector3d out = new Vector3d(q.x - p.x, 0, q.z - p.z);
                 if (out.lengthSquared() < 1e-4) out.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Elemental", SpellFx.isUndead(e, store) ? WAVE * UNDEAD_MULTIPLIER : WAVE, out.normalize().mul(WAVE_PUSH).add(0, 3, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.zone(SpellFx.isUndead(e, store) ? WAVE * UNDEAD_MULTIPLIER : WAVE), out.normalize().mul(WAVE_PUSH).add(0, 3, 0), "Impact_Strong", cb);
                 SpellFx.fx(FX_BLESS, new Vector3d(q).add(0, 1, 0), 0.6f, store, cb);
             }
         }

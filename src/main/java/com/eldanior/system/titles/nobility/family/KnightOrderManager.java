@@ -10,6 +10,14 @@ public class KnightOrderManager {
     private static final Map<UUID, String> playerOrderMap = new ConcurrentHashMap<>();
     private static final Map<UUID, KnightOrderRequest> pendingRequests = new ConcurrentHashMap<>();
 
+    /** Oublie tous les ordres et les demandes (remise a zero totale de /es admin). */
+    public static void reset() {
+        orders.clear();
+        familyOrders.clear();
+        playerOrderMap.clear();
+        pendingRequests.clear();
+    }
+
     // ==================== REQUEST INNER CLASS ====================
 
     public static class KnightOrderRequest {
@@ -18,7 +26,6 @@ public class KnightOrderManager {
         private final String orderName;
         private final String orderMotto;
         private final String familyId;
-        private final long requestedAt;
 
         public KnightOrderRequest(UUID requesterUUID, String requesterName, String orderName, String orderMotto, String familyId) {
             this.requesterUUID = requesterUUID;
@@ -26,7 +33,6 @@ public class KnightOrderManager {
             this.orderName = orderName;
             this.orderMotto = orderMotto;
             this.familyId = familyId;
-            this.requestedAt = System.currentTimeMillis();
         }
 
         public UUID getRequesterUUID() { return requesterUUID; }
@@ -46,7 +52,7 @@ public class KnightOrderManager {
 
         KnightOrder order = new KnightOrder(name, motto, familyId, capitaineUUID, capitaineName);
         orders.put(order.getId(), order);
-        familyOrders.computeIfAbsent(familyId, k -> Collections.synchronizedList(new ArrayList<>())).add(order);
+        familyOrders.computeIfAbsent(familyId, _ -> Collections.synchronizedList(new ArrayList<>())).add(order);
         playerOrderMap.put(capitaineUUID, order.getId());
         return order;
     }
@@ -163,16 +169,6 @@ public class KnightOrderManager {
     }
 
     // ==================== LIEUTENANT ====================
-
-    public static boolean setLieutenant(UUID capitaineUUID, UUID targetUUID) {
-        KnightOrder order = getPlayerOrder(capitaineUUID);
-        if (order == null || !order.isCapitaine(capitaineUUID)) return false;
-        if (!order.hasMember(targetUUID)) return false;
-
-        // Recuperer le nom du joueur cible depuis les membres
-        order.setLieutenant(targetUUID, targetUUID.toString());
-        return true;
-    }
 
     // ==================== DISCONNECT ====================
 }

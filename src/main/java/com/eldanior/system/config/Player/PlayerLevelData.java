@@ -4,9 +4,6 @@ import com.eldanior.system.classes.ClassManager;
 import com.eldanior.system.classes.models.ClassModel;
 import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
 import com.eldanior.system.titles.church.ChurchRank;
-import com.eldanior.system.titles.TitleManager;
-import com.eldanior.system.titles.models.TitleBonus;
-import com.eldanior.system.titles.models.TitleModel;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.FamilyRole;
 import com.hypixel.hytale.codec.Codec;
@@ -77,8 +74,9 @@ public class PlayerLevelData implements Component<EntityStore> {
     private boolean forcePK = false;
     private long bounty = 0; // Prime sur la tete du criminel
     private String questData = ""; // Serialized quest data
-    private String cooldownData = ""; // Serialized cooldowns: questId=timestamp|...
-    private transient long lastPvPKillTime = 0; // Pour le timer de redemption
+    private String cooldownData = "";
+    // Consommables de cultivation (2026-12-20, skills/runes/spells/Elixirs) : « cle=valeur;... »
+    private String elixirs = ""; // Serialized cooldowns: questId=timestamp|...
     private String duelHistoryData = ""; // Serialized duel history
     private transient List<String> duelHistory = new ArrayList<>();
 
@@ -115,7 +113,13 @@ public class PlayerLevelData implements Component<EntityStore> {
     private transient List<PassiveSkill> activeSkillsCache = null;
     private transient String activeCacheKey = null;
     private transient Map<String, Long> cooldowns = new HashMap<>();
-    private transient TitleBonus cachedTitleBonus = null;
+    // Refonte des titres (2026-12-20, docs/plan-titres.md) : rang atteint par titre, epreuves en cours, compteurs generiques
+    private Map<String, Integer> titleRanks = new HashMap<>();
+    private Map<String, String> titleTrials = new HashMap<>();
+    private Map<String, Long> counters = new HashMap<>();
+    private long titleChangedAt = 0;                       // dernier changement du titre equipe (delai, titles.TitleRules)
+    private transient Object titleCache = null;            // effets du titre equipe (titles.TitleBonuses)
+    private transient String titleCacheKey = null;
     /** Bonus physique de la Rune d'Aura active (ex: 0.15 = +15%), 0 si inactive. Non sauvegarde, gere par RuneAuraSystem. */
     private transient float auraPhysicalBonus = 0f;
     /** Multiplicateur des caracteristiques (2 = x2 pendant la rune Arkies Domini de l'Observateur), 1 sinon. Non sauvegarde. */
@@ -128,6 +132,8 @@ public class PlayerLevelData implements Component<EntityStore> {
     /** Bonus de l'equipement fabrique porte (ateliers/CraftBonuses, index Kind.ordinal) et signature de cet equipement. Non sauvegardes. */
     private transient float[] craftBonuses = null;
     private transient String craftBonusKey = null;
+    /** Effets des bijoux portes (bijoux/BijouCatalog, 2026-12-14), poses par CraftBonusSystem. Non sauvegardes. */
+    private transient com.eldanior.system.bijoux.BijouCatalog.Effects bijouEffects = null;
 
     // Kill tracking par type de mob (ex: "goblin_scrapper" -> 150)
     private Map<String, Integer> mobKills = new HashMap<>();
@@ -162,6 +168,8 @@ public class PlayerLevelData implements Component<EntityStore> {
     public void addExperience(int amount) {
         if (amount > 0) {
             amount = Math.round(amount * com.eldanior.system.statuts.Statuts.xpMultiplier(this));   // Malediction de l'Oubli
+            double titleXp = com.eldanior.system.titles.TitleBonuses.pct(this, "XP");                 // titre equipe (2026-12-20)
+            if (titleXp > 0) amount = (int) Math.round(amount * (1.0 + titleXp / 100.0));
             float bonus = com.eldanior.system.skills.skillsInteraction.PassiveHooks.value(this, PassiveSkill.SCHOLAR);
             if (bonus > 0) {
                 amount = Math.round(amount * (1f + bonus / 100f));
@@ -297,7 +305,7 @@ public class PlayerLevelData implements Component<EntityStore> {
             }, (data) -> String.join(",", data.enabledSkills)).add()
             // 2026-12-03 : plus d'interrupteur ON / OFF sur les passifs (« nous n'en avons pas besoin ») ; tous les passifs
             // sont actifs, l'ancienne liste des passifs desactives est ignoree au chargement.
-            .append(new KeyedCodec<>("DisabledSkills", Codec.STRING), (data, value) -> data.disabledSkills = new HashSet<>(),
+            .append(new KeyedCodec<>("DisabledSkills", Codec.STRING), (data, _) -> data.disabledSkills = new HashSet<>(),
                     (data) -> String.join(",", data.disabledSkills)).add()
             .append(new KeyedCodec<>("DivineSkill", Codec.STRING), (data, v) -> data.divineSkill = (v != null ? v : ""), data -> (data.divineSkill != null ? data.divineSkill : "")).add()
             .append(new KeyedCodec<>("Statuts", Codec.STRING), (data, value) -> {
@@ -342,6 +350,32 @@ public class PlayerLevelData implements Component<EntityStore> {
                     data.unlockedTitles.addAll(Arrays.asList(value.split(",")));
                 }
             }, (data) -> String.join(",", data.unlockedTitles)).add()
+            .append(new KeyedCodec<>("TitleRanks", Codec.STRING), (data, v) -> data.titleRanks = decodeIntMap(v),
+                    data -> encodeMap(data.titleRanks)).add()
+            .append(new KeyedCodec<>("TitleTrials", Codec.STRING), (data, v) -> {
+                data.titleTrials = new HashMap<>();
+                if (v != null && !v.isEmpty()) for (String e : v.split("\\|")) {
+                    int i = e.indexOf('=');
+                    if (i > 0) data.titleTrials.put(e.substring(0, i), e.substring(i + 1));
+                }
+            }, data -> {
+                StringBuilder sb = new StringBuilder();
+                for (Map.Entry<String, String> e : data.titleTrials.entrySet()) {
+                    if (sb.length() > 0) sb.append('|');
+                    sb.append(e.getKey()).append('=').append(e.getValue());
+                }
+                return sb.toString();
+            }).add()
+            .append(new KeyedCodec<>("Counters", Codec.STRING), (data, v) -> {
+                data.counters = new HashMap<>();
+                if (v != null && !v.isEmpty()) for (String e : v.split(";")) {
+                    int i = e.lastIndexOf('=');
+                    if (i <= 0) continue;
+                    try { data.counters.put(e.substring(0, i), Long.parseLong(e.substring(i + 1))); } catch (NumberFormatException ignored) { }
+                }
+            }, data -> encodeMap(data.counters)).add()
+            .append(new KeyedCodec<>("TitleChangedAt", Codec.LONG), (data, v) -> data.titleChangedAt = v != null ? v : 0L,
+                    data -> data.titleChangedAt).add()
             .append(new KeyedCodec<>("MobKills", Codec.STRING), (data, value) -> {
                 data.mobKills = new HashMap<>();
                 if (value != null && !value.isEmpty()) {
@@ -409,6 +443,7 @@ public class PlayerLevelData implements Component<EntityStore> {
             .append(new KeyedCodec<>("Bounty", Codec.LONG), (data, v) -> data.bounty = v, data -> data.bounty).add()
             .append(new KeyedCodec<>("Quests", Codec.STRING), (data, v) -> data.questData = v, data -> data.questData).add()
             .append(new KeyedCodec<>("Cooldowns", Codec.STRING), (data, v) -> data.cooldownData = v, data -> data.cooldownData).add()
+            .append(new KeyedCodec<>("Elixirs", Codec.STRING), (data, v) -> data.elixirs = v != null ? v : "", data -> data.elixirs != null ? data.elixirs : "").add()
             .append(new KeyedCodec<>("DuelStreak", Codec.INTEGER), (data, v) -> data.duelStreak = v, data -> data.duelStreak).add()
             .append(new KeyedCodec<>("DuelBestStreak", Codec.INTEGER), (data, v) -> data.duelBestStreak = v, data -> data.duelBestStreak).add()
             .append(new KeyedCodec<>("SavedEvolutionChoices", Codec.STRING), (data, v) -> data.savedEvolutionChoices = (v != null ? v : ""), data -> (data.savedEvolutionChoices != null ? data.savedEvolutionChoices : "")).add()
@@ -454,6 +489,7 @@ public class PlayerLevelData implements Component<EntityStore> {
         copy.bounty = this.bounty;
         copy.questData = this.questData;
         copy.cooldownData = this.cooldownData;
+        copy.elixirs = this.elixirs;
         copy.duelWins = this.duelWins;
         copy.duelLosses = this.duelLosses;
         copy.duelStreak = this.duelStreak;
@@ -478,6 +514,7 @@ public class PlayerLevelData implements Component<EntityStore> {
         copy.statMultiplier = this.statMultiplier;
         copy.craftBonuses = this.craftBonuses;
         copy.craftBonusKey = this.craftBonusKey;
+        copy.bijouEffects = this.bijouEffects;
         copy.statuts = new HashMap<>();
         for (Map.Entry<String, long[]> e : this.statuts.entrySet()) copy.statuts.put(e.getKey(), e.getValue().clone());
         copy.auraDominationBonus = this.auraDominationBonus;
@@ -504,7 +541,10 @@ public class PlayerLevelData implements Component<EntityStore> {
         copy.savedEvolutionChoices = this.savedEvolutionChoices;
         copy.evolutionRerolls = this.evolutionRerolls;
         copy.evolutionPity = this.evolutionPity;
-        copy.cachedTitleBonus = null;
+        copy.titleRanks = new HashMap<>(this.titleRanks);
+        copy.titleTrials = new HashMap<>(this.titleTrials);
+        copy.counters = new HashMap<>(this.counters);
+        copy.titleChangedAt = this.titleChangedAt;
 
         return copy;
     }
@@ -686,7 +726,8 @@ public class PlayerLevelData implements Component<EntityStore> {
     /** Passifs actifs du joueur et leur rang : ceux de sa classe et ceux appris, sauf ceux qu'il a desactives. */
     public List<ActivePassive> getActivePassiveEntries() {
         migratePassives();
-        String key = classId + "|" + isPK() + "|" + churchRank + "|" + getTalents();   // talents : passifs donnes (2026-12-02)
+        String key = classId + "|" + isPK() + "|" + churchRank + "|" + getTalents()   // talents : passifs donnes (2026-12-02)
+                + "|" + currentTitle + "#" + getTitleRank(currentTitle);                // passif du titre equipe (2026-12-20)
         List<ActivePassive> cached = activeCache;
         if (cached != null && key.equals(activeCacheKey)) return cached;
 
@@ -712,6 +753,12 @@ public class PlayerLevelData implements Component<EntityStore> {
             if (p.isDivine()) continue;
             Integer cur = ranks.get(p);
             ranks.put(p, p.clamp(cur == null ? e.getValue() : cur + e.getValue()));
+        }
+        // Titre equipe (refonte des titres, 2026-12-20) : son passif au rang du titre, ou +1 rang s'il est deja possede
+        PassiveSkill tp = com.eldanior.system.titles.TitleBonuses.passive(this);
+        if (tp != null && !tp.isDivine()) {
+            Integer cur = ranks.get(tp);
+            ranks.put(tp, tp.clamp(cur == null ? com.eldanior.system.titles.TitleBonuses.passiveRank(this) : cur + 1));
         }
         List<ActivePassive> out = new ArrayList<>();
         List<PassiveSkill> skills = new ArrayList<>();
@@ -886,10 +933,11 @@ public class PlayerLevelData implements Component<EntityStore> {
     public void setQuestData(String v) { this.questData = v; }
     public String getCooldownData() { return cooldownData; }
     public void setCooldownData(String v) { this.cooldownData = v; }
+    public String getElixirs() { return elixirs; }
+    public void setElixirs(String v) { this.elixirs = v != null ? v : ""; }
     public long getBounty() { return bounty; }
     public void addBounty(long amount) { this.bounty += amount; }
     public long collectBounty() { long b = bounty; bounty = 0; return b; }
-    public void setLastPvPKillTime(long t) { this.lastPvPKillTime = t; }
 
     public void addPlayerKill() {
         if (this.playerKills < Integer.MAX_VALUE) this.playerKills++;
@@ -919,12 +967,12 @@ public class PlayerLevelData implements Component<EntityStore> {
 
     // ================= GETTERS (TOTAUX AVEC BONUS DE CLASSE + TITRE) =================
     // statMultiplier : x2 pendant la rune Arkies Domini (2026-11-17), 1 sinon
-    public int getTotalStrength() { return boosted(strength + getClassBonusStr() + getTitleBonusStr()); }
-    public int getTotalEndurance() { return boosted(endurance + getClassBonusEnd() + getTitleBonusEnd()); }
-    public int getTotalAgility() { return boosted(agility + getClassBonusAgl() + getTitleBonusAgl()); }
-    public int getTotalVitality() { return boosted(vitality + getClassBonusVit() + getTitleBonusVit()); }
-    public int getTotalIntelligence() { return boosted(intelligence + getClassBonusInt() + getTitleBonusInt()); }
-    public int getTotalLuck() { return boosted(luck + getClassBonusLck() + getTitleBonusLck()); }
+    public int getTotalStrength() { return boosted(strength + getClassBonusStr() + com.eldanior.system.titles.TitleBonuses.stat(this, 0)); }
+    public int getTotalEndurance() { return boosted(endurance + getClassBonusEnd() + com.eldanior.system.titles.TitleBonuses.stat(this, 3)); }
+    public int getTotalAgility() { return boosted(agility + getClassBonusAgl() + com.eldanior.system.titles.TitleBonuses.stat(this, 4)); }
+    public int getTotalVitality() { return boosted(vitality + getClassBonusVit() + com.eldanior.system.titles.TitleBonuses.stat(this, 1)); }
+    public int getTotalIntelligence() { return boosted(intelligence + getClassBonusInt() + com.eldanior.system.titles.TitleBonuses.stat(this, 2)); }
+    public int getTotalLuck() { return boosted(luck + getClassBonusLck() + com.eldanior.system.titles.TitleBonuses.stat(this, 5)); }
 
     /** Applique le multiplicateur temporaire des caracteristiques. */
     public int boosted(int points) { return statMultiplier == 1f ? points : Math.round(points * statMultiplier); }
@@ -959,39 +1007,14 @@ public class PlayerLevelData implements Component<EntityStore> {
         return model != null ? model.getBonusLck() : 0;
     }
 
-    // Utilitaires internes pour recuperer le bonus CUMULE de TOUS les titres debloqués (avec cache)
-    private TitleBonus getTitleBonus() {
-        if (cachedTitleBonus != null) return cachedTitleBonus;
-        if (unlockedTitles == null || unlockedTitles.isEmpty()) return TitleBonus.NONE;
-        int str = 0, vit = 0, intel = 0, end = 0, agl = 0, lck = 0;
-        for (String titleId : unlockedTitles) {
-            TitleModel title = TitleManager.get(titleId);
-            if (title != null) {
-                TitleBonus b = title.getBonus();
-                str += b.strength();
-                vit += b.vitality();
-                intel += b.intelligence();
-                end += b.endurance();
-                agl += b.agility();
-                lck += b.luck();
-            }
-        }
-        cachedTitleBonus = new TitleBonus(str, vit, intel, end, agl, lck);
-        return cachedTitleBonus;
-    }
-    private int getTitleBonusStr() { return getTitleBonus().strength(); }
-    private int getTitleBonusVit() { return getTitleBonus().vitality(); }
-    private int getTitleBonusInt() { return getTitleBonus().intelligence(); }
-    private int getTitleBonusEnd() { return getTitleBonus().endurance(); }
-    private int getTitleBonusAgl() { return getTitleBonus().agility(); }
-    private int getTitleBonusLck() { return getTitleBonus().luck(); }
-
     public UUID getLastVictimUUID() { return lastVictimUUID; }
     public float getAuraPhysicalBonus() { return auraPhysicalBonus; }
     public void setAuraPhysicalBonus(float auraPhysicalBonus) { this.auraPhysicalBonus = auraPhysicalBonus; }
     public float[] getCraftBonuses() { return craftBonuses; }
     public String getCraftBonusKey() { return craftBonusKey; }
     public void setCraftBonuses(float[] bonuses, String key) { this.craftBonuses = bonuses; this.craftBonusKey = key; }
+    public com.eldanior.system.bijoux.BijouCatalog.Effects getBijouEffects() { return bijouEffects; }
+    public void setBijouEffects(com.eldanior.system.bijoux.BijouCatalog.Effects fx) { this.bijouEffects = fx; }
     /** Statuts actifs (id -> {fin en ms, cumuls}) : modifie en place par le package statuts. */
     public Map<String, long[]> getStatuts() { return statuts; }
     public float getAuraDominationBonus() { return auraDominationBonus; }
@@ -1040,7 +1063,48 @@ public class PlayerLevelData implements Component<EntityStore> {
     public int getEvolutionPity() { return evolutionPity; }
     public void setEvolutionPity(int pity) { this.evolutionPity = Math.max(0, pity); }
 
-    public void setCurrentTitle(String title) { this.currentTitle = title; }
+    public void setCurrentTitle(String title) { this.currentTitle = title != null ? title : ""; this.titleCacheKey = null; }
+
+    // ---- Titres a rangs, epreuves, compteurs (refonte du 2026-12-20) ----
+    /** Rang atteint d'un titre obtenu (1 par defaut), 0 s'il n'est pas obtenu. */
+    public int getTitleRank(String titleId) {
+        if (titleId == null || unlockedTitles == null || !unlockedTitles.contains(titleId)) return 0;
+        return Math.max(1, titleRanks.getOrDefault(titleId, 1));
+    }
+    /** Pose le rang d'un titre : 0 le retire (et le desequipe), sinon l'ajoute aux titres obtenus. */
+    public void setTitleRank(String titleId, int rank) {
+        if (rank <= 0) { removeTitle(titleId); return; }
+        addTitle(titleId);
+        titleRanks.put(titleId, rank);
+        titleTrials.remove(titleId);
+        titleCacheKey = null;
+    }
+    public Map<String, String> getTitleTrials() { return titleTrials; }
+    public Map<String, Long> getCounters() { return counters; }
+    public long getTitleChangedAt() { return titleChangedAt; }
+    public void setTitleChangedAt(long t) { this.titleChangedAt = t; }
+    public Object getTitleCache(String key) { return key.equals(titleCacheKey) ? titleCache : null; }
+    public void setTitleCache(String key, Object cache) { this.titleCacheKey = key; this.titleCache = cache; }
+
+    private static Map<String, Integer> decodeIntMap(String v) {
+        Map<String, Integer> out = new HashMap<>();
+        if (v == null || v.isEmpty()) return out;
+        for (String e : v.split(";")) {
+            int i = e.lastIndexOf('=');
+            if (i <= 0) continue;
+            try { out.put(e.substring(0, i), Integer.parseInt(e.substring(i + 1))); } catch (NumberFormatException ignored) { }
+        }
+        return out;
+    }
+
+    private static String encodeMap(Map<String, ? extends Number> m) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, ? extends Number> e : m.entrySet()) {
+            if (sb.length() > 0) sb.append(';');
+            sb.append(e.getKey()).append('=').append(e.getValue());
+        }
+        return sb.toString();
+    }
     public void setGuildRank(String guildRank) { this.guildRank = guildRank; }
     public void setNobilityRank(String rank) { this.nobilityRank = rank; }
     public void setNobleFamilyId(String id) { this.nobleFamilyId = id; }
@@ -1072,7 +1136,7 @@ public class PlayerLevelData implements Component<EntityStore> {
         if (this.unlockedTitles == null) this.unlockedTitles = new ArrayList<>();
         if (!this.unlockedTitles.contains(title)) {
             this.unlockedTitles.add(title);
-            this.cachedTitleBonus = null;
+            this.titleCacheKey = null;
         }
     }
 
@@ -1080,18 +1144,22 @@ public class PlayerLevelData implements Component<EntityStore> {
         if (this.unlockedTitles != null) {
             this.unlockedTitles.remove(titleId);
         }
-        this.cachedTitleBonus = null;
-        // Si le titre retiré était équipé, on repasse sur "novice"
+        this.titleRanks.remove(titleId);
+        this.titleTrials.remove(titleId);
+        this.titleCacheKey = null;
+        // Titre retire alors qu'il etait equipe : plus aucun titre (aucun effet sans titre, refonte du 2026-12-20)
         if (titleId.equals(this.currentTitle)) {
-            this.currentTitle = "novice";
+            this.currentTitle = "";
         }
     }
 
     public void resetTitles() {
         this.unlockedTitles = new ArrayList<>();
         this.unlockedTitles.add("novice");
-        this.currentTitle = "novice";
-        this.cachedTitleBonus = null;
+        this.currentTitle = "";
+        this.titleRanks = new HashMap<>();
+        this.titleTrials = new HashMap<>();
+        this.titleCacheKey = null;
         this.mobKills = new HashMap<>();
         this.chestsDiscovered = 0;
         this.territoriesDiscovered = 0;
@@ -1106,10 +1174,6 @@ public class PlayerLevelData implements Component<EntityStore> {
         this.duelStreak = 0;
         this.duelBestStreak = 0;
         this.bounty = 0;
-    }
-
-    public int getMobKillCount(String mobTypeId) {
-        return mobKills.getOrDefault(mobTypeId.toLowerCase(), 0);
     }
 
     public int getMobKillCountContaining(String keyword) {

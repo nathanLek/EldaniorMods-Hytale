@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Interposition",
+  "spell": "Interposition",
+  "javaClass": "Interposition",
+  "page": "rune_page_interposition",
+  "name": "Rune d'Interposition",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Interposition",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "bond vers l'allie vise (12 blocs) ; 4 s : la moitie des degats qu'il subit vous est transferee.",
+  "description": "Rune commune de combat (Guerrier, Dragon), rune du Protecteur. Vous bondissez auprès de l'allié visé ou du plus proche (12 blocs). Pendant 4 s, la moitié des dégâts qu'il subit vous est transférée. Sans allié, vous gagnez -30 % de dégâts subis 4 s.",
+  "pageDescription": "Un serment de garde du corps, signé de deux noms. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Shield_T2_Impact",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "GuardBash",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "protecteur"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 1,
+      "mobility": 1,
+      "control": 0,
+      "defense": 2,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

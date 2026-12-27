@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PasDeLOmbre",
+  "spell": "PasDeLOmbre",
+  "javaClass": "PasDeLOmbre",
+  "page": "rune_page_pas_de_l_ombre",
+  "name": "Rune du Pas de l'Ombre",
+  "type": "Tenebres",
+  "rarity": "Rare",
+  "emblem": "PasOmbre",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "teleportation dans le dos de l'ennemi vise (15 blocs) : 160, ralenti 2 s, invisible 1 s.",
+  "description": "Rune rare de ténèbres (Assassin, Dragon), rune de l'Ombre Furtive. Vous vous glissez dans l'ombre de l'ennemi visé (15 blocs) et réapparaissez dans son dos : 160 dégâts d'ombre, ralenti 2 s, et vous restez invisible 1 s.",
+  "pageDescription": "Une page qu'on ne voit qu'à contre-jour. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T1_Pounce",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "PounceStabCharging",
+    "release": "PounceStab",
+    "chargeTime": 0.25,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "ombre_furtive"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 3,
+      "control": 1,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

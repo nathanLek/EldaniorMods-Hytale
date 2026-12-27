@@ -83,8 +83,8 @@ public final class Bibliotheque {
             box.getWindows().remove(uuid, window);
             return;
         }
-        EventRegistration<?, ?> change = books.registerChangeEvent(e -> world.execute(() -> refresh(world, x, y, z)));
-        window.registerCloseEvent(e -> {
+        EventRegistration<?, ?> change = books.registerChangeEvent(_ -> world.execute(() -> refresh(world, x, y, z)));
+        window.registerCloseEvent(_ -> {
             box.getWindows().remove(uuid, window);
             change.unregister();
             world.execute(() -> refresh(world, x, y, z));

@@ -42,8 +42,7 @@ public class NpcQuestDetectionSystem extends EntityTickingSystem<EntityStore> {
     // Track les NPC en $Interaction déjà traités
     private static final Map<Integer, Long> activeInteractions = new ConcurrentHashMap<>();
 
-    // Reflection cache
-    private float cleanupTimer = 0;
+    private final com.eldanior.system.util.TickGate cleanup = new com.eldanior.system.util.TickGate(1200);
 
     @Override
     public Query<EntityStore> getQuery() {
@@ -56,15 +55,10 @@ public class NpcQuestDetectionSystem extends EntityTickingSystem<EntityStore> {
                      @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        // Nettoyage mémoire toutes les 60 secondes (seul le premier index incrémente le timer)
-        if (index == 0) {
-            cleanupTimer += dt;
-            if (cleanupTimer > 60f) {
-                cleanupTimer = 0;
-                long now = System.currentTimeMillis();
-                cooldowns.entrySet().removeIf(e -> (now - e.getValue()) > 30000);
-                activeInteractions.entrySet().removeIf(e -> (now - e.getValue()) > 30000);
-            }
+        if (cleanup.dueGlobal()) {                                     // nettoyage memoire toutes les 60 s
+            long now = System.currentTimeMillis();
+            cooldowns.entrySet().removeIf(e -> (now - e.getValue()) > 30000);
+            activeInteractions.entrySet().removeIf(e -> (now - e.getValue()) > 30000);
         }
 
         Ref<EntityStore> npcRef = chunk.getReferenceTo(index);

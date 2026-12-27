@@ -1,0 +1,60 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Serenade",
+  "spell": "Serenade",
+  "javaClass": "Serenade",
+  "page": "rune_page_serenade",
+  "name": "Rune de la Sérénade",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Serenade",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "l'ennemi vise (15 blocs) est charme 5 s : il vous oublie et s'en prend a son voisin le plus proche.",
+  "description": "Rune rare de combat (Mage, Dragon), rune du Charmeur. Vous chantez une sérénade à l'ennemi visé (15 blocs) : charmé pendant 5 s, il vous oublie et s'en prend à son voisin le plus proche, qui le lui rend bien.",
+  "pageDescription": "Une rose séchée entre deux couplets. Classes : Barde, Dragon.",
+  "keywords": [
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "charmeur"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 3,
+      "defense": 1,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

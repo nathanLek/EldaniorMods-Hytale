@@ -1,0 +1,122 @@
+{
+  "$Comment": "Rune du Sceau de l'Espace : incantation en etapes (cast.steps), sort(s) Java RuneSpell aux instants des coups. Genere par rune_tool.py, cout : start.",
+  "Type": "StatsCondition",
+  "UseAbilityCost": true,
+  "Failed": "Ability_Cast_Fail",
+  "Next": {
+    "Type": "Parallel",
+    "Interactions": [
+      {
+        "Interactions": [
+          {
+            "Type": "Parallel",
+            "Interactions": [
+              {
+                "Interactions": [
+                  {
+                    "Type": "Simple",
+                    "RunTime": 1.7,
+                    "HorizontalSpeedMultiplier": 0.0,
+                    "Effects": {
+                      "ItemPlayerAnimationsId": "Eldanior_Arts",
+                      "ItemAnimationId": "LamePlantee",
+                      "WaitForAnimationToFinish": false,
+                      "ClearAnimationOnFinish": true
+                    }
+                  }
+                ]
+              },
+              {
+                "Interactions": [
+                  {
+                    "Type": "Simple",
+                    "RunTime": 0.45,
+                    "HorizontalSpeedMultiplier": 0.0,
+                    "Effects": {
+                      "Trails": [
+                        {
+                          "PositionOffset": {
+                            "X": 0.8,
+                            "Y": 0,
+                            "Z": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 90,
+                            "Yaw": 0
+                          },
+                          "TargetNodeName": "Handle",
+                          "TrailId": "Arts_Lame_Azur"
+                        },
+                        {
+                          "PositionOffset": {
+                            "X": 0.8,
+                            "Y": 0,
+                            "Z": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 90,
+                            "Yaw": 0
+                          },
+                          "TargetNodeName": "Handle",
+                          "TrailId": "Sword_Distortion"
+                        }
+                      ],
+                      "Particles": [
+                        {
+                          "SystemId": "Sword_Charged_Trail_Blade",
+                          "TargetNodeName": "Handle",
+                          "Scale": 1.0,
+                          "PositionOffset": {
+                            "X": 0.0,
+                            "Y": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 0,
+                            "Yaw": 0
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "Type": "Simple",
+                    "RunTime": 0.05,
+                    "HorizontalSpeedMultiplier": 0.0,
+                    "Effects": {
+                      "CameraEffect": "Impact_Strong",
+                      "WorldSoundEventId": "SFX_Longsword_Special_Impact"
+                    }
+                  },
+                  {
+                    "Type": "RuneSpell",
+                    "RunTime": 0.05,
+                    "Spell": "SceauEspace"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "TriggerCooldown",
+            "UseAbilityCooldown": true
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "ChangeStat",
+            "UseAbilityCost": true
+          }
+        ]
+      }
+    ]
+  }
+}

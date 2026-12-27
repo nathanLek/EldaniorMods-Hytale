@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ArmeeSauvage",
+  "spell": "ArmeeSauvage",
+  "javaClass": "ArmeeSauvage",
+  "page": "rune_page_armee_sauvage",
+  "name": "Rune de l'Armée Sauvage",
+  "type": "Combat",
+  "rarity": "Legendaire",
+  "emblem": "ArmeeSauvage",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "rugissement : peur 3 s a 12 blocs ; invoque six betes pour 20 s (deux loups, deux tigres, un ours, un crocodile) : 60 par coup chaque seconde (ours 100).",
+  "description": "Rune légendaire de combat (Marchand, Dragon), rune du Roi des Bêtes. D'un rugissement, vous terrorisez les ennemis à 12 blocs (peur 3 s) et levez une armée sauvage pour 20 s : deux loups blancs, deux tigres à dents de sabre, un ours et un crocodile chassent les ennemis à 25 blocs et frappent chaque seconde (60 dégâts, 100 pour l'ours). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Une couronne de bois de cerf et de crocs. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Melee",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "roi_des_betes"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 3,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

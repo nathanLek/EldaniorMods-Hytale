@@ -423,6 +423,28 @@
           "Animation": "NPC/Beast/Rex_Cave/Animations/Fly/Fly_Fast.blockyanim"
         }
       ]
+    },
+    "HurtHeavy": {
+      "Animations": [
+        {
+          "Animation": "NPC/Beast/Rex_Cave/Animations/Damage/Hurt.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.1,
+          "SoundEventId": "SFX_Rex_Hurt"
+        },
+        {
+          "Animation": "NPC/Beast/Rex_Cave/Animations/Damage/Hurt2.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.1,
+          "SoundEventId": "SFX_Rex_Hurt"
+        },
+        {
+          "Animation": "NPC/Beast/Rex_Cave/Animations/Damage/Hurt3.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.1,
+          "SoundEventId": "SFX_Rex_Hurt"
+        }
+      ]
     }
   },
   "Icon": "Icons/ModelsGenerated/Rex_Cave.png",

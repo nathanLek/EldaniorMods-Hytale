@@ -7,7 +7,6 @@ import com.eldanior.system.gui.tabs.AdminTab;
 import com.eldanior.system.gui.tabs.TerritoiresTab;
 import com.eldanior.system.guild.Guild;
 import com.eldanior.system.guild.GuildManager;
-import com.eldanior.system.hologram.HologramManager;
 import com.eldanior.system.territory.ParcelData;
 import com.eldanior.system.territory.ParcelManager;
 import com.eldanior.system.territory.ParcelType;
@@ -40,28 +39,29 @@ import java.util.List;
 import com.eldanior.system.util.Players;
 
 /**
- * Fenetre d'administration (/es admin, admins seulement), refaite le 2026-11-19 a la demande de l'utilisateur : « le meme
- * design que la fenetre de l'intendant ». Elle reprend la coquille Intendant/Intendant.ui (habillage Chapitres) : categories
- * en haut a droite, replique, 4 tuiles, grille de 12 cartes cliquables, et a gauche la fiche de la carte choisie (faits,
- * texte, champs, gestes ; les gestes destructeurs en rouge, a confirmer d'un second clic dans les 6 s).
+ * Fenetre d'administration (/es admin, admins seulement). v2 du 2026-12-26 : fenetre a elle (Admin/Admin.ui, genere par
+ * scripts/admin/gen_admin_ui.py) dans le style du menu systeme ; elle reprenait avant la coquille de l'intendant.
+ * Categories a gauche ; au milieu 4 chiffres, sous-vues (pastilles), recherche et cartes qui defilent (plus de pages) ; a
+ * droite la fiche de la carte choisie (faits, texte, champs, gestes ; les gestes destructeurs en rouge, a confirmer d'un
+ * second clic dans les 6 s).
  *
  * Categories : Tableau (etat du serveur), Joueurs (profil, puis « Gerer » : une carte par geste), Monde (domaines et biens),
- * Economie (argent en circulation, guildes, familles), Hologrammes, Donnees (remises a zero).
- * Les gestes sur un joueur passent par AdminTab (memes regles que l'ancienne fenetre).
+ * Economie (argent en circulation, guildes, familles), Failles, Competences, Donnees (remises a zero).
+ * Les gestes sur un joueur passent par AdminTab, sur le thread du monde du joueur (AdminPlayers, onTarget).
  */
 public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
 
-    static final int CATS = 9, CARDS = 12, NOTES = 10, ACTIONS = 6, FACTS = 8;
+    static final int CATS = 7, CHIPS = 5, CARDS = 160, NOTES = 12, ACTIONS = 6, FACTS = 8;
     private static final String C_GREEN = "#00e7b6", C_RED = "#e0574a", C_GOLD = "#f2c45e", C_BLUE = "#6fa8e8", C_GREY = "#56677a",
             C_VIOLET = "#b47be8", C_ORANGE = "#e8a050";
     private static final long ARM_MS = 6_000, WEEK_MS = 7L * 24 * 3600 * 1000;
-    private static final String[][] CLASSES = {{"warrior", "Guerrier"}, {"mage", "Mage"}, {"archer", "Archer"}, {"assassin", "Assassin"}, {"dragon", "Dragon"}};
+    private static final String[][] CLASSES = {{"warrior", "Guerrier"}, {"mage", "Mage"}, {"archer", "Archer"}, {"assassin", "Assassin"}, {"merchant", "Marchand"}, {"dragon", "Dragon"}};
     private static final String[] NOBILITY = {"CHEVALIER", "BARON", "COMTE", "DUC", "MARQUIS", "ROI"};
     private static final String[] CHURCH = {"PRETRE", "ARCHEVEQUE", "CARDINAL", "PAPE"};
 
     enum Cat {
-        TABLEAU("Tableau", "Eldanior_Tableau_Classement"), JOUEURS("Joueurs", "Eldanior_Mannequin_Dojo"), MONDE("Monde", "Eldanior_Borne_Territoire"),
-        ECONOMIE("Économie", "Elda_Gold_Coins"), HOLOGRAMMES("Hologrammes", "Deco_Scroll"), FAILLES("Failles", "Eldanior_Faille_Scellee_E"),
+        TABLEAU("Tableau", "Eldanior_Tableau_Classement"), JOUEURS("Joueurs", "Eldanior_Mannequin_Dojo"), MONDE("Monde", "Eldanior_Borne_Ville"),
+        ECONOMIE("Économie", "Elda_Gold_Coins"), FAILLES("Failles", "Eldanior_Faille_Scellee_E"),
         COMPETENCES("Compétences", "skill_page_deep_slash"), DONNEES("Données", "Eldanior_Tome_01");
 
         final String label, icon;
@@ -87,11 +87,23 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         Detail note(String n) { if (n != null && notes.size() < NOTES) notes.add(n); return this; }
     }
 
-    record View(String section, String footer, String empty, List<Card> cards, List<Stat> stats, Detail intro) {}
+    /** Sous-vue (pastille au-dessus des cartes) : cle « nav:... » traitee par navigate. */
+    record Chip(String label, String key, boolean on) {}
+    record View(String section, String empty, List<Card> cards, List<Stat> stats, Detail intro, List<Chip> chips) {
+        View(String section, String empty, List<Card> cards, List<Stat> stats, Detail intro) {
+            this(section, empty, cards, stats, intro, List.of());
+        }
+    }
 
     private Cat cat = Cat.TABLEAU;
-    private int page;
-    private String selected, status, statusColor = C_GREEN, armed;
+    /** Recherche dans les cartes de la vue (nom et description, sans accents ni majuscules). */
+    private String search = "";
+    /** Dernieres valeurs envoyees au client (gui/DiffUi) : seul ce qui change part. */
+    private final java.util.Map<String, Object> sent = new java.util.HashMap<>();
+    private boolean clearSearch;
+    private String selected, armed;
+    /** Message du dernier geste (ecrit aussi depuis le monde du joueur vise : elsewhere). */
+    private volatile String status, statusColor = C_GREEN;
     /** Un geste a ferme l'ecran (premiere connexion sur soi-meme) : ne plus lui envoyer de mise a jour. */
     private boolean closedByAct;
     private long armedAt;
@@ -101,6 +113,9 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     /** Vue de la categorie Competences (passifs, metiers, effets de statut : AdminCompetences). */
     private AdminCompetences.Mode skMode = AdminCompetences.Mode.PASSIFS;
     private List<Card> lastCards = List.of();
+    private List<Chip> lastChips = List.of();
+    /** Economie : tout, guildes ou maisons. */
+    private String wealth = "ALL";
     /** Joueur gere (Joueurs : la grille montre ses gestes) ; null : liste des joueurs. */
     private String managed;
     /** Monde : biens (parcelles, logements, fermes...) au lieu des domaines. */
@@ -116,24 +131,49 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, @Nonnull Store<EntityStore> store) {
-        ui.append("Intendant/Intendant.ui");
+        ui.append("Admin/Admin.ui");
         if (!admin(ref, store)) return;
-        for (int i = 0; i < CATS; i++)
-            events.addEventBinding(CustomUIEventBindingType.Activating, "#IntCat" + i, EventData.of("Action", "cat").append("Index", String.valueOf(i)), false);
-        for (int i = 0; i < CARDS; i++)
-            events.addEventBinding(CustomUIEventBindingType.Activating, "#IntCard" + i, EventData.of("Action", "card").append("Index", String.valueOf(i)), false);
+        for (int i = 0; i < CATS; i++) bind(events, "#AdCat" + i, "cat", i);
+        for (int i = 0; i < CHIPS; i++) bind(events, "#AdChip" + i, "chip", i);
+        for (int i = 0; i < CARDS; i++) bind(events, "#AdCard" + i, "card", i);
         for (int i = 0; i < ACTIONS; i++)
-            for (String id : new String[]{"#IntAct" + i, "#IntActD" + i})
+            for (String id : new String[]{"#AdAct" + i, "#AdActD" + i})
                 events.addEventBinding(CustomUIEventBindingType.Activating, id, EventData.of("Action", "act").append("Index", String.valueOf(i))
-                        .append("@N0", "#IntInput0.Value").append("@N1", "#IntInput1.Value")
-                        .append("@N2", "#IntInput4.Value").append("@T0", "#IntInput2.Value").append("@T1", "#IntInput3.Value"), false);
-        events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#IntInput0", EventData.of("Action", "n0").append("@N0", "#IntInput0.Value"), false);
-        events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#IntInput1", EventData.of("Action", "n1").append("@N1", "#IntInput1.Value"), false);
-        events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#IntInput4", EventData.of("Action", "n2").append("@N2", "#IntInput4.Value"), false);
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#IntPrev", EventData.of("Action", "prev"), false);
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#IntNext", EventData.of("Action", "next"), false);
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#IntClose", EventData.of("Action", "close"), false);
+                        .append("@N0", "#AdInput0.Value").append("@N1", "#AdInput1.Value")
+                        .append("@N2", "#AdInput4.Value").append("@T0", "#AdInput2.Value").append("@T1", "#AdInput3.Value"), false);
+        events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#AdSearch", EventData.of("Action", "search").append("@Search", "#AdSearch.Value"), false);
+        events.addEventBinding(CustomUIEventBindingType.Activating, "#AdClose", EventData.of("Action", "close"), false);
+        sent.clear();                                                                 // fenetre neuve : tout est a envoyer
+        AdminPlayers.refresh(() -> later(null));
+        fill(new DiffUi(sent, ui), ref, store);
+    }
+
+    private static void bind(UIEventBuilder events, String id, String action, int index) {
+        events.addEventBinding(CustomUIEventBindingType.Activating, id, EventData.of("Action", action).append("Index", String.valueOf(index)), false);
+    }
+
+    /**
+     * Met la fenetre a jour depuis un autre thread (donnees d'un autre monde relevees, geste fait la-bas). Rien si elle a ete
+     * fermee ou remplacee : une mise a jour visant une fenetre absente deconnecte le client.
+     */
+    private void later(Runnable before) {
+        AdminPlayers.post(AdminPlayers.world(playerRef), () -> {
+            try {
+                Ref<EntityStore> ref = playerRef.getReference();
+                if (ref == null || !ref.isValid() || !AdminPlayers.local(playerRef)) return;
+                Store<EntityStore> store = ref.getStore();
+                Player p = store.getComponent(ref, Player.getComponentType());
+                if (p == null || p.getPageManager().getCustomPage() != this) return;
+                if (before != null) before.run();
+                refresh(ref, store);
+            } catch (Exception e) { EldaniorLogger.error("[Admin] mise a jour", e); }
+        });
+    }
+
+    private void refresh(Ref<EntityStore> ref, Store<EntityStore> store) {
+        DiffUi ui = new DiffUi(sent, new UICommandBuilder());
         fill(ui, ref, store);
+        sendUpdate(ui.out());
     }
 
     private static boolean admin(Ref<EntityStore> ref, Store<EntityStore> store) {
@@ -143,19 +183,23 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
 
     // ==================== AFFICHAGE ====================
 
-    private void fill(UICommandBuilder ui, Ref<EntityStore> ref, Store<EntityStore> store) {
+    private void fill(DiffUi ui, Ref<EntityStore> ref, Store<EntityStore> store) {
         Cat[] cs = Cat.values();
         for (int i = 0; i < CATS; i++) {
             boolean shown = i < cs.length;
-            ui.set("#IntCat" + i + ".Visible", shown);
+            ui.set("#AdCat" + i + ".Visible", shown);
             if (!shown) continue;
             boolean on = cs[i] == cat;
             String icon = item(cs[i].icon);
-            if (icon != null) ui.set("#IntCatIcon" + i + ".ItemId", icon);
-            ui.set("#IntCatLabel" + i + ".Text", cs[i].label);
-            ui.set("#IntCatLabel" + i + ".Style.TextColor", on ? C_GOLD : "#96a9be");
-            ui.set("#IntCatGlow" + i + ".Visible", on);
-            ui.set("#IntCatOn" + i + ".Visible", on);
+            if (icon != null) ui.set("#AdCatIcon" + i + ".ItemId", icon);
+            ui.set("#AdCatLabel" + i + ".Text", cs[i].label);
+            ui.set("#AdCatLabel" + i + ".Style.TextColor", on ? C_GOLD : "#b9c3d4");
+            ui.set("#AdCatCount" + i + ".Text", count(cs[i]));
+            ui.set("#AdCatOn" + i + ".Visible", on);
+        }
+        if (clearSearch) {                                                            // la frappe du joueur n'est pas connue de DiffUi
+            ui.out().set("#AdSearch.Value", "");
+            clearSearch = false;
         }
 
         View v = switch (cat) {
@@ -163,127 +207,154 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             case JOUEURS -> managed != null ? manageView(managed) : joueurs();
             case MONDE -> monde();
             case ECONOMIE -> economie();
-            case HOLOGRAMMES -> hologrammes();
             case FAILLES -> failles();
             case COMPETENCES -> AdminCompetences.view(skMode);
             case DONNEES -> donnees();
         };
-        lastCards = v.cards();
+        lastChips = v.chips();
+        for (int i = 0; i < CHIPS; i++) {
+            Chip c = i < lastChips.size() ? lastChips.get(i) : null;
+            ui.set("#AdChip" + i + ".Visible", c != null && !c.on());
+            ui.set("#AdChipOn" + i + ".Visible", c != null && c.on());
+            if (c != null) ui.set((c.on() ? "#AdChipOn" : "#AdChip") + i + ".Text", c.label());
+        }
 
-        ui.set("#IntQuote.Text", "« " + quote() + " »");
+        ui.set("#AdQuote.Text", quote());
         for (int i = 0; i < 4; i++) {
             boolean shown = i < v.stats().size();
-            ui.set("#IntStat" + i + ".Visible", shown);
+            ui.set("#AdStat" + i + ".Visible", shown);
             if (!shown) continue;
-            ui.set("#IntStatV" + i + ".Text", v.stats().get(i).value());
-            ui.set("#IntStatL" + i + ".Text", v.stats().get(i).label());
+            ui.set("#AdStatV" + i + ".Text", v.stats().get(i).value());
+            ui.set("#AdStatL" + i + ".Text", v.stats().get(i).label());
         }
-        ui.set("#IntSection.Text", v.section());
-        ui.set("#IntFooter.Text", v.footer() != null ? v.footer() : "");
+        ui.set("#AdSection.Text", v.section());
 
-        int pages = Math.max(1, (v.cards().size() + CARDS - 1) / CARDS);
-        page = Math.clamp(page, 0, pages - 1);
+        String q = norm(search);
+        lastCards = q.isEmpty() ? v.cards() : v.cards().stream().filter(c -> norm(c.name() + " " + c.meta() + " " + c.value()).contains(q)).toList();
         for (int i = 0; i < CARDS; i++) {
-            int n = page * CARDS + i;
-            boolean shown = n < v.cards().size();
-            ui.set("#IntCard" + i + ".Visible", shown);
+            boolean shown = i < lastCards.size();
+            if (i % 2 == 0) ui.set("#AdRow" + i / 2 + ".Visible", shown);
+            ui.set("#AdCard" + i + ".Visible", shown);
             if (!shown) continue;
-            Card c = v.cards().get(n);
+            Card c = lastCards.get(i);
             boolean hasIcon = c.icon() != null && item(c.icon()) != null;
-            ui.set("#IntCardIcon" + i + ".Visible", hasIcon);
-            if (hasIcon) ui.set("#IntCardIcon" + i + ".ItemId", c.icon());
-            ui.set("#IntCardMark" + i + ".Visible", !hasIcon);
-            ui.set("#IntCardMark" + i + ".Text", c.mark() != null ? c.mark() : "+");
-            ui.set("#IntCardName" + i + ".Text", c.name());
-            ui.set("#IntCardValue" + i + ".Text", c.value() != null ? c.value() : "");
-            ui.set("#IntCardValue" + i + ".Style.TextColor", c.bar() != null && !C_GREY.equals(c.bar()) ? c.bar() : "#e8d9b0");
-            ui.set("#IntCardMeta" + i + ".Text", c.meta() != null ? c.meta() : "");
-            ui.set("#IntCardBar" + i + ".Background", c.bar() != null ? c.bar() : C_GREY);
-            ui.set("#IntCardSel" + i + ".Visible", c.key().equals(selected));
+            ui.set("#AdCardIcon" + i + ".Visible", hasIcon);
+            if (hasIcon) ui.set("#AdCardIcon" + i + ".ItemId", c.icon());
+            ui.set("#AdCardMark" + i + ".Visible", !hasIcon);
+            ui.set("#AdCardMark" + i + ".Text", c.mark() != null ? c.mark() : "+");
+            ui.set("#AdCardName" + i + ".Text", c.name());
+            ui.set("#AdCardValue" + i + ".Text", c.value() != null ? c.value() : "");
+            ui.set("#AdCardValue" + i + ".Style.TextColor", c.bar() != null && !C_GREY.equals(c.bar()) ? c.bar() : "#e8d9b0");
+            ui.set("#AdCardMeta" + i + ".Text", c.meta() != null ? c.meta() : "");
+            ui.set("#AdCardBar" + i + ".Background", c.bar() != null ? c.bar() : C_GREY);
+            ui.set("#AdCardSel" + i + ".Visible", c.key().equals(selected));
         }
-        ui.set("#IntEmpty.Visible", v.cards().isEmpty());
-        ui.set("#IntEmpty.Text", v.empty() != null ? v.empty() : "");
-        ui.set("#IntPager.Visible", pages > 1);
-        ui.set("#IntPageLabel.Text", (page + 1) + " / " + pages);
+        int n = lastCards.size(), all = v.cards().size();
+        String found = n > CARDS ? CARDS + " cartes sur " + n + " : précisez la recherche" : !q.isEmpty() && n > 0 ? n + " sur " + all : "";
+        ui.set("#AdCount.Text", found);
+        ui.set("#AdChipRow.Visible", !lastChips.isEmpty() || !found.isEmpty());
+        ui.set("#AdEmpty.Visible", n == 0);
+        ui.set("#AdEmpty.Text", !q.isEmpty() ? "Aucune carte ne correspond à « " + search + " »." : v.empty() != null ? v.empty() : "");
 
         Detail d = null;
-        if (selected != null && v.cards().stream().anyMatch(c -> c.key().equals(selected))) {
+        if (selected != null && v.cards().stream().anyMatch(c -> c.key().equals(selected))) {   // garde la fiche meme si la recherche cache la carte
             try { d = detail(selected, ref, store); } catch (Exception e) { EldaniorLogger.error("[Admin] fiche " + selected, e); }
         } else selected = null;
         if (d == null) d = v.intro();
         showDetail(ui, d);
 
         PlayerRef me = store.getComponent(ref, PlayerRef.getComponentType());
-        ui.set("#IntPurse.Text", "Administration  ·  " + (me != null ? me.getUsername() : "?") + "   ·   "
-                + plural(Universe.get().getPlayers().size(), "joueur connecté", "joueurs connectés") + "   ·   "
-                + plural(ParcelManager.getAll().size(), "zone", "zones"));
-        ui.set("#IntStatus.Text", status != null ? status : "");
-        ui.set("#IntStatus.Style.TextColor", statusColor);
+        ui.set("#AdMe.Text", me != null ? me.getUsername() : "");
+        ui.set("#AdOnline.Text", plural(Universe.get().getPlayers().size(), "joueur connecté", "joueurs connectés"));
+        ui.set("#AdStatusBox.Visible", status != null && !status.isEmpty());
+        ui.set("#AdStatus.Text", status != null ? status : "");
+        ui.set("#AdStatus.Style.TextColor", statusColor);
+        ui.set("#AdStatusBar.Background", statusColor);
     }
 
-    private void showDetail(UICommandBuilder ui, Detail d) {
+    /** Compteur d'une categorie (barre de gauche) ; vide s'il n'apprend rien. */
+    private static String count(Cat c) {
+        return switch (c) {
+            case JOUEURS -> String.valueOf(Universe.get().getPlayers().size());
+            case MONDE -> String.valueOf(ParcelManager.getAll().size());
+            case ECONOMIE -> GuildManager.getAll().isEmpty() ? "" : String.valueOf(GuildManager.getAll().size());
+            case FAILLES -> {
+                long open = com.eldanior.system.failles.FailleManager.all().stream().filter(f -> f.getState() == com.eldanior.system.failles.Faille.State.OUVERTE
+                        || f.getState() == com.eldanior.system.failles.Faille.State.EN_COURS).count();
+                yield open > 0 ? String.valueOf(open) : "";
+            }
+            default -> "";
+        };
+    }
+
+    private static String norm(String s) {
+        return s == null ? "" : java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "")
+                .toLowerCase(java.util.Locale.ROOT).trim();
+    }
+
+    private void showDetail(DiffUi ui, Detail d) {
         boolean icon = d.icon != null && item(d.icon) != null;
-        ui.set("#IntEmblem.Visible", icon);
-        if (icon) ui.set("#IntEmblem.ItemId", d.icon);
-        ui.set("#IntEmblemMark.Visible", !icon);
-        ui.set("#IntEmblemMark.Text", d.mark != null ? d.mark : "");
-        ui.set("#IntKicker.Text", d.kicker != null ? d.kicker : "");
-        ui.set("#IntTitle.Text", d.title != null ? d.title : "");
-        ui.set("#IntTagline.Text", d.tagline != null ? d.tagline : "");
-        ui.set("#IntText.Text", d.text != null ? d.text : "");
+        ui.set("#AdEmblem.Visible", icon);
+        if (icon) ui.set("#AdEmblem.ItemId", d.icon);
+        ui.set("#AdEmblemMark.Visible", !icon);
+        ui.set("#AdEmblemMark.Text", d.mark != null ? d.mark : "");
+        ui.set("#AdKicker.Text", d.kicker != null ? d.kicker : "");
+        ui.set("#AdTitle.Text", d.title != null ? d.title : "");
+        ui.set("#AdTagline.Visible", d.tagline != null && !d.tagline.isEmpty());
+        ui.set("#AdTagline.Text", d.tagline != null ? d.tagline : "");
+        ui.set("#AdText.Visible", d.text != null && !d.text.isEmpty());
+        ui.set("#AdText.Text", d.text != null ? d.text : "");
         for (int i = 0; i < NOTES; i++) {
             boolean shown = i < d.notes.size();
-            ui.set("#IntNote" + i + ".Visible", shown);
-            if (shown) ui.set("#IntNoteText" + i + ".Text", d.notes.get(i));
+            ui.set("#AdNote" + i + ".Visible", shown);
+            if (shown) ui.set("#AdNoteText" + i + ".Text", d.notes.get(i));
         }
         String[] labels = {d.n0, d.n1, d.t0, d.t1, d.n2};
         for (int i = 0; i < 5; i++) {
-            ui.set("#IntField" + i + ".Visible", labels[i] != null);
-            if (labels[i] != null) ui.set("#IntFieldLabel" + i + ".Text", labels[i]);
+            ui.set("#AdField" + i + ".Visible", labels[i] != null);
+            if (labels[i] != null) ui.set("#AdFieldLabel" + i + ".Text", labels[i]);
         }
         if (pushFields) {
-            if (d.v0 != null) { ui.set("#IntInput0.Value", (int) Math.min(Integer.MAX_VALUE, d.v0)); n0 = d.v0; }
-            if (d.v1 != null) { ui.set("#IntInput1.Value", (int) Math.min(Integer.MAX_VALUE, d.v1)); n1 = d.v1; }
-            if (d.v2 != null) { ui.set("#IntInput4.Value", (int) Math.min(Integer.MAX_VALUE, d.v2)); n2 = d.v2; }
-            if (d.t0 != null) { ui.set("#IntInput2.Value", d.s0 != null ? d.s0 : ""); t0 = d.s0 != null ? d.s0 : ""; }
-            if (d.t1 != null) { ui.set("#IntInput3.Value", d.s1 != null ? d.s1 : ""); t1 = d.s1 != null ? d.s1 : ""; }
+            if (d.v0 != null) { ui.out().set("#AdInput0.Value", (int) Math.min(Integer.MAX_VALUE, d.v0)); n0 = d.v0; }
+            if (d.v1 != null) { ui.out().set("#AdInput1.Value", (int) Math.min(Integer.MAX_VALUE, d.v1)); n1 = d.v1; }
+            if (d.v2 != null) { ui.out().set("#AdInput4.Value", (int) Math.min(Integer.MAX_VALUE, d.v2)); n2 = d.v2; }
+            if (d.t0 != null) { ui.out().set("#AdInput2.Value", d.s0 != null ? d.s0 : ""); t0 = d.s0 != null ? d.s0 : ""; }
+            if (d.t1 != null) { ui.out().set("#AdInput3.Value", d.s1 != null ? d.s1 : ""); t1 = d.s1 != null ? d.s1 : ""; }
             pushFields = false;
         }
         for (int i = 0; i < ACTIONS; i++) {
             boolean shown = i < d.btns.size();
             boolean danger = shown && d.btns.get(i).danger();
-            ui.set("#IntAct" + i + ".Visible", shown && !danger);
-            ui.set("#IntActD" + i + ".Visible", danger);
+            ui.set("#AdAct" + i + ".Visible", shown && !danger);
+            ui.set("#AdActD" + i + ".Visible", danger);
             if (shown) {
-                String label = armed(d.btns.get(i).key()) ? "Confirmer : " + d.btns.get(i).label() : d.btns.get(i).label();
-                ui.set("#IntAct" + i + ".Text", label);
-                ui.set("#IntActD" + i + ".Text", label);
+                String label = armed(d.btns.get(i).key()) ? "Cliquez encore pour confirmer" : d.btns.get(i).label();
+                ui.set("#AdAct" + i + ".Text", label);
+                ui.set("#AdActD" + i + ".Text", label);
             }
         }
-        ui.set("#IntActHead.Visible", !d.btns.isEmpty());
         for (int i = 0; i < FACTS; i++) {
             boolean shown = i < d.facts.size();
-            ui.set("#IntFact" + i + ".Visible", shown);
+            ui.set("#AdFact" + i + ".Visible", shown);
             if (!shown) continue;
             String[] f = d.facts.get(i);
-            ui.set("#IntFactK" + i + ".Text", f[0]);
-            ui.set("#IntFactV" + i + ".Text", f[1]);
-            ui.set("#IntFactV" + i + ".Style.TextColor", f[2] != null ? f[2] : "#e8d9b0");
+            ui.set("#AdFactK" + i + ".Text", f[0]);
+            ui.set("#AdFactV" + i + ".Text", f[1]);
+            ui.set("#AdFactV" + i + ".Style.TextColor", f[2] != null ? f[2] : "#e8d9b0");
         }
-        for (int r = 0; r < FACTS / 2; r++) ui.set("#IntFactRow" + r + ".Visible", d.facts.size() > r * 2);
+        for (int r = 0; r < FACTS / 2; r++) ui.set("#AdFactRow" + r + ".Visible", d.facts.size() > r * 2);
     }
 
     private String quote() {
         return switch (cat) {
             case TABLEAU -> "L'état du royaume, d'un coup d'œil. Choisissez une carte pour le détail.";
-            case JOUEURS -> managed != null ? "Chaque carte est un geste sur " + managed + ". Les gestes rouges se confirment d'un second clic."
+            case JOUEURS -> managed != null ? "Un geste par carte. Les boutons rouges demandent un second clic."
                     : "Les joueurs connectés. Désignez-en un, puis « Gérer » pour tous les gestes.";
             case MONDE -> estates ? "Les biens : parcelles, logements, fermes, forêts et mines." : "Les domaines : royaumes, Marquisats, territoires et villes.";
             case ECONOMIE -> "L'argent en circulation, les guildes et les maisons.";
-            case HOLOGRAMMES -> "Les hologrammes posés dans le monde.";
             case FAILLES -> "Les failles-donjons : un donjon par rang (F, E et D), une carte par faille ouverte.";
             case COMPETENCES -> "Les passifs, les métiers et les effets de statut : les donner, les retirer, les essayer.";
-            case DONNEES -> "Remises à zéro : irréversibles. Chaque geste demande un second clic.";
+            case DONNEES -> "Remises à zéro, irréversibles. Chacune demande un second clic.";
         };
     }
 
@@ -305,7 +376,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         if (key.startsWith("g:")) return guildDetail(GuildManager.get(key.substring(2)));
         if (key.startsWith("f:")) return familyDetail(key.substring(2));
         if (key.startsWith("e:")) return economyDetail(key);
-        if (key.startsWith("h:")) return hologramDetail(key.substring(2));
         if (key.startsWith("w:")) return wipeDetail(key.substring(2));
         if (key.startsWith("y:") || key.startsWith("x:")) return failleDetail(key);
         if (key.startsWith("ps:") || key.startsWith("mt:") || key.startsWith("fx:") || key.startsWith("rt:")) return AdminCompetences.detail(key);
@@ -317,12 +387,14 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     private record Census(int online, int pk, int parties, long playerMoney, int[] nobility, int[] church, int levelSum) {}
 
     private static Census census() {
-        int online = 0, pk = 0, parties = 0, levelSum = 0;
+        int online = 0, pk = 0, levelSum = 0;
+        java.util.Set<Object> parties = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         long money = 0;
         int[] nob = new int[NOBILITY.length], ch = new int[CHURCH.length];
         for (PlayerRef pr : Universe.get().getPlayers()) {
             online++;
-            try { if (com.eldanior.system.party.PartyManager.hasParty(pr.getUuid())) parties++; } catch (Exception ignored) { }
+            var party = com.eldanior.system.party.PartyManager.getParty(pr.getUuid());
+            if (party != null) parties.add(party);
             PlayerLevelData d = data(pr);
             if (d == null) continue;
             money += d.getMoney();
@@ -331,7 +403,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             for (int i = 0; i < NOBILITY.length; i++) if (NOBILITY[i].equals(d.getNobilityRank())) nob[i]++;
             for (int i = 0; i < CHURCH.length; i++) if (CHURCH[i].equals(d.getChurchRank())) ch[i]++;
         }
-        return new Census(online, pk, parties / 2, money, nob, ch, levelSum);
+        return new Census(online, pk, parties.size(), money, nob, ch, levelSum);
     }
 
     private static long guildMoney() { long s = 0; for (Guild g : GuildManager.getAll()) s += g.getTreasury(); return s; }
@@ -366,7 +438,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         cards.add(new Card("t:players", "Eldanior_Mannequin_Dojo", "J", "Joueurs",
                 c.pk() + " PK  ·  " + c.parties() + " groupe(s)  ·  " + com.eldanior.system.duel.DuelManager.getActiveDuelCount() + " duel(s) en cours",
                 String.valueOf(c.online()), C_BLUE));
-        cards.add(new Card("t:zones", "Eldanior_Borne_Territoire", "Z", "Territoires",
+        cards.add(new Card("t:zones", "Eldanior_Borne_Ville", "Z", "Territoires",
                 z[ParcelType.KINGDOM.ordinal()] + " royaume(s)  ·  " + (z[ParcelType.GRAND_TERRITORY.ordinal()] + z[ParcelType.TERRITORY.ordinal()])
                         + " territoire(s)  ·  " + z[ParcelType.CITY.ordinal()] + " ville(s)", String.valueOf(ParcelManager.getAll().size()), C_GREEN));
         cards.add(new Card("t:nobility", "Decret_Chevalier", "N", "Noblesse",
@@ -393,14 +465,10 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         cards.add(new Card("t:invasion", null, "!", "Invasion", "Une faille s'ouvre près du domaine où vous êtes, les monstres en sortent un par un.",
                 inv > 0 ? inv + " en cours" : null, C_RED));
         var wb = com.eldanior.system.boards.WorldBosses.current();
-        cards.add(new Card("t:worldboss", "Eldanior_Borne_Territoire", "B", "Boss Mondial",
+        cards.add(new Card("t:worldboss", null, "B", "Boss Mondial",
                 wb == null ? "Annoncer un Boss Mondial : il apparaît au hasard dans le royaume, hors des villes."
                         : wb.getKind().name() + (wb.isAppeared() ? " · apparu en " + wb.coords() : " · dans " + com.eldanior.system.boards.WorldBosses.duration(wb.getSpawnAt() - System.currentTimeMillis())),
                 wb == null ? null : wb.isAppeared() ? "apparu" : "annoncé", C_GOLD));
-        cards.add(new Card("t:map", null, "C", "Carte du royaume",
-                "Tout le royaume chargé sur la carte des joueurs, sans rester près de son personnage.",
-                com.eldanior.system.territory.systems.KingdomMap.enabled() ? "active" : "coupée",
-                com.eldanior.system.territory.systems.KingdomMap.enabled() ? C_GREEN : C_GREY));
         Detail intro = intro("Administration", "Tableau du serveur", "Choisissez une carte pour le détail.", "");
         intro.fact("Joueurs", String.valueOf(c.online()), C_BLUE);
         intro.fact("PK", String.valueOf(c.pk()), c.pk() > 0 ? C_RED : null);
@@ -410,7 +478,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         intro.fact("Pape", pope != null && !pope.isEmpty() ? pope : "aucun");
         intro.fact("Argent", money(total) + " or", C_GOLD);
         intro.fact("Niveau max", String.valueOf(PlayerLevelData.MAX_LEVEL));
-        return new View("Tableau du serveur", "Les chiffres sont relevés à l'ouverture de chaque carte", null, cards,
+        return new View("Tableau du serveur", null, cards,
                 List.of(new Stat(String.valueOf(c.online()), "Joueurs connectés"), new Stat(String.valueOf(ParcelManager.getAll().size()), "Zones"),
                         new Stat(String.valueOf(GuildManager.getAll().size()), "Guildes"), new Stat(money(total) + " or", "Argent en circulation")), intro);
     }
@@ -460,7 +528,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 int[] z = zoneCounts();
                 int pvp = 0;
                 for (ParcelData p : ParcelManager.getAll()) if (p.getType() == ParcelType.CITY && p.isPvpEnabled()) pvp++;
-                d.icon = item("Eldanior_Borne_Territoire"); d.title = "Territoires";
+                d.icon = item("Eldanior_Borne_Ville"); d.title = "Territoires";
                 d.tagline = plural(ParcelManager.getAll().size(), "zone", "zones") + " en tout.";
                 d.fact("Royaumes", String.valueOf(z[ParcelType.KINGDOM.ordinal()]), C_GOLD);
                 d.fact("Marquisats", String.valueOf(z[ParcelType.GRAND_TERRITORY.ordinal()]));
@@ -497,7 +565,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             case "t:families" -> {
                 d.icon = item("Eldanior_Banniere_Famille_Eldanior"); d.title = "Maisons";
                 d.tagline = takenFamilies() + " maison(s) sur " + FamilyManager.getAll().size() + " ont un Patriarche.";
-                d.btn("Voir les maisons", "go:economy");
+                d.btn("Voir les maisons", "go:families");
             }
             case "t:shop" -> {
                 d.icon = item("Eldanior_Tableau_Prime"); d.title = "Commerce";
@@ -551,7 +619,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             }
             case "t:worldboss" -> {
                 var e = com.eldanior.system.boards.WorldBosses.current();
-                d.mark = "B"; d.icon = item("Eldanior_Borne_Territoire"); d.title = "Boss Mondial";
+                d.mark = "B"; d.title = "Boss Mondial";
                 if (e == null) {
                     d.tagline = "Aucun Boss Mondial en cours.";
                     d.text = "Le chat prévient tout le monde (rappels à 10, 5 et 1 min, 30 et 10 s). À l'heure dite, l'alerte donne ses coordonnées "
@@ -576,45 +644,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                     d.danger("Retirer le Boss Mondial", "wbstop");
                 }
             }
-            case "t:map" -> {
-                boolean on = com.eldanior.system.territory.systems.KingdomMap.enabled();
-                Player admin = store.getComponent(ref, Player.getComponentType());
-                long chunks = com.eldanior.system.territory.systems.KingdomMap.chunks(admin != null ? admin.getWorld() : null);
-                d.mark = "C"; d.title = "Carte du royaume";
-                d.tagline = on ? "Active : " + com.eldanior.system.territory.systems.KingdomMap.scale() + " pixel par bloc" : "Coupée : la carte suit le joueur (jeu de base).";
-                long[] prog = com.eldanior.system.territory.systems.KingdomMap.progress();
-                if (on && prog[1] > 0) {
-                    d.fact("Royaume dessiné", money(prog[0]) + " / " + money(prog[1]) + " chunks", prog[0] >= prog[1] ? C_GREEN : C_ORANGE);
-                    d.fact("Préparation", prog[2] == 1 ? "en cours" : prog[0] >= prog[1] ? "terminée" : "en attente", prog[2] == 1 ? C_ORANGE : null);
-                }
-                d.text = "Active, la carte de chaque joueur couvre TOUT le royaume (" + money(chunks) + " chunks), se remplit en spirale depuis "
-                        + "lui, ne s'efface jamais quand il s'éloigne, et se dézoome assez pour voir le royaume entier. Chaque image est gardée "
-                        + "sur le disque du serveur : reconnexion et retour quasi instantanés.";
-                d.note("Le serveur prépare tout le royaume en tâche de fond (une seule fois : chunks jamais visités générés et sauvegardés). "
-                        + "Une fois prêt, chaque joueur reçoit à son arrivée la carte entière d'un bloc, du plus proche au plus loin.");
-                d.note("Hors du royaume, seuls les lieux visités sont gardés.");
-                d.note("Les lieux jamais visités sont d'abord une ESQUISSE tirée du générateur de monde (relief, couleurs des biomes, eau), "
-                        + "calculée en quelques minutes pour tout le royaume sans créer de chunk ; la vraie image (arbres, constructions) "
-                        + "la remplace dès qu'un joueur passe à proximité.");
-                int rec = com.eldanior.system.territory.systems.KingdomMap.recommended(chunks);
-                d.note("Finesse : 3 px/bloc = carte du jeu. Pour ce royaume (" + money(chunks) + " chunks), conseillé : "
-                        + com.eldanior.system.territory.systems.KingdomMap.SCALES[rec] + " px/bloc (à 3 px/bloc, 100 000 chunks pèsent près d'1 Go d'images).");
-                String[] labels = {"Activer (carte du jeu, 3 px/bloc)", "Activer (1 px par bloc, plus léger)", "Activer (0,5 px par bloc, très léger)"};
-                for (int i = 0; i < labels.length; i++) d.btn(labels[i] + (i == rec ? " — conseillé" : ""), "map:on:" + i);
-                if (on) d.danger("Couper la carte du royaume", "map:off");
-                // Carte du monde peinte (2026-12-13) : terrain des Marquisats exporte pour scripts/carte_monde/gen_carte_monde.py
-                long[] ep = com.eldanior.system.territory.systems.WorldMapExport.progress();
-                if (com.eldanior.system.territory.systems.WorldMapExport.running())
-                    d.fact("Export du terrain", (ep[1] > 0 ? ep[0] * 100 / ep[1] : 0) + " %", C_ORANGE);
-                else if (!com.eldanior.system.territory.systems.WorldMapExport.last().isEmpty())
-                    d.fact("Dernier export", com.eldanior.system.territory.systems.WorldMapExport.last(),
-                            com.eldanior.system.territory.systems.WorldMapExport.last().startsWith("Échec") ? C_RED : C_GREEN);
-                d.note("Carte du monde peinte : « Exporter le terrain » lit le relief, l'eau et les biomes autour des Marquisats "
-                        + "(sans créer de chunk) et les range dans le dossier du mod (eldanior_data/carte_monde). Le script "
-                        + "scripts/carte_monde/gen_carte_monde.py les peint ensuite en image. À refaire si un Marquisat change.");
-                if (!com.eldanior.system.territory.systems.WorldMapExport.running())
-                    d.btn("Exporter le terrain (carte du monde peinte)", "map:export");
-            }
             default -> { return null; }
         }
         return d;
@@ -633,14 +662,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         return name == null ? null : Universe.get().getPlayerByUsername(name, NameMatching.EXACT_IGNORE_CASE);
     }
 
-    private static PlayerLevelData data(PlayerRef pr) {
-        try {
-            var r = pr != null ? pr.getReference() : null;
-            return r != null ? r.getStore().getComponent(r, EldaniorSystem.get().getPlayerLevelDataType()) : null;
-        } catch (Exception e) {
-            return null;
-        }
-    }
+    private static PlayerLevelData data(PlayerRef pr) { return AdminPlayers.data(pr); }
 
     private static String rankName(String id) {
         NobilityRank r = NobilityRank.fromString(id);
@@ -660,7 +682,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         for (PlayerRef pr : players) {
             PlayerLevelData d = data(pr);
             String name = pr.getUsername();
-            String meta = d == null ? "Données indisponibles." : "Niveau " + d.getLevel() + "  ·  " + d.getPlayerClass() + "\n" + rankName(d.getNobilityRank())
+            String meta = d == null ? "Dans un autre monde, lecture en cours." : "Niveau " + d.getLevel() + "  ·  " + d.getPlayerClass() + "\n" + rankName(d.getNobilityRank())
                     + "  ·  " + churchName(d.getChurchRank()) + "  ·  K/D " + d.getPlayerKills() + "/" + d.getPlayerDeaths();
             cards.add(new Card("p:" + name, null, name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase(), name + (d != null && d.isPK() ? "  (PK)" : ""), meta,
                     d != null ? money(d.getMoney()) + " or" : null, d != null && d.isPK() ? C_RED : C_BLUE));
@@ -668,7 +690,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         Detail intro = intro("Administration", "Joueurs", plural(players.size(), "joueur connecté", "joueurs connectés") + ".",
                 "Désignez un joueur : son profil s'affiche ici. « Gérer » ouvre tous les gestes (expérience, niveau, or, classe, noblesse, Église, PK, "
                         + "titres, remise à zéro).");
-        return new View("Joueurs connectés", "Désignez un joueur, puis « Gérer »", "Personne n'est connecté.", cards,
+        return new View("Joueurs connectés", "Personne n'est connecté.", cards,
                 List.of(new Stat(String.valueOf(c.online()), "Connectés"), new Stat(String.valueOf(c.pk()), "PK"),
                         new Stat(c.online() > 0 ? String.valueOf(c.levelSum() / c.online()) : "—", "Niveau moyen"),
                         new Stat(money(c.playerMoney()) + " or", "Or des joueurs")), intro);
@@ -683,7 +705,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         out.kicker = "Joueur";
         out.title = name;
         if (pr == null || d == null) {
-            out.tagline = "Hors ligne.";
+            out.tagline = pr == null ? "Hors ligne." : "Données en cours de lecture (autre monde).";
             return out;
         }
         out.tagline = "Niveau " + d.getLevel() + "  ·  " + d.getPlayerClass() + (d.isPK() ? "  ·  PK" : "");
@@ -715,11 +737,10 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         PlayerLevelData d = data(pr);
         if (pr == null || d == null) {
             managed = null;
-            error(name + " s'est déconnecté.");
+            error(pr == null ? name + " s'est déconnecté." : name + " change de monde : réessayez dans un instant.");
             return joueurs();
         }
         List<Card> cards = new ArrayList<>();
-        cards.add(new Card("nav:players", null, "«", "Retour aux joueurs", "Revenir à la liste des joueurs connectés.", null, C_VIOLET));
         cards.add(new Card("a:xp", null, "XP", "Expérience", "Donner de l'expérience (les niveaux suivent).", money(d.getExperience()) + " XP", C_GREEN));
         cards.add(new Card("a:level", null, "N", "Niveau", "Fixer le niveau ; les points d'attribut gagnés sont ajoutés.", String.valueOf(d.getLevel()), C_GOLD));
         cards.add(new Card("a:gold", "Elda_Gold_Coins", "$", "Or", "Verser de l'or sur son compte.", money(d.getMoney()) + " or", C_GOLD));
@@ -739,10 +760,11 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         cards.add(new Card("a:cmds", null, "/", "Commandes", "Les commandes d'admin préremplies avec son nom.", null, C_GREY));
         Detail intro = playerDetail(name, false);
         intro.kicker = "Gestion du joueur";
-        intro.text = "Choisissez un geste à droite.";
-        return new View("Joueurs  »  " + name, "Désignez un geste", null, cards,
+        intro.text = "Choisissez un geste dans les cartes.";
+        return new View(name, null, cards,
                 List.of(new Stat(String.valueOf(d.getLevel()), "Niveau"), new Stat(d.getPlayerClass(), "Classe"),
-                        new Stat(money(d.getMoney()) + " or", "Or"), new Stat(rankName(d.getNobilityRank()), "Noblesse")), intro);
+                        new Stat(money(d.getMoney()) + " or", "Or"), new Stat(rankName(d.getNobilityRank()), "Noblesse")), intro,
+                List.of(new Chip("« Tous les joueurs", "nav:players", false)));
     }
 
     private Detail gestureDetail(String g) {
@@ -872,7 +894,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     }
 
     private static String typeIcon(ParcelData p) {
-        return p.getType() == ParcelType.CITY ? "Eldanior_Borne_Ville" : isDomain(p) ? "Eldanior_Borne_Territoire" : "Eldanior_Affiche_Propriete";
+        return isDomain(p) ? "Eldanior_Borne_Ville" : "Eldanior_Affiche_Propriete";
     }
 
     private static String state(ParcelData p) {
@@ -901,10 +923,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         shown.sort(Comparator.comparingInt((ParcelData p) -> p.getType().ordinal())
                 .thenComparing(p -> p.getName() != null ? p.getName() : p.getId(), String.CASE_INSENSITIVE_ORDER));
         List<Card> cards = new ArrayList<>();
-        cards.add(estates ? new Card("nav:domains", "Eldanior_Borne_Territoire", "«", "Voir les domaines", plural(domains, "domaine", "domaines")
-                + " : royaumes, Marquisats, territoires, villes.", null, C_VIOLET)
-                : new Card("nav:estates", "Eldanior_Affiche_Propriete", "»", "Voir les biens", plural(others, "bien", "biens")
-                + " : parcelles, logements, fermes, forêts, mines.", null, C_VIOLET));
         for (ParcelData p : shown) {
             ParcelData parent = p.getParentId() != null && !p.getParentId().isEmpty() ? ParcelManager.get(p.getParentId()) : null;
             String owner = p.getOwnerName() != null && !p.getOwnerName().isEmpty() ? p.getOwnerName() : "sans maître";
@@ -916,9 +934,10 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         Detail intro = intro("Administration", estates ? "Biens" : "Domaines", plural(shown.size(), "zone affichée", "zones affichées") + ".",
                 "Désignez une zone pour la régler : combat, protection, vente, prix, trésor, maison, impôt, suppression. "
                         + "Pour en créer une : la borne de territoire, ou /es pcreate.");
-        return new View(estates ? "Monde  »  Biens" : "Monde  »  Domaines", "Désignez une zone", "Aucune zone.", cards,
+        return new View("Monde", "Aucune zone.", cards,
                 List.of(new Stat(String.valueOf(domains), "Domaines"), new Stat(String.valueOf(cities), "Villes"),
-                        new Stat(String.valueOf(others), "Biens"), new Stat(String.valueOf(pvp), "Zones en PvP")), intro);
+                        new Stat(String.valueOf(others), "Biens"), new Stat(String.valueOf(pvp), "Zones en PvP")), intro,
+                List.of(new Chip("Domaines", "nav:domains", !estates), new Chip("Biens", "nav:estates", estates)));
     }
 
     private Detail zoneDetail(ParcelData p) {
@@ -980,7 +999,8 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         d.note("Guilde : /es parcel assignguild " + p.getId() + " <guilde>.");
         d.n2 = "Or à ajouter au trésor";
         d.v2 = 10_000L;
-        d.t0 = "Maison (identifiant) : " + FamilyManager.getAvailableIds();
+        d.note("Maisons : " + FamilyManager.getAvailableIds() + ".");
+        d.t0 = "Maison (identifiant ; vide : aucune)";
         d.s0 = fam != null ? fam : "";
         d.btn("Ajouter au trésor", "ztreasury");
         d.btn("Attribuer à la maison", "zfamily");
@@ -996,17 +1016,18 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     private View economie() {
         long pm = census().playerMoney(), gm = guildMoney(), fm = familyMoney(), zm = parcelMoney();
         List<Card> cards = new ArrayList<>();
-        cards.add(new Card("e:shop", "Eldanior_Tableau_Prime", "M", "Commerce",
+        boolean all = "ALL".equals(wealth);
+        if (all) cards.add(new Card("e:shop", "Eldanior_Tableau_Prime", "M", "Commerce",
                 com.eldanior.system.shop.ShopManager.getListings().size() + " offre(s)  ·  " + com.eldanior.system.shop.ShopManager.getBlackMarketListings().size()
                         + " au marché noir", (int) (com.eldanior.system.territory.ParcelEconomyManager.TAX_RATE * 100) + " % de taxe", C_ORANGE));
-        cards.add(new Card("e:zones", "Eldanior_Borne_Territoire", "Z", "Trésors des zones", "La somme des trésors de toutes les zones.", money(zm) + " or", C_GOLD));
+        if (all) cards.add(new Card("e:zones", "Eldanior_Borne_Ville", "Z", "Trésors des zones", "La somme des trésors de toutes les zones.", money(zm) + " or", C_GOLD));
         List<Guild> guilds = new ArrayList<>(GuildManager.getAll());
         guilds.sort((a, b) -> Long.compare(b.getTreasury(), a.getTreasury()));
-        for (Guild g : guilds)
+        if (all || "GUILDS".equals(wealth)) for (Guild g : guilds)
             cards.add(new Card("g:" + g.getId(), null, g.getTag() != null && !g.getTag().isEmpty() ? g.getTag().substring(0, 1) : "G", g.getName(),
                     "Guilde [" + g.getTag() + "]  ·  " + plural(g.getMemberCount(), "membre", "membres"), money(g.getTreasury()) + " or", C_BLUE));
         for (var f : FamilyManager.getAll()) {
-            if (!FamilyManager.isFamilyTaken(f.getId())) continue;
+            if ("GUILDS".equals(wealth) || !FamilyManager.isFamilyTaken(f.getId())) continue;
             var rd = FamilyManager.getRuntimeData(f.getId());
             String id = f.getId();
             cards.add(new Card("f:" + id, "Eldanior_Banniere_Famille_" + Character.toUpperCase(id.charAt(0)) + id.substring(1), "F", "Maison " + f.getDisplayName(),
@@ -1017,9 +1038,11 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         intro.fact("Guildes", money(gm) + " or");
         intro.fact("Maisons", money(fm) + " or");
         intro.fact("Trésors des zones", money(zm) + " or");
-        return new View("Économie", "Guildes par trésor, puis les maisons", null, cards,
+        return new View("Économie", "Rien à afficher.", cards,
                 List.of(new Stat(money(pm + gm + fm + zm) + " or", "En circulation"), new Stat(money(pm) + " or", "Joueurs"),
-                        new Stat(money(gm) + " or", "Guildes"), new Stat(money(fm) + " or", "Maisons")), intro);
+                        new Stat(money(gm) + " or", "Guildes"), new Stat(money(fm) + " or", "Maisons")), intro,
+                List.of(new Chip("Tout", "nav:w:ALL", all), new Chip("Guildes", "nav:w:GUILDS", "GUILDS".equals(wealth)),
+                        new Chip("Maisons", "nav:w:HOUSES", "HOUSES".equals(wealth))));
     }
 
     private Detail guildDetail(Guild g) {
@@ -1061,7 +1084,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             d.note("Prix du jeu : /es prix.");
             return d;
         }
-        d.icon = item("Eldanior_Borne_Territoire"); d.title = "Trésors des zones";
+        d.icon = item("Eldanior_Borne_Ville"); d.title = "Trésors des zones";
         List<ParcelData> rich = new ArrayList<>(ParcelManager.getAll());
         rich.sort((a, b) -> Long.compare(b.getTreasury(), a.getTreasury()));
         d.tagline = money(parcelMoney()) + " or en tout. Les plus riches :";
@@ -1069,8 +1092,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             if (rich.get(i).getTreasury() > 0) d.note(rich.get(i).getName() + " (" + rich.get(i).getType().getLabel() + ") : " + money(rich.get(i).getTreasury()) + " or");
         return d;
     }
-
-    // ==================== HOLOGRAMMES ====================
 
     // ==================== FAILLES ====================
 
@@ -1100,7 +1121,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         Detail intro = intro("Administration", "Failles-donjons", "Trois donjons : le Cimetière des Oubliés (F), le Terrier du Duc (E) et la Nécropole Calcinée (D).",
                 "Choisissez un DONJON pour ouvrir sa faille autour de vous (dans " + com.eldanior.system.failles.FailleManager.ADMIN_DELAY_S
                         + " s) ou éditer son instance. Choisissez une FAILLE ouverte pour la supprimer.");
-        return new View("Failles", "Désignez un donjon ou une faille", "Aucun donjon.", cards,
+        return new View("Failles", "Aucun donjon.", cards,
                 List.of(new Stat(String.valueOf(open), "Ouvertes"), new Stat(String.valueOf(running), "En cours"),
                         new Stat(String.valueOf(com.eldanior.system.failles.FailleDungeon.all().size()), "Donjons"),
                         new Stat(nat ? "oui" : "non", "Naturelles")), intro);
@@ -1167,29 +1188,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         return d.danger("Supprimer cette faille", "fdel");
     }
 
-    private View hologrammes() {
-        List<Card> cards = new ArrayList<>();
-        for (var h : HologramManager.getAll())
-            cards.add(new Card("h:" + h.getId(), null, "H", h.getId(), h.getText() + "\n" + h.getLocationString(), h.getWorldName(), C_BLUE));
-        Detail intro = intro("Administration", "Hologrammes", plural(cards.size(), "hologramme", "hologrammes") + ".",
-                "Désignez un hologramme pour le supprimer. Pour en poser un : /es holo.");
-        return new View("Hologrammes", null, "Aucun hologramme.", cards,
-                List.of(new Stat(String.valueOf(cards.size()), "Hologrammes")), intro);
-    }
-
-    private Detail hologramDetail(String id) {
-        var h = HologramManager.get(id);
-        if (h == null) return null;
-        Detail d = new Detail();
-        d.mark = "H";
-        d.kicker = "Hologramme";
-        d.title = h.getId();
-        d.tagline = h.getText();
-        d.fact("Monde", h.getWorldName());
-        d.fact("Position", h.getLocationString());
-        return d.danger("Supprimer l'hologramme", "holodel");
-    }
-
     // ==================== DONNEES ====================
 
     private static final String[][] WIPES = {
@@ -1205,7 +1203,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         for (String[] w : WIPES) cards.add(new Card("w:" + w[0], null, "0", w[1], w[2], "Effacer", C_RED));
         Detail intro = intro("Administration", "Données", "Remises à zéro du serveur.",
                 "Chaque remise à zéro est irréversible : désignez-la, puis cliquez deux fois sur le bouton rouge.");
-        return new View("Données", "Irréversible", null, cards, List.of(), intro);
+        return new View("Données", null, cards, List.of(), intro);
     }
 
     private Detail wipeDetail(String id) {
@@ -1237,28 +1235,35 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                     int i = parse(ev.index);
                     if (i < 0 || i >= Cat.values().length || Cat.values()[i] == cat) return;
                     cat = Cat.values()[i];
-                    page = 0;
                     selected = null;
                     armed = null;
                     managed = null;
                     zoneMore = false;
+                    resetSearch();
+                    AdminPlayers.refresh(() -> later(null));
+                }
+                case "chip" -> {
+                    int i = parse(ev.index);
+                    if (i < 0 || i >= lastChips.size()) return;
+                    armed = null;
+                    zoneMore = false;
+                    navigate(lastChips.get(i).key());
                 }
                 case "card" -> {
                     int i = parse(ev.index);
-                    int n = page * CARDS + i;
-                    if (i < 0 || n >= lastCards.size()) return;
-                    String key = lastCards.get(n).key();
+                    if (i < 0 || i >= lastCards.size()) return;
+                    String key = lastCards.get(i).key();
                     armed = null;
                     zoneMore = false;
-                    if (key.startsWith("nav:")) { navigate(key); break; }
                     selected = key.equals(selected) ? null : key;
                     pushFields = selected != null;
                 }
-                case "prev" -> page--;
-                case "next" -> page++;
-                case "n0" -> { n0 = ev.n0 != null ? Math.max(0, ev.n0) : 0; keep = true; }
-                case "n1" -> { n1 = ev.n1 != null ? Math.max(0, ev.n1) : 0; keep = true; }
-                case "n2" -> { n2 = ev.n2 != null ? Math.max(0, ev.n2) : 0; keep = true; }
+                case "search" -> {
+                    String q = ev.search != null ? ev.search.trim() : "";
+                    if (q.equals(search)) return;                             // champ vide par le code : rien de neuf
+                    search = q;
+                    keep = true;
+                }
                 case "act" -> {
                     if (ev.n0 != null) n0 = Math.max(0, ev.n0);
                     if (ev.n1 != null) n1 = Math.max(0, ev.n1);
@@ -1282,9 +1287,12 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             keep = true;
         }
         if (!keep) status = null;
-        UICommandBuilder ui = new UICommandBuilder();
-        fill(ui, ref, store);
-        sendUpdate(ui);
+        refresh(ref, store);
+    }
+
+    private void resetSearch() {
+        search = "";
+        clearSearch = true;
     }
 
     /** Fiche d'accueil de la vue courante (pour ses boutons). */
@@ -1294,7 +1302,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             case JOUEURS -> managed != null ? manageView(managed).intro() : joueurs().intro();
             case MONDE -> monde().intro();
             case ECONOMIE -> economie().intro();
-            case HOLOGRAMMES -> hologrammes().intro();
             case FAILLES -> failles().intro();
             case COMPETENCES -> AdminCompetences.view(skMode).intro();
             case DONNEES -> donnees().intro();
@@ -1302,8 +1309,8 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
     }
 
     private void navigate(String key) {
-        page = 0;
         selected = null;
+        resetSearch();
         switch (key) {
             case "nav:players" -> {
                 String back = managed;
@@ -1312,6 +1319,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             }
             case "nav:estates" -> estates = true;
             case "nav:domains" -> estates = false;
+            case "nav:w:ALL", "nav:w:GUILDS", "nav:w:HOUSES" -> wealth = key.substring(6);
             case "nav:sk:PASSIFS" -> skMode = AdminCompetences.Mode.PASSIFS;
             case "nav:sk:METIERS" -> skMode = AdminCompetences.Mode.METIERS;
             case "nav:sk:EFFETS" -> skMode = AdminCompetences.Mode.EFFETS;
@@ -1328,7 +1336,9 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
         switch (k) {
             case "go" -> {
                 cat = switch (arg) { case "players" -> Cat.JOUEURS; case "world" -> Cat.MONDE; default -> Cat.ECONOMIE; };
-                selected = null; page = 0; managed = null;
+                selected = null; managed = null;
+                if (cat == Cat.ECONOMIE) wealth = "families".equals(arg) ? "HOUSES" : "ALL";
+                resetSearch();
             }
             case "invstart", "invstop" -> {
                 var here = adminDomain(ref, store);
@@ -1374,20 +1384,6 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 com.eldanior.system.failles.FailleManager.setNatural(on);
                 ok(on ? "Apparitions naturelles activées." : "Apparitions naturelles coupées.");
             }
-            case "map" -> {
-                if ("export".equals(arg)) {
-                    if (admin == null || admin.getWorld() == null) { error("Monde introuvable."); return; }
-                    ok(com.eldanior.system.territory.systems.WorldMapExport.start(admin.getWorld()));
-                } else if ("off".equals(arg)) {
-                    com.eldanior.system.territory.systems.KingdomMap.set(false, com.eldanior.system.territory.systems.KingdomMap.scale());
-                    ok("Carte du royaume coupée : la carte suit de nouveau le joueur.");
-                } else {
-                    int i = arg != null && arg.startsWith("on:") ? parse(arg.substring(3)) : 0;
-                    float sc = com.eldanior.system.territory.systems.KingdomMap.SCALES[Math.clamp(i, 0, 2)];
-                    com.eldanior.system.territory.systems.KingdomMap.set(true, sc);
-                    ok("Carte du royaume activée (" + sc + " px par bloc) : elle s'étend autour des joueurs dans les 5 s, du plus proche au plus loin.");
-                }
-            }
             case "invasion" -> {
                 for (PlayerRef pr : Universe.get().getPlayers())
                     pr.sendMessage(Message.raw("Des créatures hostiles envahissent le monde ! Préparez-vous au combat !").color(C_RED));
@@ -1400,7 +1396,7 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 if (tRef == null || !tRef.isValid()) { error("Joueur introuvable (déconnecté ?)."); return; }
                 Store<EntityStore> tStore = tRef.getStore();
                 // Sur soi-meme : l'accueil remplace cet ecran ; le fermer d'abord, sinon sa mise a jour vise des elements
-                // (#IntCat0...) absents de la fenetre d'accueil et le client se deconnecte (2026-11-25)
+                // (#AdCat0...) absents de la fenetre d'accueil et le client se deconnecte (2026-11-25)
                 PlayerRef me = store.getComponent(ref, PlayerRef.getComponentType());
                 if (me != null && me.getUuid().equals(pr.getUuid())) { closedByAct = true; close(); }
                 tStore.getExternalData().getWorld().execute(() -> {             // thread du monde du joueur
@@ -1414,43 +1410,11 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 if (target == null || online(target) == null) { error("Joueur introuvable."); return; }
                 managed = target;
                 selected = null;
-                page = 0;
+                resetSearch();
             }
             case "qxp", "qgold", "pk", "xp", "level", "gold", "class", "nob", "church", "titles", "reset" -> {
                 if (target == null || online(target) == null) { error("Joueur introuvable (déconnecté ?)."); return; }
-                AdminTab.selectPlayerByName(target);
-                boolean done = switch (k) {
-                    case "qxp" -> AdminTab.handleAddXP(10_000, ref, store);
-                    case "qgold" -> AdminTab.handleGiveGold(10_000, ref, store);
-                    case "pk" -> AdminTab.handleSetPK(ref, store);
-                    case "xp" -> AdminTab.handleAddXP((int) Math.min(Integer.MAX_VALUE, arg != null ? parseLong(arg) : n0), ref, store);
-                    case "level" -> {
-                        long lv = arg != null ? parseLong(arg) : n0;
-                        if (lv < 1 || lv > PlayerLevelData.MAX_LEVEL) { error("Niveau de 1 à " + PlayerLevelData.MAX_LEVEL + "."); yield false; }
-                        yield AdminTab.handleSetLevel((int) lv, ref, store);
-                    }
-                    case "gold" -> AdminTab.handleGiveGold(arg != null ? parseLong(arg) : n0, ref, store);
-                    case "class" -> AdminTab.handleSetClass(arg, ref, store);
-                    case "nob" -> AdminTab.handleNobilityPromote(arg, ref, store);
-                    case "church" -> AdminTab.handleChurchPromote(arg, ref, store);
-                    case "titles" -> AdminTab.handleResetTitles(ref, store);
-                    case "reset" -> AdminTab.handleResetLevel(ref, store);
-                    default -> false;
-                };
-                if (!done) { if (status == null || C_GREEN.equals(statusColor)) error("Le geste n'a pas pu être fait."); return; }
-                ok(switch (k) {
-                    case "qxp" -> "+10 000 XP pour " + target + ".";
-                    case "qgold" -> "+10 000 or pour " + target + ".";
-                    case "pk" -> "Statut PK de " + target + " changé.";
-                    case "xp" -> "+" + money(arg != null ? parseLong(arg) : n0) + " XP pour " + target + ".";
-                    case "level" -> target + " est niveau " + (arg != null ? arg : n0) + ".";
-                    case "gold" -> "+" + money(arg != null ? parseLong(arg) : n0) + " or pour " + target + ".";
-                    case "class" -> target + " change de classe.";
-                    case "nob" -> target + " : " + rankName(arg) + ".";
-                    case "church" -> target + " : " + churchName(arg) + ".";
-                    case "titles" -> "Titres de " + target + " remis à zéro.";
-                    default -> target + " est remis à zéro.";
-                });
+                if (!elsewhere(online(target), () -> playerAct(k, arg, target, ref, store))) playerAct(k, arg, target, ref, store);
             }
             case "cmds" -> {
                 if (admin == null || managed == null) return;
@@ -1466,18 +1430,11 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             case "skgive", "skpage", "skmax", "skzero", "skdel", "mtgive", "mtdel", "mtpage", "fxapply", "fxremove", "fxcure", "fxclear", "fxlist",
                  "pgive", "pmax", "pdel", "pforget", "rngive", "rnbook", "prngive", "prnbook" -> {
                 PlayerRef who = AdminCompetences.target(k.startsWith("p") ? null : t1, managed, ref, store);
+                if (elsewhere(who, () -> { AdminCompetences.Result r = AdminCompetences.act(k, arg, who, n0, t0); if (r.ok()) ok(r.message()); else error(r.message()); })) return;
                 AdminCompetences.Result res = AdminCompetences.act(k, arg, who, n0, t0);
                 if (res.ok()) ok(res.message()); else error(res.message());
             }
             case "rnreset" -> { com.eldanior.system.skills.runes.RuneStats.reset(); ok("Compteurs de lancers remis à zéro."); }
-            // ---- hologrammes ----
-            case "holodel" -> {
-                if (selected == null || !selected.startsWith("h:")) return;
-                String id = selected.substring(2);
-                if (!HologramManager.delete(id)) { error("Hologramme introuvable."); return; }
-                selected = null;
-                ok("Hologramme " + id + " supprimé.");
-            }
             // ---- donnees ----
             case "wipe" -> {
                 if (selected == null || !selected.startsWith("w:")) return;
@@ -1485,6 +1442,66 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             }
             default -> { }
         }
+    }
+
+    /** Geste sur un joueur, sur le thread de SON monde (elsewhere). */
+    private void playerAct(String k, String arg, String target, Ref<EntityStore> ref, Store<EntityStore> store) {
+        AdminTab.setAdminContext(playerRef.getUuid());
+        AdminTab.selectPlayerByName(target);
+        boolean done = switch (k) {
+            case "qxp" -> AdminTab.handleAddXP(10_000, ref, store);
+            case "qgold" -> AdminTab.handleGiveGold(10_000, ref, store);
+            case "pk" -> AdminTab.handleSetPK(ref, store);
+            case "xp" -> AdminTab.handleAddXP((int) Math.min(Integer.MAX_VALUE, arg != null ? parseLong(arg) : n0), ref, store);
+            case "level" -> {
+                long lv = arg != null ? parseLong(arg) : n0;
+                if (lv < 1 || lv > PlayerLevelData.MAX_LEVEL) { error("Niveau de 1 à " + PlayerLevelData.MAX_LEVEL + "."); yield false; }
+                yield AdminTab.handleSetLevel((int) lv, ref, store);
+            }
+            case "gold" -> AdminTab.handleGiveGold(arg != null ? parseLong(arg) : n0, ref, store);
+            case "class" -> AdminTab.handleSetClass(arg, ref, store);
+            case "nob" -> AdminTab.handleNobilityPromote(arg, ref, store);
+            case "church" -> AdminTab.handleChurchPromote(arg, ref, store);
+            case "titles" -> AdminTab.handleResetTitles(ref, store);
+            case "reset" -> AdminTab.handleResetLevel(ref, store);
+            default -> false;
+        };
+        if (!done) { if (status == null || C_GREEN.equals(statusColor)) error("Le geste n'a pas pu être fait."); return; }
+        ok(switch (k) {
+            case "qxp" -> "+10 000 XP pour " + target + ".";
+            case "qgold" -> "+10 000 or pour " + target + ".";
+            case "pk" -> "Statut PK de " + target + " changé.";
+            case "xp" -> "+" + money(arg != null ? parseLong(arg) : n0) + " XP pour " + target + ".";
+            case "level" -> target + " est niveau " + (arg != null ? arg : n0) + ".";
+            case "gold" -> "+" + money(arg != null ? parseLong(arg) : n0) + " or pour " + target + ".";
+            case "class" -> target + " change de classe.";
+            case "nob" -> target + " : " + rankName(arg) + ".";
+            case "church" -> target + " : " + churchName(arg) + ".";
+            case "titles" -> "Titres de " + target + " remis à zéro.";
+            default -> target + " est remis à zéro.";
+        });
+    }
+
+    /**
+     * Joueur dans un autre monde (donjon de faille, instance...) : le geste part sur le thread de son monde, puis la fenetre se
+     * met a jour. Rend faux si le joueur est ici : l'appelant fait le geste lui-meme.
+     */
+    private boolean elsewhere(PlayerRef who, Runnable gesture) {
+        com.hypixel.hytale.server.core.universe.world.World w = AdminPlayers.world(who);
+        if (w == null || w.isInThread()) return false;
+        ok("Envoyé à " + who.getUsername() + ", dans un autre monde...");
+        boolean posted = AdminPlayers.post(w, () -> {
+            try {
+                if (AdminPlayers.local(who)) gesture.run();
+                else error(who.getUsername() + " vient de changer de monde : réessayez.");
+            } catch (Exception e) {
+                EldaniorLogger.error("[Admin] geste sur " + who.getUsername(), e);
+                error("Le geste n'a pas pu être fait.");
+            }
+            later(null);
+        });
+        if (!posted) error("Le monde de " + who.getUsername() + " se ferme : réessayez dans un instant.");
+        return true;
     }
 
     private void zoneAct(String k, Player admin) {
@@ -1549,8 +1566,14 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
             case "shop" -> { com.eldanior.system.shop.ShopManager.init(); deleteDataFile("shop.properties"); deleteDataFile("blackmarket.properties"); }
             case "classements" -> { com.eldanior.system.classement.ClassementManager.init(); deleteDataFile("classements.properties"); }
             case "all" -> {
+                // tout ce que la sauvegarde automatique (5 min) reecrirait sinon depuis la memoire
                 GuildManager.init();
                 FamilyManager.init();
+                com.eldanior.system.titles.nobility.NobilityManager.init();
+                com.eldanior.system.titles.church.ChurchManager.init();
+                com.eldanior.system.titles.nobility.family.KnightOrderManager.reset();
+                com.eldanior.system.shop.ShopManager.init();
+                com.eldanior.system.classement.ClassementManager.init();
                 resetParcels(admin);
                 try {
                     java.nio.file.Path dir = EldaniorSystem.get().getDataDirectory().resolve("eldanior_data");
@@ -1629,8 +1652,9 @@ public class AdminScreen extends InteractiveCustomUIPage<AdminScreen.Ev> {
                 .append(new KeyedCodec<>("@N2", Codec.INTEGER), (d, v) -> d.n2 = v, d -> d.n2).add()
                 .append(new KeyedCodec<>("@T0", Codec.STRING), (d, v) -> d.t0 = v, d -> d.t0).add()
                 .append(new KeyedCodec<>("@T1", Codec.STRING), (d, v) -> d.t1 = v, d -> d.t1).add()
+                .append(new KeyedCodec<>("@Search", Codec.STRING), (d, v) -> d.search = v, d -> d.search).add()
                 .build();
-        public String action, index, t0, t1;
+        public String action, index, t0, t1, search;
         public Integer n0, n1, n2;
     }
 }

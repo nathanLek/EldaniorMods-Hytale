@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AppelDeLaGuilde",
+  "spell": "AppelDeLaGuilde",
+  "javaClass": "AppelDeLaGuilde",
+  "page": "rune_page_appel_de_la_guilde",
+  "name": "Rune de l'Appel de la Guilde",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "AppelGuilde",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "trois compagnons de guilde spectraux, 8 s, autour de l'ennemi vise (25 blocs) : chacun frappe toutes les secondes (40) ; allies a 15 blocs +15 % de degats.",
+  "description": "Rune épique de combat (Marchand, Dragon), rune du Chef de Guilde. Vous sonnez l'appel : trois compagnons de guilde spectraux apparaissent autour de l'ennemi visé (25 blocs) pour 8 s et frappent chaque seconde l'ennemi le plus proche d'eux (40 dégâts) ; vous et vos alliés à 15 blocs gagnez 15 % de dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Le sceau de la guilde, pressé dans la cire au bas de la page. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "guild_master"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

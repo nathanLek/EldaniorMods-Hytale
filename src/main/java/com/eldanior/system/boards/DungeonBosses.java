@@ -9,7 +9,6 @@ import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -286,6 +285,17 @@ public final class DungeonBosses {
         return false;
     }
 
+    /**
+     * Coffre qui tombe a sa mort (TreasureChest/BossChests, 2026-12-14) : "donjon_boss" pour un boss de donjon (garde par une
+     * porte), "donjon" pour un boss de zone, null pour un Mini-Boss ou un monstre qui n'est pas un boss.
+     */
+    public static String chestTable(UUID uuid) {
+        if (uuid == null) return null;
+        for (Boss b : bosses.values())
+            if (uuid.equals(b.mob)) return b.mini ? null : b.gated() ? "donjon_boss" : "donjon";
+        return null;
+    }
+
     /** Boss abattu par un joueur (DeathXPSystem) : annonce, compte a rebours de son retour. */
     public static void killed(UUID victim, String killer) {
         if (victim == null) return;
@@ -379,7 +389,7 @@ public final class DungeonBosses {
             world.execute(() -> {
                 if (!ref.isValid()) { b.bar.hide(); return; }
                 Store<EntityStore> store = ref.getStore();
-                store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(b.title()));
+                com.eldanior.system.util.Plates.set(store, ref, b.title());
                 b.bar.update(ref, store, world, b.title(), true);
                 if (b.frozenUntil > 0 && System.currentTimeMillis() >= b.frozenUntil) {       // la porte s'est refermee : combat
                     b.frozenUntil = 0;
@@ -396,7 +406,7 @@ public final class DungeonBosses {
     }
 
     private static void keep(Boss b, Ref<EntityStore> ref, Store<EntityStore> store) {
-        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(b.title()));
+        com.eldanior.system.util.Plates.set(store, ref, b.title());
         if (!b.dressed) { MonsterContracts.dress(ref, store, b.scale(), MonsterContracts.SKULL); b.dressed = true; }
     }
 

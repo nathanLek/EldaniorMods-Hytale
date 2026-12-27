@@ -29,6 +29,18 @@ JAVA = os.path.join(ROOT, "src/main/java/com/eldanior/system")
 # --- hypothèses ---
 PV_BASE_JOUEUR = 100.0
 COUP_ARME = 14.0                       # épée de fer : 10, 10, 18 (enchaînement)
+# Dégâts fixés par la rareté (2026-12-21, docs/plan-degats-rarete.md) : coup = fer × coefficient de la rareté de l'arme ;
+# rareté de l'arme typique selon le niveau (bandes d'ItemLevel du catalogue d'armes).
+UNITE_ARME = 0.5                       # « 1 » = moitié du fer (Degats.UNITE = 5)
+HP_SCALE = 1.0
+RARETE_PAR_NIVEAU = [(0, 1.0), (40, 1.5), (60, 2.0), (150, 3.0), (300, 4.0), (500, 6.0), (800, 10.0)]
+
+
+def coef_arme(niveau):
+    c = 1.0
+    for n, k in RARETE_PAR_NIVEAU:
+        if niveau >= n: c = k
+    return c
 MONSTRE_PV, MONSTRE_DEGATS = 61.0, 23.0
 POINTS_PAR_NIVEAU = 3
 CRIT_MULT = 2.0
@@ -69,6 +81,9 @@ def mobs_config():
     s = lire(os.path.join(JAVA, "config/configs/MobsWorldConfig.java"))
     hp = float(re.search(r"HP_PER_LEVEL = ([\d.]+)f", s).group(1))
     dmg = float(re.search(r"DAMAGE_PER_LEVEL = ([\d.]+)f", s).group(1))
+    m = re.search(r"HP_SCALE = ([\d.]+)f", s)
+    global HP_SCALE
+    HP_SCALE = float(m.group(1)) if m else 1.0
     return hp, dmg
 
 
@@ -105,7 +120,7 @@ def points(profil, niveau, bonus_classe):
 
 
 def combat(cfg, mob_hp, mob_dmg, niveau, pts, ancien=False):
-    arme = COUP_ARME * (1 + niveau / 200)
+    arme = COUP_ARME * coef_arme(niveau) * UNITE_ARME
     if ancien:     # formules d'avant le 2026-11-25 : Force +0,5 fixe (plafond 50), Défense -0,1 fixe (plafond 35)
         coup = arme + min(0.5 * pts["str"], 50) + min(max(0.5 * pts["str"] - 50, 0) * 0.3, 7.5)
         red_pct = 0.0
@@ -118,7 +133,7 @@ def combat(cfg, mob_hp, mob_dmg, niveau, pts, ancien=False):
     crit = min(valeur(cfg, "LUCK_CRITICAL", pts["lck"]), 92) / 100
     coup_moyen = coup * (1 + crit * (CRIT_MULT - 1))
     pv = PV_BASE_JOUEUR + valeur(cfg, "VITALITY", pts["vit"])
-    m_pv = MONSTRE_PV + niveau * mob_hp
+    m_pv = (MONSTRE_PV + niveau * mob_hp) * HP_SCALE
     m_coup = max(1.0, (MONSTRE_DEGATS + (niveau - 1) * mob_dmg) * (1 - red_pct) - red_fixe)
     esq = esquive(cfg, pts["agl"]) / 100
     return dict(pv=pv, coup=coup_moyen, crit=crit * 100, esq=esq * 100, def_=red_fixe if ancien else red_pct * 100,

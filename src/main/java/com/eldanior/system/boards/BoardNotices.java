@@ -109,7 +109,7 @@ public final class BoardNotices {
 
     private static void tick() {
         Map<String, List<Board>> byWorld = new HashMap<>();
-        for (Board b : BOARDS.values()) byWorld.computeIfAbsent(b.world, w -> new ArrayList<>()).add(b);
+        for (Board b : BOARDS.values()) byWorld.computeIfAbsent(b.world, _ -> new ArrayList<>()).add(b);
         byWorld.forEach((name, boards) -> {
             World world = Universe.get().getWorld(name);
             if (world != null) world.execute(() -> boards.forEach(b -> {

@@ -21,21 +21,23 @@ import com.eldanior.system.util.Players;
  */
 public class QuestHudUpdateSystem extends EntityTickingSystem<EntityStore> {
 
-    private int tickCounter = 0;
+    // Cadences par joueur (2026-12-15) : l'ancien compteur avancait une fois par groupe d'entites, pas par tick
+    private final com.eldanior.system.util.TickGate dailyGate = new com.eldanior.system.util.TickGate(1200);
+    private final com.eldanior.system.util.TickGate saveGate = new com.eldanior.system.util.TickGate(600);
+    private final com.eldanior.system.util.TickGate hudGate = new com.eldanior.system.util.TickGate(15);
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> archetypeChunk,
                      @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        if (index == 0) tickCounter++;
-
         // Verifier le reset journalier toutes les ~60s (sur le premier joueur seulement)
-        if (tickCounter % 1200 == 0 && index == 0) {
+        if (dailyGate.dueGlobal()) {
             QuestManager.checkDailyReset();
         }
 
         // Sauvegarde periodique des quetes toutes les ~30s par joueur
-        if (tickCounter % 600 == 0) {
-            Ref<EntityStore> saveRef = archetypeChunk.getReferenceTo(index);
+        Ref<EntityStore> gateRef = archetypeChunk.getReferenceTo(index);
+        if (saveGate.due(gateRef)) {
+            Ref<EntityStore> saveRef = gateRef;
             if (saveRef.isValid()) {
                 PlayerRef savePRef = store.getComponent(saveRef, PlayerRef.getComponentType());
                 UUID saveUUID = savePRef != null ? Players.uuid(savePRef) : null;
@@ -54,7 +56,7 @@ public class QuestHudUpdateSystem extends EntityTickingSystem<EntityStore> {
             }
         }
 
-        if (tickCounter % 15 != 0) return; // ~0.75s
+        if (!hudGate.due(gateRef)) return; // ~0.75s
 
         Ref<EntityStore> entityRef = archetypeChunk.getReferenceTo(index);
         if (!entityRef.isValid()) return;

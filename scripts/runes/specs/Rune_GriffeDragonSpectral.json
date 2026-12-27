@@ -1,0 +1,148 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_GriffeDragonSpectral",
+  "spell": "GriffeDragonSpectral",
+  "javaClass": "GriffeDragonSpectral",
+  "page": "rune_page_griffe_dragon_spectral",
+  "name": "Rune de la Griffe du Dragon Spectral",
+  "type": "Luo",
+  "rarity": "Uncommon",
+  "emblem": "GriffeSpectrale",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "bond de 5 blocs ; un dragon de Ki spectral pique a travers la cible avec votre griffe : 130 degats + saignement, x1,5 dans le dos.",
+  "description": "Technique de Ki peu commune. Vous bondissez de 5 blocs sur l'ennemi visé, la main levée en griffe ; quand elle s'abat, un dragon de Ki spectral surgit dans votre dos et traverse la cible en piquant : trois entailles, 130 dégâts et 2 cumuls de Saignement (8 s). Dans le dos, les dégâts sont multipliés par 1,5.",
+  "pageDescription": "Un traité de griffes noires dont les pages portent des traces d'ongles. Technique martiale : toutes les classes de la voie martiale, niveau 40.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Dash"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "GriffeDragon",
+    "chargeTime": 0.05,
+    "releaseTime": 0.9,
+    "moveSpeed": 0.7,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "HorizontalSpeedMultiplier": 0.7,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.45
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.9,
+                "HorizontalSpeedMultiplier": 0.8999999999999999,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "GriffeDragon",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.45
+                    }
+                  ],
+                  "WorldSoundEventId": "SFX_Light_Melee_T2_Lunge",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.35
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 2,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_GriffeDragonSpectral"
+}

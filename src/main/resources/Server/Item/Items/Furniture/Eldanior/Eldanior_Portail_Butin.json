@@ -1,0 +1,51 @@
+{
+  "$Comment": "Genere par scripts/coffres/gen_portail_butin.py : ne pas modifier.",
+  "TranslationProperties": {
+    "Name": "Portail du butin",
+    "Description": "Bloc technique : portail ouvert à la mort d'un boss, d'où tombe son coffre."
+  },
+  "Icon": "Icons/ItemsGenerated/Portal_Return.png",
+  "IconProperties": {
+    "Scale": 0.35,
+    "Rotation": [
+      22.5,
+      45.0,
+      22.5
+    ],
+    "Translation": [
+      0.0,
+      -13.5
+    ]
+  },
+  "MaxStack": 1,
+  "Quality": "Technical",
+  "BlockType": {
+    "Material": "Empty",
+    "DrawType": "Empty",
+    "Opacity": "Transparent",
+    "Support": {
+      "Down": [
+        {
+          "Support": "Ignored"
+        }
+      ]
+    },
+    "AmbientSoundEventId": "SFX_Portal_Neutral",
+    "Particles": [
+      {
+        "SystemId": "MagicPortal_VoidKeyArt",
+        "Scale": 1.6,
+        "PositionOffset": {
+          "Y": 0.5
+        },
+        "RotationOffset": {
+          "Pitch": 90.0
+        }
+      }
+    ],
+    "Light": {
+      "Color": "#a7f",
+      "Radius": 10
+    }
+  }
+}

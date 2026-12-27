@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FauvesDeLArene",
+  "spell": "FauvesDeLArene",
+  "javaClass": "FauvesDeLArene",
+  "page": "rune_page_fauves_de_l_arene",
+  "name": "Rune des Fauves de l'Arène",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Fauves",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque deux tigres a dents de sabre (250 PV) pour 10 s : a leur arrivee, peur 1,5 s a 5 blocs ; 25 par coup de griffe chaque seconde.",
+  "description": "Rune rare de combat (Marchand, Dragon), rune du Belluaire. Vous ouvrez la cage : deux tigres à dents de sabre (250 PV) bondissent devant vous pour 10 s ; leur rugissement fait fuir 1,5 s les ennemis à 5 blocs, puis ils griffent chaque seconde (25 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Un billet d'entrée de l'arène, déchiré au coin. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "belluaire"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

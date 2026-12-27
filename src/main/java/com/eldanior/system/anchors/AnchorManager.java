@@ -197,7 +197,7 @@ public final class AnchorManager {
 
     private static void validateAll() {
         Map<String, List<Anchor>> byWorld = new HashMap<>();
-        for (Anchor a : ANCHORS.values()) byWorld.computeIfAbsent(a.world, w -> new ArrayList<>()).add(a);
+        for (Anchor a : ANCHORS.values()) byWorld.computeIfAbsent(a.world, _ -> new ArrayList<>()).add(a);
         byWorld.forEach((name, anchors) -> {
             World world = Universe.get().getWorld(name);
             if (world != null) world.execute(() -> anchors.forEach(a -> { if (ANCHORS.get(a.key()) == a) stillThere(world, a); }));
@@ -241,7 +241,7 @@ public final class AnchorManager {
 
     private static int countHeld(com.hypixel.hytale.server.core.inventory.container.ItemContainer container) {
         int[] n = {0};
-        container.forEach((slot, stack) -> { if (isCircle(stack)) n[0] += stack.getQuantity(); });
+        container.forEach((_, stack) -> { if (isCircle(stack)) n[0] += stack.getQuantity(); });
         return n[0];
     }
 

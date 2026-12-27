@@ -7,12 +7,10 @@ public class Party {
     public static final int MAX_MEMBERS = 5;
 
     private volatile UUID captainUUID;
-    private volatile String captainName;
     private final Map<UUID, String> members = Collections.synchronizedMap(new LinkedHashMap<>());
 
     public Party(UUID captainUUID, String captainName) {
         this.captainUUID = captainUUID;
-        this.captainName = captainName;
         this.members.put(captainUUID, captainName);
     }
 
@@ -46,7 +44,6 @@ public class Party {
             if (captainUUID.equals(uuid) && !members.isEmpty()) {
                 Map.Entry<UUID, String> first = members.entrySet().iterator().next();
                 captainUUID = first.getKey();
-                captainName = first.getValue();
             }
         }
     }
@@ -55,7 +52,6 @@ public class Party {
         synchronized (members) {
             if (!members.containsKey(newCaptainUUID)) return;
             this.captainUUID = newCaptainUUID;
-            this.captainName = members.get(newCaptainUUID);
         }
     }
 

@@ -91,7 +91,7 @@ public final class AuraTestCommand extends AbstractCommandCollection {
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
-            onSelf(ctx, (pr, ref) -> EffectsManager.applyEffect(ref, "Ability_Aura_Toggle", ref.getStore()));
+            onSelf(ctx, (_, ref) -> EffectsManager.applyEffect(ref, "Ability_Aura_Toggle", ref.getStore()));
             return CompletableFuture.completedFuture(null);
         }
     }

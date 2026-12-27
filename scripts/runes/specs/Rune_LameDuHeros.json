@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameDuHeros",
+  "spell": "LameDuHeros",
+  "javaClass": "LameDuHeros",
+  "page": "rune_page_lame_du_heros",
+  "name": "Rune de la Lame du Héros",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "LameHeros",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "une epee geante tombe au point vise : 1 000 (rayon 3), 500 (rayon 7) ; plantee 20 s, elle soigne et renforce les allies.",
+  "description": "Rune légendaire de lumière (Guerrier, Dragon), rune du Héros. Une épée géante tombe du ciel au point visé (25 blocs) : 1 000 dégâts à 3 blocs, 500 jusqu'à 7 blocs, ennemis projetés. Elle reste plantée 20 s : vos alliés à 8 blocs regagnent 2 % de PV par seconde et infligent 25 % de dégâts en plus. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "La légende d'un héros sans nom, écrite en lettres d'or. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Buff",
+    "Heal"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "heros"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

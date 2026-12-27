@@ -103,7 +103,7 @@ public final class Racines implements RuneSpell {
                 if (now - r.grabbedAt >= ROOT_MS) { release(r); applyBramble(r, cb); continue; }
                 if (now - r.lastThorn >= THORN_EVERY_MS) {                      // les epines mordent
                     r.lastThorn = now;
-                    SpellFx.damage(caster, r.target, "Physical", THORNS, null, null, cb);
+                    SpellFx.damage(caster, r.target, "Physical", Degats.effet(THORNS), null, null, cb);
                     SpellFx.fx(FX_LEAVES, new Vector3d(p).add(0, 0.6, 0), 0.6f, store, cb);
                 }
                 active = true;

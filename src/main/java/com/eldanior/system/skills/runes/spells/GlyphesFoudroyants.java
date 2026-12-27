@@ -88,7 +88,7 @@ public final class GlyphesFoudroyants implements RuneSpell {
             }
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, g, SPLASH, store)) {
                 if (e.equals(victim)) continue;
-                SpellFx.damage(caster, e, "Lightning", victim == null ? DAMAGE * 0.6f : SPLASH_DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Lightning", Degats.zone(victim == null ? DAMAGE * 0.6f : SPLASH_DAMAGE), null, null, cb);
             }
         }
     }

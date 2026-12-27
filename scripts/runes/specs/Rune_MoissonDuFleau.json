@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_MoissonDuFleau",
+  "spell": "MoissonDuFleau",
+  "javaClass": "MoissonDuFleau",
+  "page": "rune_page_moisson_du_fleau",
+  "name": "Rune de la Moisson du Fléau",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "MoissonFleau",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "20 s : aura de 6 blocs (40/s) ; chaque ennemi tue pres de vous explose (300, rayon 5) et vous rend 8 % PV.",
+  "description": "Rune légendaire de ténèbres (Guerrier, Dragon), rune du Fléau. Pendant 20 s, une aura de peste de 6 blocs ronge les ennemis (40 dégâts par seconde). Chaque ennemi qui meurt à 10 blocs de vous explose en un nuage noir : 300 dégâts à 5 blocs autour de lui, et 8 % de vos PV rendus. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un registre des morts, dont les pages se noircissent seules. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "fleau"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

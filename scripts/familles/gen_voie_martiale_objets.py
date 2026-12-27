@@ -73,6 +73,24 @@ BOOKS = [
     ("GardeFleuve", "Garde du Fleuve", ("Setsuka", 150), "Rare", (28, 92, 104)),
     ("CroissantKi", "Croissant de Ki", ("Setsuka", 220), "Rare", (22, 30, 60)),
 ]
+# Techniques martiales (2026-12-19, corrige le 2026-12-20) : PAS des techniques de famille ni de clan. Toutes les classes de la
+# voie martiale les apprennent (palier 1), au niveau du personnage de scripts/runes/familles/arts.py (ArtsMartiaux.LEVELS).
+def _arts():
+    import re, zlib
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "runes"))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "runes", "familles"))
+    import arts
+    q = {"Uncommon": "Uncommon", "Rare": "Rare", "Epic": "Epic", "Unique": "Unique", "Legendaire": "Legendary"}
+    out, levels = [], {}
+    for r in arts.RUNES:
+        key = r["id"][5:]
+        name = re.sub(r"^Rune (de la |de l'|du |des |de )", "", r["nom"])
+        h = zlib.crc32(key.encode())
+        out.append((key, name[0].upper() + name[1:], 1, q[r["rar"]], (40 + h % 150, 30 + (h >> 8) % 120, 30 + (h >> 16) % 140)))
+        levels[key] = r["niveau"]
+    return out, levels
+ARTS, ARTS_LEVEL = _arts()
+BOOKS += ARTS
 # Mouvements de famille (2026-11-12) : ~12 competences par famille, manuel stylise de la famille (build_family_book).
 # (numero, rang martial requis 1-8, cle de la rune ou None = technique a venir, nom ou None = pas encore nomme). Le 1er est
 # remis a l'entree dans la famille, les autres sont vendus par le Sensei selon le rang. A garder en accord avec
@@ -637,6 +655,9 @@ def main():
         else:
             need = "toutes les classes de la voie martiale" if tier == 1 else "la classe " + RANKS[tier] + " ou plus haut"
             kind, owner, item_level = "Technique de la voie martiale", "Luo", 10 + 10 * tier
+            if key in ARTS_LEVEL:                                         # technique martiale : niveau du personnage
+                need += ", niveau " + str(ARTS_LEVEL[key])
+                kind, item_level = "Technique martiale", 10 + ARTS_LEVEL[key] // 10
         page = "ArtsMartiaux" if not isinstance(tier, tuple) else owner    # Empire Luo : techniques de classe a part
         write_json(os.path.join(SERVER, "Item", "Items", "Eldanior", "Luo", item_id + ".json"), {
             "$Comment": "Manuel secret du Clan Luo, genere par scripts/familles/gen_voie_martiale_objets.py. Maintenir le clic droit : "

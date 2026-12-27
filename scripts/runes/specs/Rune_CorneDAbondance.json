@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CorneDAbondance",
+  "spell": "CorneDAbondance",
+  "javaClass": "CorneDAbondance",
+  "page": "rune_page_corne_d_abondance",
+  "name": "Rune de la Corne d'Abondance",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "CorneAbondance",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "25 s, 20 blocs autour de vous : allies purges au depart, +3 % de PV et +2 % de mana par seconde ; toutes les 5 s, gerbe d'or sur l'ennemi le plus proche : 300 a 5 blocs.",
+  "description": "Rune légendaire de lumière (Marchand, Dragon), rune de l'Avatar de l'Abondance. La corne déborde pendant 25 s : vos alliés à 20 blocs (vous compris) sont purgés de leurs maux au départ puis regagnent 3 % de PV et 2 % de mana chaque seconde ; toutes les 5 s, une gerbe d'or éclate sur l'ennemi le plus proche (20 blocs) : 300 dégâts à 5 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une corne remplie de fruits dorés, peinte jusque dans la marge. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Heal",
+    "Buff",
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "avatar_de_l_abondance"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

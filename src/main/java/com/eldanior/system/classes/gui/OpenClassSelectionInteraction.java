@@ -163,11 +163,6 @@ public class OpenClassSelectionInteraction extends SimpleInteraction {
     // MÉTHODES DU GACHA
     // ==========================================================
 
-    /**
-     * Effectue un tirage au sort pondéré pour choisir 'amount' classes uniques.
-     */
-    public static List<String> performGachaRoll(List<String> pool, int amount) { return performGachaRoll(pool, amount, 0); }
-
     public static List<String> performGachaRoll(List<String> pool, int amount, int pity) {
         List<String> result = new ArrayList<>();
         List<String> remainingPool = new ArrayList<>(pool);

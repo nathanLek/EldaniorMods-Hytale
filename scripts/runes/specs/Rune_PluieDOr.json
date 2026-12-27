@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PluieDOr",
+  "spell": "PluieDOr",
+  "javaClass": "PluieDOr",
+  "page": "rune_page_pluie_d_or",
+  "name": "Rune de la Pluie d'Or",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "PluieOr",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "pluie d'or au point vise (25 blocs), rayon 6, 6 s : 40 toutes les 0,5 s aux ennemis dedans, ralentis ; allies dedans +1 % de PV par impulsion.",
+  "description": "Rune épique de lumière (Marchand, Dragon), rune du Baron de l'Or. Une pluie de pièces d'or s'abat au point visé (25 blocs, rayon 6) pendant 6 s : 40 dégâts toutes les 0,5 s aux ennemis dessous, ralentis ; vos alliés dessous regagnent 1 % de leurs PV à chaque averse. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page dorée à la feuille, qui tinte quand on la tourne. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration",
+    "Heal"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 0.5,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "gold_baron"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameAuraCeleste",
+  "spell": "LameAuraCeleste",
+  "javaClass": "LameAuraCeleste",
+  "page": "rune_page_lame_aura_celeste",
+  "name": "Rune de la Lame d'Aura Céleste",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "LameAuraCeleste",
+  "classes": "all",
+  "persistent": true,
+  "summary": "lame d'aura verticale qui file 20 blocs droit devant : 320 degats a chaque ennemi traverse, x2 contre les dragons, brulure 3 s.",
+  "description": "Rune épique de combat, rune de la maison Runkandel. Vous chargez votre épée d'aura céleste et libérez une lame d'énergie dressée qui file 20 blocs droit devant vous et traverse tout : 320 dégâts à chaque ennemi touché, doublés contre les dragons, puis 3 s de brûlure céleste (15 dégâts toutes les 0,5 s). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Le manuel des tueurs de dragons, relié de cuir écarlate. Une écaille d'or est glissée entre les pages. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Sword_T2_Swing_Down",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "SwingLeftSpinJumpCharging",
+    "release": "SwingLeftSpinJumpCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ligne",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Runkandel_01"
+}

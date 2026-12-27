@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DaguesDeFoire",
+  "spell": "DaguesDeFoire",
+  "javaClass": "DaguesDeFoire",
+  "page": "rune_page_dagues_de_foire",
+  "name": "Rune des Dagues de Foire",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "DaguesFoire",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "trois dagues lancees vers les trois ennemis les plus proches (12 blocs) : 30 chacune.",
+  "description": "Rune commune de combat (Mage, Dragon), rune du Jongleur. Vous lancez trois dagues en jonglant : chacune file vers l'un des trois ennemis les plus proches (12 blocs), 30 dégâts.",
+  "pageDescription": "Trois dagues dessinées en l'air, en cercle. Classes : Barde, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "jongleur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 0,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

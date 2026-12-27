@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de l'Œil du Vide",
+    "Description": "Technique de Ki épique. Vous couvrez votre œil puis l'ouvrez : un œil du vide géant s'ouvre au-dessus de l'ennemi visé (25 blocs, en vue directe, pas un boss) et le fixe. Le vide vous avale tous les deux et vous recrache à la place l'un de l'autre : il est Exposé 5 s (+20 % de dégâts subis) et Ralenti 4 s. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_OeilDuVide.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_OeilDuVide.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Teleport",
+      "Control",
+      "Debuff"
+    ],
+    "Cast": "Root_Ability_OeilDuVide"
+  }
+}

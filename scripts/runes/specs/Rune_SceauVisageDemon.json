@@ -1,0 +1,148 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SceauVisageDemon",
+  "spell": "SceauVisageDemon",
+  "javaClass": "SceauVisageDemon",
+  "page": "rune_page_sceau_visage_demon",
+  "name": "Rune du Sceau du Visage Démoniaque",
+  "type": "Luo",
+  "rarity": "Unique",
+  "emblem": "VisageDemon",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "vous arrachez un masque de demon de votre visage : il se plaque sur l'ennemi (15 blocs) et se brise, 520 degats + silence.",
+  "description": "Technique de Ki unique. Votre main passe devant votre visage et en arrache un masque de démon aux cornes d'os, aux yeux de braise. Il fixe l'ennemi visé (15 blocs), fond sur lui et se plaque sur son visage, le figeant un instant, puis se brise : 520 dégâts qui passent la garde, l'esquive et les boucliers, Silence 3 s et deux cumuls d'Esprit Embrumé. Sans cible, le masque se brise sur le premier ennemi qu'il croise.",
+  "pageDescription": "Un rouleau d'un maître des ombres, roulé autour d'un masque de bois sans visage. Technique martiale : toutes les classes de la voie martiale, niveau 420.",
+  "keywords": [
+    "Damage",
+    "Control",
+    "Debuff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "Oeil",
+    "chargeTime": 0.15,
+    "releaseTime": 0.6,
+    "moveSpeed": 0.4,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.15,
+        "HorizontalSpeedMultiplier": 0.4,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.45
+            }
+          ],
+          "CameraEffect": "Ability_Cast_Generic"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.6,
+                "HorizontalSpeedMultiplier": 0.6000000000000001,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "Oeil",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.45
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.42
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_SceauVisageDemon"
+}

@@ -80,6 +80,14 @@ public final class AtelierRecipes {
         return i > 0 ? Atelier.ofArg(e.id().substring(0, i)) : null;
     }
 
+    /**
+     * Charge les recettes en arriere-plan au demarrage. Sinon la premiere ouverture d'un atelier lisait les 3 000 recettes
+     * sur le thread du monde : jusqu'a 151 ms de gel pour tous les joueurs (logs du 2026-12-15).
+     */
+    public static void preload() {
+        try { index(); } catch (Exception e) { EldaniorLogger.error("[Ateliers] prechargement", e); }
+    }
+
     private static Map<Atelier, List<Tab>> index() {
         Map<Atelier, List<Tab>> idx = index;
         if (idx != null) return idx;

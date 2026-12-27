@@ -95,7 +95,7 @@ public final class EgideRoyale implements RuneSpell {
                 if (p == null) continue;
                 Vector3d out = new Vector3d(p.x - center.x, 0, p.z - center.z);
                 if (out.lengthSquared() < 0.25) out.set(1, 0, 0);
-                SpellFx.damage(caster, e, "Elemental", REPEL_DAMAGE, out.normalize().mul(PUSH).add(0, LIFT, 0), null, cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.effet(REPEL_DAMAGE), out.normalize().mul(PUSH).add(0, LIFT, 0), null, cb);
             }
         }
 

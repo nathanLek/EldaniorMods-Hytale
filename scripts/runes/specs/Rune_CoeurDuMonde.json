@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CoeurDuMonde",
+  "spell": "CoeurDuMonde",
+  "javaClass": "CoeurDuMonde",
+  "page": "rune_page_coeur_du_monde",
+  "name": "Rune du Cœur du Monde",
+  "type": "Terre",
+  "rarity": "Legendaire",
+  "emblem": "CoeurMonde",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque deux cerfs sacres (500 PV) pour 20 s ; battement toutes les 2 s : allies a 20 blocs +8 % de PV (+4 % de plus a 6 blocs d'un cerf), ennemis a 20 blocs 40 et enracines 1 s ; une fois, vous echappez a la mort (40 % de PV).",
+  "description": "Rune légendaire de terre (Marchand, Dragon), rune du Cœur de la Nature. Deux cerfs sacrés (500 PV) naissent des racines pour 20 s et le monde bat avec vous : toutes les 2 s, vos alliés à 20 blocs (vous compris) regagnent 8 % de leurs PV, 4 % de plus près d'un cerf, et les racines saisissent les ennemis à 20 blocs (40 dégâts, enracinés 1 s) ; une fois pendant la durée, un coup mortel vous laisse à 40 % de PV. Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Un cœur de bois veiné de racines, qui semble battre. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Heal",
+    "Damage",
+    "Duration",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "coeur_de_la_nature"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

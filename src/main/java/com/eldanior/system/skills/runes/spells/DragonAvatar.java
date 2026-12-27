@@ -107,7 +107,7 @@ public final class DragonAvatar {
             Vector3d pos = SpellFx.position(caster, store);
             if (pos == null) return;
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, AURA_RADIUS, store)) {
-                SpellFx.damage(caster, e, "Fire", AURA_DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Fire", Degats.effet(AURA_DAMAGE), null, null, cb);
                 SpellFx.effect(e, BURN_EFFECT, cb);
             }
         }
@@ -135,7 +135,7 @@ public final class DragonAvatar {
             Vector3d out = new Vector3d(p.x - pos.x, 0, p.z - pos.z);
             if (out.lengthSquared() < 1e-4) out.set(SpellFx.forward(caster, store));
             out.normalize().mul(BURST_PUSH).add(0, BURST_LIFT, 0);
-            SpellFx.damage(caster, e, "Fire", BURST_DAMAGE, out, "Impact_Strong", cb);
+            SpellFx.damage(caster, e, "Fire", Degats.zone(BURST_DAMAGE), out, "Impact_Strong", cb);
         }
     }
 

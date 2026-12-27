@@ -112,7 +112,7 @@ public final class Bosquet implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, center, RADIUS + 2, store)) {  // les ronces blessent
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || !inside(p)) continue;
-                    SpellFx.damage(caster, e, "Physical", DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Physical", Degats.effet(DAMAGE), null, null, cb);
                     SpellFx.effect(e, BRAMBLE, cb);
                     if (fxNow) { SpellFx.fx(FX_DIRT, p, 0.7f, store, cb); SpellFx.sound(SFX_THORN, p, cb); }
                 }

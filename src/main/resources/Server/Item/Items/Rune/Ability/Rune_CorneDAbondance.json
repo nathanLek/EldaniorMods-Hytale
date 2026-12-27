@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Corne d'Abondance",
+    "Description": "Rune légendaire de lumière (Marchand, Dragon), rune de l'Avatar de l'Abondance. La corne déborde pendant 25 s : vos alliés à 20 blocs (vous compris) sont purgés de leurs maux au départ puis regagnent 3 % de PV et 2 % de mana chaque seconde ; toutes les 5 s, une gerbe d'or éclate sur l'ennemi le plus proche (20 blocs) : 300 dégâts à 5 blocs. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_CorneDAbondance.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_CorneDAbondance.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Buff",
+      "Heal",
+      "Damage",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_CorneDAbondance"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Règne Sauvage",
+    "Description": "Rune légendaire d'air (Marchand, Dragon), rune de l'Empereur Sauvage. Les forêts, les mers et les cieux répondent pour 25 s : un ours, un crocodile et un tigre (500 PV chacun) frappent chaque seconde (90 dégâts) — l'ours étourdit 1 s un coup sur trois, le crocodile immobilise 1 s sa proie — et un faucon pique toutes les 3 s sur l'ennemi le plus proche (90 dégâts, aveuglé 2 s). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_RegneSauvage.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Air"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_RegneSauvage.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Wind",
+      "Damage",
+      "Duration",
+      "Melee"
+    ],
+    "Cast": "Root_Ability_RegneSauvage"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_NuitSansFin",
+  "spell": "NuitSansFin",
+  "javaClass": "NuitSansFin",
+  "page": "rune_page_nuit_sans_fin",
+  "name": "Rune de la Nuit sans Fin",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "NuitSansFin",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "20 s de nuit a 20 blocs : ennemis aveugles, ralentis, 30 / s ; vous et vos allies perdus de vue, +30 %.",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune de l'Ombre Suprême. Une nuit sans fin tombe 20 s autour de vous (20 blocs) : les ennemis sont aveuglés, ralentis et subissent 30 dégâts par seconde ; les monstres perdent de vue vous et vos alliés dedans, qui infligent 30 % de dégâts en plus. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page noire où les étoiles se sont éteintes une à une. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "ombre_supreme"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

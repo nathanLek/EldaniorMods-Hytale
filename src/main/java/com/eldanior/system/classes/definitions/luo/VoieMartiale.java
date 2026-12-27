@@ -102,10 +102,6 @@ public final class VoieMartiale {
     /** Identifiants des 8 classes de la voie (quete de classe des artistes martiaux : ChapterQuests.senseiEpreuves). */
     public static String[] classIds() { return STEPS.stream().map(s -> s.id()).toArray(String[]::new); }
 
-    private static boolean member(PlayerLevelData data) {
-        return data != null && FAMILY.equals(data.getNobleFamilyId());
-    }
-
     /** Nom de la classe d'un palier (Apprenti en Arts Martiaux ... Dieu Martial). */
     public static String className(int tier) { return tier >= 1 && tier <= STEPS.size() ? STEPS.get(tier - 1).name() : ""; }
 

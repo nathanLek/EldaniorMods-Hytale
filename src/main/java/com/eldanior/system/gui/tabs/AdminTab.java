@@ -12,7 +12,6 @@ import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -30,7 +29,7 @@ public class AdminTab {
     private static AdminTabState getState() {
         // AdminTab is only used by admins, so we use a single shared state keyed by "current admin"
         // Since methods don't have UUID context, we keep a thread-local approach
-        return adminStates.computeIfAbsent(currentAdminUUID.get(), k -> new AdminTabState());
+        return adminStates.computeIfAbsent(currentAdminUUID.get(), _ -> new AdminTabState());
     }
 
     private static final ThreadLocal<UUID> currentAdminUUID = ThreadLocal.withInitial(() -> new UUID(0, 0));
@@ -41,7 +40,6 @@ public class AdminTab {
     private static class AdminTabState {
         final List<String> cachedPlayerNames = new ArrayList<>();
         int selectedPlayer = -1;
-        String pendingCommand = "";
     }
 
     public static void selectPlayerByName(String name) {
@@ -55,7 +53,6 @@ public class AdminTab {
         for (int i = 0; i < st.cachedPlayerNames.size(); i++) {
             if (st.cachedPlayerNames.get(i).equalsIgnoreCase(name)) {
                 st.selectedPlayer = i;
-                st.pendingCommand = "";
                 return;
             }
         }
@@ -67,7 +64,6 @@ public class AdminTab {
             st.cachedPlayerNames.set(MAX_PLAYER_SLOTS - 1, name);
             st.selectedPlayer = MAX_PLAYER_SLOTS - 1;
         }
-        st.pendingCommand = "";
     }
 
     // ==================== HANDLERS ====================
@@ -145,7 +141,7 @@ public class AdminTab {
     public static boolean handleAddXP(int amount, Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
-        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
+        return executeOnTarget(targetRef, (_, _, data) -> {
             data.addExperienceRaw(amount);
             targetRef.sendMessage(Message.raw("+" + amount + " XP !"));
         });
@@ -154,7 +150,7 @@ public class AdminTab {
     public static boolean handleSetLevel(int level, Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
-        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
+        return executeOnTarget(targetRef, (_, _, data) -> {
             int oldLevel = data.getLevel();
             data.setLevel(level); data.setExperience(0);
             int gained = Math.max(0, level - oldLevel) * 3;
@@ -166,7 +162,7 @@ public class AdminTab {
     public static boolean handleGiveGold(long amount, Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
-        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
+        return executeOnTarget(targetRef, (_, _, data) -> {
             data.addMoney(amount);
             targetRef.sendMessage(Message.raw("+" + amount + " Or !"));
         });
@@ -175,7 +171,7 @@ public class AdminTab {
     public static boolean handleSetPK(Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
-        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
+        return executeOnTarget(targetRef, (_, _, data) -> {
             data.setForcePK(!data.isForcePK());
             java.util.UUID uuid = targetRef.getUuid();
             if (data.isForcePK()) {                                       // PK force : 1 000 or de prime, inscrit au tableau
@@ -192,7 +188,7 @@ public class AdminTab {
     public static boolean handleResetTitles(Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
-        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
+        return executeOnTarget(targetRef, (_, _, data) -> {
             data.resetTitles();
             targetRef.sendMessage(Message.raw("Titres reinitialises !"));
         });
@@ -229,7 +225,7 @@ public class AdminTab {
         if (newRank == null) return false;
         PlayerRef targetRef = getSelectedTargetRef();
         if (targetRef == null) return false;
-        return executeOnTarget(targetRef, (tRef, tStore, data) -> {
+        return executeOnTarget(targetRef, (_, _, data) -> {
             data.setChurchRank(newRank.name()); data.setFaith(newRank.getBaseFaith());
             ChurchManager.recordPopePromotion(newRank);
             targetRef.sendMessage(Message.raw("Eglise: " + newRank.getFormattedName()));
@@ -262,7 +258,7 @@ public class AdminTab {
             tStore.putComponent(tEntityRef, type, data);
             StatCalculator.updatePlayerStats(tEntityRef, tStore, data);
             return true;
-        } catch (Exception e) { e.printStackTrace(); return false; }
+        } catch (Exception e) { EldaniorLogger.error("AdminTab", e); return false; }
     }
 
     /** Nettoyage memoire quand un joueur se deconnecte */

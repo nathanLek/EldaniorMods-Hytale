@@ -84,18 +84,18 @@ public final class SentenceSilencieuse implements RuneSpell {
         SpellFx.fx(FX_SMOKE, new Vector3d(me).add(0, 0.9, 0), 1.6f, store, cb);
         SpellFx.sound(SFX_VANISH, me, cb);
         SpellFx.fxFor(FX_MARK, new Vector3d(tp).add(0, 2.2, 0), 0.8f, caster, store);
-        return new Strike(caster, uuid, target, SansVisage.isDisguised(uuid), now);
+        return new Strike(uuid, target, SansVisage.isDisguised(uuid), now);
     }
 
     private static final class Strike implements Instance {
-        final Ref<EntityStore> caster, target;
+        final Ref<EntityStore> target;
         final UUID uuid;
         final boolean masked;
         final long startAt;
         boolean blinked;
 
-        Strike(Ref<EntityStore> caster, UUID uuid, Ref<EntityStore> target, boolean masked, long startAt) {
-            this.caster = caster; this.uuid = uuid; this.target = target; this.masked = masked; this.startAt = startAt;
+        Strike(UUID uuid, Ref<EntityStore> target, boolean masked, long startAt) {
+            this.uuid = uuid; this.target = target; this.masked = masked; this.startAt = startAt;
         }
 
         @Override
@@ -148,7 +148,7 @@ public final class SentenceSilencieuse implements RuneSpell {
             float ratio = hp[0] / hp[1];
             boolean execution = ratio <= exec;
             float amount = execution ? hp[0] * 5f + 100f : hp[1] * (boss ? BOSS_HIT : player ? PLAYER_HIT : NPC_HIT);
-            SpellFx.damage(caster, target, "Slashing", amount, null, "Impact_Strong", cb);
+            SpellFx.damage(caster, target, "Slashing", Degats.effet(amount), null, "Impact_Strong", cb);
             SpellFx.fx(FX_STRIKE, new Vector3d(tp).add(0, 1.0, 0), 1.2f, store, cb);
             SpellFx.sound(SFX_STAB, tp, cb);
             if (execution) SpellFx.fx(FX_DEATH, new Vector3d(tp).add(0, 1.0, 0), 1.0f, store, cb);

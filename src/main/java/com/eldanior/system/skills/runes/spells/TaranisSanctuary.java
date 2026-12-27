@@ -104,7 +104,7 @@ public final class TaranisSanctuary {
         UUID uuid = SpellFx.uuid(caster, store);
         if (uuid == null) return;
         Vector3d center = SpellFx.targetPoint(caster, store, TARGET_RANGE, FALLBACK_DISTANCE);
-        storms.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(new Storm(center, System.currentTimeMillis()));
+        storms.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(new Storm(center, System.currentTimeMillis()));
     }
 
     static void tick(UUID uuid, Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {

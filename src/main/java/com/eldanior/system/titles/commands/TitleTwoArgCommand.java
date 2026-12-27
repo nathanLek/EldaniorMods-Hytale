@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.TitleManager;
@@ -37,8 +38,6 @@ public final class TitleTwoArgCommand extends AbstractAsyncCommand {
         this.titleIdArg = this.withRequiredArg("titleId", "ID du titre", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return true; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -64,7 +63,7 @@ public final class TitleTwoArgCommand extends AbstractAsyncCommand {
                     default -> senderRef.sendMessage(Message.raw("Usage : /es titleadmin <grant|remove|reset> <joueur> <titleId>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("TitleTwoArgCommand", e);
             }
         }, world);
     }
@@ -78,12 +77,20 @@ public final class TitleTwoArgCommand extends AbstractAsyncCommand {
         String targetName = this.playerArg.get(ctx);
         String titleId = this.titleIdArg.get(ctx);
 
-        TitleModel title = TitleManager.get(titleId.toLowerCase());
+        // « id » ou « id:rang » (titres a rangs, refonte du 2026-12-20) ; sans rang = rang le plus haut
+        String rawId = titleId.toLowerCase();
+        int wantRank = Integer.MAX_VALUE;
+        int colon = rawId.indexOf(':');
+        if (colon > 0) {
+            try { wantRank = Integer.parseInt(rawId.substring(colon + 1)); } catch (NumberFormatException ignored) { }
+            rawId = rawId.substring(0, colon);
+        }
+        TitleModel title = TitleManager.get(rawId);
         if (title == null) {
-            Players.send(sender, Message.raw("Erreur : Titre '" + titleId + "' inconnu."));
-            Players.send(sender, Message.raw("Titres disponibles : " + TitleManager.getAvailableIds()));
+            Players.send(sender, Message.raw("Erreur : Titre '" + titleId + "' inconnu (voir docs/titres.md)."));
             return;
         }
+        final int rank = Math.max(1, Math.min(title.maxRank(), wantRank));
 
         PlayerRef targetRef = Universe.get().getPlayerByUsername(targetName, NameMatching.EXACT_IGNORE_CASE);
         if (targetRef == null) {
@@ -109,14 +116,14 @@ public final class TitleTwoArgCommand extends AbstractAsyncCommand {
 
             if (data == null) data = new PlayerLevelData();
 
-            data.addTitle(title.getId());
+            data.setTitleRank(title.getId(), rank);
             store.putComponent(ref, type, data);
 
-            Players.send(sender, Message.raw("Succes : Titre " + title.getFormattedName() + " accorde a " + targetName));
-            targetPlayer.sendMessage(Message.raw("Nouveau titre debloque : " + title.getFormattedName()));
+            Players.send(sender, Message.raw("Succes : Titre " + title.getDisplayName(rank) + " (rang " + rank + ") accorde a " + targetName));
+            targetPlayer.sendMessage(Message.raw("Nouveau titre : " + title.getDisplayName(rank)));
 
         } catch (Exception e) {
-            e.printStackTrace();
+            EldaniorLogger.error("TitleTwoArgCommand", e);
         }
     }
 
@@ -170,7 +177,7 @@ public final class TitleTwoArgCommand extends AbstractAsyncCommand {
             targetPlayer.sendMessage(Message.raw("Titre retire : " + titleId));
 
         } catch (Exception e) {
-            e.printStackTrace();
+            EldaniorLogger.error("TitleTwoArgCommand", e);
         }
     }
 
@@ -213,7 +220,7 @@ public final class TitleTwoArgCommand extends AbstractAsyncCommand {
             targetPlayer.sendMessage(Message.raw("Vos titres et statistiques de kills ont ete reinitialises."));
 
         } catch (Exception e) {
-            e.printStackTrace();
+            EldaniorLogger.error("TitleTwoArgCommand", e);
         }
     }
 

@@ -1,0 +1,16 @@
+{
+  "$Comment": "Consommable Pilule du Sang Ailé (gen_elixirs.py) : duree posee par le Java.",
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "StatusEffectIcon": "Icons/ItemsGenerated/Eldanior_Pilule_SangAile.png",
+  "Duration": 60,
+  "RawStatModifiers": {
+    "Stamina": [
+      {
+        "Amount": 1.3,
+        "CalculationType": "Multiplicative",
+        "Target": "Max"
+      }
+    ]
+  }
+}

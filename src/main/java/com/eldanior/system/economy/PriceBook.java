@@ -100,7 +100,7 @@ public final class PriceBook {
                 Entry entry = new Entry(e.getKey(), o.get("f").getAsInt(), o.has("o"), o.has("x") ? o.get("x").getAsString() : null,
                         o.has("p") ? o.get("p").getAsLong() : null, recipe, o.has("q") ? o.get("q").getAsInt() : 1, ings(o.getAsJsonArray("b")));
                 ITEMS.put(e.getKey(), entry);
-                if (recipe != null) for (Ing i : recipe) USED_BY.computeIfAbsent(i.type() ? "#" + i.id() : base(i.id()), k -> new ArrayList<>()).add(e.getKey());
+                if (recipe != null) for (Ing i : recipe) USED_BY.computeIfAbsent(i.type() ? "#" + i.id() : base(i.id()), _ -> new ArrayList<>()).add(e.getKey());
             }
             loaded = true;
         } catch (Exception e) {

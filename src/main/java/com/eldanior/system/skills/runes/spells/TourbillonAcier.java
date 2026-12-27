@@ -31,7 +31,7 @@ public final class TourbillonAcier implements RuneSpell {
         for (Ref<EntityStore> e : SignatureStrikes.around(caster, pos, RADIUS, store)) {
             Vector3d p = SpellFx.position(e, store);
             if (p == null) continue;
-            SpellFx.damage(caster, e, "Physical", DAMAGE, SignatureStrikes.outward(pos, p, PUSH, PUSH_UP), null, cb);
+            SpellFx.damage(caster, e, "Physical", Degats.effet(DAMAGE), SignatureStrikes.outward(pos, p, PUSH, PUSH_UP), null, cb);
             SpellFx.fx(FX_HIT, p.add(0, 1, 0), 0.8f, store, cb);
         }
         return null;
@@ -58,7 +58,7 @@ public final class TourbillonAcier implements RuneSpell {
             for (Ref<EntityStore> e : SignatureStrikes.around(caster, pos, RADIUS, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null) continue;
-                SpellFx.damage(caster, e, "Physical", DAMAGE, SignatureStrikes.outward(pos, p, PUSH, PUSH_UP), "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Physical", Degats.effet(DAMAGE), SignatureStrikes.outward(pos, p, PUSH, PUSH_UP), "Impact_Light", cb);
                 SpellFx.fx(FX_HIT, p.add(0, 1, 0), 1.0f, store, cb);
             }
             return null;

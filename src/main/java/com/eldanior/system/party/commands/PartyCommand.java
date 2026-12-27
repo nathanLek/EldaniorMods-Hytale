@@ -1,5 +1,6 @@
 package com.eldanior.system.party.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.party.Party;
 import com.eldanior.system.party.PartyManager;
 import com.hypixel.hytale.component.Ref;
@@ -65,7 +66,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
                     default -> senderRef.sendMessage(Message.raw("Usage : /es party <create|invite|kick|leave|disband|accept|decline|list> <joueur>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("PartyCommand", e);
             }
         }, world);
     }
@@ -90,7 +91,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
 
             // Afficher le HUD
             PartyManager.showHudForPlayer(sender, senderUUID);
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== INVITE ====================
@@ -137,7 +138,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
             Players.send(sender, Message.raw("Invitation envoyee a " + targetName));
             targetRef.sendMessage(Message.raw("" + Players.name(sender) + " vous invite a rejoindre son groupe !"));
             targetRef.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire)."));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== ACCEPT ====================
@@ -182,7 +183,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
                     memberRef.sendMessage(Message.raw("" + Players.name(sender) + " a rejoint le groupe ! (" + party.getSize() + "/" + Party.MAX_MEMBERS + ")"));
                 }
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== DECLINE ====================
@@ -196,7 +197,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
             }
             PartyManager.clearInvite(senderUUID);
             Players.send(sender, Message.raw("Invitation refusee."));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== KICK ====================
@@ -256,7 +257,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
                     }
                 }
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== LEAVE ====================
@@ -290,7 +291,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
                     }
                 }
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== DISBAND ====================
@@ -318,7 +319,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
             }
 
             PartyManager.disbandParty(party);
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
     // ==================== LIST ====================
@@ -337,7 +338,7 @@ public final class PartyCommand extends AbstractAsyncCommand {
                 String prefix = party.isCaptain(entry.getKey()) ? "[CAP] " : " - ";
                 Players.send(sender, Message.raw(prefix + "" + entry.getValue()));
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("PartyCommand", e); }
     }
 
 }

@@ -22,7 +22,6 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
@@ -156,6 +155,12 @@ public final class FamilierManager {
     }
 
     public static Familier of(UUID owner) { return owner != null ? PETS.get(owner) : null; }
+
+    /** Espece du familier adulte du joueur, null s'il n'en a pas (titre Maître des Bêtes, 2026-12-20). */
+    public static String adultSpecies(UUID owner) {
+        Familier f = of(owner);
+        return f != null && f.hatched() && f.age(System.currentTimeMillis()) == Age.ADULTE ? f.espece.name() : null;
+    }
 
     // ===== Zone « Familier » du menu Systeme (gui/tabs/ApercuTab, 2026-12-06) =====
 
@@ -353,8 +358,6 @@ public final class FamilierManager {
         NPCMountComponent mount = store.getComponent(pet, NPCMountComponent.getComponentType());
         if (mount != null) {                                                                    // monte : rien a piloter
             checkRider(f, mount, store);
-            PlayerRef rider = mount.getOwnerPlayerRef();
-            Ref<EntityStore> rr = rider != null ? rider.getReference() : null;
             f.hpRatio = hpRatio(pet, store);
             return;
         }
@@ -585,7 +588,7 @@ public final class FamilierManager {
         if (!force && f.age(now) != Age.ADULTE) return f.name + " doit d'abord devenir adulte.";
         List<Competence> pool = f.espece.skillPool(f.element);
         if (force && f.skill != null && pool.size() > 1) pool.remove(f.skill);
-        f.skill = pool.get(new java.util.Random().nextInt(pool.size()));
+        f.skill = pool.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(pool.size()));
         f.cdElement = 0;
         dirty = true;
         tell(f, f.name + " évolue et apprend « " + f.skill.label + " » : " + f.skill.description, f.skill.color);
@@ -736,7 +739,7 @@ public final class FamilierManager {
     private static void hatch(Familier f, long now) {
         f.incubationEnd = 0;
         f.hatchedAt = now;
-        if (f.element == null) f.element = f.espece.rollElement(new java.util.Random());
+        if (f.element == null) f.element = f.espece.rollElement(java.util.concurrent.ThreadLocalRandom.current());
         f.waiting = true;
         f.following = false;
         dirty = true;
@@ -813,7 +816,7 @@ public final class FamilierManager {
             stats.putModifier(health, HP_MODIFIER, new StaticModifier(Modifier.ModifierTarget.MAX, StaticModifier.CalculationType.ADDITIVE, want - base));
             stats.setStatValue(health, Math.max(1f, want * Math.max(0.05f, Math.min(1f, ratio))));
         }
-        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(f.name + (f.element != null ? " [" + f.element.label + "]" : "") + " · Nv " + f.level + " · " + f.ownerName));
+        com.eldanior.system.util.Plates.set(store, ref, f.name + (f.element != null ? " [" + f.element.label + "]" : "") + " · Nv " + f.level + " · " + f.ownerName);
         // (la competence n'est pas sur la plaque : elle se lit dans la fenetre de l'oeuf)
         f.appliedLevel = f.level;
     }
@@ -1347,7 +1350,7 @@ public final class FamilierManager {
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
             Ref<EntityStore> ref = chunk.getReferenceTo(index);
-            if (ref == null || !ref.isValid()) return;
+            if (ref == null || !ref.isValid() || !com.eldanior.system.util.TickGate.every(store, ref, 1f)) return;   // une verification par seconde suffit
             NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null || !isPetRole(npc.getRoleName())) return;
             UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());

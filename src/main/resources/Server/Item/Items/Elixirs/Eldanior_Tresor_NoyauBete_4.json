@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Noyau de bête (ancien)",
+    "Description": "Écrasé dans la main : +300 points d'expérience."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Tresor_NoyauBete_4.png",
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Tresor_NoyauBete_4.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Tresor_NoyauBete_4.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

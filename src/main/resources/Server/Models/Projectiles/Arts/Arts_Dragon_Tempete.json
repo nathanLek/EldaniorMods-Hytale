@@ -1,0 +1,131 @@
+{
+  "$Comment": "Dragon-tempete (Balayage du Dragon-Tempete) : modele du dragon spectral, eclairs accroches aux os. Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Dragon_Spectral.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Dragon_Spectral.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Fly.blockyanim",
+          "Speed": 1.5,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Vulture_Flee"
+        }
+      ]
+    },
+    "Plane": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Glide.blockyanim",
+          "Speed": 1.5,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Player_Glide_Motion"
+        }
+      ]
+    },
+    "Surplace": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Fly_Idle.blockyanim",
+          "Speed": 1.5,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Vulture_Flee"
+        }
+      ]
+    },
+    "Secousse": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Hurt.blockyanim",
+          "Speed": 1.5,
+          "BlendingDuration": 0.2,
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "L-Wing3",
+      "TrailId": "Arts_Sillage_Foudre",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "R-Wing3",
+      "TrailId": "Arts_Sillage_Foudre",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Tail4",
+      "TrailId": "Arts_Sillage_Foudre",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Particles": [
+    {
+      "SystemId": "Lightning_Sword",
+      "TargetNodeName": "Chest",
+      "Scale": 2.0
+    },
+    {
+      "SystemId": "Lightning_Sword",
+      "TargetNodeName": "Head",
+      "Scale": 1.2
+    },
+    {
+      "SystemId": "Lightning_Sword",
+      "TargetNodeName": "Tail3",
+      "Scale": 1.2
+    },
+    {
+      "SystemId": "Arts_Ki_Spectral",
+      "TargetNodeName": "Chest",
+      "Scale": 1.4
+    }
+  ],
+  "Light": {
+    "Color": "#c8b8ff",
+    "Radius": 16
+  }
+}

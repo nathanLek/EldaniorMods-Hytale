@@ -39,8 +39,6 @@ public final class ParcelCreateCommand extends AbstractAsyncCommand {
         this.nameArg = this.withRequiredArg("nom", "Nom de la parcelle", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -72,7 +70,7 @@ public final class ParcelCreateCommand extends AbstractAsyncCommand {
                             handleCreate(sender, senderUUID, typeStr, name, isAdmin));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelCreateCommand", e);
             }
         }, world);
     }

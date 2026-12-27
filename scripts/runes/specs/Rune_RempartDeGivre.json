@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RempartDeGivre",
+  "spell": "RempartDeGivre",
+  "javaClass": "RempartDeGivre",
+  "page": "rune_page_rempart_de_givre",
+  "name": "Rune du Rempart de Givre",
+  "type": "Glace",
+  "rarity": "Epic",
+  "emblem": "RempartGivre",
+  "classes": "all",
+  "persistent": true,
+  "summary": "mur de glace de 9 blocs de large et 3 de haut devant vous 10 s ; ennemis a 3 blocs du mur : 220 degats et geles 2 s.",
+  "description": "Rune épique de glace, rune de la maison Frostguard. Vous élevez à 4 blocs devant vous un rempart de vraie glace, large de 9 blocs et haut de 3, pendant 10 s. À son apparition, les ennemis à 3 blocs du mur subissent 220 dégâts et sont gelés sur place 2 s. La glace fond ensuite et le terrain revient tel qu'il était. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un grimoire des mages-boucliers, froid au toucher même au cœur de l'été. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 0.5,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 2,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Frostguard_01"
+}

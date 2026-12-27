@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RegneDeLOmbre",
+  "spell": "RegneDeLOmbre",
+  "javaClass": "RegneDeLOmbre",
+  "page": "rune_page_regne_de_l_ombre",
+  "name": "Rune du Règne de l'Ombre",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "RegneOmbre",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "domaine d'ombre de 15 blocs qui vous suit 20 s : allies +20 % et perdus de vue, ennemis 25 / 0,5 s ; +2 s par kill (25 s au plus).",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune du Règne de l'Ombre. Pendant 20 s, un domaine d'ombre de 15 blocs vous suit : vos alliés dedans infligent 20 % de dégâts en plus et les monstres les perdent de vue ; les ennemis dedans subissent 25 dégâts toutes les 0,5 s. Chaque ennemi tué dans le domaine le prolonge de 2 s (25 s au plus). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un trône dessiné à l'encre, vide. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "regne_de_l_ombre"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

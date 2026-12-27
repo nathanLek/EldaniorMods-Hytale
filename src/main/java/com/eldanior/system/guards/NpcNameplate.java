@@ -113,7 +113,7 @@ final class NpcNameplate {
             } catch (Exception e) {
                 com.eldanior.system.config.EldaniorLogger.error("[Plaque] quetes de " + p.id, e);
             }
-            if (has) QUEST_FOR.computeIfAbsent(me, k -> ConcurrentHashMap.newKeySet()).add(p.id);
+            if (has) QUEST_FOR.computeIfAbsent(me, _ -> ConcurrentHashMap.newKeySet()).add(p.id);
             else {
                 Set<String> s = QUEST_FOR.get(me);
                 if (s != null) s.remove(p.id);

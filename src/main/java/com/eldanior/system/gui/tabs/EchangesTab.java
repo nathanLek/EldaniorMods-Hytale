@@ -36,7 +36,7 @@ public class EchangesTab {
 
         // Lister les joueurs a proximite
         UUID stateUUID = myUUID != null ? myUUID : new UUID(0, 0);
-        List<String> cachedPlayerNames = playerCachedNames.computeIfAbsent(stateUUID, k -> new ArrayList<>());
+        List<String> cachedPlayerNames = playerCachedNames.computeIfAbsent(stateUUID, _ -> new ArrayList<>());
         cachedPlayerNames.clear();
         List<UUID> nearbyPlayers = new ArrayList<>();
 
@@ -119,7 +119,7 @@ public class EchangesTab {
                 return true;
             }
         } catch (Exception e) {
-            System.err.println("[Echanges] Erreur invite: " + e.getMessage());
+            EldaniorLogger.error("[Echanges] Erreur invite: " + e.getMessage());
         }
         return false;
     }
@@ -171,7 +171,7 @@ public class EchangesTab {
             targetRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("Un admin a ouvert un echange avec vous !"));
             return true;
         } catch (Exception e) {
-            System.err.println("[Echanges] Erreur force open: " + e.getMessage());
+            EldaniorLogger.error("[Echanges] Erreur force open: " + e.getMessage());
         }
         return false;
     }

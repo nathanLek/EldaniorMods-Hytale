@@ -32,8 +32,6 @@ public final class InvasionCommand extends AbstractAsyncCommand {
         this.prizeArg = this.withOptionalArg("prime", "Prime partagee entre les defenseurs, en or (defaut 0)", ArgTypes.INTEGER);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

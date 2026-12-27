@@ -63,7 +63,7 @@ public class PartyHud extends CustomUIHud {
                 ui.set("#Member" + slot + "Badge.Style.TextColor", isCaptain ? "#FFD700" : "#667788");
 
                 // Nom + famille noble
-                MemberInfo info = getMemberInfo(memberUUID);
+                MemberInfo info = getMemberInfoStatic(memberUUID);
                 String displayName = info.familyName != null ? name + " " + info.familyName : name;
                 ui.set("#Member" + slot + "Name.Text", displayName);
 
@@ -76,68 +76,6 @@ public class PartyHud extends CustomUIHud {
                 ui.set(card + ".Visible", false);
             }
         }
-    }
-
-    private MemberInfo getMemberInfo(UUID playerUUID) {
-        MemberInfo info = new MemberInfo();
-        try {
-            PlayerRef playerRef = Universe.get().getPlayer(playerUUID);
-            if (playerRef == null) {
-                float[] companion = com.eldanior.system.guards.GuardManager.companionInfo(playerUUID);   // aventurier recrute
-                if (companion != null) {
-                    info.level = (int) companion[0];
-                    info.className = com.eldanior.system.guards.GuardManager.companionClass(playerUUID);
-                    info.hpRatio = companion[1];
-                    return info;
-                }
-                var fd = com.eldanior.system.fakedata.FakeData.profile(playerUUID);   // /es fakedata (essai de l'interface)
-                if (fd != null) {
-                    info.level = fd.level();
-                    info.className = fd.className();
-                    info.hpRatio = fd.hp();
-                    return info;
-                }
-                info.className = "Offline";
-                return info;
-            }
-
-            var ref = playerRef.getReference();
-            if (ref == null) return info;
-            var store = ref.getStore();
-
-            // HP
-            EntityStatMap statMap = store.getComponent(ref,
-                    EntityStatsModule.get().getEntityStatMapComponentType());
-            if (statMap != null) {
-                var healthStat = statMap.get(DefaultEntityStatTypes.getHealth());
-                if (healthStat != null) {
-                    float current = healthStat.get();
-                    float max = healthStat.getMax();
-                    info.hpRatio = max > 0 ? current / max : 0f;
-                    // hpRatio suffit pour la barre
-                }
-            }
-
-            // Level, classe et famille depuis PlayerLevelData
-            ComponentType<EntityStore, PlayerLevelData> type = EldaniorSystem.get().getPlayerLevelDataType();
-            PlayerLevelData data = store.getComponent(ref, type);
-            if (data != null) {
-                info.level = data.getLevel();
-                var shownCls = com.eldanior.system.skills.runes.spells.SansVisage.shownClass(playerRef.getUuid(), data);   // fausse classe (Sans Visage)
-                info.className = shownCls != null ? shownCls.getDisplayName() : data.getPlayerClass();
-
-                String familyId = data.getNobleFamilyId();
-                if (familyId != null && !familyId.isEmpty()) {
-                    NobleFamilyModel family = FamilyManager.get(familyId);
-                    if (family != null) {
-                        info.familyName = family.getDisplayName();
-                    }
-                }
-            }
-        } catch (Exception e) {
-            // silently fail
-        }
-        return info;
     }
 
     /** Niveau, classe, famille et vie d'un membre (joueur ou aventurier recrute) ; aussi lu par hud/ProfileHud. */

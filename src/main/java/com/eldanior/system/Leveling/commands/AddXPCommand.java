@@ -1,5 +1,6 @@
 package com.eldanior.system.Leveling.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.Leveling.utils.NotificationHelper;
@@ -35,8 +36,6 @@ public final class AddXPCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Nom du joueur", ArgTypes.STRING);
         this.amountArg = this.withRequiredArg("nombre", "Quantité d'XP", ArgTypes.INTEGER);
     }
-
-    protected boolean canGeneratePermission() { return false; }
 
     @Nonnull
     @Override
@@ -113,7 +112,7 @@ public final class AddXPCommand extends AbstractAsyncCommand {
                 Players.send(sender, Message.raw(msgSender));
 
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("AddXPCommand", e);
             }
         }, world);
     }

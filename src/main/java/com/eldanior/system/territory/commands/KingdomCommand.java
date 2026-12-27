@@ -30,8 +30,6 @@ public final class KingdomCommand extends AbstractCommandCollection {
         this.addSubCommand(new Barrier());
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     private static final class Barrier extends AbstractAsyncCommand {
         private final RequiredArg<String> stateArg;
 
@@ -39,8 +37,6 @@ public final class KingdomCommand extends AbstractCommandCollection {
             super("barriere", "Active (on) ou retire (off) le mur du royaume ou vous etes");
             this.stateArg = this.withRequiredArg("etat", "on ou off", ArgTypes.STRING);
         }
-
-        protected boolean canGeneratePermission() { return false; }
 
         @Nonnull
         @Override

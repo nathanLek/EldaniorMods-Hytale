@@ -223,7 +223,7 @@ public final class CeintureAsteroides implements RuneSpell {
             if (hit != null) SpellFx.damage(caster, hit, "Bludgeoning", DAMAGE, push, "Impact_Light", cb);
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, SPLASH_RADIUS, store)) {
                 if (e.equals(hit)) continue;
-                SpellFx.damage(caster, e, "Bludgeoning", SPLASH_DAMAGE, new Vector3d(push).mul(0.5), null, cb);
+                SpellFx.damage(caster, e, "Bludgeoning", Degats.zone(SPLASH_DAMAGE), new Vector3d(push).mul(0.5), null, cb);
             }
             SpellFx.fx(FX_DUST, at, 1.0f, store, cb);
             SpellFx.fx(FX_CRUMBS, at, 1.2f, store, cb);

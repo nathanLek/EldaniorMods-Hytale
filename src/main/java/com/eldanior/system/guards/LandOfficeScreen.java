@@ -33,7 +33,7 @@ import java.util.UUID;
 public final class LandOfficeScreen extends BoardScreen {
 
     private static final int T_MINE = 0, T_MARKET = 1, T_LANDS = 2;
-    private static final String C_GREEN = "#00e7b6", C_BLUE = "#7a9cc6", C_MUTED = "#6f8296";
+    private static final String C_GREEN = "#00e7b6", C_BLUE = "#7a9cc6";
     private static final long ARM_MS = 6_000;
     /** Biens geres ici : parcelles, maisons, chambres, fermes, forets, mines, villes (pas les territoires des maisons). */
     private static final List<ParcelType> ESTATES = List.of(ParcelType.PLOT, ParcelType.HOUSING, ParcelType.ROOM, ParcelType.FARM,

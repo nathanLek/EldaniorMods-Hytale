@@ -1,0 +1,27 @@
+{
+  "$Comment": "Runes de famille : -60 % de degats subis (DamageResistance). Duree posee par le code. Genere par gen_effets_familles.py.",
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "StatusEffectIcon": "UI/StatusEffects/HealthRegen.png",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "Amount": 0.6,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Elemental": [
+      {
+        "Amount": 0.6,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Projectile": [
+      {
+        "Amount": 0.6,
+        "CalculationType": "Percent"
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementMa
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
+import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.modules.entitystats.modifier.Modifier;
 import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifier;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -40,9 +41,27 @@ public class StatCalculator {
             if (changed) statMapChanged = true;
         }
 
+        // Ginsengs millenaire et de dix mille ans (2026-12-20, Elixirs) : vie et endurance maximales permanentes
+        statMapChanged |= applyPermanent(statMap, DefaultEntityStatTypes.getHealth(), com.eldanior.system.skills.runes.spells.Elixirs.permHealth(data));
+        statMapChanged |= applyPermanent(statMap, DefaultEntityStatTypes.getStamina(), com.eldanior.system.skills.runes.spells.Elixirs.permStamina(data));
+
         if (statMapChanged) {
             syncStatMap(store, playerRef, statMap);
         }
+    }
+
+    private static final String ELIXIR_MODIFIER = "Eldanior_Elixirs";
+
+    /** Multiplicateur permanent du maximum d'une stat (1 = rien) ; true si le modificateur a change. */
+    private static boolean applyPermanent(EntityStatMap statMap, int statId, float mult) {
+        EntityStatValue v = statMap.get(statId);
+        if (v == null) return false;
+        boolean had = v.getModifier(ELIXIR_MODIFIER) != null;
+        if (!had && mult <= 1.0001f) return false;
+        statMap.removeModifier(statId, ELIXIR_MODIFIER);
+        if (mult > 1.0001f)
+            statMap.putModifier(statId, ELIXIR_MODIFIER, new StaticModifier(Modifier.ModifierTarget.MAX, StaticModifier.CalculationType.MULTIPLICATIVE, mult));
+        return true;
     }
 
     private static boolean applyStat(EntityStatMap statMap, Store<EntityStore> store, Ref<EntityStore> playerRef,

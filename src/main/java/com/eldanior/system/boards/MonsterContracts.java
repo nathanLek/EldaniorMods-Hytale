@@ -11,7 +11,6 @@ import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.Universe;
@@ -115,10 +114,20 @@ public final class MonsterContracts {
         return n <= 0 ? "" : n == 1 ? "1 étoile" : n + " étoiles";
     }
 
-    /** Especes possibles d'un monstre etoile (fenetre du poste) : celles des contrats, puis les dragons. */
+    /**
+     * Alphas predateurs (2026-12-14, demande de l'utilisateur : « cree des alpha (loup alpha, ours etc.) : monstre de base, changer
+     * la couleur et augmenter legerement le scale ») : AlphaSpecies, genere par scripts/monstres/gen_alphas.py (vie x2,5, degats x1,6,
+     * ne fuient plus). Taille = celle du modele (taille maximale du jeu x1,3), jamais doublee comme les autres boss. Monstres etoiles
+     * et boss seulement (jamais tires pour les contrats ordinaires). Les Alphas paisibles (lapin, poulet...) ne sont PAS des boss :
+     * ils apparaissent dans la nature (AlphaSpawns).
+     */
+    private static final List<Species> ALPHAS = AlphaSpecies.BOSSES;
+
+    /** Especes possibles d'un monstre etoile (fenetre du poste) : celles des contrats, puis les dragons et les Alphas. */
     public static List<Species> species() {
         List<Species> all = new ArrayList<>(SPECIES);
         all.addAll(STARRED_ONLY);
+        all.addAll(ALPHAS);
         return all;
     }
 
@@ -180,8 +189,6 @@ public final class MonsterContracts {
         public int getStars() { return stars; }
         /** Nom affiche aux tableaux : « ★★ Grok le Devoreur » pour un monstre etoile. */
         public String title() { return stars > 0 ? name + " (" + stars(stars) + ")" : name; }
-        /** « d'elite » ou « etoile » (monstre etoile, 2026-11-16). */
-        public String grade() { return stars > 0 ? "étoilé" : "d'élite"; }
         /** Cle de son avis au tableau de prime (quest.chapitres.Primes). */
         public String key() { return "contrat:" + zoneId; }
         public String getSpecies() { return species; }
@@ -389,7 +396,7 @@ public final class MonsterContracts {
      * nom (ecrit seulement s'il changeait, elle avait disparu, 2026-11-16).
      */
     private static void name(Contract c, Ref<EntityStore> ref, Store<EntityStore> store) {
-        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(nameplate(c)));
+        com.eldanior.system.util.Plates.set(store, ref, nameplate(c));
     }
 
     /** Chaque seconde : le point de laisse de chaque monstre en vie suit sa position (jamais ramene a son point d'apparition). */
@@ -470,7 +477,6 @@ public final class MonsterContracts {
     private static boolean playerNear(Zone z, double range) {
         return com.eldanior.system.util.Players.playerNear(z.world(), z.pos(), range);
     }
-
 
     private static void spawn(Contract c, Zone z, Store<EntityStore> store) {
         c.spawning = true;

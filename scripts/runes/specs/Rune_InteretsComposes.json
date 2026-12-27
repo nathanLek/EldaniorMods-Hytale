@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_InteretsComposes",
+  "spell": "InteretsComposes",
+  "javaClass": "InteretsComposes",
+  "page": "rune_page_interets_composes",
+  "name": "Rune des Intérêts Composés",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Interets",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "6 s : chaque coup porte inscrit une dette ; a la fin, chaque debiteur subit 25 % des degats recus de vous, +10 % par coup (300 au plus).",
+  "description": "Rune rare de combat (Marchand, Dragon), rune du Banquier. Pendant 6 s, chaque coup que vous portez ouvre une dette : à la fin, chaque ennemi touché paie 25 % des dégâts que vous lui avez faits, plus 10 % par coup reçu (300 dégâts au plus par ennemi).",
+  "pageDescription": "Un livre de comptes, la dernière colonne soulignée deux fois. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "banquier"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 0,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

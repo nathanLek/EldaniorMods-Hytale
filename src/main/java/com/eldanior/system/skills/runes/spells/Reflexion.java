@@ -70,7 +70,7 @@ public final class Reflexion implements RuneSpell {
                 Vector3d ap = SpellFx.position(t.attacker(), store);
                 if (ap == null || t.amount() < 0.5f || ap.distance(pos) > REFLECT_RANGE) continue;
                 RuneSpellRuntime.markEcho(t.attacker(), t.amount());
-                SpellFx.damage(caster, t.attacker(), "Elemental", t.amount(), null, null, cb);
+                SpellFx.damage(caster, t.attacker(), "Elemental", Degats.effet(t.amount()), null, null, cb);
                 SpellFx.fx(FX_MIRROR, new Vector3d(ap).add(0, 1, 0), 0.6f, store, cb);
             }
             reflect(center, store, cb);
@@ -106,7 +106,7 @@ public final class Reflexion implements RuneSpell {
                 Vector3d to = new Vector3d(sp).add(0, 1, 0);
                 double len = p.distance(to);
                 for (double d = 0; d <= len; d += 1.5) SpellFx.fx(FX_MIRROR, new Vector3d(p).lerp(to, d / len), 0.35f, store, cb);
-                SpellFx.damage(caster, shooter, "Elemental", REFLECT_DAMAGE, null, "Impact_Light", cb);
+                SpellFx.damage(caster, shooter, "Elemental", Degats.effet(REFLECT_DAMAGE), null, "Impact_Light", cb);
             }
         }
 

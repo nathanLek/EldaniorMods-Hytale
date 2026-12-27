@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AugureFavorable",
+  "spell": "AugureFavorable",
+  "javaClass": "AugureFavorable",
+  "page": "rune_page_augure_favorable",
+  "name": "Rune de l'Augure Favorable",
+  "type": "Lumiere",
+  "rarity": "Rare",
+  "emblem": "AugureFavorable",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "vous et vos allies a 10 blocs, 6 s : le prochain coup subi est reduit de 60 %.",
+  "description": "Rune rare de lumière (Mage, Dragon), rune de l'Augure. Vous lisez un augure favorable dans le vol des oiseaux : pendant 6 s, vous et vos alliés à 10 blocs êtes prévenus, et le prochain coup que chacun subit est réduit de 60 %.",
+  "pageDescription": "Une plume d'augure posée sur une page blanche. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "augure"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

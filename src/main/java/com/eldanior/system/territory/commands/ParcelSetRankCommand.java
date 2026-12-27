@@ -33,8 +33,6 @@ public final class ParcelSetRankCommand extends AbstractAsyncCommand {
         this.rankArg = this.withRequiredArg("rang", "E|D|C|B|A|S", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -80,7 +78,7 @@ public final class ParcelSetRankCommand extends AbstractAsyncCommand {
                 ParcelManager.save();
                 Players.send(sender, Message.raw("Rank du donjon " + parcel.getName() + " defini a " + capturedRank.toUpperCase()));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelSetRankCommand", e);
             }
         }, world);
     }

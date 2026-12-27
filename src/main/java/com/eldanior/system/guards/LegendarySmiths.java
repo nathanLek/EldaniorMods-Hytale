@@ -73,5 +73,5 @@ public final class LegendarySmiths {
     }
 
     /** Ne rachete rien : sa forge n'a pas d'onglet Rachat. */
-    static final ShopPage.Buys BUYS_NOTHING = new ShopPage.Buys("", id -> false);
+    static final ShopPage.Buys BUYS_NOTHING = new ShopPage.Buys("", _ -> false);
 }

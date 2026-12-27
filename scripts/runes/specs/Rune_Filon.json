@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Filon",
+  "spell": "Filon",
+  "javaClass": "Filon",
+  "page": "rune_page_filon",
+  "name": "Rune du Filon",
+  "type": "Terre",
+  "rarity": "Common",
+  "emblem": "Filon",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "coup au sol : un filon eclate en cone sur 6 blocs devant vous : 45 et projetes en l'air.",
+  "description": "Rune commune de terre (Marchand, Dragon), rune du Prospecteur. Vous frappez le sol au bon endroit : un filon éclate devant vous en cône sur 6 blocs, 45 dégâts aux ennemis touchés, projetés en l'air. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une veine d'or qui court sur la tranche du livre. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Mace_T1_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Mace",
+    "charging": "SwingDownCharging",
+    "release": "SwingDownCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "prospecteur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 1,
+      "duration": 0,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

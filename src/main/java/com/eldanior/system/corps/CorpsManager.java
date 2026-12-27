@@ -19,7 +19,6 @@ import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.windows.ContainerWindow;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
@@ -182,7 +181,7 @@ public final class CorpsManager {
     private static void register(Corps c) {
         CORPS.put(c.id, c);
         c.items.setGlobalFilter(FilterType.ALLOW_OUTPUT_ONLY);                       // on reprend, on ne depose pas
-        c.items.registerChangeEvent(e -> {
+        c.items.registerChangeEvent(_ -> {
             saveLater();
             if (c.items.isEmpty()) {
                 World w = Universe.get().getWorld(c.world);
@@ -233,7 +232,7 @@ public final class CorpsManager {
         Model lying = com.eldanior.system.statuts.PoseModels.corpse(c.model);
         if (lying != null) store.putComponent(ref, ModelComponent.getComponentType(), new ModelComponent(lying));
         if (c.skin != null) store.putComponent(ref, PlayerSkinComponent.getComponentType(), new PlayerSkinComponent(c.skin));
-        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate("Corps de " + c.ownerName));
+        com.eldanior.system.util.Plates.set(store, ref, "Corps de " + c.ownerName);
         closeEyes(ref, store);
     }
 
@@ -281,7 +280,7 @@ public final class CorpsManager {
         ContainerWindow window = new ContainerWindow(c.items);
         if (!player.getPageManager().setPageWithWindows(viewer, store, Page.Bench, true, window)) return;
         synchronized (c.windows) { c.windows.add(window); }
-        window.registerCloseEvent(e -> { synchronized (c.windows) { c.windows.remove(window); } });
+        window.registerCloseEvent(_ -> { synchronized (c.windows) { c.windows.remove(window); } });
         if (!pr.getUuid().equals(c.owner))
             NotificationHelper.sendNotification(pr, "Vous fouillez le corps de " + c.ownerName + ".");
     }

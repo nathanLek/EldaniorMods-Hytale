@@ -86,7 +86,7 @@ public final class Prescience implements RuneSpell {
                 float bonus = riposteAmount * RIPOSTE;
                 if (p != null && bonus >= 0.5f) {
                     RuneSpellRuntime.markEcho(target, bonus);
-                    SpellFx.damage(caster, target, "Elemental", bonus, null, "Impact_Strong", cb);
+                    SpellFx.damage(caster, target, "Elemental", Degats.effet(bonus), null, "Impact_Strong", cb);
                     SpellFx.fx(FX_RIPOSTE, new Vector3d(p).add(0, 1, 0), 1.0f, store, cb);
                 }
             }

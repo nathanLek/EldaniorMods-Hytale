@@ -10,6 +10,7 @@
 Regles (couts, recharges, loot, types) : scripts/runes/rune_rules.json. Fiches : scripts/runes/specs/.
 Assets vanilla lus dans Assets.zip (HYTALE_ASSETS_ZIP pour changer le chemin).
 """
+import glob
 import functools, zlib
 import argparse, json, os, re, sys, zipfile
 
@@ -19,7 +20,7 @@ RES = os.path.join(ROOT, 'src/main/resources')
 JAVA = os.path.join(ROOT, 'src/main/java/com/eldanior/system')
 SPELLS = os.path.join(JAVA, 'skills/runes/spells')
 RUNE_MANAGER = os.path.join(JAVA, 'skills/runes/RuneManager.java')
-LOOT = os.path.join(JAVA, 'config/configs/LootTableConfig.java')
+LOOT = os.path.join(RES, 'eldanior', 'tables_butin.txt')   # 2026-12-23 : tables sorties de LootTableConfig.java
 INTERACTION_MANAGER = os.path.join(JAVA, 'skills/InteractionManager.java')
 REGISTRY = os.path.join(SPELLS, 'RuneSpells.java')
 ZIP = os.environ.get('HYTALE_ASSETS_ZIP', os.path.expanduser('~/Library/Application Support/Hytale/install/release/package/game/latest/Assets.zip'))
@@ -416,6 +417,7 @@ def cmd_new(a):
             rune_icons.generate(spec['type'], RULES['rarities'][spec['rarity']], RULES['types'][spec['type']], ZIP,
                                 *(os.path.join(RES, p) for p in icons), seed=zlib.crc32(spec['id'].encode()), emblem=spec.get('emblem'))
     else: print("  = icones deja presentes")
+    if not a.dry_run: skicon(spec['id'])                       # icone du HUD (sinon la case montre la pierre de rune)
 
     java = os.path.join(SPELLS, spec['javaClass'] + '.java')
     if not os.path.exists(java) or a.force:
@@ -456,6 +458,11 @@ def cmd_new(a):
     if not a.dry_run:
         import gen_runes_index  # noqa: F401  (le module regenere l'index en s'important)
         edits.append("eldanior/runes.json (gen_runes_index.py : statistiques admin)")
+        # Degats fixes par la rarete (2026-12-21) : coefficient et nature (Force / Intelligence) de chaque sort de rune
+        sys.path.insert(0, os.path.join(HERE, '..', 'equilibrage'))
+        import gen_degats_runes
+        gen_degats_runes.write(gen_degats_runes.build())
+        edits.append("degats_runes.json (gen_degats_runes.py : bareme de rarete des degats)")
 
     print("  fichiers crees :" if created else "  aucun fichier cree")
     for p in created: print("   +", p)
@@ -474,6 +481,14 @@ def cmd_icons(a):
     paths = [f"Common/Icons/Abilities/{rid}.png", f"Common/Icons/ItemsGenerated/{rid}.png", f"Common/Items/Runes/Rune_Textures/Rune_Ability_{s}.png"]
     rune_icons.generate(t, RULES['rarities'][r], RULES['types'][t], ZIP, *(os.path.join(RES, p) for p in paths), seed=zlib.crc32(rid.encode()), emblem=emblem)
     for p in paths: print("  ~", p)
+    skicon(rid)
+
+
+def skicon(rid):
+    """Objet cache Eldanior_SkIcon_<rune> : l'image de competence que le HUD et le menu affichent (sinon : la pierre)."""
+    import gen_icones_competences
+    if gen_icones_competences.write_one(rid):
+        print("  ~ Server/Item/Items/Eldanior/IconesCompetences/Eldanior_SkIcon_" + rid + ".json (icone du HUD)")
 
 # ============================================================ CHECK ============================================================
 class Report:
@@ -589,6 +604,12 @@ def cmd_check(a):
         for k in ('Icon', 'Texture', 'Model'):
             if item.get(k) and not exists_path(item[k]): rep.err(rid, f"{k} introuvable : {item[k]}")
         if not exists_path(f"Icons/Abilities/{rid}.png"): rep.warn(rid, "icone de competence (Icons/Abilities) absente")
+        sk = os.path.join(RES, f'Common/Icons/ItemsGenerated/Eldanior_SkIcon_{rid}.png')
+        ab_png = os.path.join(RES, f'Common/Icons/Abilities/{rid}.png')
+        if not os.path.exists(os.path.join(RES, f'Server/Item/Items/Eldanior/IconesCompetences/Eldanior_SkIcon_{rid}.json')):
+            rep.err(rid, "pas d'objet Eldanior_SkIcon : le HUD montre la pierre de rune (gen_icones_competences.py " + rid + ")")
+        elif os.path.exists(ab_png) and os.path.exists(sk) and os.path.getmtime(sk) < os.path.getmtime(ab_png):
+            rep.warn(rid, "icone du HUD plus ancienne que l'icone de competence (gen_icones_competences.py " + rid + ")")
         cast = ab.get('Cast')
         roots = find('.json', cast or '-', 'Server/Item/RootInteractions/')
         if not roots: rep.err(rid, f"RootInteraction introuvable : {cast}")
@@ -601,7 +622,7 @@ def cmd_check(a):
         if rid not in classes and rid != 'Rune_Aura': rep.warn(rid, "absente de RuneManager.RUNE_CLASSES (utilisable par toutes les classes)")
         my_pages = [p for p, r in pages.items() if r == rid]
         manual = manual_of(rid)
-        if manual and not os.path.exists(os.path.join(RES, f'Server/Item/Items/Eldanior/Luo/{manual}.json')): rep.err(rid, f"manuel {manual} introuvable")
+        if manual and not glob.glob(os.path.join(RES, 'Server/Item/Items/Eldanior', '*', f'{manual}.json')): rep.err(rid, f"manuel {manual} introuvable")
         if not my_pages and not manual and rid != 'Rune_Aura': rep.warn(rid, "aucun parchemin ne l'enseigne (PAGE_TO_RUNE)")
         for p in my_pages:
             book = books.get(p)

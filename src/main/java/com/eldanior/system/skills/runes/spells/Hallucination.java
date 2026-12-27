@@ -68,7 +68,7 @@ public final class Hallucination implements RuneSpell {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, center) > RADIUS || Math.abs(p.y - center.y) > 5) continue;
                 inside.add(e);
-                SpellFx.damage(caster, e, "Poison", DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Poison", Degats.effet(DAMAGE), null, null, cb);
                 if (dazed.add(e))                                                       // visuel une seule fois (pas de clignotement)
                     EffectsManager.applyCustomEffect(e, DAZED, Math.max(0.5f, (DURATION_MS - (now - startAt)) / 1000f), OverlapBehavior.OVERWRITE, cb);
             }

@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune des Fauves de l'Arène",
+    "Description": "Rune rare de combat (Marchand, Dragon), rune du Belluaire. Vous ouvrez la cage : deux tigres à dents de sabre (250 PV) bondissent devant vous pour 10 s ; leur rugissement fait fuir 1,5 s les ennemis à 5 blocs, puis ils griffent chaque seconde (25 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent. Coût : 120 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_FauvesDeLArene.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Combat"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_FauvesDeLArene.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 120,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Duration"
+    ],
+    "Cast": "Root_Ability_FauvesDeLArene"
+  }
+}

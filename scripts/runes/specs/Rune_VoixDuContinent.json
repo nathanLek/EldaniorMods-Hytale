@@ -1,0 +1,64 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_VoixDuContinent",
+  "spell": "VoixDuContinent",
+  "javaClass": "VoixDuContinent",
+  "page": "rune_page_voix_du_continent",
+  "name": "Rune de la Voix du Continent",
+  "type": "Air",
+  "rarity": "Legendaire",
+  "emblem": "VoixContinent",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "25 s : allies a 30 blocs +30 % de degats, hate et +2 % de PV/s ; toutes les 5 s, chant de guerre : 400 aux ennemis a 12 blocs.",
+  "description": "Rune légendaire d'air (Mage, Dragon), rune de la Voix du Continent. Votre voix porte d'un bout à l'autre du champ de bataille pendant 25 s : vos alliés à 30 blocs (vous compris) gagnent 30 % de dégâts, la hâte et 2 % de PV par seconde ; toutes les 5 s, votre chant de guerre frappe les ennemis à 12 blocs : 400 dégâts. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une carte du continent, des ondes de son partant du centre. Classes : Barde, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "voix_du_continent"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 1,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

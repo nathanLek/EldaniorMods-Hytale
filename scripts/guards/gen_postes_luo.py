@@ -51,7 +51,7 @@ def write(rel, data):
 
 def intelligent(rid, modify):
     base = {
-        "Appearance": "Player",
+        "Appearance": "Eldanior_Humain",
         "DropList": "Empty",
         "WakingPeriod": [0, 24],
         "BedBlockSet": "",
@@ -137,7 +137,7 @@ for base, katana, cae_id in VARIANTS:
     # emplacement 0 : lame au clair (combat, remise par le gabarit a chaque changement d'etat) ; 1 : au fourreau (repos, LuoNpcs)
     # main gauche : fourreau vide ; LuoNpcs.sheathTick y met le fourreau plein (avec la poignee) au repos
     # modele Player nu : le skin et le kimono sont poses par le code (l'armure du modele de garde se superposait au kimono)
-    m["Appearance"] = "Player"
+    m["Appearance"] = "Eldanior_Humain"
     m.update({"Weapons": [katana, base_id], "OffHand": [base_id + "_Fourreau_Vide"],
               "DefaultOffHandSlot": 0, "NighttimeOffhandSlot": 0,
               "UseCombatActionEvaluator": True, "_CombatConfig": luo_cae, "BlockAbility": ""})
@@ -151,7 +151,7 @@ for base, katana, cae_id in VARIANTS:
 # alchimiste vanilla (Skeleton_Burnt_Alchemist : arme Weapon_Bomb_Potion_Poison, attaque Skeleton_Burnt_Alchemist_Bomb_Throw).
 mage = load(ROLES + "Guards/Eldanior_Guard_Mage.json")
 mm = mage["Modify"]
-mm.update({"Appearance": "Player", "Weapons": ["Weapon_Bomb_Potion_Poison"], "OffHand": [], "DefaultOffHandSlot": -1,
+mm.update({"Appearance": "Eldanior_Humain", "Weapons": ["Weapon_Bomb_Potion_Poison"], "OffHand": [], "DefaultOffHandSlot": -1,
            "NighttimeOffhandSlot": -1, "UseCombatActionEvaluator": False, "Attack": "Skeleton_Burnt_Alchemist_Bomb_Throw",
            "AttackDistance": 12, "DesiredAttackDistanceRange": [5, 12]})
 mage["$Comment"] = ("Variante du territoire Luo du mage royal (scripts/guards/gen_postes_luo.py) : alchimiste royal, fioles de "

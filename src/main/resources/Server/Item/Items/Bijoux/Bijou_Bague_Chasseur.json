@@ -1,0 +1,33 @@
+{
+  "TranslationProperties": {
+    "Name": "Anneau du Chasseur",
+    "Description": "Bague · Rare\n+10 Agilité\n+2 % Dégâts\n+6 % Protection contre les projectiles\n50 % de résister à Désarmé\n\nUne griffe d'ours y tient la place d'une pierre.\n(effets actifs dans la case d'une bague du menu Système)"
+  },
+  "Icon": "Icons/ItemsGenerated/Bijou_Bague_Chasseur.png",
+  "Quality": "Rare",
+  "ItemLevel": 60,
+  "MaxStack": 1,
+  "Categories": [
+    "Eldanior_System.Bijoux"
+  ],
+  "Model": "Items/Bijoux/Bijou_Bague_Chasseur.blockymodel",
+  "Texture": "Items/Bijoux/Bijou_Bague_Chasseur.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true
+}

@@ -301,7 +301,7 @@ public final class CraftBonuses {
         if (b == null) return 0;
         Kind k = switch (stat) {
             case VITALITY -> Kind.VIT;
-            case INTELLIGENCE -> Kind.INT;
+            case INTELLIGENCE, INTELLIGENCE_DAMAGE -> Kind.INT;
             case ENDURANCE, ENDURANCE_DEFENSE -> Kind.END;
             case STRENGTH_DAMAGE -> Kind.FOR;
             case AGILITY_SPEED, AGILITY_JUMP, AGILITY_FALL_RESISTANCE, DODGE_CHANCE, DETECTION_RANGE, STEALTH_DETECTION -> Kind.AGI;
@@ -339,7 +339,7 @@ public final class CraftBonuses {
             case LUCK_CRITICAL -> b[Kind.CRIT.ordinal()];
             case DODGE_CHANCE -> b[Kind.DODGE.ordinal()];
             case ENDURANCE_DEFENSE -> b[Kind.DEF.ordinal()];
-            case STRENGTH_DAMAGE -> b[Kind.DMG.ordinal()];
+            case STRENGTH_DAMAGE, INTELLIGENCE_DAMAGE -> b[Kind.DMG.ordinal()];
             default -> 0f;
         };
     }

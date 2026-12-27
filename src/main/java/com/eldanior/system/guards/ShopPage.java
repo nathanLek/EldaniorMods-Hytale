@@ -71,7 +71,7 @@ public class ShopPage extends InteractiveCustomUIPage<ShopPage.ShopEventData> {
      * null = les categories qu'il vend ; ALL = tout (marchand ambulant).
      */
     public record Buys(String label, java.util.function.Predicate<String> accepts) {}
-    public static final Buys ALL = new Buys("un peu de tout", id -> true);
+    public static final Buys ALL = new Buys("un peu de tout", _ -> true);
     private final Buys buys;
     /** Tous les articles, quel que soit le niveau du joueur (forge legendaire : on montre ce qu'on peut un jour commander). */
     private boolean allLevels;

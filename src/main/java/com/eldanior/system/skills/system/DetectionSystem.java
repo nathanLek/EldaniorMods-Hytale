@@ -81,7 +81,7 @@ public class DetectionSystem extends EntityTickingSystem<EntityStore> {
             return;
         }
         long now = System.currentTimeMillis();
-        Radar radar = RADARS.computeIfAbsent(me, k -> new Radar());
+        Radar radar = RADARS.computeIfAbsent(me, _ -> new Radar());
         if (now - radar.lastScan < SCAN_MS) return;
         radar.lastScan = now;
         if (RADARS.size() > 64) RADARS.keySet().removeIf(r -> !r.isValid());

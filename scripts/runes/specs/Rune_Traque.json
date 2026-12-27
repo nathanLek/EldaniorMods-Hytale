@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Traque",
+  "spell": "Traque",
+  "javaClass": "Traque",
+  "page": "rune_page_traque",
+  "name": "Rune de la Traque",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Traque",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "12 s de traque de l'ennemi vise (30 blocs) : vos coups sur lui +25 %, hate tant qu'il est a 20 blocs.",
+  "description": "Rune rare de combat (Assassin, Dragon), rune du Traqueur. Vous prenez en chasse l'ennemi visé (30 blocs) pendant 12 s : vos coups sur lui infligent 25 % de dégâts en plus, et tant qu'il est à moins de 20 blocs de vous, vous gardez la hâte.",
+  "pageDescription": "Une liste de noms ; tous barrés sauf le dernier. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "traqueur"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 3,
+      "mobility": 2,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -76,9 +76,6 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
     private static final float MANA_PER_SECOND = 5f;
     private static final int MIN_DIGNITY = 5;
 
-    private float updateTimer = 0;
-    private boolean shouldUpdate = false;
-
     /** Joueurs dont l'aura (rune) est actuellement active (= emetteurs). */
     static final java.util.Set<UUID> activeAura = ConcurrentHashMap.newKeySet();
     /** Dernier prelevement de mana (ms) par joueur. */
@@ -171,16 +168,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
                      @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        if (index == 0) {
-            updateTimer += dt;
-            if (updateTimer >= 0.5f) {
-                shouldUpdate = true;
-                updateTimer = 0;
-            } else {
-                shouldUpdate = false;
-            }
-        }
-        if (!shouldUpdate) return;
+        if (!com.eldanior.system.util.TickGate.every(store, chunk.getReferenceTo(index), 0.5f)) return;
 
         Ref<EntityStore> playerRef = chunk.getReferenceTo(index);
         if (!playerRef.isValid()) return;
@@ -316,6 +304,7 @@ public class RuneAuraSystem extends EntityTickingSystem<EntityStore> {
                         com.eldanior.system.skills.skillsInteraction.PassiveSkill.STRAIGHT_SPINE));
                 for (UUID emitterUUID : activeAura) {
                     if (emitterUUID.equals(selfUUID)) continue;
+                    if (com.eldanior.system.skills.runes.spells.Elixirs.hidden(emitterUUID)) continue;   // Dissimulation du Souffle
                     Integer emitterDignity = PlayerPositionTracker.PLAYER_DIGNITY.get(emitterUUID);
                     if (emitterDignity == null || emitterDignity < MIN_DIGNITY || emitterDignity <= selfDignity) continue;
                     Vector3d emitterPos = PlayerPositionTracker.PLAYER_POSITIONS.get(emitterUUID);

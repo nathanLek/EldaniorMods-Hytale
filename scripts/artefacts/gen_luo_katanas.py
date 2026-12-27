@@ -491,6 +491,8 @@ KATA_EXTRA_ANIMS = A.KATA_EXTRA_ANIMS                                # salto, to
 
 
 def kata_interactions(coup):
+    """Chaque coup est un fichier (Luo_Coup<_Rapide>_<rang>[_Final]) partage par les katas : ecrit dans le kata, il etait trop
+    imbrique et le serveur le signalait au demarrage (« Missing interaction **Luo_Kata_12_Next_... », 2026-12-26)."""
     files = {}
     for suffix, factor in (("", 1.0), ("_Rapide", 0.8)):
         for n in KATA_LENGTHS:
@@ -506,24 +508,31 @@ def kata_interactions(coup):
                     {"Type": "Replace", "Var": selector, "DefaultOk": True,
                      "DefaultValue": {"Interactions": ["Weapon_Sword_Primary_" + selector]}}]
                     + ([{"Type": "Simple", "RunTime": round(0.12 * factor, 3)}, G.spell("LuoFinCombo", 0.0)] if final else [])}
-                steps.append(hit)
+                step = "Luo_Coup%s_%d%s" % (suffix, i + 1, "_Final" if final else "")
+                files[step] = dict({"$Comment": "Kata du Dragon d'Or : coup %d%s (gen_luo_katanas.py)." % (
+                    i + 1, ", final" if final else "")}, **hit)
+                steps.append(step)
             files["Luo_Kata%s_%d" % (suffix, n)] = {
                 "$Comment": "Kata du Dragon d'Or, %d coups%s (gen_luo_katanas.py)." % (n, ", version rapide (Hien)" if suffix else ""),
                 "Type": "Chaining", "ChainingAllowance": 1.6, "ChainId": "Luo_Kata%s_%d" % (suffix, n), "Next": steps}
-        files["Luo_Combo" + suffix] = dict(kata_pick(suffix, 4), **{
+        files["Luo_Combo" + suffix] = dict(kata_pick(suffix, 4, files), **{
             "$Comment": "Combo Luo : le plus long kata dont le joueur porte l'effet Voie_Combo_<N> (LuoPassives.trackTier), "
                         "4 coups hors de la voie martiale." + (" Version rapide (Hien)." if suffix else "")})
     return files
 
 
-def kata_pick(suffix, fallback):
-    """EffectCondition en cascade : Voie_Combo_12, puis 10, 9... jusqu'au kata par defaut."""
+def kata_pick(suffix, fallback, files=None):
+    """EffectCondition en cascade : Voie_Combo_12, puis 10, 9... jusqu'au kata par defaut. Avec files, chaque palier sauf le
+    dernier est un fichier Luo_Combo<suffixe>_<N> au lieu d'etre imbrique."""
     node = "Luo_Kata%s_%d" % (suffix, fallback)
     for n in KATA_LENGTHS:
         if n <= fallback:
             continue
         node = {"Type": "EffectCondition", "EntityEffectIds": ["Voie_Combo_%d" % n], "Match": "All",
                 "Next": "Luo_Kata%s_%d" % (suffix, n), "Failed": node}
+        if files is not None and n != KATA_LENGTHS[-1]:
+            files["Luo_Combo%s_%d" % (suffix, n)] = node
+            node = "Luo_Combo%s_%d" % (suffix, n)
     return node
 
 
@@ -600,7 +609,7 @@ def write_extras():
     os.makedirs(effects, exist_ok=True)
     json.dump({"$Comment": "Tsukikage : fondu d'ombre au degaine et a l'Eclipse (invisible 0,8 s). Genere par gen_luo_katanas.py.",
                "Duration": 0.8, "ApplicationEffects": {"ModelVFXId": "Elda_Disparition"}, "OverlapBehavior": "Overwrite",
-               "Infinite": False, "Debuff": False, "Locale": "Ombre de Lune"},
+               "Infinite": False, "Debuff": False},
               open(os.path.join(effects, "Luo_Ombre_Lune.json"), "w"), indent=2, ensure_ascii=False)
     for n in sorted(set(range(BOKKEN_MIN + 1, BOKKEN_MAX + 1)) | set(KATA_LENGTHS[1:])):   # marqueurs invisibles du kata
         json.dump({"$Comment": "Marqueur invisible : combo du Bokken en %d coups (palier de la voie martiale). Pose et rafraichi "
@@ -609,7 +618,7 @@ def write_extras():
                   open(os.path.join(effects, "Voie_Combo_%d.json" % n), "w"), indent=2, ensure_ascii=False)
     json.dump({"$Comment": "Hien : Elan de l'hirondelle (3 coups enchaines) : deplacement plus rapide. Genere par gen_luo_katanas.py.",
                "Duration": 2.5, "ApplicationEffects": {"HorizontalSpeedMultiplier": 1.15}, "OverlapBehavior": "Overwrite",
-               "Infinite": False, "Debuff": False, "Locale": "Élan de l'hirondelle"},
+               "Infinite": False, "Debuff": False},
               open(os.path.join(effects, "Luo_Elan_Hirondelle.json"), "w"), indent=2, ensure_ascii=False)
     givre = os.path.join(RES, "Server", "Item", "Interactions")
     src = None

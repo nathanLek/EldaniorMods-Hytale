@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Graine de Lotus Doré",
+    "Description": "Avalée : le passif Corps du Tyran Impérial monte d'un rang (appris au premier rang si vous ne l'avez pas). Ingrédient de la Pilule de Purification de la Moelle."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Herbe_GraineLotusDore.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Herbe_GraineLotusDore.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Herbe_GraineLotusDore.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

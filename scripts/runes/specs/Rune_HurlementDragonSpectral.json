@@ -1,0 +1,174 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_HurlementDragonSpectral",
+  "spell": "HurlementDragonSpectral",
+  "javaClass": "HurlementDragonSpectral",
+  "page": "rune_page_hurlement_dragon_spectral",
+  "name": "Rune du Hurlement du Dragon Spectral",
+  "type": "Luo",
+  "rarity": "Epic",
+  "emblem": "HurlementSpectral",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "un dragon spectral geant se dresse et rugit avec vous : onde en cone de 10 blocs, 250 degats sans armure + peur 2 s.",
+  "description": "Technique de Ki épique. Vous aspirez le Ki puis hurlez : un dragon de Ki spectral géant se dresse au-dessus de vous et rugit avec vous. L'onde part dans un cône de 10 blocs en arrachant la poussière du sol ; chaque ennemi qu'elle atteint subit 250 dégâts qui ignorent l'armure et fuit de peur 2 s. Un monstre (non boss) sous 12 % de ses PV meurt sur le coup. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un rouleau noir. Le lire à voix haute fait trembler la flamme des chandelles. Technique martiale : toutes les classes de la voie martiale, niveau 260.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Control"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "Rugissement",
+    "chargeTime": 0.1,
+    "releaseTime": 2.0,
+    "moveSpeed": 0.0,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.1,
+        "HorizontalSpeedMultiplier": 0.0,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.45
+            },
+            {
+              "SystemId": "Arts_Ki_Spectral",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.45
+            }
+          ],
+          "CameraEffect": "Ability_Cast_Generic"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 2.0,
+                "HorizontalSpeedMultiplier": 0.2,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "Rugissement",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Hand",
+                      "TrailId": "Arts_Trace_Ombre",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.45
+                    },
+                    {
+                      "SystemId": "Arts_Ki_Spectral",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.45
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.6
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact_Strong"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_HurlementDragonSpectral"
+}

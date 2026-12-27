@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_OrdreDeCharge",
+  "spell": "OrdreDeCharge",
+  "javaClass": "OrdreDeCharge",
+  "page": "rune_page_ordre_de_charge",
+  "name": "Rune de l'Ordre de Charge",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "OrdreCharge",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "allies a 15 blocs : hate et +15 % de degats 6 s ; vous chargez 12 blocs : 250, renverses et etourdis 1 s.",
+  "description": "Rune épique de combat (Guerrier, Dragon), rune du Warlord. Votre cor sonne la charge : vos alliés à 15 blocs gagnent hâte et 15 % de dégâts pendant 6 s, puis vous chargez sur 12 blocs ; chaque ennemi percuté subit 250 dégâts, est renversé et étourdi 1 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Les ordres d'un seigneur de guerre, scellés d'un sceau de sang. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "warlord"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 2,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

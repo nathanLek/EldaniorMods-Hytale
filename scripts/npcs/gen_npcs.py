@@ -175,7 +175,7 @@ write("Server/NPC/Roles/Eldanior/Guards/Eldanior_Guard_Mage.json", intelligent("
 
 # ===== Chevalier errant =====
 write("Server/NPC/Roles/Eldanior/Npcs/Eldanior_Npc_Chevalier_Errant.json", intelligent("Eldanior_Npc_Chevalier_Errant", {
-    "Appearance": "Player",
+    "Appearance": "Eldanior_Humain",
     "MaxHealth": 500,
     "MaxSpeed": 10,
     "KnockbackScale": 0.3,
@@ -223,7 +223,7 @@ write("Server/NPC/Attitude/Roles/Eldanior/Eldanior_Villager.json",
 with open(QUEST_ROLE, encoding="utf-8") as f:
     quest = json.load(f)
 recruit = copy.deepcopy(quest)
-recruit["Appearance"] = "Player"
+recruit["Appearance"] = "Eldanior_Humain"
 recruit["MaxHealth"] = 300
 recruit["DefaultPlayerAttitude"] = "Neutral"
 recruit["HotbarItems"] = ["Weapon_Sword_Iron"]
@@ -245,7 +245,7 @@ write("Server/NPC/Roles/Eldanior/Npcs/Eldanior_Npc_Aventurier.json", recruit)
 
 # ===== Aventurier compagnon (suit le joueur qui l'a recrute : point de laisse deplace par GuardManager) =====
 write("Server/NPC/Roles/Eldanior/Npcs/Eldanior_Npc_Aventurier_Compagnon.json", intelligent("Eldanior_Npc_Aventurier", {
-    "Appearance": "Player",
+    "Appearance": "Eldanior_Humain",
     "MaxHealth": 300,
     "MaxSpeed": 12,
     "RunThreshold": 0.3,

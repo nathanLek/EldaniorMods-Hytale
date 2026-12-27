@@ -27,6 +27,7 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class TreasureChestInteractEvent extends EntityEventSystem<EntityStore, UseBlockEvent.Pre> {
@@ -57,13 +58,46 @@ public class TreasureChestInteractEvent extends EntityEventSystem<EntityStore, U
         if (!event.getInteractionType().toString().equals("Use")) return;
         if (!template.hasTemplate(target.x(), target.y(), target.z())) return;
 
+        String worldName = world.getName();
+        UUID opener = com.eldanior.system.util.Players.uuid(playerRef, store);
+        // Plusieurs joueurs (2026-12-15) : le coffre du monde est UN seul inventaire, mais son butin est propre a chaque
+        // joueur. Un seul joueur le fouille a la fois, sinon le butin de l'un est remplace par celui de l'autre et le
+        // OpenedContainerComponent etait ajoute deux fois (« Entity already contains component » = monde plante).
+        if (store.getComponent(playerRef, EldaniorSystem.OPENED_CONTAINER_TYPE) != null) {
+            // fouille precedente pas encore traitee par TreasureContainerMonitoringSystem : on ignore ce clic
+            event.setCancelled(true);
+            return;
+        }
+        String key = lockKey(worldName, target.x(), target.y(), target.z());
+        if (isBusy(key, opener, container)) {
+            event.setCancelled(true);
+            PlayerRef busy = store.getComponent(playerRef, PlayerRef.getComponentType());
+            if (busy != null) NotificationHelper.sendNotification(busy,
+                    "<color:red>Un autre joueur fouille déjà ce coffre.</color> <color:gray>Attendez qu'il le referme.</color>",
+                    NotificationStyle.Warning);
+            return;
+        }
+
         PlayerChestData playerData = store.getComponent(playerRef, EldaniorSystem.get().getPlayerChestDataType());
         if (playerData == null) {
             playerData = new PlayerChestData();
-            commandBuffer.addComponent(playerRef, EldaniorSystem.get().getPlayerChestDataType(), playerData);
+            commandBuffer.putComponent(playerRef, EldaniorSystem.get().getPlayerChestDataType(), playerData);
         }
 
-        String worldName = world.getName();
+        // coffre de boss (BossChests) : au premier arrive ; sa premiere ouverture = butin neuf, meme si un ancien a ete fouille ici
+        var claim = com.eldanior.system.TreasureChest.BossChests.claim(world, target.x(), target.y(), target.z(), opener);
+        if (claim == com.eldanior.system.TreasureChest.BossChests.Claim.TAKEN) {
+            event.setCancelled(true);
+            PlayerRef taken = store.getComponent(playerRef, PlayerRef.getComponentType());
+            if (taken != null) NotificationHelper.sendNotification(taken, "<color:red>Ce coffre a déjà été pris par un autre joueur.</color>",
+                    NotificationStyle.Warning);
+            return;
+        }
+        if (claim == com.eldanior.system.TreasureChest.BossChests.Claim.FIRST) {
+            playerData.resetChest(target.x(), target.y(), target.z(), worldName);
+            var lvl = store.getComponent(playerRef, EldaniorSystem.get().getPlayerLevelDataType());
+            if (lvl != null) com.eldanior.system.titles.Counters.add(lvl, "coffre_boss", 1);   // titre Premier Arrivé (2026-12-20)
+        }
         List<ItemStack> savedInventory = playerData.getInventory(target.x(), target.y(), target.z(), worldName);
         boolean discovered = playerData.isDiscovered(target.x(), target.y(), target.z(), worldName);
 
@@ -134,8 +168,37 @@ public class TreasureChestInteractEvent extends EntityEventSystem<EntityStore, U
             fillFixed(itemContainer, savedInventory);
         }
 
-        commandBuffer.addComponent(playerRef, EldaniorSystem.OPENED_CONTAINER_TYPE,
+        if (opener != null) LOCKS.put(key, new Lock(opener, System.currentTimeMillis()));
+        commandBuffer.putComponent(playerRef, EldaniorSystem.OPENED_CONTAINER_TYPE,
                 new OpenedContainerComponent(target.x(), target.y(), target.z()));
+    }
+
+    /** Qui fouille quel coffre : posee a l'ouverture, levee par TreasureContainerMonitoringSystem a la fermeture. */
+    private record Lock(UUID player, long since) {}
+    private static final java.util.Map<String, Lock> LOCKS = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Sans fenetre ouverte, un verrou plus vieux que ca est perime (deconnexion, ouverture refusee par le moteur). */
+    private static final long LOCK_GRACE_MS = 3000;
+
+    private static String lockKey(String world, int x, int y, int z) {
+        return world + ":" + x + ":" + y + ":" + z;
+    }
+
+    private static boolean isBusy(String key, UUID opener, ItemContainerBlock container) {
+        // fenetre deja ouverte par un autre joueur
+        for (UUID viewer : container.getWindows().keySet())
+            if (!viewer.equals(opener)) return true;
+        // ouvert dans le meme instant par un autre joueur, fenetre pas encore creee
+        Lock lock = LOCKS.get(key);
+        if (lock == null || lock.player().equals(opener)) return false;
+        if (container.getWindows().containsKey(lock.player())) return true;
+        return System.currentTimeMillis() - lock.since() < LOCK_GRACE_MS;
+    }
+
+    /** Fin de fouille du joueur : le coffre redevient libre (s'il est toujours a lui). */
+    public static void release(String world, int x, int y, int z, UUID player) {
+        String key = lockKey(world, x, y, z);
+        Lock lock = LOCKS.get(key);
+        if (lock != null && (player == null || lock.player().equals(player))) LOCKS.remove(key, lock);
     }
 
     private void fillFixed(SimpleItemContainer itemContainer, List<ItemStack> items) {

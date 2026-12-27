@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ChantDesHeros",
+  "spell": "ChantDesHeros",
+  "javaClass": "ChantDesHeros",
+  "page": "rune_page_chant_des_heros",
+  "name": "Rune du Chant des Héros",
+  "type": "Lumiere",
+  "rarity": "Unique",
+  "emblem": "ChantHeros",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "15 s : vous et vos allies a 15 blocs +25 % de degats et +20 % de resistance ; toutes les 3 s, l'allie le plus blesse regagne 15 % de PV.",
+  "description": "Rune unique de lumière (Mage, Dragon), rune de l'Aède. La muse chante par votre bouche pendant 15 s : vous et vos alliés à 15 blocs gagnez 25 % de dégâts et 20 % de résistance, et toutes les 3 s, l'allié le plus blessé regagne 15 % de ses PV.",
+  "pageDescription": "Une lyre, une couronne de laurier posée dessus. Classes : Barde, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "aede"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -4,7 +4,7 @@
     <bytecodeTargetLevel target="25" />
   </component>
   <component name="JavacSettings">
-    <option name="ADDITIONAL_OPTIONS_STRING" value="-Xlint:-removal -Xlint:-deprecation" />
+    <option name="ADDITIONAL_OPTIONS_STRING" value="-Xlint:all -Xmaxerrs 2000 -Xmaxwarns 10000" />
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="EldaniorSystem.buildSrc" options="" />
       <module name="EldaniorSystem.buildSrc.main" options="" />

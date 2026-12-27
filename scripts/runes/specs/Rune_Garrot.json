@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Garrot",
+  "spell": "Garrot",
+  "javaClass": "Garrot",
+  "page": "rune_page_garrot",
+  "name": "Rune du Garrot",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Garrot",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "surgit derriere l'ennemi vise (6 blocs) : 50, immobilise 0,5 s, saigne 3 s.",
+  "description": "Rune commune de combat (Assassin, Dragon), rune du Sicaire. Vous surgissez derrière l'ennemi visé (6 blocs) et l'étranglez : 50 dégâts, immobilisé 0,5 s, puis il saigne 3 s (5 dégâts toutes les 0,5 s).",
+  "pageDescription": "Un fil d'acier enroulé autour d'une page pliée en deux. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T1_Pounce",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "PounceStabCharging",
+    "release": "PounceStab",
+    "chargeTime": 0.25,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "sicaire"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 1,
+      "duration": 1,
+      "mobility": 2,
+      "control": 1,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

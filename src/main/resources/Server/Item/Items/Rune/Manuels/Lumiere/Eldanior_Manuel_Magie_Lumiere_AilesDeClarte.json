@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_AilesDeClarte (remplace le parchemin rune_page_ailes_de_clarte).",
+  "TranslationProperties": {
+    "Name": "Manuel de Lumière : Ailes de Clarté",
+    "Description": "Rune unique de lumière (Mage, Dragon), rune du Héraut Céleste. Des ailes de clarté s'ouvrent dans votre dos pendant 15 s : vos alliés à 15 blocs (vous compris) gagnent 20 % de dégâts et la hâte ; toutes les 3 s, vos ailes battent : alliés +5 % de PV, et 150 dégâts aux ennemis à 8 blocs. Épargne votre groupe, votre guilde et votre famille. Coût : 600 mana. Recharge : 180 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Lumiere_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Lumiere_AilesDeClarte.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

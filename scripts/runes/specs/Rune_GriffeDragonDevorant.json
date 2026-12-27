@@ -1,0 +1,148 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_GriffeDragonDevorant",
+  "spell": "GriffeDragonDevorant",
+  "javaClass": "GriffeDragonDevorant",
+  "page": "rune_page_griffe_dragon_devorant",
+  "name": "Rune de la Griffe du Dragon Dévorant",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "GriffeDevorante",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "un dragon d'or jaillit de votre griffe, mord l'ennemi a 6 blocs (200 degats) et le ramene a vous, affaibli.",
+  "description": "Technique de Ki rare. Votre main s'abat en griffe et un dragon d'or en jaillit : il fond sur l'ennemi visé (6 blocs), le mord (200 dégâts) et revient vers vous en le traînant ; la cible finit à vos pieds, Affaiblie 6 s (-15 % de dégâts infligés). Les joueurs et les boss sont mordus mais pas traînés.",
+  "pageDescription": "Un manuel doré sur tranche, aux illustrations de serres. Technique martiale : toutes les classes de la voie martiale, niveau 160.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Control"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "GriffeDragon",
+    "chargeTime": 0.05,
+    "releaseTime": 0.9,
+    "moveSpeed": 0.7,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "HorizontalSpeedMultiplier": 0.7,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Feu_Or",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.35
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.9,
+                "HorizontalSpeedMultiplier": 0.8999999999999999,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "GriffeDragon",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Or",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Feu_Or",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.35
+                    }
+                  ],
+                  "WorldSoundEventId": "SFX_Light_Melee_T2_Lunge",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.35
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_GriffeDragonDevorant"
+}

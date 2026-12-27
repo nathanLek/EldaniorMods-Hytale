@@ -5,7 +5,6 @@ import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.config.configs.StatConfig;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
@@ -16,7 +15,6 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsModule;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -239,6 +237,22 @@ public final class PassiveEffects {
         };
     }
 
+    /** +bonus % a mains nues (aucun objet en main ; Force du Qilin, 2026-12-19). */
+    public static IPassiveCombatSkill mainsNues(float[] bonus) {
+        return new IPassiveCombatSkill() {
+            @Override public boolean notifies() { return false; }   // permanent : pas de notification
+            @Override public boolean onAttack(Damage d, PlayerLevelData data, Store<EntityStore> s, Ref<EntityStore> a, Ref<EntityStore> vr, int rank, boolean mastered) {
+                if (d.isCancelled() || a == null || !a.isValid()) return false;
+                Player player = s.getComponent(a, Player.getComponentType());
+                if (player == null) return false;
+                ItemStack held = Inv.of(player).getActiveHotbarItem();
+                if (held != null && !held.isEmpty()) return false;
+                d.setAmount(d.getAmount() * (1f + v(bonus, rank) * m(mastered) / 100f));
+                return true;
+            }
+        };
+    }
+
     // ================================================================================================= defense
 
     /** -v degats sur chaque coup recu (jamais sous 1). */
@@ -401,18 +415,13 @@ public final class PassiveEffects {
 
     // ================================================================================================= detection
 
-    /** Instinct de Survie : portee des menaces xv, message de radar (DetectionSystem), joueurs invisibles reveles. */
+    /** Instinct de Survie : portee des menaces xv, joueurs invisibles reveles. */
     public static IPassiveCombatSkill radar(float[] threatMultiplier) {
         return new IPassiveCombatSkill() {
             @Override public boolean notifies() { return false; }   // permanent : pas de notification
             @Override public float getStatMultiplier(StatConfig stat, int rank, boolean mastered) {
                 return "THREAT_AWARENESS".equals(stat.name()) ? 1f + (v(threatMultiplier, rank) - 1f) * m(mastered) : 1f;
             }
-            @Override public String getRadarMessage(List<RadarTarget> closest, int extraMobs, int extraPlayers) {
-                int total = closest.size() + extraMobs + extraPlayers;
-                return "<color:red>" + total + " présence(s) à proximité</color>";
-            }
-            @Override public NotificationStyle getRadarStyle() { return NotificationStyle.Warning; }
         };
     }
 

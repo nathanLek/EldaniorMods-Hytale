@@ -1,0 +1,176 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LamePerceBarriere",
+  "spell": "LamePerceBarriere",
+  "javaClass": "LamePerceBarriere",
+  "page": "rune_page_lame_perce_barriere",
+  "name": "Rune de la Lame Perce-Barrière",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "PerceBarriere",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "estoc en ruee (6 blocs) prolonge d'une lance de Ki : 200 degats, protections et peau de pierre detruites.",
+  "description": "Technique d'épée rare. Vous chargez de 6 blocs en estoc ; une lance de Ki blanc prolonge la pointe de votre lame. Au premier ennemi, elle crève ses protections dans un bruit de verre : 200 dégâts, il perd ses protections magiques et sa Peau de Pierre ; la lance le traverse et file dans son dos avant de se dissoudre.",
+  "pageDescription": "Un manuel d'escrime dont une page est transpercée de part en part. Technique martiale : toutes les classes de la voie martiale, niveau 150.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Dash"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "Guard",
+    "chargeTime": 0.1,
+    "releaseTime": 0.1,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.35,
+        "HorizontalSpeedMultiplier": 0.3,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Sword",
+          "ItemAnimationId": "StabDashCharging",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Sword_Charged_Trail_Blade",
+              "TargetNodeName": "Handle",
+              "Scale": 1.0,
+              "PositionOffset": {
+                "X": 0.0,
+                "Y": 0
+              },
+              "RotationOffset": {
+                "Pitch": 0,
+                "Roll": 0,
+                "Yaw": 0
+              }
+            }
+          ],
+          "WorldSoundEventId": "SFX_Ability_Charged_Shot_Charge"
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.45,
+                "HorizontalSpeedMultiplier": 0.6,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Sword",
+                  "ItemAnimationId": "StabDashCharged",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Arts_Lame_Blanche"
+                    },
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Sword_Distortion"
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Sword_Signature_Dash_Effect",
+                      "TargetNodeName": "Handle",
+                      "Scale": 1.0,
+                      "PositionOffset": {
+                        "X": -1.0,
+                        "Y": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 0,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "SystemId": "Sword_Signature_Dash_Trail",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "Hip",
+                      "PositionOffset": {
+                        "Y": 0.5,
+                        "Z": 0.5
+                      },
+                      "RotationOffset": {
+                        "Yaw": -90.0
+                      }
+                    }
+                  ],
+                  "CameraEffect": "Sword_Stab",
+                  "WorldSoundEventId": "SFX_Light_Melee_T2_Lunge",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 0,
+      "mobility": 2,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_LamePerceBarriere"
+}

@@ -28,18 +28,11 @@ import javax.annotation.Nonnull;
 public class EmblemOrphanSystem extends EntityTickingSystem<EntityStore> {
 
     private static final String EMBLEMS = "NPC/Eldanior/Emblemes/";
-    private float timer;
-    private boolean check;
 
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> cb) {
-        if (index == 0) {
-            timer += dt;
-            check = timer >= 5f;
-            if (check) timer = 0;
-        }
-        if (!check) return;
+        if (!com.eldanior.system.util.TickGate.every(store, chunk.getReferenceTo(index), 5f)) return;
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (ref == null || !ref.isValid()) return;
         ModelComponent mc = store.getComponent(ref, ModelComponent.getComponentType());

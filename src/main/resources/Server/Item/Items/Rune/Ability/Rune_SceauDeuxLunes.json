@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Sceau des Deux Lunes",
+    "Description": "Technique d'épée épique. La pointe trace un cercle : une lune blanche et une lune d'ombre s'en détachent et filent vers l'ennemi visé (12 blocs) — 120 dégâts — puis tournent au-dessus de sa tête pendant 6 s. Si un autre membre de votre groupe le frappe pendant ce temps, les deux lunes se referment sur lui et se brisent : figé 2 s et 250 dégâts. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_SceauDeuxLunes.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_SceauDeuxLunes.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Control",
+      "Group"
+    ],
+    "Cast": "Root_Ability_SceauDeuxLunes"
+  }
+}

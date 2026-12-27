@@ -96,6 +96,13 @@ public final class Invasions {
 
     private static final Map<String, Invasion> RUNNING = new ConcurrentHashMap<>();
 
+    /** Monstre sorti d'une faille d'invasion (AlphaSpawns : jamais remplace par un Alpha). */
+    public static boolean isInvasionMob(java.util.UUID uuid) {
+        if (uuid == null) return false;
+        for (Invasion inv : RUNNING.values()) if (inv.mobs.contains(uuid)) return true;
+        return false;
+    }
+
     public static boolean running(String domainId) { return RUNNING.containsKey(domainId); }
 
     /** Au demarrage : failles restees au sol d'une invasion interrompue, refermees des que leur chunk est charge. */

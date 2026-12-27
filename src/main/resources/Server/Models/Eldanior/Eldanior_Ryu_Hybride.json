@@ -406,6 +406,25 @@
           "Animation": "NPC/Eldanior/RyuHybride/Animations/Default/Despawn.blockyanim"
         }
       ]
+    },
+    "HurtHeavy": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/RyuHybride/Animations/Damage/Hurt.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false
+        },
+        {
+          "Animation": "NPC/Eldanior/RyuHybride/Animations/Damage/Hurt2.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false
+        },
+        {
+          "Animation": "NPC/Eldanior/RyuHybride/Animations/Damage/Hurt3.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false
+        }
+      ]
     }
   },
   "Icon": "Icons/ModelsGenerated/Werewolf.png"

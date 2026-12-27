@@ -33,8 +33,6 @@ public final class ParcelCommand extends AbstractAsyncCommand {
         this.actionArg = this.withRequiredArg("action", "pos1|pos2|info|list|buy", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -70,7 +68,7 @@ public final class ParcelCommand extends AbstractAsyncCommand {
                     default -> Players.send(sender, Message.raw("Usage: /es parcel <pos1|pos2|info|list|buy>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelCommand", e);
             }
         }, world);
     }

@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PriereDuMatin",
+  "spell": "PriereDuMatin",
+  "javaClass": "PriereDuMatin",
+  "page": "rune_page_priere_du_matin",
+  "name": "Rune de la Prière du Matin",
+  "type": "Lumiere",
+  "rarity": "Common",
+  "emblem": "PriereMatin",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "vous et vos allies a 6 blocs : purges des effets de combat et +5 % de PV.",
+  "description": "Rune commune de lumière (Mage, Dragon), rune de l'Acolyte. Vous murmurez la prière du matin : vous et vos alliés à 6 blocs êtes purgés de vos effets de combat (jamais des malédictions) et regagnez 5 % de vos PV.",
+  "pageDescription": "Une prière recopiée à la main, l'encre un peu passée. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Heal",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "acolyte"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 1,
+      "duration": 0,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

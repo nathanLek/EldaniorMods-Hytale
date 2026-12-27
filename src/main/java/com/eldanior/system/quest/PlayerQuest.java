@@ -30,7 +30,6 @@ public class PlayerQuest {
 
     public String getQuestId() { return questId; }
     public int getProgress() { return progress; }
-    public Status getStatus() { return status; }
 
     public void addProgress(int amount) { this.progress += amount; }
     public void setActive() { this.status = Status.ACTIVE; }

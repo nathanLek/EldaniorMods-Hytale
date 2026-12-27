@@ -60,7 +60,11 @@ final class MartialTerrain {
             if (gy == Integer.MIN_VALUE) continue;
             cells.add(new int[]{x, gy, z});
             if (r.nextFloat() < 0.6) cells.add(new int[]{x, gy - 1, z});            // la faille s'enfonce par endroits
-            if (((int) (d * 10)) % 3 == 0) SpellFx.fx("Gaia_Dust_Burst", new Vector3d(x + 0.5, gy + 1, z + 0.5), 0.7f, store, cb);
+            if (((int) (d * 10)) % 3 == 0) {
+                Vector3d spot = new Vector3d(x + 0.5, gy + 1, z + 0.5);
+                SpellFx.fx("Gaia_Dust_Burst", spot, 0.7f, store, cb);
+                SpellFx.fx("Block_Break_Dust", spot, 0.5f, store, cb);   // eclats du bloc fendu (terre, pierre...)
+            }
         }
         world.execute(() -> {
             TerrainRestore.Restore batch = null;

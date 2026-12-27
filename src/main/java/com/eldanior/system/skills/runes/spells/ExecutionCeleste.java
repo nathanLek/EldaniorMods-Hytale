@@ -210,14 +210,14 @@ public final class ExecutionCeleste implements RuneSpell {
         private void apprenti() {
             final long draw = ms(36);
             final int cut = ExecTrajectoires.event("ApprentiCut", 10), click = ExecTrajectoires.event("ApprentiClick", 64);
-            at(0, (n, s, b) -> { root(b, draw + ms(click) + 100); play(s, "ExecApprentiPosture"); });
+            at(0, (_, s, b) -> { root(b, draw + ms(click) + 100); play(s, "ExecApprentiPosture"); });
             for (long t = 300; t < draw; t += 100)                                // concentration : sobre
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     handFx("ExecApprentiPosture", 30, RIGHT_HAND, FX_WHITE, 0.35f, s, b);
                     handFx("ExecApprentiPosture", 30, HANDLE, FX_GOLD, 0.3f, s, b);
                 });
             at(draw, (n, s, b) -> { drawBlade(s); play(s, "ExecApprentiCoupe"); bladeTrail("Apprenti", "ExecApprentiCoupe", n, 5, 14, s, b); });
-            at(draw + ms(cut), (n, s, b) -> {
+            at(draw + ms(cut), (_, s, b) -> {
                 Vector3d feet = feet(s);
                 SpellFx.sound(SFX_SLASH, feet, b);
                 for (Ref<EntityStore> e : cone(feet, fwd, REACH[0], CONE[0], s)) {
@@ -226,9 +226,9 @@ public final class ExecutionCeleste implements RuneSpell {
                     victims.add(e);
                 }
             });
-            at(draw + ms(cut) + 30, (n, s, b) -> airCut(feet(s), 1.6, 0f, 0.8f, s, b));   // l'air fendu dans le sens de la coupe
-            at(draw + ms(cut) + 100, (n, s, b) -> executions(s, b));
-            at(draw + ms(click), (n, s, b) -> { SpellFx.sound(SFX_CLICK, feet(s), b); snapSheath(s); });
+            at(draw + ms(cut) + 30, (_, s, b) -> airCut(feet(s), 1.6, 0f, 0.8f, s, b));   // l'air fendu dans le sens de la coupe
+            at(draw + ms(cut) + 100, (_, s, b) -> executions(s, b));
+            at(draw + ms(click), (_, s, b) -> { SpellFx.sound(SFX_CLICK, feet(s), b); snapSheath(s); });
         }
 
         // ----- 2. Disciple : croix doree -----
@@ -236,9 +236,9 @@ public final class ExecutionCeleste implements RuneSpell {
             final long draw = ms(33);
             final int c1 = ExecTrajectoires.event("DiscipleCuts", 0, 7), c2 = ExecTrajectoires.event("DiscipleCuts", 1, 16);
             final int click = ExecTrajectoires.event("DiscipleClick", 56);
-            at(0, (n, s, b) -> { root(b, draw); play(s, "ExecDisciplePosture"); });
+            at(0, (_, s, b) -> { root(b, draw); play(s, "ExecDisciplePosture"); });
             for (long t = 160; t < draw; t += 90)                                 // Ki : bras blancs, or qui monte des pieds
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     handFx("ExecDisciplePosture", 30, RIGHT_HAND, FX_WHITE, 0.45f, s, b);
                     handFx("ExecDisciplePosture", 30, LEFT_HAND, FX_WHITE, 0.35f, s, b);
                     handFx("ExecDisciplePosture", 30, HANDLE, FX_GOLD, 0.4f, s, b);
@@ -251,14 +251,14 @@ public final class ExecutionCeleste implements RuneSpell {
                 play(s, "ExecDiscipleCoupes");
                 bladeTrail("Disciple", "ExecDiscipleCoupes", n, 4, 21, s, b);
             });
-            at(draw + ms(3), (n, s, b) -> {                                       // demi-pas : le pied arriere pousse le sol
+            at(draw + ms(3), (_, s, b) -> {                                       // demi-pas : le pied arriere pousse le sol
                 SpellFx.push(caster, new Vector3d(fwd).mul(4.0), false, b);
                 SpellFx.fx(FX_DUST, new Vector3d(feet(s)).add(new Vector3d(fwd).mul(-0.3)), 0.5f, s, b);
             });
-            at(draw + ms(c1), (n, s, b) -> discipleHit(0.5f, s, b));
-            at(draw + ms(c2), (n, s, b) -> discipleHit(0.5f, s, b));
-            at(draw + ms(21), (n, s, b) -> executions(s, b));                     // le ruban garde les deux arcs : une croix
-            at(draw + ms(click), (n, s, b) -> {
+            at(draw + ms(c1), (_, s, b) -> discipleHit(0.5f, s, b));
+            at(draw + ms(c2), (_, s, b) -> discipleHit(0.5f, s, b));
+            at(draw + ms(21), (_, s, b) -> executions(s, b));                     // le ruban garde les deux arcs : une croix
+            at(draw + ms(click), (_, s, b) -> {
                 SpellFx.sound(SFX_CLICK, feet(s), b);
                 snapSheath(s);
             });
@@ -281,9 +281,9 @@ public final class ExecutionCeleste implements RuneSpell {
             final int d0 = ExecTrajectoires.event("ExpertDash", 0, 4), d1 = ExecTrajectoires.event("ExpertDash", 1, 32);
             final int click = ExecTrajectoires.event("ExpertClick", 84);
             final Vector3d[] path = new Vector3d[2];
-            at(0, (n, s, b) -> { root(b, go); play(s, "ExecExpertPosture"); });
+            at(0, (_, s, b) -> { root(b, go); play(s, "ExecExpertPosture"); });
             for (long t = 350; t < go; t += 80)                                   // le Ki remonte des pieds aux hanches
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     var r = ThreadLocalRandom.current();
                     Vector3d f = feet(s);
                     SpellFx.fx(FX_WHITE, new Vector3d(f).add(r.nextDouble(-0.35, 0.35), r.nextDouble(0.1, 0.9), r.nextDouble(-0.35, 0.35)), 0.5f, s, b);
@@ -291,7 +291,7 @@ public final class ExecutionCeleste implements RuneSpell {
                     SpellFx.arc(FX_SPARK, new Vector3d(f).add(0.2, 0.2, 0), new Vector3d(f).add(-0.2, 0.5, 0.1), 0.35f, s, b);
                     handFx("ExecExpertPosture", 39, HANDLE, FX_GOLD, 0.45f, s, b);
                 });
-            at(go - 40, (n, s, b) -> SpellFx.fx(FX_DUST, new Vector3d(feet(s)).add(new Vector3d(fwd).mul(-0.4)), 0.4f, s, b));   // pied arriere
+            at(go - 40, (_, s, b) -> SpellFx.fx(FX_DUST, new Vector3d(feet(s)).add(new Vector3d(fwd).mul(-0.4)), 0.4f, s, b));   // pied arriere
             at(go, (n, s, b) -> {
                 unroot(b);
                 drawBlade(s);
@@ -314,12 +314,12 @@ public final class ExecutionCeleste implements RuneSpell {
                         ExecTrajectoires.event("ExpertCuts", 1, 20) - d0, ExecTrajectoires.event("ExpertCuts", 2, 29) - d0}, 1.0f, s);
                 fxs.add(bodyTrail(n + dash + 60));
             });
-            at(go + ms(d1), (n, s, b) -> {                                         // il freine, le pied avant mord le sol
+            at(go + ms(d1), (_, s, b) -> {                                         // il freine, le pied avant mord le sol
                 velocity(new Vector3d(fwd).mul(3.0), false, b);
                 SpellFx.fx(FX_DUST, new Vector3d(feet(s)).add(new Vector3d(fwd).mul(0.4)), 0.8f, s, b);
             });
             at(go + ms(40), (n, s, b) -> { if (path[0] != null) ghost(path[0], fwd, n + ms(click - 40), "ExecExpertPosture", false, s, b); });
-            at(go + ms(d1) + 200, (n, s, b) -> executions(s, b));
+            at(go + ms(d1) + 200, (_, s, b) -> executions(s, b));
             at(go + ms(click), (n, s, b) -> {
                 SpellFx.sound(SFX_CLICK, feet(s), b);
                 for (Ghost g : ghosts) g.until = n;                               // les images disparaissent
@@ -336,8 +336,8 @@ public final class ExecutionCeleste implements RuneSpell {
             final int close = ExecTrajectoires.event("MaitreClose", 68), click = ExecTrajectoires.event("MaitreClick", 114);
             final int d1 = 22;                                                     // arret : pied avant pose
             final Sword[] shoulders = new Sword[2];
-            at(0, (n, s, b) -> { root(b, go); play(s, "ExecMaitrePosture"); });
-            at(300, (n, s, b) -> {                                                 // aura, deux epees derriere les epaules
+            at(0, (_, s, b) -> { root(b, go); play(s, "ExecMaitrePosture"); });
+            at(300, (n, s, _) -> {                                                 // aura, deux epees derriere les epaules
                 for (int i = 0; i < 2; i++) {
                     Sword w = new Sword(new Vector3d(feet(s)).add(0, 2, 0), new Vector3d(feet(s)).add(0, 3, 0), n);
                     w.scale = 0.8f;
@@ -348,7 +348,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 fxs.add(swordField());
             });
             for (long t = 320; t < go; t += 100)
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     handFx("ExecMaitrePosture", 42, RIGHT_HAND, FX_GOLD, 0.4f, s, b);
                     handFx("ExecMaitrePosture", 42, LEFT_HAND, FX_WHITE, 0.4f, s, b);
                 });
@@ -364,7 +364,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 scheduleLine(f, len, n, dash, new int[]{ExecTrajectoires.event("MaitreCut", 12) - d0}, 0.35f, s);
                 fxs.add(bodyTrail(n + dash + 60));
             });
-            at(go + ms(d1), (n, s, b) -> {
+            at(go + ms(d1), (_, s, b) -> {
                 velocity(new Vector3d(fwd).mul(2.0), false, b);
                 SpellFx.fx(FX_DUST, new Vector3d(feet(s)).add(new Vector3d(fwd).mul(0.4)), 0.7f, s, b);
             });
@@ -403,7 +403,7 @@ public final class ExecutionCeleste implements RuneSpell {
                     w.aim = c;
                 }
             });
-            at(go + ms(raise) + 320, (n, s, b) -> {                               // les epees des epaules ont fini leur vol
+            at(go + ms(raise) + 320, (_, s, _) -> {                               // les epees des epaules ont fini leur vol
                 for (Sword w : shoulders) {
                     if (w == null || w.impacted) continue;
                     w.moveAt = -1;
@@ -416,10 +416,10 @@ public final class ExecutionCeleste implements RuneSpell {
                     w.target = best;
                 }
             });
-            at(go + ms(close - 6), (n, s, b) -> {                                  // immobiles, plus lumineuses
+            at(go + ms(close - 6), (n, _, _) -> {                                  // immobiles, plus lumineuses
                 for (Sword w : swords) if (!w.impacted) { w.freezeAt = n; w.scale *= 1.3f; }
             });
-            at(go + ms(close), (n, s, b) -> {                                      // fermeture : elles foncent toutes ensemble
+            at(go + ms(close), (n, s, _) -> {                                      // fermeture : elles foncent toutes ensemble
                 for (Sword w : swords) {
                     if (w.impacted || w.target == null) continue;
                     Vector3d c = chest(w.target, s);
@@ -430,11 +430,11 @@ public final class ExecutionCeleste implements RuneSpell {
                     w.moveMs = 120;
                 }
             });
-            at(go + ms(close) + 300, (n, s, b) -> {                                // les dernieres se desagregent
+            at(go + ms(close) + 300, (_, s, b) -> {                                // les dernieres se desagregent
                 for (Sword w : swords) if (!w.impacted) { w.impacted = true; SpellFx.fx(FX_GOLD, w.pos, 0.6f, s, b); }
                 executions(s, b);
             });
-            at(go + ms(click), (n, s, b) -> {
+            at(go + ms(click), (_, s, b) -> {
                 SpellFx.sound(SFX_CLICK, feet(s), b);
                 snapSheath(s);
             });
@@ -446,9 +446,9 @@ public final class ExecutionCeleste implements RuneSpell {
             final int click = ExecTrajectoires.event("GMClick", 86);
             final double r = REACH[gesture - 1];
             zone = SpellFx.targetPoint(caster, s0, 22, 7);
-            at(0, (n, s, b) -> { root(b, fall + ms(click) + 100); drawBlade(s); play(s, "ExecGMOuverture"); });
+            at(0, (_, s, b) -> { root(b, fall + ms(click) + 100); drawBlade(s); play(s, "ExecGMOuverture"); });
             for (long t = 320; t < open; t += 90)                                  // or qui monte, eclairs autour du katana
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     var rng = ThreadLocalRandom.current();
                     SpellFx.fx(FX_GOLD, new Vector3d(feet(s)).add(rng.nextDouble(-0.5, 0.5), rng.nextDouble(0.1, 1.6), rng.nextDouble(-0.5, 0.5)), 0.45f, s, b);
                     float[] fr = ExecTrajectoires.frame("ExecGMOuverture", 40);
@@ -475,7 +475,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 }
                 SpellFx.sound2dNear(SFX_CRACK, zone, 40, s);
             });
-            at(command + 120, (n, s, b) -> {                                        // onde lumineuse dans la formation
+            at(command + 120, (_, s, b) -> {                                        // onde lumineuse dans la formation
                 for (Sword w : swords) if (w.scale > 1.5f) SpellFx.fx(FX_WHITE, w.pos, 0.8f, s, b);
             });
             at(fall, (n, s, b) -> {                                                 // il abaisse le katana : les epees plongent
@@ -493,11 +493,11 @@ public final class ExecutionCeleste implements RuneSpell {
                     w.pos = c != null ? c : new Vector3d(w.aim);
                 }
             });
-            at(fall + 700, (n, s, b) -> executions(s, b));
-            at(fall + ms(52), (n, s, b) -> {                                        // les dernieres s'elevent en particules
+            at(fall + 700, (_, s, b) -> executions(s, b));
+            at(fall + ms(52), (_, s, b) -> {                                        // les dernieres s'elevent en particules
                 for (Sword w : swords) if (!w.impacted) { w.impacted = true; SpellFx.fx(FX_GOLD, new Vector3d(w.pos).add(0, 0.5, 0), 0.6f, s, b); }
             });
-            at(fall + ms(click), (n, s, b) -> {
+            at(fall + ms(click), (_, s, b) -> {
                 SpellFx.sound(SFX_CLICK, feet(s), b);
                 float[] fr = ExecTrajectoires.frame("ExecGMChute", click);
                 if (fr != null) SpellFx.fx(FX_SPARK, ExecTrajectoires.world(feet(s), fwd, fr, LEFT_HAND), 0.8f, s, b);   // eclair sur le fourreau
@@ -561,10 +561,10 @@ public final class ExecutionCeleste implements RuneSpell {
             final long appear = ms(75), sync = appear + 500, cut = sync + 200, impact = cut + 300, fade = impact + 400;
             final int click = ExecTrajectoires.event("SaintClick", 18);
             final double r = REACH[gesture - 1];
-            at(0, (n, s, b) -> { root(b, fade + ms(click) + 200); drawBlade(s); play(s, "ExecSaintOuverture"); zone = feet(s); });
+            at(0, (_, s, b) -> { root(b, fade + ms(click) + 200); drawBlade(s); play(s, "ExecSaintOuverture"); zone = feet(s); });
             for (long t = 360; t < ms(60); t += 70) {                               // l'aura blanche remonte le long du corps
                 final double h = Math.min(1.8, (t - 360) / 250.0);
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     var rng = ThreadLocalRandom.current();
                     Vector3d f = feet(s);
                     SpellFx.fx(FX_WHITE, new Vector3d(f).add(rng.nextDouble(-0.35, 0.35), h, rng.nextDouble(-0.35, 0.35)), 0.5f, s, b);
@@ -572,8 +572,8 @@ public final class ExecutionCeleste implements RuneSpell {
                     SpellFx.fx(FX_WHITE, new Vector3d(f).add(new Vector3d(fwd).mul(-0.8)).add(rng.nextDouble(-0.5, 0.5), rng.nextDouble(0.5, 2.0), 0), 0.3f, s, b);
                 });
             }
-            at(ms(60), (n, s, b) -> handFx("ExecSaintOuverture", 60, HANDLE, FX_WHITE, 0.7f, s, b));   // ligne dans l'ouverture du fourreau
-            at(appear, (n, s, b) -> {                                               // les projections apparaissent une a une
+            at(ms(60), (_, s, b) -> handFx("ExecSaintOuverture", 60, HANDLE, FX_WHITE, 0.7f, s, b));   // ligne dans l'ouverture du fourreau
+            at(appear, (n, s, _) -> {                                               // les projections apparaissent une a une
                 Vector3d me = feet(s);
                 victims.addAll(nearest(me, r, MAX_TARGETS[gesture - 1], s));
                 List<Vector3d[]> spots = new ArrayList<>();                         // (position, point vise)
@@ -602,14 +602,14 @@ public final class ExecutionCeleste implements RuneSpell {
                     });
                 }
             });
-            at(sync, (n, s, b) -> {                                                 // synchronisation : reseau d'eclairs dores
+            at(sync, (_, s, b) -> {                                                 // synchronisation : reseau d'eclairs dores
                 for (int i = 0; i < ghosts.size(); i++) {
                     Ghost g = ghosts.get(i), h = ghosts.get((i + 1) % ghosts.size());
                     SpellFx.arc(FX_SPARK, new Vector3d(g.pos).add(0, 1.2, 0), new Vector3d(h.pos).add(0, 1.2, 0), 0.6f, s, b);
                     SpellFx.fx(FX_GOLD, new Vector3d(g.pos).add(0, 0.9, 0), 0.6f, s, b);
                 }
             });
-            at(cut, (n, s, b) -> {                                                  // toutes les projections coupent ensemble
+            at(cut, (_, s, b) -> {                                                  // toutes les projections coupent ensemble
                 play(s, "ExecSaintPoignet");
                 var rng = ThreadLocalRandom.current();
                 List<Vector3d[]> lines = new ArrayList<>();
@@ -633,7 +633,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 }
                 SpellFx.sound2dNear(SFX_SLASH, zone, 40, s);
             });
-            at(impact, (n, s, b) -> {                                               // les degats a la fin des coupes
+            at(impact, (_, s, b) -> {                                               // les degats a la fin des coupes
                 for (Ref<EntityStore> e : nearest(zone, r, MAX_TARGETS[gesture - 1], s)) if (!victims.contains(e)) victims.add(e);
                 var rng = ThreadLocalRandom.current();
                 for (Ref<EntityStore> e : victims) {
@@ -650,8 +650,8 @@ public final class ExecutionCeleste implements RuneSpell {
                 SpellFx.sound2dNear(SFX_THUNDER, zone, 40, s);
                 SpellFx.shake(zone, 25, "Impact_Strong", s);
             });
-            at(impact + 120, (n, s, b) -> executions(s, b));
-            at(impact + 150, (n, s, b) -> { for (Ghost g : ghosts) ghostAnim(g, "Rengainer", s); });       // elles rengainent ensemble
+            at(impact + 120, (_, s, b) -> executions(s, b));
+            at(impact + 150, (_, s, _) -> { for (Ghost g : ghosts) ghostAnim(g, "Rengainer", s); });       // elles rengainent ensemble
             at(fade, (n, s, b) -> {                                                 // et se dissipent en particules dorees
                 for (Ghost g : ghosts) {
                     g.until = n;
@@ -660,7 +660,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 }
                 play(s, "ExecSaintFin");
             });
-            at(fade + ms(click), (n, s, b) -> {                                     // dernier centimetre : eclair blanc, claquement
+            at(fade + ms(click), (_, s, b) -> {                                     // dernier centimetre : eclair blanc, claquement
                 handFx("ExecSaintFin", click, HANDLE, FX_WHITE, 0.9f, s, b);
                 SpellFx.sound(SFX_CLICK, feet(s), b);
                 snapSheath(s);
@@ -673,10 +673,10 @@ public final class ExecutionCeleste implements RuneSpell {
             final long b0 = ms(27), c0 = ms(57), d0 = ms(ExecTrajectoires.event("SupremeOpen", 0, 84)), e0 = ms(114);
             final long judge = ms(grip) + 200, g0 = judge + 220, h0 = g0 + 200;
             final double r = REACH[gesture - 1];
-            at(0, (n, s, b) -> { root(b, h0 + ms(click) + 200); play(s, "ExecSupremeVolonte"); zone = feet(s); });
+            at(0, (_, s, b) -> { root(b, h0 + ms(click) + 200); play(s, "ExecSupremeVolonte"); zone = feet(s); });
             for (long t = b0; t < c0; t += 60) {                                    // onde au sol, aura qui monte, eclairs dores derriere
                 final double k = (t - b0) / (double) (c0 - b0);
-                at(t, (n, s, b) -> {
+                at(t, (_, s, b) -> {
                     var rng = ThreadLocalRandom.current();
                     Vector3d f = feet(s);
                     SpellFx.fx(FX_WHITE, new Vector3d(f).add(rng.nextDouble(-0.35, 0.35), k * 1.8, rng.nextDouble(-0.35, 0.35)), 0.55f, s, b);
@@ -689,11 +689,11 @@ public final class ExecutionCeleste implements RuneSpell {
                 });
             }
             at(c0, (n, s, b) -> { bladeFrom = n; fxs.add(divineBlade()); SpellFx.sound(SFX_IMBUE, feet(s), b); });
-            at(d0, (n, s, b) -> {                                                    // le domaine de l'epee s'etend
+            at(d0, (_, s, b) -> {                                                    // le domaine de l'epee s'etend
                 victims.addAll(nearest(feet(s), r, MAX_TARGETS[gesture - 1], s));
                 for (Ref<EntityStore> e : victims) SpellFx.effect(e, MARK_EFFECT, b);
             });
-            at(d0 + 300, (n, s, b) -> {                                             // aura doree au sol, contours autour des ennemis
+            at(d0 + 300, (_, s, b) -> {                                             // aura doree au sol, contours autour des ennemis
                 var rng = ThreadLocalRandom.current();
                 for (int i = 0; i < 24; i++) {
                     double a = rng.nextDouble(Math.PI * 2), d = rng.nextDouble(r);
@@ -704,7 +704,7 @@ public final class ExecutionCeleste implements RuneSpell {
                     if (c != null) line(new Vector3d(c).add(-0.5, 0.9, 0), new Vector3d(c).add(0.5, 0.9, 0), FX_GOLD, 0.25, 0.35f, s, b);
                 }
             });
-            at(e0, (n, s, b) -> {                                                   // suspension du temps
+            at(e0, (_, s, b) -> {                                                   // suspension du temps
                 for (Ref<EntityStore> e : victims) {
                     SpellFx.stun(e, SUSPEND_EFFECT, 1_600, s, b);
                     Vector3d c = chest(e, s);
@@ -712,10 +712,9 @@ public final class ExecutionCeleste implements RuneSpell {
                 }
                 SpellFx.sound2dNear(SFX_SUSPEND, zone, 50, s);
             });
-            at(ms(grip), (n, s, b) -> bladeTilt = n);                                // la main sur la poignee : la lame s'incline
+            at(ms(grip), (n, _, _) -> bladeTilt = n);                                // la main sur la poignee : la lame s'incline
             at(judge, (n, s, b) -> {                                                 // le jugement : tout en un instant
                 var rng = ThreadLocalRandom.current();
-                Vector3d f = feet(s);
                 List<Vector3d[]> lines = new ArrayList<>();
                 for (Ref<EntityStore> e : victims) {
                     Vector3d c = chest(e, s);
@@ -741,7 +740,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 bladeSlash = n;                                                      // coupe descendante symbolique
                 SpellFx.sound2dNear(SFX_SLASH, zone, 50, s);
             });
-            at(g0, (n, s, b) -> {                                                   // resolution : marques, degats, onde finale
+            at(g0, (_, s, b) -> {                                                   // resolution : marques, degats, onde finale
                 var rng = ThreadLocalRandom.current();
                 for (Ref<EntityStore> e : victims) {
                     Vector3d c = chest(e, s);
@@ -754,14 +753,14 @@ public final class ExecutionCeleste implements RuneSpell {
                 SpellFx.sound2dNear(SFX_THUNDER, feet(s), 50, s);
                 SpellFx.shake(feet(s), 35, "Impact_Strong", s);
             });
-            at(g0 + 120, (n, s, b) -> executions(s, b));
+            at(g0 + 120, (_, s, b) -> executions(s, b));
             at(h0, (n, s, b) -> {                                                   // la lame divine se dissipe, il rengaine
                 bladeFade = n;
                 releaseVictims(b);
                 drawBlade(s);
                 play(s, "ExecSupremeFin");
             });
-            at(h0 + ms(click), (n, s, b) -> {
+            at(h0 + ms(click), (_, s, b) -> {
                 SpellFx.sound(SFX_CLICK, feet(s), b);
                 handFx("ExecSupremeFin", click, HANDLE, FX_WHITE, 0.6f, s, b);
                 snapSheath(s);
@@ -842,7 +841,7 @@ public final class ExecutionCeleste implements RuneSpell {
 
         /** Les deux epees derriere les epaules suivent le personnage jusqu'a leur envol. */
         private Fx shoulderSwords(Sword[] w, long release) {
-            return (now, s, b) -> {
+            return (now, s, _) -> {
                 if (now >= release) return true;
                 Vector3d f = SpellFx.position(caster, s);
                 if (f == null) return true;
@@ -903,7 +902,7 @@ public final class ExecutionCeleste implements RuneSpell {
                 SpellFx.fx(FX_DUST, w.pos, 0.5f * w.scale, s, b);                      // la lame se plante : poussiere
                 if (w.scale > 1.8f) SpellFx.shake(w.pos, 12, "Impact_Strong", s);
                 final Vector3d p = new Vector3d(w.pos);
-                later(System.currentTimeMillis() + 200, (n, s2, b2) -> SpellFx.fx(FX_GOLD, new Vector3d(p).add(0, 0.4, 0), 0.5f, s2, b2));   // l'or reste suspendu
+                later(System.currentTimeMillis() + 200, (_, s2, b2) -> SpellFx.fx(FX_GOLD, new Vector3d(p).add(0, 0.4, 0), 0.5f, s2, b2));   // l'or reste suspendu
             }
             if (w.target != null && w.target.isValid()) {
                 strike(w.target, w.damage, new Vector3d(0, -0.3, 0), s, b);
@@ -1037,7 +1036,7 @@ public final class ExecutionCeleste implements RuneSpell {
                     if (Math.abs(t - pass) < bestGap) { bestGap = Math.abs(t - pass); best = t; }
                 }
                 final long when = Math.max(pass, Math.min(best, pass + 120));
-                later(when, (n, s2, b) -> {
+                later(when, (_, s2, b) -> {
                     if (!e.isValid()) return;
                     strike(e, dmg() * share, new Vector3d(fwd).mul(1.2).add(0, 0.5, 0), s2, b);
                     Vector3d c = chest(e, s2);
@@ -1096,7 +1095,7 @@ public final class ExecutionCeleste implements RuneSpell {
         /** Coup d'execution (degats x2 sur les gros monstres, jamais d'execution sur eux). */
         private void strike(Ref<EntityStore> e, float amount, Vector3d kb, Store<EntityStore> s, CommandBuffer<EntityStore> b) {
             if (e == null || !e.isValid() || amount <= 0) return;
-            SpellFx.damage(caster, e, "Physical", big(e, s) ? amount * 2 : amount, kb, "Impact_Strong", b);
+            SpellFx.damage(caster, e, "Physical", Degats.rapport(big(e, s) ? amount * 2 : amount, amount), kb, "Impact_Strong", b);
         }
 
         /** Decapitation : un ennemi (ni joueur, ni gros monstre) sous le seuil du rang apres la derniere coupe. */
@@ -1112,7 +1111,7 @@ public final class ExecutionCeleste implements RuneSpell {
                     SpellFx.fx(FX_CRIT, new Vector3d(p).add(0, 1.6, 0), 1.0f, s, b);
                     SpellFx.fx(FX_AIR, new Vector3d(p).add(0, 1.6, 0), (float) Math.toDegrees(Math.atan2(fwd.x, fwd.z)), 0f, 0.6f, s, b);
                 }
-                SpellFx.damage(caster, e, "Physical", max * 1_000f, new Vector3d(0, 2, 0), "Impact_Strong", b);
+                SpellFx.damage(caster, e, "Physical", Degats.effet(max * 1_000f), new Vector3d(0, 2, 0), "Impact_Strong", b);
                 count++;
             }
             if (count > 0) MartialKi.notify(caster, s, "<color:gold>Exécution !</color>" + (count > 1 ? " <color:gray>×" + count + "</color>" : ""),

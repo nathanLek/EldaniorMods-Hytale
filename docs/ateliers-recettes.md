@@ -1,7 +1,7 @@
 # Recettes des ateliers (généré par scripts/ateliers/gen_recettes.py)
 
 Ne pas modifier à la main : relancer le générateur.
-**3036 recettes** dans 17 ateliers.
+**3059 recettes** dans 17 ateliers.
 
 
 ## SCIERIE — 36 recettes
@@ -16,8 +16,8 @@ Ne pas modifier à la main : relancer le générateur.
 - **Arme** (clé CRAFT_FORGE_ARMES) : Épées 6, Épées longues 7, Haches 6, Haches de bataille 6, Masses 6, Gourdins 5, Dagues 6, Arcs et arbalètes 9, Flèches 1
 - **Outils** (clé CRAFT_ARMURERIE) : Outils 18
 
-## CUISINE — 19 recettes
-- **Cuisine** (clé CRAFT_CUISINE) : Ingrédients 4, Plats préparés 7, Pâtisseries et pains 5, Feu de camp 3
+## CUISINE — 20 recettes
+- **Cuisine** (clé CRAFT_CUISINE) : Ingrédients 4, Plats préparés 8, Pâtisseries et pains 5, Feu de camp 3
 
 ## TANNERIE — 10 recettes
 - **Tannage** (clé CRAFT_TANNERIE) : Cuirs 8, Lanières et cordes 2
@@ -55,12 +55,12 @@ Ne pas modifier à la main : relancer le générateur.
 - **Lumières** (clé CRAFT_EBENISTERIE) : Lanternes et lampes 31, Torches et braseros 17, Lumières colorées 9
 - **Décoration** (clé CRAFT_EBENISTERIE) : Tableaux et bannières (1/2) 40, Tableaux et bannières (2/2) 5, Statues 17, Pots et poteries 21, Textiles 11, Saisonnier 20, Os et trophées 8, Divers (1/2) 40, Divers (2/2) 13
 
-## ALCHIMIE — 71 recettes
+## ALCHIMIE — 92 recettes
 - **Potions** (clé CRAFT_ALCHIMIE) : Potions de vie 5, Potions d'endurance 5, Potions de mana 3, Régénération 13, Potions d'Eldanior 23, Poisons et remèdes 6, Métamorphoses 4, Fioles 2, Bombes 2
-- **Pilules** (clé CRAFT_ALCHIMIE) : Pilules 8
+- **Pilules** (clé CRAFT_ALCHIMIE) : Pilules 8, Pilules martiales 18, Poudres et encens 3
 
-## ARCANES — 62 recettes
-- **Arcanes** (clé CRAFT_ARCANES) : Bâtons 27, Baguettes 5, Grimoires 6, Totems 2
+## ARCANES — 63 recettes
+- **Arcanes** (clé CRAFT_ARCANES) : Bâtons 27, Baguettes 5, Grimoires 6, Totems 3
 - **Portails** (clé CRAFT_ARCANES) : Clés de portail 4, Portails 2
 - **Essences** (clé CRAFT_ARCANES) : Essences 16
 
@@ -87,6 +87,7 @@ Ne pas modifier à la main : relancer le générateur.
 - Furniture_Bench / Furniture_Misc : 1
 
 ## Blocs sans recette écartés (ressources naturelles, blocs techniques), par dossier
+- Build : 132
 - Plant : 130
 - VFX : 57
 - Rock : 55
@@ -104,7 +105,6 @@ Ne pas modifier à la main : relancer le générateur.
 - Portal : 13
 - Puzzles : 11
 - Deco : 10
-- Build : 10
 - Food : 9
 - Fluid : 8
 - Trap : 8

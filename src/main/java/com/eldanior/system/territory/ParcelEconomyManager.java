@@ -1,5 +1,6 @@
 package com.eldanior.system.territory;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.TaxConfig;
 
 
@@ -8,10 +9,8 @@ import java.util.*;
 public class ParcelEconomyManager {
 
     public static final float TAX_RATE = TaxConfig.TRANSACTION_TAX_RATE;
-    private static long lastTaxCollection = 0;
     public static void init() {
-        lastTaxCollection = System.currentTimeMillis();
-        System.out.println("[Eldanior] ParcelEconomyManager initialise. Taxe: " + (int)(TAX_RATE * 100) + "%");
+        EldaniorLogger.info("ParcelEconomyManager initialise. Taxe: " + (int)(TAX_RATE * 100) + "%");
     }
 
     // ==================== TRANSACTION AVEC TAXE ====================
@@ -67,7 +66,7 @@ public class ParcelEconomyManager {
             long cityShare = (long) (taxAmount * TaxConfig.CITY_SHARE);
             city.addTreasury(cityShare);
             long distributed = cityShare;
-            System.out.println("[Economy] " + cityShare + " Or (" + (int)(TaxConfig.CITY_SHARE * 100) + "%) -> Ville " + city.getName());
+            EldaniorLogger.info("[Economy] " + cityShare + " Or (" + (int)(TaxConfig.CITY_SHARE * 100) + "%) -> Ville " + city.getName());
 
             if (territories.size() == 2) {
                 // Duc (premier), Marquis (deuxieme)
@@ -76,14 +75,14 @@ public class ParcelEconomyManager {
                 territories.get(0).addTreasury(ducShare);
                 territories.get(1).addTreasury(marquisShare);
                 distributed += ducShare + marquisShare;
-                System.out.println("[Economy] " + ducShare + " Or (" + (int)(TaxConfig.DUCHY_SHARE * 100) + "%) -> " + territories.get(0).getName());
-                System.out.println("[Economy] " + marquisShare + " Or (" + (int)(TaxConfig.MARQUISATE_SHARE * 100) + "%) -> " + territories.get(1).getName());
+                EldaniorLogger.info("[Economy] " + ducShare + " Or (" + (int)(TaxConfig.DUCHY_SHARE * 100) + "%) -> " + territories.get(0).getName());
+                EldaniorLogger.info("[Economy] " + marquisShare + " Or (" + (int)(TaxConfig.MARQUISATE_SHARE * 100) + "%) -> " + territories.get(1).getName());
             } else if (territories.size() == 1) {
                 // Un seul territoire intermediaire
                 long terrShare = (long) (taxAmount * TaxConfig.SINGLE_TERRITORY_SHARE);
                 territories.get(0).addTreasury(terrShare);
                 distributed += terrShare;
-                System.out.println("[Economy] " + terrShare + " Or (" + (int)(TaxConfig.SINGLE_TERRITORY_SHARE * 100) + "%) -> " + territories.get(0).getName());
+                EldaniorLogger.info("[Economy] " + terrShare + " Or (" + (int)(TaxConfig.SINGLE_TERRITORY_SHARE * 100) + "%) -> " + territories.get(0).getName());
             }
 
             // Royaume: tout le reste
@@ -91,7 +90,7 @@ public class ParcelEconomyManager {
                 long kingdomShare = taxAmount - distributed;
                 if (kingdomShare > 0) {
                     kingdom.addTreasury(kingdomShare);
-                    System.out.println("[Economy] " + kingdomShare + " Or (reste) -> Royaume " + kingdom.getName());
+                    EldaniorLogger.info("[Economy] " + kingdomShare + " Or (reste) -> Royaume " + kingdom.getName());
                 }
             }
             ParcelManager.save();

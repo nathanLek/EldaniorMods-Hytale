@@ -1,0 +1,162 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PaumeOmbreSanglante",
+  "spell": "PaumeOmbreSanglante",
+  "javaClass": "PaumeOmbreSanglante",
+  "page": "rune_page_paume_ombre_sanglante",
+  "name": "Rune de la Paume de l'Ombre Sanglante",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "PaumeSanglante",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "pas glisse + paume : une main de sang traverse la cible (180 degats, saignement, Sang Inverse 8 s).",
+  "description": "Technique de Ki rare. Vous glissez de 2 blocs et frappez de la paume : l'empreinte de votre main jaillit en une main de sang géante qui traverse l'ennemi et file 5 blocs derrière lui. Il subit 180 dégâts, un cumul de Saignement et Sang Inversé pendant 8 s : chaque soin qu'il reçoit lui inflige la moitié de ce soin en dégâts. Sans ennemi au contact, la main de sang frappe le premier qu'elle croise.",
+  "pageDescription": "Un manuel à l'encre brune. Une empreinte de main en couvre la première page. Technique martiale : toutes les classes de la voie martiale, niveau 140.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Debuff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "PaumeFrappe",
+    "chargeTime": 0.05,
+    "releaseTime": 0.8,
+    "moveSpeed": 0.8,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.05,
+        "HorizontalSpeedMultiplier": 0.8,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Blood_Effect_Daggers",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.8,
+                "HorizontalSpeedMultiplier": 1.0,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "PaumeFrappe",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Sang",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Hip",
+                      "TrailId": "Daggers_Dash_Distortion",
+                      "PositionOffset": {
+                        "Y": 1.0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Head",
+                      "TrailId": "Daggers_Dash_Straight",
+                      "PositionOffset": {
+                        "Y": -0.5
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Blood_Effect_Daggers",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.6
+                    }
+                  ],
+                  "WorldSoundEventId": "SFX_Light_Melee_T2_Lunge",
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.3
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 2,
+      "mobility": 1,
+      "control": 1,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_PaumeOmbreSanglante"
+}

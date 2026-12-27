@@ -32,12 +32,6 @@ public enum ChurchRank {
 
     public boolean isClergy() { return this != LAIQUE; }
 
-    public ChurchRank next() {
-        ChurchRank[] ranks = values();
-        int idx = this.ordinal();
-        return (idx + 1 < ranks.length) ? ranks[idx + 1] : null;
-    }
-
     public ChurchRank previous() {
         int idx = this.ordinal();
         return (idx > 0) ? values()[idx - 1] : LAIQUE;

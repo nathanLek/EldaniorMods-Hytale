@@ -1,0 +1,96 @@
+{
+  "$Comment": "Alpha « Hyène alpha » (gen_alphas.py) : Hyena du jeu recolore, taille x1.3 (1.3), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Hyene",
+    "FlockArray": [],
+    "DropList": "Drop_Hyena",
+    "MaxHealth": 258,
+    "MaxSpeed": 10,
+    "WanderRadius": 15,
+    "ViewRange": 20,
+    "HearingRange": 24.0,
+    "AbsoluteDetectionRange": 2,
+    "AlertedRange": 27.0,
+    "ChanceToBeAlertedWhenFlockAlerted": 70,
+    "IsMemory": false,
+    "AlertedTime": [
+      2,
+      2
+    ],
+    "MaintainDistanceWhileAlerted": false,
+    "FleeIfNotThreatened": false,
+    "FleeRange": 0.5,
+    "HardLeashDistance": 100,
+    "LeashDistance": 60,
+    "LeashMinPlayerDistance": 7,
+    "LeashTimer": [
+      4,
+      5
+    ],
+    "CombatBehaviorDistance": 6,
+    "CombatDirectWeight": 0,
+    "CombatStrafeWeight": 10,
+    "CombatBackOffAfterAttack": true,
+    "CombatBackOffDistanceRange": [
+      3,
+      5
+    ],
+    "Attack": "Root_NPC_Hyena_Attack",
+    "AttackDistance": 2.5,
+    "ChaseRelativeSpeed": 0.6,
+    "AlwaysSleepAtNight": true,
+    "DayTimeNapWeight": 4,
+    "DayTimeNapTimeRange": [
+      10,
+      12
+    ],
+    "TimidDuringDay": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "Hyena_Bite",
+            "$Comment": "Sets animations and delay before hit",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Hyena_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.167
+          }
+        ]
+      },
+      "Bite_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Hyena_Bite_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 43
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 0.5,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Hyene.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

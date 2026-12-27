@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.church.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.church.ChurchManager;
@@ -35,8 +36,6 @@ public final class ChurchCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Joueur cible", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return true; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -64,7 +63,7 @@ public final class ChurchCommand extends AbstractAsyncCommand {
                     default -> senderRef.sendMessage(Message.raw("Usage : /es church <setpope|demote|ordain|info|status> <joueur>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ChurchCommand", e);
             }
         }, world);
     }
@@ -125,7 +124,7 @@ public final class ChurchCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " est maintenant " + ChurchRank.PAPE.getFormattedName() + " !"));
             targetPlayer.sendMessage(Message.raw("Vous etes desormais le " + ChurchRank.PAPE.getFormattedName() + " !"));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("ChurchCommand", e); }
     }
 
     // ==================== DEMOTE ====================
@@ -181,7 +180,7 @@ public final class ChurchCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " retrogade a " + newRank.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete retrogade a " + newRank.getFormattedName()));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("ChurchCommand", e); }
     }
 
     // ==================== ORDAIN (Ordonner un Religieux) ====================
@@ -232,7 +231,7 @@ public final class ChurchCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " est maintenant " + ChurchRank.RELIGIEUX.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete ordonne " + ChurchRank.RELIGIEUX.getFormattedName() + " par " + Players.name(sender) + " !"));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("ChurchCommand", e); }
     }
 
     // ==================== INFO ====================
@@ -274,7 +273,7 @@ public final class ChurchCommand extends AbstractAsyncCommand {
                 int count = ChurchManager.getAcolytesOf(targetUUID).size();
                 Players.send(sender, Message.raw("Acolytes : " + count + "/" + rank.getMaxAcolytes()));
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("ChurchCommand", e); }
     }
 
     // ==================== STATUS ====================

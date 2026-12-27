@@ -41,22 +41,45 @@ import java.util.concurrent.ConcurrentHashMap;
  * Recharge : le client ne la dit pas au serveur. Elle est notee au lancement d'une rune du mod (RuneSpellInteraction ->
  * {@link #onCast}) avec la recharge reelle du lancer (attribut "Cooldown" des soutiens compris, comme le moteur le fait pour
  * le cout). Une rune du jeu de base (sans RuneSpell) s'affiche sans voile de recharge.
+ * Corrige le 2026-12-20 (signale par l'utilisateur) : la recharge suit la COMPETENCE, pas la touche. Elle etait notee par
+ * touche (E, R, T) : changer de competence sur une touche montrait la recharge de l'ancienne sur la nouvelle, jamais lancee.
+ * Elle est maintenant notee par racine de lancer (CoreItemAbility.getCastRootId, la meme cle que le moteur pour sa recharge).
  */
 public class SkillBarHud extends CustomUIHud {
 
     public static final String KEY = "skill_hud";
 
-    /** Joueur -> {fin de recharge E, duree E, fin de recharge R, duree R, fin T, duree T} (ms). */
-    private static final Map<UUID, long[]> COOLDOWNS = new ConcurrentHashMap<>();
+    /** Joueur -> (racine de lancer de la competence -> {fin de recharge, duree} en ms). */
+    private static final Map<UUID, Map<String, long[]>> COOLDOWNS = new ConcurrentHashMap<>();
 
-    /** Appele au lancement d'une rune (Ability2 = E, Ability3 = R) ; cooldownS = recharge de ce lancer, en secondes. */
-    public static void onCast(UUID player, InteractionType type, float cooldownS) {
-        int i = type == InteractionType.Ability2 ? 0 : type == InteractionType.Ability3 ? 1 : type == InteractionType.Ability4 ? 2 : -1;
-        if (player == null || i < 0 || cooldownS <= 0.05f) return;
-        long[] cd = COOLDOWNS.compute(player, (k, v) -> v != null && v.length >= 6 ? v : new long[6]);
+    /** Appele au lancement d'une rune ; castRoot = racine de lancer (cle de recharge du moteur), cooldownS = recharge, en s. */
+    public static void onCast(UUID player, String castRoot, float cooldownS) {
+        if (player == null || castRoot == null || cooldownS <= 0.05f) return;
         long ms = (long) (cooldownS * 1000);
-        cd[i * 2] = System.currentTimeMillis() + ms;
-        cd[i * 2 + 1] = ms;
+        Map<String, long[]> mine = COOLDOWNS.computeIfAbsent(player, _ -> new ConcurrentHashMap<>());
+        long now = System.currentTimeMillis();
+        mine.values().removeIf(v -> v[0] <= now);                                 // recharges finies : oubliees
+        mine.put(castRoot, new long[]{now + ms, ms});
+    }
+
+    /** Millisecondes de recharge restantes de la competence (objet rune) pour ce joueur ; 0 si prete. */
+    public static long remaining(UUID player, String runeItemId) {
+        long[] v = entry(player, runeItemId);
+        return v == null ? 0 : Math.max(0, v[0] - System.currentTimeMillis());
+    }
+
+    private static long[] entry(UUID player, String runeItemId) {
+        Map<String, long[]> mine = player != null ? COOLDOWNS.get(player) : null;
+        String root = castRoot(runeItemId);
+        return mine == null || root == null ? null : mine.get(root);
+    }
+
+    /** Racine de lancer d'un objet rune (cle de recharge), ou null. */
+    public static String castRoot(String runeItemId) {
+        if (runeItemId == null) return null;
+        var item = com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(runeItemId);
+        return item != null && item.getAbility() instanceof com.hypixel.hytale.server.core.asset.type.item.config.CoreItemAbility a
+                ? a.getCastRootId() : null;
     }
 
     private String state = "";
@@ -105,14 +128,14 @@ public class SkillBarHud extends CustomUIHud {
         }
         String runeT = com.eldanior.system.skills.runes.Competences.skillT(ref, store, data);   // competence 3 (touche T)
         long now = System.currentTimeMillis();
-        long[] cd = COOLDOWNS.get(me);
         float[] left = new float[3];
         int[] secs = new int[3];
         String[] cores = {ids[0], ids[3], runeT};
-        for (int i = 0; i < 3; i++) {
-            if (cd == null || cd.length <= i * 2 + 1 || cd[i * 2] <= now || cd[i * 2 + 1] <= 0 || cores[i] == null) continue;
-            long rest = cd[i * 2] - now;
-            left[i] = Math.round((float) rest / cd[i * 2 + 1] * 40) / 40f;     // pas de 2,5 % : moins d'envois
+        for (int i = 0; i < 3; i++) {                                         // recharge de la competence posee sur la touche
+            long[] cd = entry(me, cores[i]);
+            if (cd == null || cd[0] <= now || cd[1] <= 0) continue;
+            long rest = cd[0] - now;
+            left[i] = Math.round((float) rest / cd[1] * 40) / 40f;             // pas de 2,5 % : moins d'envois
             secs[i] = (int) Math.ceil(rest / 1000.0);
         }
 
@@ -165,13 +188,12 @@ public class SkillBarHud extends CustomUIHud {
 
     /** Pose la barre (et masque celle du jeu), puis la tient a jour toutes les ~0,25 s, seulement si elle a change. */
     public static class UpdateSystem extends EntityTickingSystem<EntityStore> {
-        private int tick;
+        private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(5);   // par joueur (2026-12-15)
 
         @Override
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
-            if (index == 0) tick++;
-            if (tick % 5 != 0) return;
+            if (!gate.due(chunk.getReferenceTo(index))) return;
             try {
                 Ref<EntityStore> ref = chunk.getReferenceTo(index);
                 if (!ref.isValid()) return;

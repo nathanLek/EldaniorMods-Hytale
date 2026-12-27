@@ -41,7 +41,7 @@ public enum AdventurerTier {
     private static final Map<String, Status> CACHE = new ConcurrentHashMap<>();
 
     private static Status status(GuardManager.Post p) {
-        return CACHE.computeIfAbsent(p.id + ":" + p.level + ":" + p.skinSeed, k -> {
+        return CACHE.computeIfAbsent(p.id + ":" + p.level + ":" + p.skinSeed, _ -> {
             int rank = Math.max(0, "EDCBAS".indexOf(getAdventureRank(p.level)));
             Random rng = new Random(p.skinSeed * 17 + 3);
             int roll = rng.nextInt(100);

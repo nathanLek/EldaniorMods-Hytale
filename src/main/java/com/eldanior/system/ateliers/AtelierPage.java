@@ -82,7 +82,6 @@ public class AtelierPage extends InteractiveCustomUIPage<AtelierPage.AtEventData
     /** Barres de la file en temps reel. */
     private java.util.concurrent.ScheduledFuture<?> live;
     private List<AtelierJobs.Job> liveJobs = List.of();
-    private String bagKey;
     /** Effets de transition (gui/UiFx, 2026-12-07) : fiche montree, fenetre de resultat montree, heure du dernier fondu. */
     private String fxDetailKey;
     private Result fxShown;
@@ -131,7 +130,6 @@ public class AtelierPage extends InteractiveCustomUIPage<AtelierPage.AtEventData
         events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#AtSearch",
                 EventData.of("Action", "search").append(SEARCH_KEY, "#AtSearch.Value"), false);
         sent.clear();                                                                 // fenetre neuve : tout est a envoyer
-        bagKey = null;
         fxDetailKey = null;
         fxShown = null;
         refreshCrafted(store, ref);                                                   // objets d'artisan d'avant le 2026-12-06

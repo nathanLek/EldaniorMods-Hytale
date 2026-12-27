@@ -1,0 +1,40 @@
+{
+  "$Comment": "Manuel de la maison Eldanior (rune de famille), genere par scripts/familles/gen_manuels_maisons.py. Maintenir le clic droit : lecture, puis LuoManuelApprendre (FamilyMovements.java) enseigne Rune_EditCouronne.",
+  "TranslationProperties": {
+    "Name": "Manuel de la maison Eldanior — Édit de la Couronne",
+    "Description": "Manuel de la maison Eldanior : il enseigne la rune de la maison, Édit de la Couronne. Maintenez le clic droit pour le lire et apprendre la rune (membres de la maison seulement, toutes classes). Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Familles.Eldanior"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 40,
+  "Model": "Items/Eldanior/Luo/Voie/Manuel_Luo.blockymodel",
+  "Texture": "Items/Eldanior/Maisons/Manuels/Eldanior_Mouvement_Eldanior_01_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Mouvement_Eldanior_01.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Luo_Manuel_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 1.0
+}

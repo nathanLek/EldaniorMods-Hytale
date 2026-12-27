@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_JugementDivin",
+  "spell": "JugementDivin",
+  "javaClass": "JugementDivin",
+  "page": "rune_page_jugement_divin",
+  "name": "Rune du Jugement Divin",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "JugementDivin",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "trois colonnes de jugement sur les trois ennemis les plus robustes (30 blocs) : 1 000 chacun, etourdis 3 s, 300 a 4 blocs autour.",
+  "description": "Rune légendaire de lumière (Mage, Dragon), rune de la Main des Dieux. Vous rendez le jugement : trois colonnes de lumière s'abattent sur les trois ennemis les plus robustes à 30 blocs, 1 000 dégâts chacun et étourdis 3 s, et 300 dégâts aux ennemis à 4 blocs de chaque colonne. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une balance aux plateaux d'or, l'un d'eux brisé. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "main_des_dieux"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

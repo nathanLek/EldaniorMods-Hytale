@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Jugement Divin",
+    "Description": "Rune légendaire de lumière (Mage, Dragon), rune de la Main des Dieux. Vous rendez le jugement : trois colonnes de lumière s'abattent sur les trois ennemis les plus robustes à 30 blocs, 1 000 dégâts chacun et étourdis 3 s, et 300 dégâts aux ennemis à 4 blocs de chaque colonne. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_JugementDivin.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_JugementDivin.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Buff",
+      "Damage",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_JugementDivin"
+  }
+}

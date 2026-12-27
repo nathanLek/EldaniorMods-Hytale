@@ -84,7 +84,7 @@ public final class Supernova implements RuneSpell {
                 if (d > r || d < r - WAVE_WIDTH || d > WAVE_END || Math.abs(p.y - core.y) > HEIGHT) continue;
                 hit.add(e);
                 Vector3d out = new Vector3d(p.x - core.x, 0, p.z - core.z).normalize().mul(WAVE_PUSH).add(0, 4, 0);
-                SpellFx.damage(caster, e, "Fire", WAVE_DAMAGE, out, "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Fire", Degats.zone(WAVE_DAMAGE), out, "Impact_Strong", cb);
             }
             return false;
         }
@@ -100,7 +100,7 @@ public final class Supernova implements RuneSpell {
                     if (p == null || RuneSpellRuntime.isSummon(e)) continue;
                     Vector3d in = new Vector3d(pos.x - p.x, 0, pos.z - p.z);
                     if (in.lengthSquared() > 4.0) SpellFx.push(e, in.normalize().mul(PULL), true, cb);
-                    if (burn) SpellFx.damage(caster, e, "Fire", CHARGE_BURN, null, null, cb);
+                    if (burn) SpellFx.damage(caster, e, "Fire", Degats.effet(CHARGE_BURN), null, null, cb);
                 }
                 double ringR = PULL_RADIUS - (PULL_RADIUS - 2) * Math.min(1.0, t / (double) CHARGE_MS);
                 for (int i = 0; i < RING_POINTS; i++) {

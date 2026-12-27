@@ -1616,6 +1616,10 @@ EMBLEMS = {"Feu": e_feu, "Glace": e_glace, "Terre": e_terre, "Air": e_air, "Tene
            "FrappeVortex": e_frappe_vortex, "LameRasoir": e_lame_rasoir, "Fracas": e_fracas, "TourbillonAcier": e_tourbillon_acier,
            "Volee": e_volee, "CarreauColossal": e_carreau_colossal}
 
+# Emblemes des runes de famille (2026-12-14) : rune_icons_familles.py
+import rune_icons_familles as _familles  # noqa: E402
+EMBLEMS.update(_familles.build(globals()))
+
 # ---------------- Dessin ----------------
 def blend(p, col, a):
     a = max(0.0, min(1.0, a))
@@ -1628,30 +1632,54 @@ def add(p, col, a):
 
 def mix(a, b, t): return [a[i] + (b[i] - a[i]) * t for i in range(3)]
 
-def draw_emblem(px, w, h, cx, cy, R, fn, col, glow_col=None, ss=3):
-    """Embleme en relief : halo, contour sombre, remplissage en degrade, biseau eclaire d'en haut a gauche, reflet."""
+THICKEN = 0.012      # epaississement global des traits (lisibilite a 64 px)
+DETAILS = {}         # embleme -> fonction des gravures (traits sombres creuses dans l'embleme), facultatif
+DETAILS.update(getattr(_familles, "DETAILS", {}))
+
+# Emblemes des arts martiaux (2026-12-19) : rune_icons_arts.py (charge apres les familles, dont il reprend les formes)
+import rune_icons_arts as _arts  # noqa: E402
+EMBLEMS.update(_arts.build(globals()))
+DETAILS.update(_arts.DETAILS)
+
+
+def draw_emblem(px, w, h, cx, cy, R, fn, col, glow_col=None, ss=3, detail=None, accent=None, shadow=True):
+    """Embleme en relief (v2, 2026-12-15) : halo colore, ombre portee, contour sombre epais, metal en degrade teinte par
+    l'accent du type, biseau eclaire d'en haut a gauche, reflet, gravures facultatives (detail)."""
     light = (-0.6, -0.8)
-    hi, lo = mix(col, (255, 255, 255), 0.35), mix(col, (0, 0, 0), 0.35)
+    tint = accent or glow_col or col
+    hi = mix(col, (255, 255, 255), 0.25)
+    lo = mix(mix(col, tint, 0.3), (0, 0, 0), 0.32)
     eps = 1.0 / R
-    for y in range(max(0, int(cy - R * 1.45)), min(h, int(cy + R * 1.45) + 1)):
-        for x in range(max(0, int(cx - R * 1.45)), min(w, int(cx + R * 1.45) + 1)):
+    f = (lambda u, v: fn(u, v) - THICKEN)
+    sox, soy = 0.035, 0.06                                                                  # ombre portee (bas droite)
+    span = 1.5
+    for y in range(max(0, int(cy - R * span)), min(h, int(cy + R * span) + 1)):
+        for x in range(max(0, int(cx - R * span)), min(w, int(cx + R * span) + 1)):
             u0, v0 = (x + 0.5 - cx) / R, (y + 0.5 - cy) / R
-            d0 = fn(u0, v0)
-            if glow_col and d0 > 0: add(px[y][x], glow_col, math.exp(-d0 * 6) * 0.6)                       # halo
-            if 0 <= d0 < 0.07: blend(px[y][x], mix(col, (0, 0, 0), 0.8), (1 - d0 / 0.07) * 0.9)              # contour
+            d0 = f(u0, v0)
+            if d0 > 0:
+                if glow_col: add(px[y][x], glow_col, math.exp(-d0 * 14) * 0.45)                           # halo serre
+                if shadow:
+                    ds = f(u0 - sox, v0 - soy)
+                    if ds < 0.06: blend(px[y][x], (0, 0, 0), 0.55 * min(1.0, (0.06 - ds) / 0.06))        # ombre
+                if d0 < 0.09: blend(px[y][x], mix(col, (0, 0, 0), 0.85), (1 - d0 / 0.09) * 0.95)          # contour
             cov = 0.0
             for sy in range(ss):
                 for sx in range(ss):
-                    if fn((x + (sx + 0.5) / ss - cx) / R, (y + (sy + 0.5) / ss - cy) / R) < 0: cov += 1
+                    if f((x + (sx + 0.5) / ss - cx) / R, (y + (sy + 0.5) / ss - cy) / R) < 0: cov += 1
             cov /= ss * ss
             if cov <= 0: continue
-            gx = (fn(u0 + eps, v0) - fn(u0 - eps, v0)) / (2 * eps); gy = (fn(u0, v0 + eps) - fn(u0, v0 - eps)) / (2 * eps)
+            gx = (f(u0 + eps, v0) - f(u0 - eps, v0)) / (2 * eps); gy = (f(u0, v0 + eps) - f(u0, v0 - eps)) / (2 * eps)
             gl = math.hypot(gx, gy) or 1
-            facing = -(gx * light[0] + gy * light[1]) / gl                                   # face tournee vers la lumiere
-            c = mix(hi, lo, max(0.0, min(1.0, (v0 + 1) / 2)))                                # degrade haut -> bas
-            bevel = max(0.0, min(1.0, 1 + d0 / 0.14))                                       # 1 au bord, 0 au coeur
-            c = mix(c, (255, 255, 255), max(0.0, facing) * bevel * 0.55) if facing > 0 else mix(c, (0, 0, 0), -facing * bevel * 0.45)
-            if -0.05 < d0 < -0.015 and facing > 0.4: c = mix(c, (255, 255, 255), 0.5)        # reflet
+            facing = -(gx * light[0] + gy * light[1]) / gl
+            c = mix(hi, lo, max(0.0, min(1.0, (v0 + 1.1) / 2.2)))                                # metal : haut clair -> bas teinte
+            bevel = max(0.0, min(1.0, 1 + d0 / 0.12))
+            c = mix(c, (255, 255, 255), max(0.0, facing) * bevel * 0.5) if facing > 0 else mix(c, (0, 0, 0), -facing * bevel * 0.5)
+            if -0.05 < d0 < -0.012 and facing > 0.4: c = mix(c, (255, 255, 255), 0.45)       # reflet
+            if detail is not None:
+                dd = detail(u0, v0)
+                if dd < 0: c = mix(c, mix(lo, (0, 0, 0), 0.5), 0.75)                              # gravure
+                elif dd < 0.03: c = mix(c, (255, 255, 255), 0.25 * (1 - dd / 0.03))                 # arete eclairee
             blend(px[y][x], c, cov)
 
 def _noise(rnd, n=6):
@@ -1682,7 +1710,7 @@ def frame_border(px, size, color, ornate):
                         blend(px[y][x], mix(color, (255, 255, 255), 0.45 * (1 - d / r)) if d < r else dark, 1)
         if 0 <= gx - 1 < size and 0 <= gy - 1 < size: blend(px[gy - 1][gx - 1], (255, 255, 255), 0.9)
 
-def ability_icon(path, type_rules, frame, fn, size=128, seed=1, ornate=False):
+def ability_icon(path, type_rules, frame, fn, size=128, seed=1, ornate=False, detail=None):
     """Icone de competence : fond radial et nebuleuse, cercle runique, rayons, etoiles, embleme en relief, cadre de rarete."""
     rnd = random.Random(seed); top, bot, acc, glyph = type_rules["top"], type_rules["bottom"], type_rules["accent"], type_rules["glyph"]
     neb = _noise(rnd)
@@ -1692,14 +1720,16 @@ def ability_icon(path, type_rules, frame, fn, size=128, seed=1, ornate=False):
         row = []
         for x in range(size):
             d = math.hypot(x + .5 - c, y + .5 - c) / c
-            base = mix(mix(top, acc, 0.22), bot, min(1.0, d ** 1.4))                                 # lumiere au centre, vignette
-            base = mix(base, acc, max(0.0, neb(x, y)) * 0.18 * (1 - min(1, d)))                       # nebuleuse
+            lit = math.exp(-((d - 0.78) / 0.22) ** 2)                                                 # anneau de lumiere
+            base = mix(mix(bot, top, 0.45), mix(top, acc, 0.25), lit * 0.85)                          # centre sombre (socle)
+            base = mix(base, bot, max(0.0, min(1.0, (d - 0.9) / 0.5)))                                # vignette des coins
+            base = mix(base, acc, max(0.0, neb(x, y)) * 0.18 * (1 - min(1, d)))                      # nebuleuse
             row.append(base + [255])
         px.append(row)
     for y in range(size):                                                                        # rayons + cercle runique
         for x in range(size):
             a = math.atan2(y + .5 - c, x + .5 - c); d = math.hypot(x + .5 - c, y + .5 - c) / c
-            add(px[y][x], acc, (math.cos(a * 10) * 0.5 + 0.5) ** 10 * max(0, 1 - d) * 0.25)
+            add(px[y][x], acc, (math.cos(a * 10) * 0.5 + 0.5) ** 10 * max(0, 1 - abs(d - 0.6) / 0.6) * 0.18)
             for rr, wdt in ((0.86, 0.012), (0.78, 0.008)):
                 if abs(d - rr) < wdt: add(px[y][x], acc, 0.35)
             if 0.79 < d < 0.85 and (math.degrees(a) % 15) < 2.2: add(px[y][x], glyph, 0.35)        # graduations runiques
@@ -1709,7 +1739,7 @@ def ability_icon(path, type_rules, frame, fn, size=128, seed=1, ornate=False):
         if b > 0.75:
             for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 if 0 <= x + ox < size and 0 <= y + oy < size: add(px[y + oy][x + ox], glyph, b * 0.35)
-    draw_emblem(px, size, size, c, c, size * 0.34, fn, glyph, acc)
+    draw_emblem(px, size, size, c, c, size * 0.365, fn, glyph, acc, detail=detail, accent=acc)
     frame_border(px, size, frame, ornate)
     png.write(path, size, size, px)
 
@@ -1719,7 +1749,7 @@ def _vanilla_png(zip_path, entry):
     try: return png.read(tmp)
     finally: os.remove(tmp)
 
-def item_icon(path, zip_path, type_rules, fn):
+def item_icon(path, zip_path, type_rules, fn, detail=None):
     """Pierre de rune vanilla, glyphe rouge efface, embleme du type grave au centre."""
     w, h, px = _vanilla_png(zip_path, 'Common/Icons/ItemsGenerated/Rune_Enrage.png')
     def warmth(p): return max(0.0, min(1.0, (p[0] - p[2] - 15) / 90.0)) if p[3] > 0 else 0
@@ -1730,7 +1760,7 @@ def item_icon(path, zip_path, type_rules, fn):
             p = px[y][x]; k = warmth(p)
             if k > 0 and math.hypot(x - 33, y - 34) < 22:
                 for i in range(3): p[i] = p[i] * (1 - k) + sc[i] * 0.8 * k
-    draw_emblem(px, w, h, 35.5, 33.3, 10.5, fn, type_rules["glyph"], type_rules["accent"], ss=4)
+    draw_emblem(px, w, h, 35.5, 33.3, 10.5, fn, type_rules["glyph"], type_rules["accent"], ss=4, detail=detail, accent=type_rules["accent"], shadow=False)
     png.write(path, w, h, px)
 
 def texture(path, zip_path, type_rules):
@@ -1749,9 +1779,10 @@ def texture(path, zip_path, type_rules):
 
 def generate(type_name, rarity_rules, type_rules, zip_path, ability_path, item_path, texture_path, seed=1, emblem=None):
     fn = EMBLEMS[emblem or type_name]
+    detail = DETAILS.get(emblem or type_name)
     for p in (ability_path, item_path, texture_path): os.makedirs(os.path.dirname(p), exist_ok=True)
-    ability_icon(ability_path, type_rules, rarity_rules["frame"], fn, seed=seed, ornate=rarity_rules.get("itemLevel", 0) >= 90)
-    item_icon(item_path, zip_path, type_rules, fn)
+    ability_icon(ability_path, type_rules, rarity_rules["frame"], fn, seed=seed, ornate=rarity_rules.get("itemLevel", 0) >= 90, detail=detail)
+    item_icon(item_path, zip_path, type_rules, fn, detail=detail)
     texture(texture_path, zip_path, type_rules)
 
 if __name__ == '__main__':

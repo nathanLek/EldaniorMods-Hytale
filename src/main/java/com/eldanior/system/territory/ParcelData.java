@@ -249,7 +249,7 @@ public class ParcelData {
     }
 
     public void setRolePermission(ParcelRole role, ParcelPermission permission, boolean allowed) {
-        Set<ParcelPermission> perms = rolePermissions.computeIfAbsent(role, k -> EnumSet.noneOf(ParcelPermission.class));
+        Set<ParcelPermission> perms = rolePermissions.computeIfAbsent(role, _ -> EnumSet.noneOf(ParcelPermission.class));
         if (allowed) perms.add(permission);
         else perms.remove(permission);
     }

@@ -13,14 +13,14 @@
   "StartState": "Idle",
   "DefaultNPCAttitude": "Ignore",
   "DefaultPlayerAttitude": "Neutral",
-  "Appearance": "Player",
+  "Appearance": "Eldanior_Humain",
   "MaxHealth": 140,
   "IsMemory": false,
   "DisableDamageGroups": [
     "Self"
   ],
   "CombatConfig": {
-    "EntityEffect": "Immunity_Environmental"
+    "EntityEffects": ["Immunity_Environmental"]
   },
   "BusyStates": [
     "$Interaction"

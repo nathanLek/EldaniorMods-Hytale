@@ -400,8 +400,9 @@ def item_icon(tree, tex, rune_json):
 def replace_everywhere(swaps):
     """Parchemin -> manuel dans les tables de butin, les recompenses de quete et les prix."""
     touched = []
-    for rel in ("config/configs/LootTableConfig.java", "quest/chapitres/QuetesMetiers.java"):
-        path = os.path.join(JAVA, rel)
+    for path in (os.path.join(RES, "eldanior", "tables_butin.txt"),          # tables de butin (2026-12-23 : hors du Java)
+                 os.path.join(JAVA, "quest", "chapitres", "QuetesMetiers.java")):
+        rel = os.path.relpath(path, ROOT)
         s = open(path, encoding="utf-8").read()
         s2 = s
         for page, book in swaps.items():

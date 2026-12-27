@@ -28,8 +28,6 @@ public class EvictAllCommand extends AbstractAsyncCommand {
         super("evictall", "Evincer tous les locataires expires (admin)");
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -56,7 +54,7 @@ public class EvictAllCommand extends AbstractAsyncCommand {
                     if (parcel.isRentExpired()) {
                         String name = parcel.getName();
                         String id = parcel.getId();
-                        ParcelManager.evict(id);
+                        ParcelManager.quitRental(id);          // fin de location seulement : evict() effacait aussi le proprietaire
                         TransactionLogger.logRentEviction(name, id);
                         evicted.add(name);
                     }

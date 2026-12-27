@@ -71,7 +71,7 @@ def chevron(cx, cy, half, drop, thick):
 def cloth(color, kind):
     rnd = random.Random(sum(color) * 7 + len(kind))
     field = list(color)
-    if sum(field) < 120:                                       # champs presque noirs (Luo, Nighthollow) : un rien de relief
+    if sum(field) < 120:                                       # champs presque noirs (Luo, Kage) : un rien de relief
         field = [c + 10 for c in field]
     img = [[[0, 0, 0, 0] for _ in range(W)] for _ in range(H)]
     shield = arms(color, kind, 64, px=128)

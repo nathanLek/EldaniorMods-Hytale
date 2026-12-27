@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Pilule du Souffle du Dragon",
+    "Description": "Lancée au point visé (16 blocs) : explosion de 8 blocs, 900 dégâts de feu et brûlure 5 s ; l'herbe brûlée repousse. Invendable."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Elixir_SouffleDragon.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Elixir_SouffleDragon.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Elixir_SouffleDragon.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

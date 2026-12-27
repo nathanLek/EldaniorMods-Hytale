@@ -34,7 +34,6 @@ public final class SellCommand extends AbstractAsyncCommand {
 
     @Nonnull
     @Override
-    @SuppressWarnings("removal")
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
         Ref<EntityStore> ref = ctx.senderAsPlayerRef();
         if (ref == null || !ref.isValid()) return CompletableFuture.completedFuture(null);
@@ -118,7 +117,7 @@ public final class SellCommand extends AbstractAsyncCommand {
                 senderRef.sendMessage(Message.raw("Les joueurs peuvent l'acheter au Marché du menu."));
 
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("SellCommand", e);
             }
         }, world);
     }

@@ -95,13 +95,6 @@ public final class Criminals {
         return true;
     }
 
-    /** Poste d'un criminel (par l'UUID du PNJ), null sinon. */
-    static GuardManager.Post post(UUID npc) {
-        if (npc == null) return null;
-        for (GuardManager.Post p : GuardManager.getPosts()) if (npc.equals(p.guard) && p.type == GuardType.CRIMINEL) return p;
-        return null;
-    }
-
     /*
      * Criminel abattu par un joueur (DeathXPSystem, thread du monde) : sa prime (0 si ce n'est pas un criminel), annonce.
      * La prime revient a sa base pour sa prochaine apparition.
@@ -153,7 +146,7 @@ public final class Criminals {
     static void provoke(Ref<EntityStore> victim, UUID player, com.hypixel.hytale.component.ComponentAccessor<EntityStore> store) {
         String gang = gangOf(victim, store);
         if (gang == null || player == null) return;
-        provoked.computeIfAbsent(gang, k -> new java.util.concurrent.ConcurrentHashMap<>()).put(player, System.currentTimeMillis() + PROVOKE_MS);
+        provoked.computeIfAbsent(gang, _ -> new java.util.concurrent.ConcurrentHashMap<>()).put(player, System.currentTimeMillis() + PROVOKE_MS);
     }
 
     /** Bande d'un PNJ (poste du chef), null si ce n'est ni un criminel ni un complice. */

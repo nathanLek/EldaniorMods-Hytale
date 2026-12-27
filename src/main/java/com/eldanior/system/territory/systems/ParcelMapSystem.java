@@ -7,24 +7,16 @@ import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.math.vector.Transform;
 import org.joml.Vector3d;
 import com.hypixel.hytale.protocol.Color;
-import com.hypixel.hytale.protocol.packets.worldmap.ClearWorldMap;
-import com.hypixel.hytale.protocol.packets.worldmap.MapImage;
 import com.hypixel.hytale.protocol.packets.worldmap.MapMarker;
 import com.hypixel.hytale.protocol.packets.worldmap.TintComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.events.StartWorldEvent;
-import com.hypixel.hytale.server.core.universe.world.worldmap.IWorldMap;
 import com.hypixel.hytale.server.core.universe.world.worldmap.WorldMapManager;
-import com.hypixel.hytale.server.core.universe.world.worldmap.WorldMapSettings;
 import com.hypixel.hytale.server.core.universe.world.worldmap.markers.MapMarkerBuilder;
 import com.hypixel.hytale.server.core.universe.world.worldmap.markers.MarkersCollector;
-import com.hypixel.hytale.server.core.universe.world.map.WorldMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.LongSet;
 
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Affiche les zones (Royaume, Territoire, Ville, Arene) sur la map native Hytale.
@@ -40,8 +32,6 @@ public class ParcelMapSystem {
     private static final Set<ParcelType> MAP_TYPES = EnumSet.of(
             ParcelType.KINGDOM, ParcelType.GRAND_TERRITORY, ParcelType.TERRITORY, ParcelType.CITY, ParcelType.ARENA, ParcelType.FOREST
     );
-
-    private static final int BLOCKS_PER_CHUNK = 32;
 
     // ==================== REGISTRATION ====================
 
@@ -176,142 +166,7 @@ public class ParcelMapSystem {
         }
     }
 
-    // ==================== FEATURE B : ZONE OVERLAY WORLD MAP ====================
-
-    /**
-     * Wrapper qui applique l'overlay colore lors de la generation de chaque chunk.
-     * C'est le SEUL endroit ou les images sont modifiees - pas de post-processing.
-     */
-    private static class ZoneOverlayWorldMap implements IWorldMap {
-
-        private final IWorldMap delegate;
-
-        ZoneOverlayWorldMap(IWorldMap delegate) {
-            this.delegate = delegate;
-        }
-
-        @Override
-        public WorldMapSettings getWorldMapSettings() {
-            return delegate.getWorldMapSettings();
-        }
-
-        @Override
-        public CompletableFuture<WorldMap> generate(World world, int minChunkX, int minChunkZ, LongSet chunkIndices) {
-            return delegate.generate(world, minChunkX, minChunkZ, chunkIndices)
-                    .thenApply(worldMap -> {
-                        try {
-                            Long2ObjectMap<MapImage> chunks = worldMap.getChunks();
-                            if (chunks != null) {
-                                for (Long2ObjectMap.Entry<MapImage> entry : chunks.long2ObjectEntrySet()) {
-                                    MapImage image = entry.getValue();
-                                    if (image == null) continue;
-
-                                    long idx = entry.getLongKey();
-                                    int cx = (int) (idx >> 32);
-                                    int cz = (int) idx;
-
-                                    paintChunkOverlay(image, cx, cz);
-                                }
-                            }
-                        } catch (Exception e) {
-                            EldaniorLogger.error("ZoneOverlay.paint", e);
-                        }
-                        return worldMap;
-                    });
-        }
-
-        @Override
-        public CompletableFuture<Map<String, MapMarker>> generatePointsOfInterest(World world) {
-            return delegate.generatePointsOfInterest(world);
-        }
-
-        @Override
-        public void shutdown() {
-            delegate.shutdown();
-        }
-    }
-
-    /**
-     * Applique l'overlay de toutes les parcelles qui intersectent ce chunk.
-     */
-    private static void paintChunkOverlay(MapImage image, int chunkX, int chunkZ) {
-        if (image.palette == null || image.packedIndices == null) return;
-
-        int chunkBlockMinX = chunkX * BLOCKS_PER_CHUNK;
-        int chunkBlockMinZ = chunkZ * BLOCKS_PER_CHUNK;
-        int chunkBlockMaxX = chunkBlockMinX + BLOCKS_PER_CHUNK - 1;
-        int chunkBlockMaxZ = chunkBlockMinZ + BLOCKS_PER_CHUNK - 1;
-
-        float scaleX = (float) image.width / BLOCKS_PER_CHUNK;
-        float scaleZ = (float) image.height / BLOCKS_PER_CHUNK;
-
-        for (ParcelData parcel : ParcelManager.getAll()) {
-            if (!MAP_TYPES.contains(parcel.getType())) continue;
-            if (com.eldanior.system.luo.LuoClanSystem.hiddenInLuoRealm(parcel)) continue;   // empire Luo : pas de bordure de duche
-
-            if (parcel.getMaxX() < chunkBlockMinX || parcel.getMinX() > chunkBlockMaxX) continue;
-            if (parcel.getMaxZ() < chunkBlockMinZ || parcel.getMinZ() > chunkBlockMaxZ) continue;
-
-            paintParcel(image, parcel, chunkBlockMinX, chunkBlockMinZ, scaleX, scaleZ);
-        }
-    }
-
-    /**
-     * Peint une zone sur l'image d'un chunk, pixel par pixel (2026-11-10, bornes de territoire) : bordure seulement sur le vrai
-     * bord de la zone (avant : chaque chunk recevait son propre cadre), cercle pour une zone cylindrique. Plus de teinte a
-     * l'interieur (les hachures genaient, demande de l'utilisateur).
-     */
-    private static void paintParcel(MapImage image, ParcelData parcel, int chunkMinX, int chunkMinZ, float scaleX, float scaleZ) {
-        if (image.bitsPerIndex <= 0 || image.bitsPerIndex > 8) return;
-        int borderIdx = findClosestPaletteEntry(image.palette, getBorderColorRGBA(parcel.getType()));
-        double border = 2.0 / Math.max(0.01, scaleX);                         // 2 pixels, en blocs
-        double x1 = parcel.getMinX(), x2 = parcel.getMaxX() + 1, z1 = parcel.getMinZ(), z2 = parcel.getMaxZ() + 1;
-        double cx = (x1 + x2) / 2, cz = (z1 + z2) / 2, r = (x2 - x1) / 2;
-        for (int pz = 0; pz < image.height; pz++) {
-            double wz = chunkMinZ + (pz + 0.5) / scaleZ;
-            for (int px = 0; px < image.width; px++) {
-                double wx = chunkMinX + (px + 0.5) / scaleX;
-                double edge;                                                   // distance au bord (negative dehors)
-                if (parcel.isCylinder()) edge = r - Math.hypot(wx - cx, wz - cz);
-                else edge = Math.min(Math.min(wx - x1, x2 - wx), Math.min(wz - z1, z2 - wz));
-                if (edge < 0) continue;
-                int i = pz * image.width + px;
-                if (i >= image.packedIndices.length) continue;
-                if (edge < border) image.packedIndices[i] = (byte) (borderIdx & 0xFF);   // bordure seule : plus de hachures (2026-11-10)
-            }
-        }
-    }
-
     // ==================== PIXEL OPERATIONS ====================
-
-    /**
-     * Trouve l'entree palette la plus proche (distance RGB euclidienne).
-     * Ne modifie PAS la palette — utilise seulement les couleurs existantes.
-     */
-    private static int findClosestPaletteEntry(int[] palette, int targetRGBA) {
-        int tR = (targetRGBA >> 24) & 0xFF;
-        int tG = (targetRGBA >> 16) & 0xFF;
-        int tB = (targetRGBA >> 8) & 0xFF;
-
-        int bestIdx = 0;
-        int bestDist = Integer.MAX_VALUE;
-
-        for (int i = 0; i < palette.length; i++) {
-            int c = palette[i];
-            int r = (c >> 24) & 0xFF;
-            int g = (c >> 16) & 0xFF;
-            int b = (c >> 8) & 0xFF;
-
-            int dist = (r - tR) * (r - tR) + (g - tG) * (g - tG) + (b - tB) * (b - tB);
-            if (dist == 0) return i;
-            if (dist < bestDist) {
-                bestDist = dist;
-                bestIdx = i;
-            }
-        }
-
-        return bestIdx;
-    }
 
     // ==================== REFRESH MAP ====================
 
@@ -341,14 +196,4 @@ public class ParcelMapSystem {
         };
     }
 
-    private static int getBorderColorRGBA(ParcelType type) {
-        return switch (type) {
-            case KINGDOM -> 0xFFD700FF;
-            case GRAND_TERRITORY -> 0x9B59FFFF;
-            case TERRITORY -> 0x3498DBFF;
-            case CITY -> 0x2ECC71FF;
-            case ARENA -> 0xE74C3CFF;
-            default -> 0xFFFFFFFF;
-        };
-    }
 }

@@ -311,7 +311,7 @@ public final class Mousquet {
     }
 
     private static Mag mag(UUID uuid, String weapon) {
-        Mag m = MAGS.computeIfAbsent(uuid, k -> new Mag());
+        Mag m = MAGS.computeIfAbsent(uuid, _ -> new Mag());
         if (!weapon.equals(m.weapon)) { m.weapon = weapon; m.rounds = 0; m.loading = 0; m.reloadEnd = 0; m.nextShot = 0; }
         return m;
     }
@@ -722,7 +722,7 @@ public final class Mousquet {
                 Vector3d out = new Vector3d(p).sub(pos);
                 out = out.lengthSquared() > 0.04 ? out.normalize().mul(9) : new Vector3d(dir).mul(9);
                 markBullet(e);
-                SpellFx.damage(caster, e, "Physical", hit.contains(e) ? damage * 0.25f : damage * 0.5f, out.add(0, 6, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Physical", Degats.rapport(hit.contains(e) ? damage * 0.25f : damage * 0.5f, damage), out.add(0, 6, 0), "Impact_Strong", cb);
                 if (!hit.contains(e)) victims.add(new Object[]{e, travelled});
             }
             World world = SpellFx.world(store);

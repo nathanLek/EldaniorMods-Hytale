@@ -30,8 +30,6 @@ public final class PrixCommand extends AbstractAsyncCommand {
         this.searchArg = this.withOptionalArg("recherche", "Nom ou identifiant d'objet", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

@@ -1,0 +1,35 @@
+{
+  "$Comment": "Alpha « Lapin alpha » (gen_alphas.py) : Rabbit du jeu recolore, taille x1.3 (1.3), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Animal_Neutral",
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Lapin",
+    "FlockArray": [],
+    "AttractiveItemSet": [
+      "Plant_Crop_Carrot_Item"
+    ],
+    "AttractiveItemSetParticles": "Want_Food_Carrot",
+    "DropList": "Drop_Rabbit",
+    "MaxHealth": 122,
+    "MaxSpeed": 8,
+    "ViewRange": 40.0,
+    "ViewSector": 350,
+    "HearingRange": 28.0,
+    "AlertedRange": 33.0,
+    "AlertedActionRange": 6,
+    "AbsoluteDetectionRange": 3,
+    "Timid": true,
+    "IsTameable": true,
+    "TameRoleChange": "Tamed_Rabbit",
+    "IsMemory": false,
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Lapin.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

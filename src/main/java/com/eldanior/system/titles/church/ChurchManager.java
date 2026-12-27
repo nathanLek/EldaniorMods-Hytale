@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.church;
 
+import com.eldanior.system.config.EldaniorLogger;
 
 import java.util.*;
 
@@ -21,7 +22,7 @@ public class ChurchManager {
         for (ChurchRank rank : ChurchRank.values()) {
             churchCounts.put(rank, 0);
         }
-        System.out.println("[Eldanior] Systeme de l'Eglise initialise.");
+        EldaniorLogger.info("Systeme de l'Eglise initialise.");
     }
 
     // ==================== PAPE ====================
@@ -68,7 +69,7 @@ public class ChurchManager {
     }
 
     public static void addAcolyte(UUID masterUUID, UUID acolyteUUID) {
-        acolytesOf.computeIfAbsent(masterUUID, k -> new ArrayList<>()).add(acolyteUUID);
+        acolytesOf.computeIfAbsent(masterUUID, _ -> new ArrayList<>()).add(acolyteUUID);
         masterOf.put(acolyteUUID, masterUUID);
     }
 
@@ -128,7 +129,7 @@ public class ChurchManager {
                     UUID acolyteUUID = UUID.fromString(acolyteStr);
                     UUID masterUUID = UUID.fromString(masterStr);
                     masterOf.put(acolyteUUID, masterUUID);
-                    acolytesOf.computeIfAbsent(masterUUID, k -> new ArrayList<>()).add(acolyteUUID);
+                    acolytesOf.computeIfAbsent(masterUUID, _ -> new ArrayList<>()).add(acolyteUUID);
                 } catch (Exception e) { /* skip */ }
             }
         }

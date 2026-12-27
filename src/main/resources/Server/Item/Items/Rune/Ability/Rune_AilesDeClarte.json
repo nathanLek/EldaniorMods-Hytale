@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune des Ailes de Clarté",
+    "Description": "Rune unique de lumière (Mage, Dragon), rune du Héraut Céleste. Des ailes de clarté s'ouvrent dans votre dos pendant 15 s : vos alliés à 15 blocs (vous compris) gagnent 20 % de dégâts et la hâte ; toutes les 3 s, vos ailes battent : alliés +5 % de PV, et 150 dégâts aux ennemis à 8 blocs. Épargne votre groupe, votre guilde et votre famille. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_AilesDeClarte.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_AilesDeClarte.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Buff",
+      "Heal",
+      "Damage",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_AilesDeClarte"
+  }
+}

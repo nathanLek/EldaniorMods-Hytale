@@ -101,7 +101,7 @@ public final class Prophetie implements RuneSpell {
             Vector3d q = SpellFx.position(d.attacker(), store);
             if (q == null || !SpellFx.isEnemy(caster, d.attacker(), store)) return;
             SpellFx.fx(FX_STRIKE, new Vector3d(q).add(0, 1, 0), 1.0f, store, cb);
-            SpellFx.damage(caster, d.attacker(), "Elemental", RETRIBUTION, null, "Impact_Light", cb);
+            SpellFx.damage(caster, d.attacker(), "Elemental", Degats.effet(RETRIBUTION), null, "Impact_Light", cb);
             SpellFx.stun(d.attacker(), STUN, STUN_MS, store, cb);
         }
 

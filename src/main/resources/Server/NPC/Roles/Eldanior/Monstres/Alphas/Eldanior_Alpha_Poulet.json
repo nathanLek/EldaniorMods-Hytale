@@ -1,0 +1,39 @@
+{
+  "$Comment": "Alpha « Coq alpha » (gen_alphas.py) : Chicken du jeu recolore, taille x1.3 (1.56), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Animal_Neutral",
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Poulet",
+    "FlockArray": [],
+    "AttractiveItemSet": [
+      "Plant_Crop_Corn_Item"
+    ],
+    "AttractiveItemSetParticles": "Want_Food_Corn",
+    "DropList": "Drop_Chicken",
+    "MaxHealth": 72,
+    "MaxSpeed": 5,
+    "ViewRange": 20,
+    "ViewSector": 300,
+    "HearingRange": 16,
+    "AlertedRange": 24,
+    "AlertedActionRange": 5,
+    "AbsoluteDetectionRange": 1.5,
+    "ProduceItem": "Food_Egg",
+    "ProduceTimeout": [
+      "PT36H",
+      "PT48H"
+    ],
+    "IsTameable": true,
+    "TameRoleChange": "Tamed_Chicken",
+    "IsMemory": false,
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Poulet.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

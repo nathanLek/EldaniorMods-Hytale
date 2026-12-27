@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameFoudroyante",
+  "spell": "LameFoudroyante",
+  "javaClass": "LameFoudroyante",
+  "page": "rune_page_lame_foudroyante",
+  "name": "Rune de la Lame Foudroyante",
+  "type": "Foudre",
+  "rarity": "Rare",
+  "emblem": "LameFoudroyante",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "6 s : chaque coup lance un arc electrique (35) qui saute a un voisin (25), etourdit 0,3 s.",
+  "description": "Rune rare de foudre (Guerrier, Dragon), rune de la Lame-Mage. Votre lame se charge 6 s : chaque coup porté libère un arc électrique sur la cible (35 dégâts, étourdie 0,3 s) qui saute sur un ennemi voisin à 5 blocs (25 dégâts). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un grimoire de lame-mage, dont les pages crépitent au toucher. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "lame_mage"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

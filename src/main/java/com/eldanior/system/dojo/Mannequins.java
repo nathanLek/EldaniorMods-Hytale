@@ -8,7 +8,6 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
@@ -151,7 +150,7 @@ public final class Mannequins {
 
     private static void tick() {
         Map<String, List<Dummy>> byWorld = new HashMap<>();
-        for (Dummy d : DUMMIES.values()) byWorld.computeIfAbsent(d.world, w -> new ArrayList<>()).add(d);
+        for (Dummy d : DUMMIES.values()) byWorld.computeIfAbsent(d.world, _ -> new ArrayList<>()).add(d);
         byWorld.forEach((name, list) -> {
             World world = Universe.get().getWorld(name);
             if (world != null) world.execute(() -> list.forEach(d -> {
@@ -183,7 +182,7 @@ public final class Mannequins {
         if (!d.named && now - d.lastHit > NAME_RESET_MS) {
             d.named = true;
             d.hits.clear();
-            store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(IDLE_NAME));
+            com.eldanior.system.util.Plates.set(store, ref, IDLE_NAME);
         }
     }
 
@@ -208,7 +207,7 @@ public final class Mannequins {
             d.entity = u.getUuid();
             BY_ENTITY.put(d.entity, d);
             d.named = true;
-            store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(IDLE_NAME));
+            com.eldanior.system.util.Plates.set(store, ref, IDLE_NAME);
         } catch (Exception e) {
             EldaniorLogger.error("[Mannequin] apparition en " + d.key(), e);
         } finally {

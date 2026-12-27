@@ -1,5 +1,34 @@
 {
   "Parent": "Dragon_Fire",
   "MinScale": 0.75,
-  "MaxScale": 0.75
+  "MaxScale": 0.75,
+  "AnimationSets": {
+    "Laydown": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Sleep.blockyanim",
+          "Looping": false,
+          "Speed": 0.5
+        }
+      ]
+    },
+    "Wake": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Idle.blockyanim",
+          "Looping": false,
+          "Speed": 1.0
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Fire/Animations/Idle.blockyanim",
+          "Looping": false,
+          "Speed": 1.0
+        }
+      ]
+    }
+  }
 }

@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Shuriken",
+  "spell": "Shuriken",
+  "javaClass": "Shuriken",
+  "page": "rune_page_shuriken",
+  "name": "Rune des Shurikens",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Shuriken",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "trois shurikens en eventail (25 blocs) : 70 chacun, saignement 3 s.",
+  "description": "Rune rare de combat (Assassin, Dragon), rune du Ninja. Vous lancez trois shurikens en éventail (25 blocs) : 70 dégâts chacun, et chaque ennemi touché saigne 3 s (6 dégâts toutes les 0,5 s). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un rouleau ninja, trois étoiles d'acier dessinées en marge. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "ninja"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TirDeTete",
+  "spell": "TirDeTete",
+  "javaClass": "TirDeTete",
+  "page": "rune_page_tir_de_tete",
+  "name": "Rune du Tir de Tête",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "TirDeTete",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "tir vise (40 blocs) : 180, 270 si la cible est a plus de 15 blocs.",
+  "description": "Rune rare de combat (Archer, Dragon), rune du Franc-Tireur. Vous ajustez un tir de tête (40 blocs) : 180 dégâts au premier ennemi touché, 270 s'il était à plus de 15 blocs de vous.",
+  "pageDescription": "Une cible de paille, un seul trou au milieu. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.8,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.3
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "franc_tireur"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 0,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

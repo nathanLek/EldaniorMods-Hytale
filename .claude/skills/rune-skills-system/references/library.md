@@ -173,6 +173,174 @@ leur description est dans leur item JSON.
 | Rune_AvenementBahamut | Dragonic | Divin | avènement du dragon-roi | `BahamutAdvent` |
 | Rune_GilgameshBabylon | Combat | Divin | porte de Babylone, pluie d'armes | `GilgameshBabylon` |
 
+## Runes propres des familles (2026-12-14 / 15)
+Conception dans `scripts/runes/familles/<famille>.py` (source de vérité : résumé, classes, équilibrage), Java dans `spells/` avec `Kit`. Les invocations du Dompteur dépassent la durée persistante de leur rareté (exception admise, comme la Meute Spectrale). Liste à jour : `gen_familles.py list`.
+
+| Rune | Famille | Type | Rareté | Résumé |
+|---|---|---|---|---|
+| Rune_TailleCroisee | Guerrier | Combat | Common | deux taillades en croix dans un cone de 4 blocs ; un ennemi touche deux fois saigne 3 s. |
+| Rune_MurDeBoucliers | Guerrier | Combat | Common | 5 s de garde : -30 % de degats subis, et les coups venus de face sont encore divises par deux. |
+| Rune_CoupDeTete | Guerrier | Combat | Common | bond court sur l'ennemi devant, 60 degats et etourdi 0,5 s ; le lanceur perd 5 % de ses PV. |
+| Rune_Contrat | Guerrier | Combat | Common | marque l'ennemi vise 10 s : votre prochain coup sur lui +60 ; mort sous la marque = 10 % PV et hate 3 s. |
+| Rune_Interposition | Guerrier | Combat | Common | bond vers l'allie vise (12 blocs) ; 4 s : la moitie des degats qu'il subit vous est transferee. |
+| Rune_CriSanguinaire | Guerrier | Combat | Common | sacrifie 5 % des PV ; 6 s : +15 % de degats et vol de vie de 10 %. |
+| Rune_Feinte | Guerrier | Combat | Common | pas de cote de 4 blocs (vers la gauche, ou la droite si accroupi) ; le prochain coup dans les 3 s inflige le double. |
+| Rune_SceauDuTemplier | Guerrier | Lumière | Rare | cercle consacre de 5 blocs 6 s autour du point ou l'epee est plantee : 20 degats sacres / 0,5 s, allies -20 %. |
+| Rune_Breche | Guerrier | Combat | Rare | charge de 10 blocs qui traverse les rangs : chaque ennemi 150, ecarte sur le cote et ralenti 2 s. |
+| Rune_Saccage | Guerrier | Combat | Rare | trois frappes descendantes en avancant (cone 4 blocs, 70 chacune) ; la troisieme renverse et brise l'armure. |
+| Rune_Estocades | Guerrier | Combat | Rare | 5 estocades eclair sur l'ennemi devant (32 chacune) ; la derniere l'expose : +15 % de degats subis 5 s. |
+| Rune_LameFoudroyante | Guerrier | Foudre | Rare | 6 s : chaque coup lance un arc electrique (35) qui saute a un voisin (25), etourdit 0,3 s. |
+| Rune_ImpositionDesMains | Guerrier | Lumière | Rare | soin de 25 % sur l'allie vise (ou soi), purifie les statuts de combat, -20 % de degats 4 s. |
+| Rune_DefiDeLArene | Guerrier | Combat | Rare | provoque les ennemis a 8 blocs 4 s ; -8 % de degats subis par ennemi provoque (max -40 %). |
+| Rune_Iaijutsu | Guerrier | Combat | Rare | lame rengainee 0,6 s puis degaine eclair : ruee de 6 blocs, 160 a chaque ennemi traverse (x1,5 au-dessus de 80 % PV). |
+| Rune_BanniereDuChampion | Guerrier | Combat | Epic | banniere plantee 10 s (rayon 8) : allies +20 % de degats et +1 % PV/s, ennemis ralentis. |
+| Rune_PeauDAirain | Guerrier | Terre | Epic | 10 s : -50 % de degats subis, et 25 % de chaque coup recu au corps a corps renvoye a l'attaquant. |
+| Rune_OrdreDeCharge | Guerrier | Combat | Epic | allies a 15 blocs : hate et +15 % de degats 6 s ; vous chargez 12 blocs : 250, renverses et etourdis 1 s. |
+| Rune_LameDuNeant | Guerrier | Ténèbres | Epic | 10 s : vos coups volent 15 % de vie et posent une charge de neant ; a 5 charges, implosion de 300 (rayon 3). |
+| Rune_JugementDuCroise | Guerrier | Lumière | Epic | bond jusqu'au point vise (12 blocs) : impact 320 (rayon 4, x1,5 morts-vivants) puis sol consacre 6 s. |
+| Rune_Decapitation | Guerrier | Combat | Unique | execution sur l'ennemi devant : 550 (x2,2 sous 30 % PV) ; une mise a mort terrifie les monstres a 10 blocs 3 s. |
+| Rune_CercleRunique | Guerrier | Terre | Unique | 6 pierres runiques en orbite 15 s : chacune annule un coup recu puis eclate (150, rayon 3). |
+| Rune_ColereDuTitan | Guerrier | Terre | Unique | frappe au sol : une ligne de pics de roche file sur 20 blocs, 450, projection et etourdi 1,5 s. |
+| Rune_LameDuHeros | Guerrier | Lumière | Legendaire | une epee geante tombe au point vise : 1 000 (rayon 3), 500 (rayon 7) ; plantee 20 s, elle soigne et renforce les allies. |
+| Rune_MoissonDuFleau | Guerrier | Ténèbres | Legendaire | 20 s : aura de 6 blocs (40/s) ; chaque ennemi tue pres de vous explose (300, rayon 5) et vous rend 8 % PV. |
+| Rune_MilleCoupes | Guerrier | Combat | Legendaire | 3 s intouchable : vous apparaissez derriere 10 ennemis au plus (15 blocs) et frappez chacun 2 fois (280). |
+| Rune_Epopee | Guerrier | Lumière | Legendaire | 25 s : allies a 15 blocs +25 % de degats et -20 % de degats subis ; toutes les 5 s, vague de bravoure (10 % PV, ennemis etourdis). |
+| Rune_GardeParfaite | Guerrier | Combat | Legendaire | 15 s : +30 % de degats ; un coup recu sur trois est pare et riposte (400, etourdi 1 s). |
+| Rune_QuatreCavaliers | Guerrier | Ténèbres | Legendaire | 16 s, 15 blocs : Guerre (lames), Famine (vol de vie), Peste (poison), Mort (execution) se succedent toutes les 4 s. |
+| Rune_Cataclysme | Guerrier | Terre | Legendaire | 12 s, 25 blocs : 5 vagues d'eruptions sous les ennemis (450, projection, etourdi 1 s), debris de roche. |
+| Rune_Extinction | Guerrier | Ténèbres | Legendaire | soleil noir 12 s : toutes les 2 s, 4 % des PV max de chaque ennemi a 18 blocs (150 au plus) vous soignent ; effondrement 600. |
+| Rune_Larcin | Assassin | Combat | Common | coup leste sur l'ennemi devant (45) ; il est ralenti 3 s et vous gagnez 3 s de hate. |
+| Rune_PasDuRodeur | Assassin | Combat | Common | 4 s invisible, les monstres a 15 blocs perdent votre trace ; le premier coup inflige 40 de plus. |
+| Rune_Garrot | Assassin | Combat | Common | surgit derriere l'ennemi vise (6 blocs) : 50, immobilise 0,5 s, saigne 3 s. |
+| Rune_Reperage | Assassin | Combat | Common | les ennemis a 20 blocs sont reperes 6 s : +10 % de degats subis de toutes les sources. |
+| Rune_DagueEmpoisonnee | Assassin | Combat | Common | dague lancee (20 blocs) : 30 au premier ennemi, puis empoisonne 4 s (5 toutes les 0,5 s). |
+| Rune_ChausseTrappes | Assassin | Combat | Common | chausse-trappes au point vise (10 blocs), 3 blocs, 6 s : ralenti et 8 toutes les 0,5 s. |
+| Rune_Saltos | Assassin | Combat | Common | salto arriere de 5 blocs : 40 et ralenti 2 s aux ennemis a 3 blocs devant ; 2 s de hate. |
+| Rune_DanseDesLames | Assassin | Combat | Rare | 2 s de lames tournoyantes : 35 toutes les 0,33 s a 3,5 blocs (210 au plus), hate. |
+| Rune_PasDeLOmbre | Assassin | Ténèbres | Rare | teleportation dans le dos de l'ennemi vise (15 blocs) : 160, ralenti 2 s, invisible 1 s. |
+| Rune_FiletDuChasseur | Assassin | Combat | Rare | filet lance (18 blocs) : 60, immobilise 1,5 s, +15 % de degats subis 4 s. |
+| Rune_Shuriken | Assassin | Combat | Rare | trois shurikens en eventail (25 blocs) : 70 chacun, saignement 3 s. |
+| Rune_PointFaible | Assassin | Combat | Rare | l'ennemi vise (20 blocs) subit +25 % de degats 6 s ; votre prochain coup sur lui +80. |
+| Rune_Abordage | Assassin | Combat | Rare | grappin sur l'ennemi vise (18 blocs) : vous vous hissez jusqu'a lui, 150, projete et etourdi 1 s. |
+| Rune_Traque | Assassin | Combat | Rare | 12 s de traque de l'ennemi vise (30 blocs) : vos coups sur lui +25 %, hate tant qu'il est a 20 blocs. |
+| Rune_LameNoire | Assassin | Ténèbres | Rare | 8 s : chaque coup ajoute une plaie noire (5 au plus) ; 6 d'ombre par plaie toutes les 0,5 s pendant 3 s. |
+| Rune_RoyaumeDOmbre | Assassin | Ténèbres | Epic | dome d'ombre de 8 blocs, 8 s : ennemis ralentis, sans trace de vous, 15 toutes les 0,5 s ; dedans vous etes invisible et +25 %. |
+| Rune_FauxDuFaucheur | Assassin | Ténèbres | Epic | une faux spectrale fauche a 5 blocs autour de vous : 350, 30 % des degats rendus en PV. |
+| Rune_LamesFantomes | Assassin | Combat | Epic | six lames fantomes 8 s ; toutes les 0,5 s, l'une fond sur l'ennemi le plus proche (12 blocs) : 80. |
+| Rune_Contagion | Assassin | Combat | Epic | fiole sur l'ennemi vise (20 blocs) : poison 8 s (15 / 0,5 s) qui gagne un voisin toutes les 2 s et contamine a la mort. |
+| Rune_AilesDechues | Assassin | Ténèbres | Epic | ailes noires : 10 blocs plus haut puis plongeon sur le point vise (20 blocs) : 380 a 4 blocs, aveugles et ralentis 3 s. |
+| Rune_Hantise | Assassin | Ténèbres | Unique | 6 s de spectre (intangible, invisible, rapide) : 150 et peur 1 s a chaque ennemi traverse ; fin : 250 a 4 blocs. |
+| Rune_VeninRoyal | Assassin | Combat | Unique | vague de venin (10 blocs) : poison 10 s (25 / 0,5 s), ralentis et Affaiblis. |
+| Rune_LameEternelle | Assassin | Combat | Unique | 12 s : chaque clic gauche lance une lame (25 blocs, une toutes les 0,4 s, 10 au plus) : 70 a chaque ennemi traverse. |
+| Rune_NuitSansFin | Assassin | Ténèbres | Legendaire | 20 s de nuit a 20 blocs : ennemis aveugles, ralentis, 30 / s ; vous et vos allies perdus de vue, +30 %. |
+| Rune_ExecutionDesOmbres | Assassin | Ténèbres | Legendaire | les ombres marquent les ennemis a 15 blocs ; 1,5 s plus tard : 900 chacun, executes sous 25 %. |
+| Rune_AbsolutionDeLOmbre | Assassin | Ténèbres | Legendaire | 12 s : toutes les 1,2 s, vous surgissez dans le dos de l'ennemi le plus proche (20 blocs) : 260 ; -40 % de degats subis. |
+| Rune_CrepusculeEternel | Assassin | Ténèbres | Legendaire | 12 s : toutes les 1,5 s, une etoile noire frappe chaque ennemi a 18 blocs (180 a 2 blocs) ; 3 impacts = etourdi 2 s. |
+| Rune_DevoreurDuVide | Assassin | Ténèbres | Legendaire | 15 s : chaque coup devore 8 % des PV max de la cible (200 au plus) et vous les rend ; un kill ouvre une faille (400 a 5 blocs). |
+| Rune_JougDuTyran | Assassin | Ténèbres | Legendaire | chaines sur 6 ennemis a 15 blocs : immobilises 3 s, 150 / s, puis 500 a la rupture. |
+| Rune_VerdictNoir | Assassin | Ténèbres | Legendaire | ennemis a 20 blocs etourdis 2 s, puis 500 + 20 % des PV manquants (1 000 au plus). |
+| Rune_RegneDeLOmbre | Assassin | Ténèbres | Legendaire | domaine d'ombre de 15 blocs qui vous suit 20 s : allies +20 % et perdus de vue, ennemis 25 / 0,5 s ; +2 s par kill (25 s au plus). |
+| Rune_TirPerforant | Archer | Combat | Common | fleche qui traverse tout sur 30 blocs : 45 a chaque ennemi transperce. |
+| Rune_PiegeACollet | Archer | Combat | Common | collet pose au point vise (10 blocs), 20 s : le premier ennemi qui y passe subit 50 et est immobilise 0,5 s. |
+| Rune_CarreauAssommant | Archer | Combat | Common | carreau a tete ronde (25 blocs) : 55 et etourdi 0,5 s. |
+| Rune_RepliSylvestre | Archer | Combat | Common | salto arriere de 6 blocs ; une gerbe de feuilles aveugle et ralentit 2 s les ennemis a 3 blocs ; hate 3 s. |
+| Rune_TirDeTete | Archer | Combat | Rare | tir vise (40 blocs) : 180, 270 si la cible est a plus de 15 blocs. |
+| Rune_RafaleDuRanger | Archer | Combat | Rare | cinq fleches en 1 s vers la cible visee (25 blocs), legerement guidees : 40 chacune. |
+| Rune_FlecheTranslocation | Archer | Espace | Rare | fleche (30 blocs) : vous vous teleportez la ou elle s'arrete ; 90 si elle touche un ennemi. |
+| Rune_FauconDeChasse | Archer | Combat | Rare | un faucon plonge trois fois sur l'ennemi vise (30 blocs) : 60 par piqué, +15 % de degats subis 5 s. |
+| Rune_TirDuJugement | Archer | Lumière | Epic | 1 s de visee puis rayon de lumiere sur 60 blocs : 400 a chaque ennemi sur la ligne. |
+| Rune_FlechesElementaires | Archer | Foudre | Epic | trois fleches (feu, glace, foudre) vers la cible (30 blocs) : 120 chacune + brulure, ralenti, arc sur 2 voisins. |
+| Rune_OrdreDeTir | Archer | Combat | Epic | allies a 15 blocs +25 % et hate 8 s ; salve : 2 fleches sur chaque ennemi a 25 blocs devant (60 chacune). |
+| Rune_RegardDuFaucon | Archer | Air | Unique | 12 s : toutes les 2 s, une fleche guidee part vers chacun des 4 ennemis les plus proches (30 blocs) : 70. |
+| Rune_FlecheDesAnciens | Archer | Terre | Unique | fleche de pierre (40 blocs) : 250 a chaque ennemi traverse ; au bout, eruption 400 a 5 blocs, etourdi 1,5 s. |
+| Rune_AvatarDeLArc | Archer | Combat | Legendaire | 15 s : une fleche part toutes les 0,5 s vers l'ennemi le plus proche (30 blocs) : 90 ; hate. |
+| Rune_PluieCeleste | Archer | Lumière | Legendaire | 8 s de pluie de lumiere au point vise (40 blocs, 10 blocs) : 60 par fleche, allies +2 % PV/s ; colonne finale 600. |
+| Rune_FlecheDuCrepuscule | Archer | Ténèbres | Legendaire | fleche (50 blocs) qui traverse : 800 a chacun et marque 5 s ; un marque qui meurt explose (400 a 5 blocs). |
+| Rune_TirImpossible | Archer | Combat | Legendaire | fleche qui ricoche entre 8 ennemis (15 blocs entre chaque) : 600 au premier, 400 aux suivants. |
+| Rune_PotDeVin | Marchand | Combat | Common | bourse lancee a l'ennemi vise (20 blocs) : il vous oublie 4 s et reste ralenti 2 s. |
+| Rune_BatDeMule | Marchand | Combat | Common | vous et vos allies a 8 blocs : hate et +10 % de resistance 4 s. |
+| Rune_Filon | Marchand | Terre | Common | coup au sol : un filon eclate en cone sur 6 blocs devant vous : 45 et projetes en l'air. |
+| Rune_Tourelle | Marchand | Combat | Rare | tourelle d'arbalete posee au point vise (10 blocs), 6 s : un carreau guide toutes les 0,5 s vers l'ennemi le plus proche (15 blocs) : 30. |
+| Rune_Relique | Marchand | Lumière | Rare | relique ancienne a vos pieds, 6 s : allies a 6 blocs +3 % de PV par seconde ; a la fin, eclat : 120 aux ennemis a 6 blocs, aveugles 2 s. |
+| Rune_CaissePiegee | Marchand | Feu | Rare | caisse posee au point vise (12 blocs), 6 s : explose quand un ennemi passe a 2 blocs (ou a la fin) : 180 a 4 blocs et brulure 3 s. |
+| Rune_InteretsComposes | Marchand | Combat | Rare | 6 s : chaque coup porte inscrit une dette ; a la fin, chaque debiteur subit 25 % des degats recus de vous, +10 % par coup (300 au plus). |
+| Rune_ContratNoir | Marchand | Ténèbres | Epic | contrat sur l'ennemi vise (30 blocs), 10 s : +30 % de degats subis ; s'il meurt avant la fin, vous regagnez 30 % de PV et de mana. |
+| Rune_PluieDOr | Marchand | Lumière | Epic | pluie d'or au point vise (25 blocs), rayon 6, 6 s : 40 toutes les 0,5 s aux ennemis dedans, ralentis ; allies dedans +1 % de PV par impulsion. |
+| Rune_AppelDeLaGuilde | Marchand | Combat | Epic | trois compagnons de guilde spectraux, 8 s, autour de l'ennemi vise (25 blocs) : chacun frappe toutes les secondes (40) ; allies a 15 blocs +15 % de degats. |
+| Rune_AgeDOr | Marchand | Lumière | Legendaire | 20 s autour de vous (15 blocs) : allies +25 % de degats, +20 % de resistance, +2 % de PV/s ; toutes les 2 s, onde d'or : 120 a 8 blocs. |
+| Rune_ReglementDeComptes | Marchand | Ténèbres | Legendaire | tous les ennemis a 20 blocs (10 au plus) sont designes ; 1,5 s plus tard, une lame d'ombre frappe chacun : 500, doubles sous 25 % de PV ; les survivants sont etourdis 2 s. |
+| Rune_ForgeDuMonde | Marchand | Feu | Legendaire | forge ardente au point vise (25 blocs) : trois coups de marteau en 3 s, 300 a 6 blocs chacun, le dernier 700 et etourdit 2 s ; le sol brule 6 s (30 toutes les 0,5 s). |
+| Rune_CorneDAbondance | Marchand | Lumière | Legendaire | 25 s, 20 blocs autour de vous : allies purges au depart, +3 % de PV et +2 % de mana par seconde ; toutes les 5 s, gerbe d'or sur l'ennemi le plus proche : 300 a 5 blocs. |
+| Rune_TaxeDeSang | Marchand | Ténèbres | Legendaire | 15 s : chaque ennemi a 15 blocs perd 3 % de ses PV max par seconde (150 au plus) ; vous regagnez la moitie du preleve. |
+| Rune_Creation | Marchand | Terre | Legendaire | fragment de monde au point vise (30 blocs) : rochers jaillissant a 8 blocs, 800 et etourdis 3 s ; ils restent 10 s : 60 par seconde et ralenti a 8 blocs. |
+| Rune_Curee | Dompteur | Combat | Common | invoque deux chiens de chasse (120 PV) pour 6 s, lances sur l'ennemi vise (20 blocs) : 8 par morsure chaque seconde. |
+| Rune_SerresAveuglantes | Dompteur | Combat | Common | invoque un faucon pour 6 s : il pique toutes les 2 s sur l'ennemi le plus proche (20 blocs), 20 ; le premier pique aveugle 2 s. |
+| Rune_DestrierDeGuerre | Dompteur | Combat | Common | invoque un destrier de guerre (200 PV) pour 6 s : il rue a son arrivee (40, renverses a 3 blocs devant vous) puis frappe 10 chaque seconde. |
+| Rune_FluteDuCharmeur | Dompteur | Combat | Rare | invoque trois cobras (90 PV) pour 10 s : 15 par morsure chaque seconde et poison 2 s (8 toutes les 0,5 s). |
+| Rune_EtreinteDeLOurs | Dompteur | Combat | Rare | invoque un grizzly (400 PV) pres de l'ennemi vise (20 blocs) pour 10 s : il s'abat (150 a 4 blocs, etourdis 1,5 s) puis frappe 35 chaque seconde. |
+| Rune_FauvesDeLArene | Dompteur | Combat | Rare | invoque deux tigres a dents de sabre (250 PV) pour 10 s : a leur arrivee, peur 1,5 s a 5 blocs ; 25 par coup de griffe chaque seconde. |
+| Rune_HurlementDuNord | Dompteur | Combat | Epic | hurlement : peur 2 s a 8 blocs ; invoque quatre loups blancs (180 PV) pour 12 s : 30 par morsure chaque seconde, proie ralentie. |
+| Rune_TotemsBestiaux | Dompteur | Combat | Epic | invoque un ours (300 PV) et un loup (180 PV) pour 12 s, un faucon tournoie au-dessus de vous ; tant que chacun vit : ours +20 % de resistance, loup hate, faucon +15 % de degats ; betes 40 par coup. |
+| Rune_WyverneDeGuerre | Dompteur | Dragonic | Unique | invoque une wyverne pour 15 s : toutes les 2 s elle crache le feu sur l'ennemi le plus proche (25 blocs), 120 a 3 blocs ; a la fin, pique : 350 a 6 blocs, etourdis 1,5 s. |
+| Rune_SanctuaireDesBetes | Dompteur | Lumière | Unique | invoque un cerf sacre (600 PV) pour 15 s : allies a 10 blocs de lui +25 % de resistance et +2 % de PV/s ; ennemis a 4 blocs repousses (80, toutes les 2 s) ; il frappe 50 chaque seconde. |
+| Rune_ArmeeSauvage | Dompteur | Combat | Legendaire | rugissement : peur 3 s a 12 blocs ; invoque six betes pour 20 s (deux loups, deux tigres, un ours, un crocodile) : 60 par coup chaque seconde (ours 100). |
+| Rune_RegneSauvage | Dompteur | Air | Legendaire | invoque pour 25 s un ours, un crocodile et un tigre (500 PV) et un faucon : 90 par coup chaque seconde ; l'ours etourdit (1 s, un coup sur trois), le crocodile immobilise (1 s), le faucon aveugle (2 s, toutes les 3 s). |
+| Rune_CriniereDeLAube | Dompteur | Lumière | Legendaire | invoque le Lion de l'Aube (800 PV) pour 20 s : rugissement a l'arrivee, 400 et peur 4 s a 15 blocs ; tant qu'il vit, allies a 15 blocs +30 % de degats ; il frappe 120 chaque seconde (eclat de lumiere a 3 blocs). |
+| Rune_CoeurDuMonde | Dompteur | Terre | Legendaire | invoque deux cerfs sacres (500 PV) pour 20 s ; battement toutes les 2 s : allies a 20 blocs +8 % de PV (+4 % de plus a 6 blocs d'un cerf), ennemis a 20 blocs 40 et enracines 1 s ; une fois, vous echappez a la mort (40 % de PV). |
+| Rune_PriereDuMatin | Clerc | Lumière | Common | vous et vos allies a 6 blocs : purges des effets de combat et +5 % de PV. |
+| Rune_Exorcisme | Clerc | Lumière | Common | eclat sacre sur l'ennemi vise (15 blocs) : 50, 100 contre un mort-vivant. |
+| Rune_SoinsDeCampagne | Clerc | Lumière | Common | vous bandez vos plaies : +10 % de PV et +20 % de resistance 3 s. |
+| Rune_MasseConsacree | Clerc | Lumière | Rare | 6 s : chacun de vos coups inflige 25 de lumiere en plus et soigne de 2 % vos allies a 6 blocs. |
+| Rune_CercleDeGarde | Clerc | Lumière | Rare | cercle sacre au point vise (15 blocs), rayon 5, 6 s : les ennemis qui y entrent sont repousses (30) ; allies dedans +20 % de resistance. |
+| Rune_AugureFavorable | Clerc | Lumière | Rare | vous et vos allies a 10 blocs, 6 s : le prochain coup subi est reduit de 60 %. |
+| Rune_Mysteres | Clerc | Lumière | Epic | onde des mysteres a 15 blocs : allies +15 % de PV ; ennemis 250 et aveugles 3 s. |
+| Rune_Sacrifice | Clerc | Lumière | Epic | vous perdez 20 % de vos PV : allies a 15 blocs +25 % de PV ; 10 s : la moitie des degats que vous subissez soigne vos allies a 10 blocs. |
+| Rune_AilesDeClarte | Clerc | Lumière | Unique | 15 s : allies a 15 blocs +20 % de degats et hate ; toutes les 3 s, eclat : allies +5 % de PV, ennemis a 8 blocs 150. |
+| Rune_Veille | Clerc | Lumière | Unique | l'allie vise (20 blocs, sinon vous), 15 s : +30 % de resistance ; le premier coup mortel est annule (30 % de PV). |
+| Rune_ConcileSacre | Clerc | Lumière | Legendaire | domaine sacre au point vise (25 blocs), rayon 15, 20 s : allies +3 % de PV/s, purges toutes les 5 s ; ennemis 60/s et +20 % de degats subis ; a la fin, jugement : 800. |
+| Rune_FoiEternelle | Clerc | Lumière | Legendaire | 20 s : vous et vos allies a 20 blocs regagnez 2 % de PV/s ; le premier coup mortel de chacun est annule (30 % de PV). |
+| Rune_JugementDivin | Clerc | Lumière | Legendaire | trois colonnes de jugement sur les trois ennemis les plus robustes (30 blocs) : 1 000 chacun, etourdis 3 s, 300 a 4 blocs autour. |
+| Rune_AubeEternelle | Clerc | Lumière | Legendaire | 20 s, soleil au-dessus de vous (20 blocs) : ennemis 50/s (100 pour les morts-vivants), aveugles en entrant ; allies +2 % de PV/s et +15 % de degats ; a la fin, 600 a 20 blocs. |
+| Rune_RefrainDuVoyageur | Barde | Lumière | Common | vous et vos allies a 10 blocs : +8 % de mana, +5 % de PV et hate 3 s. |
+| Rune_DaguesDeFoire | Barde | Combat | Common | trois dagues lancees vers les trois ennemis les plus proches (12 blocs) : 30 chacune. |
+| Rune_RecitHeroique | Barde | Combat | Common | vous et vos allies a 10 blocs : +10 % de degats et +10 % de resistance 5 s. |
+| Rune_SagaDeGuerre | Barde | Combat | Rare | cri de saga : 60 aux ennemis a 5 blocs ; vous et vos allies a 12 blocs : +20 % de degats et hate 6 s. |
+| Rune_Accelerando | Barde | Temps | Rare | tempo : vous et vos allies a 10 blocs hate 6 s ; ennemis a 10 blocs ralentis 4 s. |
+| Rune_Serenade | Barde | Combat | Rare | l'ennemi vise (15 blocs) est charme 5 s : il vous oublie et s'en prend a son voisin le plus proche. |
+| Rune_NoteBrisante | Barde | Air | Epic | note de pouvoir en cone sur 15 blocs : 350, etourdis 1 s, +25 % de degats subis 6 s. |
+| Rune_BalletDesLames | Barde | Air | Epic | 8 s : toutes les 0,5 s, tourbillon de lames a 4 blocs (40) ; hate et -30 % de degats subis. |
+| Rune_ChantDesHeros | Barde | Lumière | Unique | 15 s : vous et vos allies a 15 blocs +25 % de degats et +20 % de resistance ; toutes les 3 s, l'allie le plus blesse regagne 15 % de PV. |
+| Rune_Complainte | Barde | Ténèbres | Unique | 12 s, 12 blocs autour de vous : ennemis -2 % de PV max par seconde (80 au plus), ralentis ; une ame arrachee a chaque mort : vous +5 % de PV, 150 a 4 blocs. |
+| Rune_RenommeeLegendaire | Barde | Combat | Legendaire | votre nom resonne a 20 blocs : ennemis 300 et peur 4 s ; vous et vos allies +30 % de degats, +20 % de resistance et hate 15 s. |
+| Rune_ChantDesCouronnes | Barde | Lumière | Legendaire | 20 s : allies a 20 blocs +25 % de degats ; toutes les 4 s, l'ennemi le plus robuste a 25 blocs est detrone : 500, etourdi 1,5 s. |
+| Rune_HymneVivant | Barde | Espace | Legendaire | 20 s : quatre echos de vous chantent autour de vous (8 blocs) ; toutes les 2 s, chacun lance une onde : 150 a 5 blocs, allies +3 % de PV. |
+| Rune_VoixDuContinent | Barde | Air | Legendaire | 25 s : allies a 30 blocs +30 % de degats, hate et +2 % de PV/s ; toutes les 5 s, chant de guerre : 400 aux ennemis a 12 blocs. |
+| Rune_VerbeTonnant | Mage | Foudre | Epic | cone de 12 blocs : 250 de foudre et etourdis 1,5 s ; 1 s apres, l'echo de la parole : 120 de plus aux memes. |
+| Rune_DecretAbsolu | Mage | Temps | Unique | les 6 ennemis les plus proches (15 blocs) sont lies a leur place 12 s : toutes les 3 s, ramenes la ou le decret les a trouves, 100 et figes 0,5 s. |
+| Rune_JugementCeleste | Mage | Lumière | Legendaire | colonne celeste 10 s au point vise (30 blocs), que vous guidez du regard : 120 toutes les 0,5 s a 3,5 blocs et aveugles ; a la fin, 800 a 8 blocs. |
+| Rune_OeilDivin | Mage | Lumière | Epic | 10 s, un oeil au-dessus de vous : ennemis a 25 blocs +20 % de degats subis ; toutes les 2 s, rayon sur l'ennemi le plus proche : 80 et aveugle 1 s. |
+| Rune_FinEtCommencement | Mage | Temps | Unique | la Fin au point vise (20 blocs), le Commencement a vos pieds, 10 s, rayon 7 : ennemis pres de la Fin 3 % de PV max/s et ralentis ; allies pres du Commencement +3 % de PV/s et +2 % de mana/s ; a la fin, 400 a la Fin, allies purges. |
+| Rune_Supercellule | Mage | Foudre | Legendaire | 20 s, un orage geant vous suit (rayon 18) : eclairs sur les ennemis de plus en plus serres (1 s puis 0,3 s), 90 et foudroyes ; toutes les 5 s, decharge : 200 a tous. |
+| Rune_Murmure | Mage | Ténèbres | Epic | murmure a l'ennemi vise (20 blocs) : il passe d'ennemi en ennemi (6 blocs) toutes les 1,5 s, 6 au plus : 120 de tenebres et peur 2 s a chacun. |
+| Rune_ChantEternel | Mage | Lumière | Unique | 15 s, allies a 15 blocs +1 % de PV/s ; un couplet toutes les 3 s, en boucle : purge et +8 % de PV, puis 150 aux ennemis a 10 blocs, puis +20 % de degats 3 s. |
+| Rune_EchoDeLEternite | Mage | Temps | Legendaire | 20 s, une cloche sonne toutes les 4 s (20 blocs) : chaque ennemi resubit 40 % des PV perdus depuis le glas precedent (100 a 1 200) ; vos allies regagnent 40 % des PV perdus. |
+
+### Runes des maisons nobles (2026-12-15, `maisons.py`)
+Une par maison hors Empire Luo, toutes Epic, classes « all » mais réservées aux membres de la maison (`RuneManager.canUseRune` via `FamilyMovements`), apprises par le manuel `Eldanior_Mouvement_<Maison>_01` (`scripts/familles/gen_manuels_maisons.py`), jamais de butin ni de parchemin.
+
+| Rune | Maison | Type | Rareté | Résumé |
+|---|---|---|---|---|
+| Rune_LameAuraCeleste | Runkandel | Combat | Epic | lame d'aura verticale qui file 20 blocs droit devant : 320 degats a chaque ennemi traverse, x2 contre les dragons, brulure 3 s. |
+| Rune_EditCouronne | Eldanior | Lumière | Epic | decret royal a 10 blocs : ennemis 250 degats sacres et ralentis 3 s ; allies +20 % de degats et -20 % de degats subis 8 s. |
+| Rune_OrbesSources | Zippel | Espace | Epic | 5 orbes arcaniques en orbite 12 s ; chacun fond sur un ennemi a 12 blocs (110 degats) et rend 3 % de mana. |
+| Rune_TributMarquis | Valmontis | Combat | Epic | marque 5 ennemis a 14 blocs 10 s : vos coups sur eux +30 % et vous rendent 20 % des degats ; fin : eclat d'or de 200 degats. |
+| Rune_VoileDeFer | Ironveil | Terre | Epic | 8 s : vous -50 %, allies a 6 blocs -30 % de degats subis ; chaque seconde, les ennemis a 3 blocs sont repousses (90 degats). |
+| Rune_CriCentLames | Warbane | Combat | Epic | cri a 10 blocs : 200 degats, ennemis entraves 3 s ; vous +25 % de degats 8 s, +5 % par ennemi touche (+50 % max). |
+| Rune_RempartDeGivre | Frostguard | Glace | Epic | mur de glace de 9 blocs de large et 3 de haut devant vous 10 s ; ennemis a 3 blocs du mur : 220 degats et geles 2 s. |
+| Rune_FilsArcane | Spellweave | Spatial | Epic | lie 6 ennemis a 15 blocs 8 s : 25 degats / 0,5 s ; chacun de vos coups sur un ennemi lie se repercute a 40 % sur les autres. |
+| Rune_LettreDeCredit | Goldcrest | Lumière | Epic | rend 40 % PV et mana a vous et aux allies a 10 blocs ; a rembourser 10 s plus tard (20 % PV) sauf si vous tuez un ennemi d'ici la. |
+| Rune_RouteDeLaSoie | Silkroad | Air | Epic | route de vent de 24 blocs devant vous 8 s : allies dessus hate forte et -20 % de degats ; ennemis ralentis et 30 / 0,5 s. |
+
 Ajouter un type : `rune_rules.json > types` (palette, mots-clés, teinte), `rune_icons.py > EMBLEMS` (embleme), puis ce fichier et `categories.md`.
 
 ## Couverture (existant / objectif)
@@ -194,3 +362,49 @@ Ajouter un type : `rune_rules.json > types` (palette, mots-clés, teinte), `rune
 Feuille de route des classes mages : `mage-roadmap.md`.
 
 Priorités suggérées : Common et Uncommon de chaque type (socle de progression), puis Epic/Unique pour Temps, Espace, Spatial, Lumière.
+
+## Techniques martiales (2026-12-19, corrige le 2026-12-20, docs/plan-magic-emperor.md, scripts/runes/familles/arts.py)
+
+35 techniques actives et bascules de la VOIE MARTIALE (pas des techniques de famille ni de clan) : type Luo, les 8 classes
+martiales, niveau du personnage requis (ArtsMartiaux.LEVELS), manuel Eldanior_Manuel_Luo_<Id> (Empire Luo > Arts Martiaux,
+gen_voie_martiale_objets.py ARTS), rune dans Empire Luo > Runes. Quatre sortes : deplacement, epee, Ki, renforcement.
+Retirees le 2026-12-20 (hors sujet) : Avatar du Demon de Sang, Transformation de l'Ancetre Dragon, Nid des Dragons Noirs.
+Boite a outils : spells/Arts.java. Compile, assets verifies, NON vu en jeu.
+
+| Rune | Sorte | Rarete | Niveau | Resume |
+|---|---|---|---|---|
+| Rune_GriffeDragonSpectral | Ki | Uncommon | niv. 40 | bond de 5 blocs sur l'ennemi vise, griffe : 130 degats + saignement 8 s ; x1,5 dans le dos. |
+| Rune_EnvolDragonDemoniaque | déplacement | Rare | niv. 120 | bond en arc de 12 blocs vers le point vise, intouchable 0,6 s ; atterrissage : 80 degats a 3 blocs + ralenti. |
+| Rune_HurlementDragonSpectral | Ki | Epic | niv. 260 | cone de 10 blocs : 250 degats qui ignorent l'armure + peur 2 s ; achève un monstre non-boss sous 12 % de PV. |
+| Rune_DoigtDeLaMort | Ki | Rare | niv. 180 | trait instantane a 20 blocs : 260 degats qui ignorent armure et boucliers + esprit embrume. |
+| Rune_OeilDuVide | Ki | Epic | niv. 300 | echange votre place avec une cible a 25 blocs (non boss) ; elle est exposee 5 s (+20 % de degats subis) et ralentie. |
+| Rune_ToucherDevorant | Ki | Legendaire | niv. 600 | saisit une cible a 8 blocs 3 s : immobilisee, 30 % de mana et d'endurance voles, 6 % de PV max par seconde (900 max). |
+| Rune_LamesDeSang | Ki | Uncommon | niv. 60 | coute 4 % de vos PV : 3 croissants de sang en eventail, 15 blocs, 60 degats chacun + saignement. |
+| Rune_PaumeOmbreSanglante | Ki | Rare | niv. 140 | pas glisse + paume : 180 degats + saignement + Sang Inverse 8 s (les soins recus blessent de 50 % du soin). |
+| Rune_OmbreDeSang | déplacement | Rare | niv. 100 | coute 5 % de vos PV : une ombre de sang court 40 blocs ; 12 s vous voyez les ennemis a 15 blocs d'elle ; relance : echange. |
+| Rune_SangSauvage | renforcement | Epic | niv. 250 | bascule : +30 % de degats et +20 % de vitesse d'attaque, coute 1,5 % des PV par seconde ; s'eteint sous 20 % de PV. |
+| Rune_MoissonDeSang | Ki | Epic | niv. 320 | consomme les saignements a 10 blocs : 80 degats par cumul (240 max), soigne de 50 % du total (30 % des PV max au plus). |
+| Rune_GriffeDragonDevorant | Ki | Rare | niv. 160 | griffe montante a 3 blocs : 200 degats, la cible est tiree de 3 blocs vers vous et affaiblie. |
+| Rune_PaumeDragonRevenant | Ki | Rare | niv. 180 | cone de 6 blocs : 200 degats + projetes ; 1 s plus tard le souffle revient : ramenes a 2 blocs, 100 degats + ralentis. |
+| Rune_RugissementDragonRevenant | Ki | Epic | niv. 280 | rugissement a 8 blocs autour : 220 degats + projetes a 5 blocs + peur 1,5 s. |
+| Rune_EcaillesDOr | renforcement | Epic | niv. 300 | 8 s : bouclier de 25 % de vos PV max ; tant qu'il tient, les projectiles ne vous touchent pas. |
+| Rune_FlammeDoreeBruleCiel | Ki | Unique | niv. 450 | souffle de flamme doree canalise 2 s, cone de 12 blocs : 6 x 70 degats + brulure 4 s ; l'herbe brule puis repousse. |
+| Rune_LamePerceBarriere | épée | Rare | niv. 150 | estoc en ruee de 6 blocs : 200 degats ; retire tous les boucliers et la peau de pierre de la cible. |
+| Rune_FrappeBriseCiel | épée | Rare | niv. 200 | taille verticale qui fend le sol sur 10 blocs : 240 degats a chaque ennemi + armure brisee. |
+| Rune_NeufFormesFleuve | épée | Epic | niv. 280 | 9 coups en 2,5 s sur la cible a 4 blocs : 8 x 35 puis la 9e forme, 220 degats qui ignorent la moitie de l'armure. |
+| Rune_EnvolExplosif | épée | Epic | niv. 320 | tour sur soi puis estoc ascendant en ruee de 4 blocs : 300 degats ; interrompt une cible qui incante et la desarme 2 s. |
+| Rune_SceauDeuxLunes | épée | Epic | niv. 350 | marque une cible a 12 blocs 6 s (120 degats) ; si un membre du groupe la frappe : figee 2 s + 250 degats. |
+| Rune_LameVoute | épée | Unique | niv. 450 | garde 2 s : les degats recus sont annules et mis en reserve (800 max), puis coupe en ligne de 12 blocs : reserve x 1,5. |
+| Rune_SceauEspace | épée | Legendaire | niv. 650 | lame plantee : zone de 10 blocs, ennemis figes 3 s, aucune ruee ni teleportation 8 s, puis 600 degats a ceux restes dedans. |
+| Rune_PiedQilin | Ki | Rare | niv. 160 | coup de pied tournant saute puis pied retourne : 2 x 110 degats, le second projette a 5 blocs. |
+| Rune_PoingQilin | Ki | Epic | niv. 300 | bond de 3 blocs puis poing au sol : 320 degats a 5 blocs + souleves + armure brisee ; etourdit 1,5 s sous 30 % de PV. |
+| Rune_DoigtTonnerre | Ki | Uncommon | niv. 50 | eclair instantane a 20 blocs : 120 degats + vulnerable a la foudre 15 s. |
+| Rune_BalayageDragonTempete | Ki | Rare | niv. 140 | tour complet sur soi : 180 degats a 5 blocs autour + projetes + ralentis. |
+| Rune_EmbrasementPourpre | Ki | Rare | niv. 180 | boule d'eclair violette lancee a 20 blocs, explose a 3 blocs : 160 degats + ralenti. |
+| Rune_FoudrePourpre | renforcement | Epic | niv. 200 | bascule : +20 % de degats, +25 % de vitesse, coups qui rendent vulnerable a la foudre ; 1,5 % des PV par seconde. |
+| Rune_PhenixDevoreurCiel | Ki | Unique | niv. 450 | le corps devient eclair et file 15 blocs en ligne, intouchable : 450 degats a chaque ennemi traverse + vulnerable. |
+| Rune_MainFantome | Ki | Rare | niv. 150 | main spectrale : cible a 12 blocs tiree a 2 blocs de vous, 120 degats + desarmee 1 s. |
+| Rune_SceauVisageDemon | Ki | Unique | niv. 420 | cible a 15 blocs : 520 degats qui passent garde, esquive et boucliers + silence 3 s + esprit embrume x2. |
+| Rune_PasMilleReflets | déplacement | Rare | niv. 120 | pas chasse de 6 blocs, 2 reflets restent 4 s et attirent les monstres ; votre prochain coup sous 3 s : +40 %. |
+| Rune_VoileFleurs | déplacement | Epic | niv. 220 | zone de 8 blocs 8 s : allies +2 % de PV/s, saignement et poisons retires ; un ennemi qui entre est aveugle 2 s. |
+| Rune_FormationQuatrePoints | renforcement | Epic | niv. 300 | seulement a 4 membres du groupe a 12 blocs : 15 s de +15 % de degats et -10 % de degats subis pour les quatre. |

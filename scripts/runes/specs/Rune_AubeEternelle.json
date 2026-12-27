@@ -1,0 +1,64 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AubeEternelle",
+  "spell": "AubeEternelle",
+  "javaClass": "AubeEternelle",
+  "page": "rune_page_aube_eternelle",
+  "name": "Rune de l'Aube Éternelle",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "AubeEternelle",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "20 s, soleil au-dessus de vous (20 blocs) : ennemis 50/s (100 pour les morts-vivants), aveugles en entrant ; allies +2 % de PV/s et +15 % de degats ; a la fin, 600 a 20 blocs.",
+  "description": "Rune légendaire de lumière (Mage, Dragon), rune de la Lumière du Monde. Un soleil se lève au-dessus de vous pendant 20 s et éclaire 20 blocs : les ennemis subissent 50 dégâts par seconde (100 pour les morts-vivants) et sont aveuglés en y entrant, vos alliés regagnent 2 % de PV par seconde et gagnent 15 % de dégâts ; quand il se couche, 600 dégâts à tous les ennemis à 20 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un soleil levant peint à la feuille d'or, sans horizon. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Damage",
+    "Heal",
+    "Buff",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "lumiere_du_monde"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

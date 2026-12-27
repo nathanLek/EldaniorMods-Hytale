@@ -46,7 +46,7 @@ public final class Revelation implements RuneSpell {
             Vector3d p = SpellFx.position(e, store);
             if (p == null || RuneSpellRuntime.isSummon(e)) continue;
             NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
-            SpellFx.damage(caster, e, "Elemental", isUndead(npc) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, null, "Impact_Light", cb);
+            SpellFx.damage(caster, e, "Elemental", Degats.rapport(isUndead(npc) ? DAMAGE * UNDEAD_MULTIPLIER : DAMAGE, DAMAGE), null, "Impact_Light", cb);
             SpellFx.effect(e, REVEALED, cb);
             RuneSpellRuntime.expose(e, VULNERABILITY, until);
             SpellFx.fx(FX_LIGHT, new Vector3d(p).add(0, 1, 0), 0.8f, store, cb);

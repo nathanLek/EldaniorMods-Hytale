@@ -62,7 +62,7 @@ public final class MarqueFuneste implements RuneSpell {
                 float bonus = amount * BONUS;
                 if (bonus < 0.5f) continue;
                 RuneSpellRuntime.markEcho(target, bonus);
-                SpellFx.damage(caster, target, "Elemental", bonus, null, null, cb);
+                SpellFx.damage(caster, target, "Elemental", Degats.effet(bonus), null, null, cb);
             }
             return false;
         }

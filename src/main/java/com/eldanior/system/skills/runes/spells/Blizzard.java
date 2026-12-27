@@ -47,7 +47,7 @@ public final class Blizzard implements RuneSpell {
         snow(world, terrain, center);
         SpellFx.fx(FX_RING, new Vector3d(center).add(0, 0.2, 0), (float) (RADIUS / 20.0), store, cb);
         SpellFx.sound(SFX_START, center, cb);
-        return new Storm(center, terrain, now);
+        return new Storm(center, now);
     }
 
     /** Recouvre de neige la surface naturelle (Soil_*) du disque, hors zones protegees et sous l'eau. */
@@ -78,14 +78,13 @@ public final class Blizzard implements RuneSpell {
 
     private static final class Storm implements Instance {
         final Vector3d center;
-        final TerrainRestore.Restore terrain;
         final long startAt;
         final Map<Ref<EntityStore>, Long> inside = new HashMap<>();   // temps cumule dans la tempete
         final Set<Ref<EntityStore>> frozen = new HashSet<>();
         long lastPulse, lastFlurry = Long.MIN_VALUE / 2, lastHowl;
 
-        Storm(Vector3d center, TerrainRestore.Restore terrain, long startAt) {
-            this.center = center; this.terrain = terrain; this.startAt = startAt;
+        Storm(Vector3d center, long startAt) {
+            this.center = center; this.startAt = startAt;
         }
 
         @Override
@@ -103,7 +102,7 @@ public final class Blizzard implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, center, RADIUS + 1, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || SpellFx.horizontalDistance(p, center) > RADIUS || p.y < center.y - 3 || p.y > center.y + HEIGHT) continue;
-                    SpellFx.damage(caster, e, "Ice", DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Ice", Degats.effet(DAMAGE), null, null, cb);
                     SpellFx.effect(e, SLOW, cb);
                     long total = inside.merge(e, PULSE_EVERY_MS, Long::sum);
                     if (total >= FREEZE_AFTER_MS && frozen.add(e)) {

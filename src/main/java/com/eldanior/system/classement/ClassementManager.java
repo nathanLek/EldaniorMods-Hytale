@@ -1,5 +1,6 @@
 package com.eldanior.system.classement;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.guild.Guild;
 import com.eldanior.system.guild.GuildManager;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
@@ -28,7 +29,7 @@ public class ClassementManager {
         mobKillsBoard.clear();
         pvpKillsBoard.clear();
         duelWinsBoard.clear();
-        System.out.println("[Eldanior] Systeme de Classements initialise.");
+        EldaniorLogger.info("Systeme de Classements initialise.");
     }
 
     // ==================== UPDATE ====================

@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Abordage",
+  "spell": "Abordage",
+  "javaClass": "Abordage",
+  "page": "rune_page_abordage",
+  "name": "Rune de l'Abordage",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Abordage",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "grappin sur l'ennemi vise (18 blocs) : vous vous hissez jusqu'a lui, 150, projete et etourdi 1 s.",
+  "description": "Rune rare de combat (Assassin, Dragon), rune du Corsaire. Vous lancez votre grappin sur l'ennemi visé (18 blocs) et vous hissez jusqu'à lui : à l'arrivée, 150 dégâts, il est projeté et étourdi 1 s.",
+  "pageDescription": "Un journal de bord taché d'eau de mer. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T1_Pounce",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "PounceStabCharging",
+    "release": "PounceStab",
+    "chargeTime": 0.25,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "corsaire"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 0,
+      "mobility": 3,
+      "control": 2,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

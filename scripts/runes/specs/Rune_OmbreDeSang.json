@@ -1,0 +1,186 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_OmbreDeSang",
+  "spell": "OmbreDeSang",
+  "javaClass": "OmbreDeSang",
+  "page": "rune_page_ombre_de_sang",
+  "name": "Rune de l'Ombre de Sang",
+  "type": "Luo",
+  "rarity": "Rare",
+  "emblem": "OmbreSang",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "coute 5 % de vos PV : une ombre de sang court 40 blocs et vous montre les ennemis 12 s ; clic droit : echange de place.",
+  "description": "Technique de déplacement rare, payée de votre sang (5 % de vos PV actuels). Vous entaillez votre paume : votre sang tombe au sol et une ombre de sang à votre image s'en relève, puis court 40 blocs droit devant en laissant des flaques de sang. Pendant 12 s, vous voyez seul les ennemis à 15 blocs d'elle ; un clic droit échange vos places une fois. Si elle est détruite, elle éclate en sang et vous êtes Épuisé.",
+  "pageDescription": "Un rouleau scellé de cire rouge, marqué du sceau d'un maître des ombres. Technique martiale : toutes les classes de la voie martiale, niveau 100.",
+  "keywords": [
+    "Scout",
+    "Teleport"
+  ],
+  "overrides": {
+    "mana": 0,
+    "cooldown": null,
+    "reason": "technique du sang : 5 % des PV actuels a la place du mana (docs/plan-magic-emperor.md, question 3)"
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Eldanior_Arts",
+    "charging": "Garde",
+    "release": "Entaille",
+    "chargeTime": 0.1,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.1,
+        "HorizontalSpeedMultiplier": 0.5,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Eldanior_Arts",
+          "ItemAnimationId": "Garde",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Blood_Effect_Daggers",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "R-Hand",
+              "Scale": 0.6
+            },
+            {
+              "SystemId": "Blood_Effect_Daggers",
+              "TargetEntityPart": "Entity",
+              "TargetNodeName": "L-Hand",
+              "Scale": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.5,
+                "HorizontalSpeedMultiplier": 0.7,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "Entaille",
+                  "WaitForAnimationToFinish": false,
+                  "Trails": [
+                    {
+                      "TargetNodeName": "R-Hand",
+                      "TrailId": "Arts_Trace_Sang",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "L-Hand",
+                      "TrailId": "Arts_Trace_Sang",
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Hip",
+                      "TrailId": "Daggers_Dash_Distortion",
+                      "PositionOffset": {
+                        "Y": 1.0
+                      }
+                    },
+                    {
+                      "TargetNodeName": "Head",
+                      "TrailId": "Daggers_Dash_Straight",
+                      "PositionOffset": {
+                        "Y": -0.5
+                      }
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Blood_Effect_Daggers",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "R-Hand",
+                      "Scale": 0.6
+                    },
+                    {
+                      "SystemId": "Blood_Effect_Daggers",
+                      "TargetEntityPart": "Entity",
+                      "TargetNodeName": "L-Hand",
+                      "Scale": 0.6
+                    }
+                  ],
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.4
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.5,
+                "Effects": {
+                  "CameraEffect": "Impact_Light"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "aucune",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 0,
+      "range": 3,
+      "duration": 3,
+      "mobility": 3,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_OmbreDeSang"
+}

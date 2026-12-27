@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LettreDeCredit",
+  "spell": "LettreDeCredit",
+  "javaClass": "LettreDeCredit",
+  "page": "rune_page_lettre_de_credit",
+  "name": "Rune de la Lettre de Crédit",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "LettreCredit",
+  "classes": "all",
+  "persistent": true,
+  "summary": "rend 40 % PV et mana a vous et aux allies a 10 blocs ; a rembourser 10 s plus tard (20 % PV) sauf si vous tuez un ennemi d'ici la.",
+  "description": "Rune épique de lumière, rune de la maison Goldcrest. La Grande Banque vous fait crédit : vous et vos alliés à 10 blocs récupérez aussitôt 40 % de vos PV et de votre mana. Dix secondes plus tard, la dette tombe : chacun perd 20 % de ses PV actuels (jamais mortel)… sauf si vous avez achevé un ennemi entre-temps : la dette est alors effacée et vous gagnez 10 % de PV de plus. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une lettre de crédit signée d'Aurelius Goldcrest, payable au porteur. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Heal",
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allies",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Goldcrest_01"
+}

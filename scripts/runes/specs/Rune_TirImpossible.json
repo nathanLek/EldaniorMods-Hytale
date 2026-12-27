@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TirImpossible",
+  "spell": "TirImpossible",
+  "javaClass": "TirImpossible",
+  "page": "rune_page_tir_impossible",
+  "name": "Rune du Tir Impossible",
+  "type": "Combat",
+  "rarity": "Legendaire",
+  "emblem": "TirImpossible",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "fleche qui ricoche entre 8 ennemis (15 blocs entre chaque) : 600 au premier, 400 aux suivants.",
+  "description": "Rune légendaire de combat (Archer, Dragon), rune de la Légende Archère. Vous tirez une flèche qui ne s'arrête pas : elle ricoche d'ennemi en ennemi (15 blocs au plus entre deux, 8 ennemis au plus) : 600 dégâts au premier, 400 aux suivants. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un schéma de trajectoire impossible, annoté de points d'exclamation. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.8,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.3
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "legende_archere"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 0,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

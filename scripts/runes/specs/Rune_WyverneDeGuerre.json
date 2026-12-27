@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_WyverneDeGuerre",
+  "spell": "WyverneDeGuerre",
+  "javaClass": "WyverneDeGuerre",
+  "page": "rune_page_wyverne_de_guerre",
+  "name": "Rune de la Wyverne de Guerre",
+  "type": "Dragonic",
+  "rarity": "Unique",
+  "emblem": "PiqueWyverne",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque une wyverne pour 15 s : toutes les 2 s elle crache le feu sur l'ennemi le plus proche (25 blocs), 120 a 3 blocs ; a la fin, pique : 350 a 6 blocs, etourdis 1,5 s.",
+  "description": "Rune unique dragonique (Marchand, Dragon), rune du Chevaucheur de Wyverne. Votre wyverne vous rejoint pour 15 s : elle tournoie au-dessus du combat et, toutes les 2 s, crache le feu sur l'ennemi le plus proche (25 blocs) : 120 dégâts à 3 blocs. Avant de repartir, elle pique sur sa dernière proie : 350 dégâts à 6 blocs, étourdis 1,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une écaille de wyverne glissée comme marque-page. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Elemental",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Battleaxe_T1_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spear",
+    "charging": "ThrowCharging",
+    "release": "ThrowCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "chevaucheur_de_wyverne"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

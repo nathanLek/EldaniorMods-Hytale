@@ -37,8 +37,6 @@ public final class GuardCommand extends AbstractCommandCollection {
         this.addSubCommand(new ListPosts());
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     /** Contexte d'une sous-commande, execute dans le thread du monde du joueur (admin seulement). */
     private interface Action {
         void run(PlayerRef sender, World world, Vector3d pos, float yaw);
@@ -77,8 +75,6 @@ public final class GuardCommand extends AbstractCommandCollection {
             this.tierArg = this.withOptionalArg("statut", "Aventurier : ordinaire|exceptionnel|heros ; marchand : apprenti|negociant|grand ; commercant : apprenti|compagnon|maitre", ArgTypes.STRING);
             this.levelArg = this.withOptionalArg("niveau", "Aventurier, chasseur, criminel : 20 a 600", ArgTypes.INTEGER);
         }
-
-        protected boolean canGeneratePermission() { return false; }
 
         @Nonnull
         @Override
@@ -174,12 +170,10 @@ public final class GuardCommand extends AbstractCommandCollection {
     private static final class Remove extends AbstractAsyncCommand {
         Remove() { super("retirer", "Retire le poste de garde le plus proche (6 blocs)"); }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
-            return onWorld(ctx, (sender, world, pos, yaw) -> {
+            return onWorld(ctx, (sender, world, pos, _) -> {
                 GuardManager.Post p = GuardManager.removeNearest(world, pos);
                 sender.sendMessage(Message.raw(p != null ? p.getType().getLabel() + " retire (" + p.getId() + ")."
                         : "Aucun poste de garde a moins de 6 blocs."));
@@ -190,12 +184,10 @@ public final class GuardCommand extends AbstractCommandCollection {
     private static final class ListPosts extends AbstractAsyncCommand {
         ListPosts() { super("liste", "Postes de garde et etat des gardes"); }
 
-        protected boolean canGeneratePermission() { return false; }
-
         @Nonnull
         @Override
         public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
-            return onWorld(ctx, (sender, world, pos, yaw) -> {
+            return onWorld(ctx, (sender, _, _, _) -> {
                 if (GuardManager.getPosts().isEmpty()) { sender.sendMessage(Message.raw("Aucun poste de garde.")); return; }
                 long now = System.currentTimeMillis();
                 for (GuardManager.Post p : GuardManager.getPosts()) {

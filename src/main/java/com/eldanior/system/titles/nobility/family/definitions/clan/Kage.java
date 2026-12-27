@@ -11,7 +11,7 @@ public class Kage extends NobleFamilyModel {
 
     public Kage() {
         super(ID, "Kage", "Nous sommes l'ombre que l'Empereur projette.",
-                "Les Kage sont les assassins de l'Empire Luo : infiltration, discretion et mise a mort sans laisser de trace. Leur fondatrice, Dame Nyx (que la couronne connaissait sous le nom de Nighthollow), fut sauvee par Luo Tenryu au pied de la Porte du Dragon et lui jura le sang de sa lignee. Leur Doyen siege au conseil en kimono noir ; leurs lames portent la tenue de l'Ombre.",
+                "Les Kage sont les assassins de l'Empire Luo : infiltration, discretion et mise a mort sans laisser de trace. Leur fondatrice, Dame Nyx, fut sauvee par Luo Tenryu au pied de la Porte du Dragon et lui jura le sang de sa lignee. Leur Doyen siege au conseil en kimono noir ; leurs lames portent la tenue de l'Ombre.",
                 Rarity.EPIC, NobilityRank.COMTE);
     }
 }

@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Sceau du Visage Démoniaque",
+    "Description": "Technique de Ki unique. Votre main passe devant votre visage et en arrache un masque de démon aux cornes d'os, aux yeux de braise. Il fixe l'ennemi visé (15 blocs), fond sur lui et se plaque sur son visage, le figeant un instant, puis se brise : 520 dégâts qui passent la garde, l'esquive et les boucliers, Silence 3 s et deux cumuls d'Esprit Embrumé. Sans cible, le masque se brise sur le premier ennemi qu'il croise. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_SceauVisageDemon.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_SceauVisageDemon.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Control",
+      "Debuff"
+    ],
+    "Cast": "Root_Ability_SceauVisageDemon"
+  }
+}

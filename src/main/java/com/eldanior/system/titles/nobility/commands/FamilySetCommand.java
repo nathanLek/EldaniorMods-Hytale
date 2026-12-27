@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.nobility.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.nobility.NobilityManager;
@@ -36,8 +37,6 @@ public final class FamilySetCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Joueur cible", ArgTypes.STRING);
         this.familyArg = this.withRequiredArg("familyId", "ID de la famille", ArgTypes.STRING);
     }
-
-    protected boolean canGeneratePermission() { return true; }
 
     @Nonnull
     @Override
@@ -115,7 +114,7 @@ public final class FamilySetCommand extends AbstractAsyncCommand {
 
                 Players.send(sender, Message.raw("" + targetName + " est Patriarche de " + family.getFormattedName()));
                 targetPlayer.sendMessage(Message.raw("Vous etes Patriarche de " + family.getFormattedName() + " - " + family.getMotto()));
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) { EldaniorLogger.error("FamilySetCommand", e); }
         }, world);
     }
 

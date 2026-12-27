@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CrepusculeEternel",
+  "spell": "CrepusculeEternel",
+  "javaClass": "CrepusculeEternel",
+  "page": "rune_page_crepuscule_eternel",
+  "name": "Rune du Crépuscule Éternel",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "CrepusculeEternel",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "12 s : toutes les 1,5 s, une etoile noire frappe chaque ennemi a 18 blocs (180 a 2 blocs) ; 3 impacts = etourdi 2 s.",
+  "description": "Rune légendaire de ténèbres (Assassin, Dragon), rune de la Nuit Éternelle. Pendant 12 s, toutes les 1,5 s, une étoile noire s'abat sur chaque ennemi à 18 blocs : 180 dégâts à 2 blocs autour du point d'impact. Un ennemi frappé trois fois est étourdi 2 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une carte du ciel où chaque étoile est un trou. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "nuit_eternelle"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

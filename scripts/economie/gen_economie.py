@@ -468,7 +468,7 @@ def init_prix(eco, prix):
             added += 1
     prix["ressources"] = {f: dict(sorted(res[f].items())) for f in FAMILIES + sorted(set(res) - set(FAMILIES)) if f in res}
     prix["_lisez_moi"] = [
-        "Prix en cuivres (1 or = 100, 1 diamant = 1 000, 1 zénith = 10 000, 1 astrale = 100 000).",
+        "Prix en cuivres (1 or = 100, 1 diamant = 1 000, 1 zénith = 10 000, 1 astrale = 100 000, 1 impériale = 1 000 000).",
         "ressources : prix FIXE des objets sans recette, rangés par famille (estimations de départ du 2026-11-15, à ajuster).",
         "forces : prix imposé qui remplace le calcul par recette (ex. un objet rare dont la recette est trop bon marché).",
         "types : prix d'un type de ressource (ex. Wood_Trunk) ; sinon le moins cher des objets de ce type.",

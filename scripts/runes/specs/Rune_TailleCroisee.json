@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TailleCroisee",
+  "spell": "TailleCroisee",
+  "javaClass": "TailleCroisee",
+  "page": "rune_page_taille_croisee",
+  "name": "Rune de Taille Croisée",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "TailleCroisee",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "deux taillades en croix dans un cone de 4 blocs ; un ennemi touche deux fois saigne 3 s.",
+  "description": "Rune commune de combat (Guerrier, Dragon), rune de l'Épéiste. Deux taillades en croix balaient un cône de 4 blocs devant vous : 35 dégâts chacune. Un ennemi touché par les deux saigne 3 s (6 dégâts toutes les 0,5 s). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un feuillet d'escrime aux marges couvertes de croquis de lames croisées. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Sword_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "SwingLeftCharging",
+    "release": "SwingLeftCharged",
+    "chargeTime": 0.25,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.7
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "epeiste"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 1,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

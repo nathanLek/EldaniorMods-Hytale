@@ -1,0 +1,129 @@
+{
+  "$Comment": "Rune du Poing du Qilin : incantation en etapes (cast.steps), sort(s) Java RuneSpell aux instants des coups. Genere par rune_tool.py, cout : start.",
+  "Type": "StatsCondition",
+  "UseAbilityCost": true,
+  "Failed": "Ability_Cast_Fail",
+  "Next": {
+    "Type": "Parallel",
+    "Interactions": [
+      {
+        "Interactions": [
+          {
+            "Type": "Simple",
+            "RunTime": 0.25,
+            "HorizontalSpeedMultiplier": 0.6,
+            "Effects": {
+              "ItemPlayerAnimationsId": "Battleaxe",
+              "ItemAnimationId": "DownstrikeCharging",
+              "WaitForAnimationToFinish": false,
+              "Particles": [
+                {
+                  "SystemId": "Arts_Braises",
+                  "TargetEntityPart": "Entity",
+                  "TargetNodeName": "R-Hand",
+                  "Scale": 0.5
+                },
+                {
+                  "SystemId": "Arts_Braises",
+                  "TargetEntityPart": "Entity",
+                  "TargetNodeName": "L-Hand",
+                  "Scale": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "Type": "Parallel",
+            "Interactions": [
+              {
+                "Interactions": [
+                  {
+                    "Type": "RuneSpell",
+                    "RunTime": 0.05,
+                    "Spell": "PoingQilin"
+                  }
+                ]
+              },
+              {
+                "Interactions": [
+                  {
+                    "Type": "Simple",
+                    "RunTime": 0.5,
+                    "HorizontalSpeedMultiplier": 0.8,
+                    "Effects": {
+                      "ItemPlayerAnimationsId": "Battleaxe",
+                      "ItemAnimationId": "DownstrikeLeap",
+                      "WaitForAnimationToFinish": false,
+                      "Trails": [
+                        {
+                          "TargetNodeName": "R-Hand",
+                          "TrailId": "Arts_Trace_Feu",
+                          "PositionOffset": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 90,
+                            "Yaw": 0
+                          }
+                        },
+                        {
+                          "TargetNodeName": "L-Hand",
+                          "TrailId": "Arts_Trace_Feu",
+                          "PositionOffset": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 90,
+                            "Yaw": 0
+                          }
+                        }
+                      ],
+                      "Particles": [
+                        {
+                          "SystemId": "Arts_Braises",
+                          "TargetEntityPart": "Entity",
+                          "TargetNodeName": "R-Hand",
+                          "Scale": 0.5
+                        },
+                        {
+                          "SystemId": "Arts_Braises",
+                          "TargetEntityPart": "Entity",
+                          "TargetNodeName": "L-Hand",
+                          "Scale": 0.5
+                        }
+                      ],
+                      "CameraEffect": "Daggers_Jump",
+                      "ClearAnimationOnFinish": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "TriggerCooldown",
+            "UseAbilityCooldown": true
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "ChangeStat",
+            "UseAbilityCost": true
+          }
+        ]
+      }
+    ]
+  }
+}

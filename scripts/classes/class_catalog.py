@@ -1,4 +1,7 @@
-"""Catalogue des classes d'Eldanior (refonte du 2026-11-25) : scripts/classes/classes.json -> ClassCatalog.java.
+"""Catalogue des classes d'Eldanior (refonte du 2026-11-25) : scripts/classes/classes.json -> eldanior/catalogue_classes.json.
+
+Depuis le 2026-12-23 le catalogue part en JSON dans le mod (src/main/resources/eldanior/catalogue_classes.json), lu au
+demarrage par ClassCatalog.java (ecrit a la main) : plus de 6 600 lignes de Java generees.
 
 Une seule source pour les ~400 classes ordinaires (bases, paliers 2 et 3). Les anciens fichiers definitions/<famille>/*.java
 sont supprimes. Les classes speciales restent ecrites a la main en Java : Novice, Dragon Ancestral, Observateur,
@@ -25,7 +28,7 @@ ROOT = os.path.join(HERE, "..", "..")
 JAVA = os.path.join(ROOT, "src", "main", "java", "com", "eldanior", "system")
 RES = os.path.join(ROOT, "src", "main", "resources")
 DATA = os.path.join(HERE, "classes.json")
-OUT = os.path.join(JAVA, "classes", "catalog", "ClassCatalog.java")
+OUT = os.path.join(RES, "eldanior", "catalogue_classes.json")
 CHECK = "--check" in sys.argv
 REPORT = "--report" in sys.argv
 
@@ -251,84 +254,22 @@ def validate(classes):
     return errs, warns
 
 
-# ---------------------------------------------------------------------------------------------------- Java
-def jstr(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def jlist(items, fmt):
-    return "List.of(" + ", ".join(fmt(x) for x in items) + ")"
-
-
+# ---------------------------------------------------------------------------------------------------- JSON du mod
 def entry(c):
-    stats = distribute(budget(c["palier"], c["rarete"]), c["profil"])
+    """Une classe telle que la lit ClassCatalog.java : bonus de caracteristiques deja repartis."""
     nxt = c["evolutions"]
-    return ("        c({id}, {nom},\n"
-            "                {desc},\n"
-            "                Rarity.{rar}, ClassType.{typ}, {pal}, {promo},\n"
-            "                {pas},\n"
-            "                {arm},\n"
-            "                {nxt},\n"
-            "                new int[]{{{st}}}, {runes}, {met});").format(
-        id=jstr(c["id"]), nom=jstr(c["nom"]), desc=jstr(c["description"]), rar=c["rarete"], typ=FAMILIES[c["famille"]],
-        pal=c["palier"], promo=PROMOTION[c["palier"]] if nxt else 0,
-        pas=jlist(c["passifs"], lambda p: f"PassiveSkill.{p[0]}.r({p[1]})"),
-        arm=jlist(c["armes"], lambda a: f"WeaponMastery.{a}"),
-        nxt=jlist(nxt, jstr), st=", ".join(map(str, stats)),
-        runes="new String[]{" + ", ".join(map(jstr, c["runes"])) + "}",
-        met="new String[]{" + ", ".join(map(jstr, c["metiers"])) + "}")
+    return {"id": c["id"], "nom": c["nom"], "desc": c["description"], "rar": c["rarete"], "type": FAMILIES[c["famille"]],
+            "palier": c["palier"], "promo": PROMOTION[c["palier"]] if nxt else 0, "passifs": c["passifs"], "armes": c["armes"],
+            "next": nxt, "stats": distribute(budget(c["palier"], c["rarete"]), c["profil"]), "runes": c["runes"],
+            "metiers": c["metiers"]}
 
 
-def java(classes):
-    parts = []
-    methods = []
-    for fam in FAMILIES:
-        fc = [c for c in classes if c["famille"] == fam]
-        # une methode par famille et par palier : reste loin de la limite de 64 Ko de bytecode par methode
-        for pal in sorted({c["palier"] for c in fc}):
-            name = f"{fam}{pal}"
-            methods.append(name)
-            body = "\n".join(entry(c) for c in fc if c["palier"] == pal)
-            parts.append(f"    private static void {name}() {{\n{body}\n    }}\n")
-    calls = "\n".join(f"        {m}();" for m in methods)
-    return f"""package com.eldanior.system.classes.catalog;
-
-import com.eldanior.system.classes.models.ClassModel;
-import com.eldanior.system.config.configs.ClassType;
-import com.eldanior.system.config.configs.Rarity;
-import com.eldanior.system.config.configs.WeaponMastery;
-import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
-
-import java.util.ArrayList;
-import java.util.List;
-
-/**
- * FICHIER GENERE par scripts/classes/class_catalog.py depuis scripts/classes/classes.json : ne pas modifier a la main.
- * {len(classes)} classes ordinaires (bases, paliers 2 et 3). Bonus de caracteristiques = bareme du palier et de la rarete
- * (Divine = 30 x Commune), reparti selon le profil de la classe.
- */
-public final class ClassCatalog {{
-
-    private ClassCatalog() {{}}
-
-    private static List<ClassModel> out;
-
-    public static synchronized List<ClassModel> all() {{
-        out = new ArrayList<>();
-{calls}
-        List<ClassModel> r = out;
-        out = null;
-        return r;
-    }}
-
-    private static void c(String id, String name, String desc, Rarity rarity, ClassType type, int tier, int promotion,
-                          List<PassiveSkill.Ranked> passives, List<WeaponMastery> weapons, List<String> next, int[] s,
-                          String[] runes, String[] metiers) {{
-        out.add(new CatalogClass(id, name, desc, rarity, type, tier, promotion, passives, weapons, next, s, runes, metiers));
-    }}
-
-{chr(10).join(parts)}}}
-"""
+def catalog_json(classes):
+    """Une classe par ligne (diff lisible), dans l'ordre famille puis palier comme l'ancien ClassCatalog.java."""
+    rows = [entry(c) for fam in FAMILIES for pal in sorted({c["palier"] for c in classes if c["famille"] == fam})
+            for c in classes if c["famille"] == fam and c["palier"] == pal]
+    body = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows)
+    return '{"genere_par":"scripts/classes/class_catalog.py","classes":[\n' + body + "\n]}\n"
 
 
 def report(classes):
@@ -371,7 +312,7 @@ def main():
     if CHECK:
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    src = java(classes)
+    src = catalog_json(classes)
     if not os.path.exists(OUT) or read(OUT) != src:
         open(OUT, "w", encoding="utf-8").write(src)
         print("ecrit :", os.path.relpath(OUT, ROOT))

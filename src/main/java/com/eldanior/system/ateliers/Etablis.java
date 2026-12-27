@@ -20,11 +20,6 @@ public final class Etablis {
 
     private Etablis() {}
 
-    /** Identifiant du bloc de l'atelier : Eldanior_Etabli_Scierie... */
-    public static String id(Atelier a) {
-        return PREFIX + a.name().charAt(0) + a.name().substring(1).toLowerCase();
-    }
-
     /** Atelier d'un bloc d'etabli, null si ce n'en est pas un. */
     public static Atelier of(BlockType t) {
         return t != null ? of(t.getId()) : null;

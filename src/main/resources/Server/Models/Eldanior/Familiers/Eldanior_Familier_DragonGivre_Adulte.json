@@ -1,5 +1,34 @@
 {
   "Parent": "Dragon_Frost",
   "MinScale": 0.85,
-  "MaxScale": 0.85
+  "MaxScale": 0.85,
+  "AnimationSets": {
+    "Laydown": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Frost/Animations/Sleep.blockyanim",
+          "Looping": false,
+          "Speed": 0.5
+        }
+      ]
+    },
+    "Wake": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Frost/Animations/Idle.blockyanim",
+          "Looping": false,
+          "Speed": 1.0
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/Elemental/Dragon_Frost/Animations/Idle.blockyanim",
+          "Looping": false,
+          "Speed": 1.0
+        }
+      ]
+    }
+  }
 }

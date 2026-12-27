@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_OeilDivin",
+  "spell": "OeilDivin",
+  "javaClass": "OeilDivin",
+  "page": "rune_page_oeil_divin",
+  "name": "Rune de l'Œil Divin",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "OeilDivin",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "10 s, un oeil au-dessus de vous : ennemis a 25 blocs +20 % de degats subis ; toutes les 2 s, rayon sur l'ennemi le plus proche : 80 et aveugle 1 s.",
+  "description": "Rune épique de lumière (Mage, Dragon), rune de l'Oracle Divin. Un œil divin s'ouvre au-dessus de vous pendant 10 s : rien ne lui échappe, et les ennemis à 25 blocs subissent 20 % de dégâts en plus ; toutes les 2 s, il darde un rayon sur l'ennemi le plus proche : 80 dégâts et aveuglé 1 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un œil grand ouvert, cerclé de rayons. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Buff",
+    "Duration",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "oracle_divin"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

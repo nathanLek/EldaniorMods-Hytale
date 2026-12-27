@@ -297,6 +297,10 @@ def apres_esquive(v):
              lambda r: f"Après une esquive : -{pct(at(v, r))} % de dégâts reçus pendant 2 s.")
 
 
+def mains_nues(v):
+    return E(f"PassiveEffects.mainsNues({arr(v)})", lambda r: f"+{pct(at(v, r))} % de dégâts à mains nues.")
+
+
 def valeur(vals, texte):
     """Passif applique hors du combat (PassiveHooks) ; texte : phrase avec {v}."""
     return E(f"PassiveEffects.valeur({arr(vals)})", lambda r: texte.replace("{v}", pct(at(vals, r))))
@@ -653,6 +657,35 @@ SERIES = [
     Serie("STRAIGHT_SPINE", "Échine Droite", DEFENSE,
           valeur([1, 1, 2, 2, 3, 4], "L'aura de dignité d'un autre te fait plier de {v} degré(s) de moins (et ses malus avec)."), [],
           noms=["Nuque Raide", "Dos Droit", "Tête Haute", "Échine Droite", "Fierté Inébranlable", "Genou Jamais Plié"]),
+
+    # ================================================================ 3e LOT (2026-12-19) : arts martiaux (docs/plan-magic-emperor.md,
+    # « peux tu tous creer ? »). Effets existants du moteur, rangs ramenes a 6 ; le Reseau des Myriades de Souffles (Kage)
+    # attend un systeme de reperage partage, il n'est pas cree (pas de passif qui ne fait rien).
+    Serie("HEAVENLY_DEMON_ART", "Grande Transformation du Démon Céleste", MAGIE, mana_au_coup([20, 25, 30, 35, 40, 45], [3, 4, 6, 8, 10, 12]), [],
+          noms=["Souffle Démoniaque", "Veine Démoniaque", "Cœur Démoniaque", "Transformation Démoniaque", "Démon Éveillé",
+                "Démon Céleste"]),
+    Serie("DEMON_BODY", "Raffinement du Corps Démoniaque", VIE,
+          stats("AUCUN", ("VITALITY", "MULT", [2, 4, 5, 6, 8, 10]), ("ENDURANCE_DEFENSE", "FLAT", [1, 2, 3, 4, 5, 6])), [],
+          noms=["Corps Trempé", "Corps Raffiné", "Os Démoniaques", "Chair Démoniaque", "Corps Démoniaque", "Corps du Démon Céleste"]),
+    Serie("BLOOD_HEART", "Cœur de Sang", VIE, vol_de_vie([1, 1.5, 2, 2.5, 3, 4]), [],
+          noms=["Sang Chaud", "Sang Vif", "Sang Avide", "Cœur Rouge", "Cœur Pourpre", "Cœur de Sang"]),
+    Serie("TYRANT_BODY", "Corps du Tyran Impérial", DEFENSE,
+          stats("AUCUN", ("ENDURANCE_DEFENSE", "FLAT", [1.5, 3, 4.5, 6, 7.5, 9]), ("VITALITY", "MULT", [1, 2, 3, 4, 6, 10])), [],
+          noms=["Corps Robuste", "Corps d'Airain", "Corps Doré", "Corps Royal", "Corps Impérial", "Corps du Tyran"]),
+    Serie("DRAGON_SCALES", "Armure d'Écailles du Dragon", DEFENSE,
+          resistance(["Physical", "Slashing", "Bludgeoning"], [3, 4, 5, 8, 10, 12], "physiques"), [],
+          noms=["Peau Rêche", "Écailles Naissantes", "Écailles de Cuivre", "Écailles d'Or", "Écailles Inversées", "Armure du Dragon"]),
+    Serie("SWORD_HEART", "Cœur d'Épée", ATTAQUE,
+          arme(["sword", "katana", "sabre", "saber", "bokken"], [], "une épée", [2, 4, 6, 8, 10, 12]), [],
+          noms=["Lame Docile", "Lame Fidèle", "Lame Vivante", "Lame Sœur", "Lame de l'Âme", "Cœur d'Épée"]),
+    Serie("QILIN_FORCE", "Force du Qilin", ATTAQUE, mains_nues([4, 8, 12, 16, 20, 25]), [],
+          noms=["Poing Ferme", "Poing de Pierre", "Poing de Fer", "Poing de Bronze", "Poing du Qilin", "Force du Qilin"]),
+    Serie("TWO_SOULS", "Art des Deux Âmes", DEFENSE,
+          valeur([10, 15, 20, 25, 30, 35], "Durée de la Peur et de l'Aveuglement -{v} %."), [],
+          noms=["Âme Double", "Âme Jumelle", "Âme Sœur", "Seconde Âme", "Âme Gardienne", "Deux Âmes"]),
+    Serie("AZURE_FLAME", "Flamme Azur Primordiale", MAGIE,
+          valeur([10, 15, 20, 25, 30, 40], "Durée de l'Esprit Embrumé -{v} %."), [],
+          noms=["Étincelle Azur", "Flamme Pâle", "Flamme Bleue", "Flamme Azur", "Flamme Céleste", "Flamme Primordiale"]),
 ]
 
 # Anciens passifs supprimes (ne faisaient rien, faisaient doublon avec une rune, ou rang Divin isole).

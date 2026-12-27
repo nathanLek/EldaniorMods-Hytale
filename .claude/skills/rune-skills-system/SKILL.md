@@ -31,7 +31,16 @@ En cas de doute, commencer par la conception et la présenter avant de coder.
 5. **Honnêteté** : « compilé », « assets validés au chargement » et « testé en jeu » sont trois niveaux distincts ; ne jamais annoncer le troisième sans retour de l'utilisateur.
 6. **Pas de nouveau Divin** : ne jamais proposer de nouvelle compétence de rareté Divin (décision utilisateur).
 7. **Une icône par rune** : chaque rune a son emblème dédié dans `rune_icons.py` (champ `emblem` de la fiche), jamais l'emblème générique du type ; prévisualiser en 128 et 64 px.
-8. **Ne rien casser** : `rune_tool.py new` n'écrase rien sans `--force` ; ne pas modifier les sorts divins existants sans demande.
+   Rendu v2 (2026-12-15) : socle sombre, halo serré, ombre portée, contour épais, traits épaissis (`THICKEN`) ; un emblème se lit par sa
+   **silhouette** (une forme principale pleine qui remplit ±0,9, au plus deux éléments secondaires), les détails intérieurs passent en
+   **gravures** (`DETAILS[embleme]`, traits creusés plus sombres). Formes réutilisables dans `rune_icons_familles.py` : têtes de loup,
+   cheval, ours, lion, cerf, wyverne, cobra, cor, aile, griffures, serres, entaille (`_slash`).
+8. **Dégâts fixés par la rareté** (2026-12-21) :
+   - coup direct = coefficient × 5 (Commun 5 … Divin 50), appliqué par `Degats.java` ;
+   - explosions : `Degats.zone(x)` ; effets : `Degats.effet(x)` ; bonus de mécanique : `Degats.rapport(x, base)` ;
+   - `rune_tool.py new` régénère `eldanior/degats_runes.json` (lu par `RuneDegats.java`) ;
+   - voir `references/rarity-balance.md`.
+9. **Ne rien casser** : `rune_tool.py new` n'écrase rien sans `--force` ; ne pas modifier les sorts divins existants sans demande.
 
 ## 3. Processus (implémentation)
 

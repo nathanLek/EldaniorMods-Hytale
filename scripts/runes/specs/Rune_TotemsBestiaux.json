@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TotemsBestiaux",
+  "spell": "TotemsBestiaux",
+  "javaClass": "TotemsBestiaux",
+  "page": "rune_page_totems_bestiaux",
+  "name": "Rune des Totems Bestiaux",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "FormeBestiale",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque un ours (300 PV) et un loup (180 PV) pour 12 s, un faucon tournoie au-dessus de vous ; tant que chacun vit : ours +20 % de resistance, loup hate, faucon +15 % de degats ; betes 40 par coup.",
+  "description": "Rune épique de combat (Marchand, Dragon), rune du Métamorphe. Vous appelez vos trois formes : un ours (300 PV) et un loup (180 PV) combattent 12 s à vos côtés (40 dégâts par coup, chaque seconde) et un faucon tournoie au-dessus de vous. Tant que chaque bête vit, vous portez son aspect : ours, 20 % de résistance ; loup, hâte ; faucon, 15 % de dégâts. Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Une page griffée de part en part, trois marques différentes. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Buff",
+    "Damage",
+    "Melee",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "metamorphe"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 3,
+      "mobility": 1,
+      "control": 0,
+      "defense": 2,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

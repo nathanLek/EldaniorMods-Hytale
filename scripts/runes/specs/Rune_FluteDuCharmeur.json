@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FluteDuCharmeur",
+  "spell": "FluteDuCharmeur",
+  "javaClass": "FluteDuCharmeur",
+  "page": "rune_page_flute_du_charmeur",
+  "name": "Rune de la Flûte du Charmeur",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Flute",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque trois cobras (90 PV) pour 10 s : 15 par morsure chaque seconde et poison 2 s (8 toutes les 0,5 s).",
+  "description": "Rune rare de combat (Marchand, Dragon), rune du Charmeur de Serpents. Votre flûte fait sortir trois cobras du sol (90 PV) pour 10 s : ils chassent les ennemis à 15 blocs, mordent chaque seconde (15 dégâts) et empoisonnent 2 s (8 toutes les 0,5 s). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Une flûte de roseau, des écailles peintes autour des trous. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Poison",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "charmeur_de_serpents"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

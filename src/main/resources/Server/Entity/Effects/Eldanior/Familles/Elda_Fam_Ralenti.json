@@ -1,0 +1,10 @@
+{
+  "$Comment": "Runes de famille : ralenti (x0,55). Duree posee par le code (Kit.buff). Genere par gen_effets_familles.py.",
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Poison.png",
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 0.55
+  }
+}

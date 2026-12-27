@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Phénix Dévoreur de Ciel",
+    "Description": "Technique de Ki unique. Accroupi, une paume au sol, vous appelez le feu : les braises montent autour de vous (vous encaissez moitié moins pendant l'appel). Vous vous redressez bras au ciel et un phénix de feu jaillit de votre dos dans un cri, monte au-dessus de vous puis pique et file au ras du sol sur 26 blocs en s'incurvant vers les ennemis. Chacun de ceux qu'il traverse subit 450 dégâts de feu, est projeté en l'air, brûle 4 s et devient Vulnérable au feu 15 s. Sa traînée laisse le sol en flammes 6 s. Au bout de sa course, il se cabre et explose : 250 dégâts à 4,5 blocs. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_PhenixDevoreurCiel.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_PhenixDevoreurCiel.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Dash",
+      "Elemental"
+    ],
+    "Cast": "Root_Ability_PhenixDevoreurCiel"
+  }
+}

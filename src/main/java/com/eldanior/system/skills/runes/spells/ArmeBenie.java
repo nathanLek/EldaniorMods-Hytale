@@ -65,7 +65,7 @@ public final class ArmeBenie implements RuneSpell {
             Vector3d p = SpellFx.position(target, store);
             if (p != null) SpellFx.fx(FX_BURST, p.add(0, 1, 0), 0.35f, store, cb);
             RuneSpellRuntime.markEcho(target, BONUS_DAMAGE);
-            SpellFx.damage(caster, target, "Elemental", BONUS_DAMAGE, null, null, cb);
+            SpellFx.damage(caster, target, "Elemental", Degats.effet(BONUS_DAMAGE), null, null, cb);
             SpellFx.restore(caster, DefaultEntityStatTypes.getHealth(), HEAL, cb);
             return false;
         }

@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Fin et du Commencement",
+    "Description": "Rune unique de temps (Mage, Dragon), rune de l'Oracle Divin. Vous posez la Fin au point visé (20 blocs) et le Commencement à vos pieds pour 10 s (7 blocs chacun) : près de la Fin, les ennemis vieillissent (3 % de leurs PV max par seconde, bornés) et ralentissent ; près du Commencement, vos alliés regagnent 3 % de PV et 2 % de mana par seconde. Quand le temps s'achève, la Fin s'effondre (400 dégâts) et le Commencement purge vos alliés. Épargne votre groupe, votre guilde et votre famille. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_FinEtCommencement.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Runes.Temps"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_FinEtCommencement.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Elemental",
+      "Duration",
+      "Damage",
+      "Heal",
+      "Aoe"
+    ],
+    "Cast": "Root_Ability_FinEtCommencement"
+  }
+}

@@ -5,7 +5,6 @@ import com.eldanior.system.familiers.Espece.Age;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
-import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
@@ -48,7 +47,7 @@ public final class FamilierTab {
     private static final Map<UUID, State> STATES = new ConcurrentHashMap<>();
 
     private static State state(PlayerRef pr) {
-        return STATES.computeIfAbsent(pr.getUuid(), k -> new State());
+        return STATES.computeIfAbsent(pr.getUuid(), _ -> new State());
     }
 
     /** Liaisons des boutons (SystemScreen.build). */

@@ -53,7 +53,7 @@ final class SmithBehavior {
 
     /** Thread du monde. Renvoie false quand il est a son poste et que rien n'est en cours (le poste reprend la main : regard). */
     static boolean tick(GuardManager.Post p, Ref<EntityStore> ref, NPCComponent npc, Vector3d at, World world, Store<EntityStore> store) {
-        State s = STATES.computeIfAbsent(p.id, k -> new State());
+        State s = STATES.computeIfAbsent(p.id, _ -> new State());
         long now = System.currentTimeMillis();
         try {
             switch (s.mode) {

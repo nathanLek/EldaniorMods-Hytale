@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune des Écailles d'Or",
+    "Description": "Technique de renforcement épique. Un petit dragon d'or jaillit du sol, monte en spirale autour de vous et se défait en écailles d'or sur votre peau. Pendant 8 s, elles forment un bouclier de 25 % de vos PV max ; tant qu'il tient, les flèches et autres projectiles ricochent sans l'entamer. Chaque coup arrêté fait jaillir un éclat d'or ; quand le bouclier cède, les écailles volent en éclats. Coût : 300 mana. Recharge : 120 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_EcaillesDOr.png",
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_EcaillesDOr.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 120,
+    "Cost": 300,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Shield",
+      "Buff"
+    ],
+    "Cast": "Root_Ability_EcaillesDOr"
+  }
+}

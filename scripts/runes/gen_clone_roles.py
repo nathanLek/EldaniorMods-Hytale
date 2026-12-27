@@ -95,7 +95,7 @@ def role(name_key, combat, extra):
     r = {
         "Type": "Generic",
         "Parameters": {"MaxHealth": {"Value": 100, "Description": "Vie de base (le sort la remplace par 50 % de celle du lanceur)"}},
-        "Appearance": "Player",
+        "Appearance": "Eldanior_Humain",
         "DefaultPlayerAttitude": "Ignore",
         "DefaultNPCAttitude": "Ignore",
         "HotbarItems": [],

@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CriSanguinaire",
+  "spell": "CriSanguinaire",
+  "javaClass": "CriSanguinaire",
+  "page": "rune_page_cri_sanguinaire",
+  "name": "Rune du Cri Sanguinaire",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "CriSanguinaire",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "sacrifie 5 % des PV ; 6 s : +15 % de degats et vol de vie de 10 %.",
+  "description": "Rune commune de combat (Guerrier, Dragon), rune du Berserker. Vous hurlez et sacrifiez 5 % de vos PV actuels : pendant 6 s, +15 % de dégâts et chacun de vos coups vous rend 10 % des dégâts infligés.",
+  "pageDescription": "Un parchemin aux bords rongés, comme mordu. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "berserker"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 0,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -31,7 +31,7 @@ public class GuardOrphanSystem extends EntityTickingSystem<EntityStore> {
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> cb) {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
-        if (ref == null || !ref.isValid()) return;
+        if (ref == null || !ref.isValid() || !com.eldanior.system.util.TickGate.every(store, ref, 1f)) return;   // une verification par seconde suffit
         NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || GuardType.fromRole(npc.getRoleName()) == null) return;
         UUIDComponent u = store.getComponent(ref, UUIDComponent.getComponentType());

@@ -231,7 +231,7 @@ public class AdventurerMagic extends EntityTickingSystem<EntityStore> {
         Rune rune = choose(me, post, at, tp, now, store);
         if (rune == null) { lastCast.put(me, now - every + RETRY_MS); return; }                   // rien d'utile : on reessaie
         lastCast.put(me, now);
-        runeReady.computeIfAbsent(me, k -> new ConcurrentHashMap<>()).put(rune.itemId(), now + rune.cooldownMs());
+        runeReady.computeIfAbsent(me, _ -> new ConcurrentHashMap<>()).put(rune.itemId(), now + rune.cooldownMs());
         try {
             cast(me, rune, tp, store, cb);
         } catch (Exception e) {
@@ -266,7 +266,7 @@ public class AdventurerMagic extends EntityTickingSystem<EntityStore> {
             RuneSpell spell = RuneSpellRuntime.get(rune.spell());
             if (spell == null) return;
             RuneSpell.Instance instance = spell.start(me, store, cb);
-            if (instance != null) instances.computeIfAbsent(me, k -> new CopyOnWriteArrayList<>()).add(instance);
+            if (instance != null) instances.computeIfAbsent(me, _ -> new CopyOnWriteArrayList<>()).add(instance);
             return;
         }
         RootInteraction root = RootInteraction.getAssetMap().getAsset(rune.root());

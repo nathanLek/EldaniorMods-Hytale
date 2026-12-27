@@ -1,0 +1,39 @@
+{
+  "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_AubeEternelle (remplace le parchemin rune_page_aube_eternelle).",
+  "TranslationProperties": {
+    "Name": "Manuel de Lumière : Aube Éternelle",
+    "Description": "Rune légendaire de lumière (Mage, Dragon), rune de la Lumière du Monde. Un soleil se lève au-dessus de vous pendant 20 s et éclaire 20 blocs : les ennemis subissent 50 dégâts par seconde (100 pour les morts-vivants) et sont aveuglés en y entrant, vos alliés regagnent 2 % de PV par seconde et gagnent 15 % de dégâts ; quand il se couche, 600 dégâts à tous les ennemis à 20 blocs. Épargne votre groupe, votre guilde et votre famille. Coût : 1200 mana. Recharge : 300 s.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+  },
+  "Categories": [
+    "Eldanior_Runes.Lumiere"
+  ],
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Model": "Items/Eldanior/Manuels/Manuel_Magie.blockymodel",
+  "Texture": "Items/Eldanior/Manuels/Manuel_Magie_Lumiere_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Eldanior_Manuel_Magie_Lumiere_AubeEternelle.png",
+  "PlayerAnimationsId": "Luo_Manuel",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -4
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Root_Manuel_Magie_Lecture"
+  },
+  "Tags": {
+    "Type": [
+      "Item"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "MaxStack": 1,
+  "Scale": 1.0
+}

@@ -70,7 +70,7 @@ public final class RyuFlight {
     /** Thread du monde, environ toutes les 250 ms. */
     static void tick(Ref<EntityStore> ref, Store<EntityStore> store, World world) {
         if (ref == null || !ref.isValid()) return;
-        State s = STATES.computeIfAbsent(ref, r -> new State());
+        State s = STATES.computeIfAbsent(ref, _ -> new State());
         long now = System.currentTimeMillis();
         if (store.getComponent(ref, DeathComponent.getComponentType()) != null) { s.current = null; return; }   // mort : au moteur
         TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());

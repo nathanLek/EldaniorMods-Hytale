@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DefiDeLArene",
+  "spell": "DefiDeLArene",
+  "javaClass": "DefiDeLArene",
+  "page": "rune_page_defi_de_l_arene",
+  "name": "Rune du Défi de l'Arène",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "DefiArene",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "provoque les ennemis a 8 blocs 4 s ; -8 % de degats subis par ennemi provoque (max -40 %).",
+  "description": "Rune rare de combat (Guerrier, Dragon), rune du Gladiateur. Vous défiez l'arène : les monstres à 8 blocs s'en prennent à vous pendant 4 s, et chaque ennemi défié vous donne 10 % de dégâts subis en moins (40 % au plus). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une affiche de combat de gladiateurs, votre nom en tête. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "gladiateur"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 1,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 3,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

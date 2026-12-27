@@ -295,7 +295,6 @@ TABS = [
     ("Famille", "Famille", False, ""),
     ("Titres", "Titres", False, "ouvert par le trophee (2026-11-30)"),
     ("Shop", "Marché", True, ""),
-    ("CarteMonde", "Carte", True, "carte du monde peinte, scripts/carte_monde (2026-12-13)"),
     ("BlackMarket", "Marché noir", False, ""),
     ("Observateur", "Cour", False, ""),
     ("Echanges", "Échanges", False, ""),

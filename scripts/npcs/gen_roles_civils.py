@@ -18,10 +18,10 @@ ROLES = os.path.join(RES, "Server/NPC/Roles/Eldanior/Npcs/")
 CIVILS = [
     ("Eldanior_Npc_Villageois", False, 120, 0.45, "server.interactionHints.eldanior_talk"),
     ("Eldanior_Npc_Pelerin", False, 140, 0.4, "server.interactionHints.eldanior_talk"),
-    ("Eldanior_Npc_Marchand_Luo", True, 300, 0.6, "server.interactionHints.trade"),
-    ("Eldanior_Npc_Marchand_Ambulant", True, 300, 0.6, "server.interactionHints.trade"),
-    ("Eldanior_Npc_Commercant", True, 300, 0.6, "server.interactionHints.trade"),
-    ("Eldanior_Npc_Forgeron_Legendaire", True, 600, 0.4, "server.interactionHints.trade"),
+    ("Eldanior_Npc_Marchand_Luo", True, 300, 0.6, "server.interactionHints.eldanior_commercer"),
+    ("Eldanior_Npc_Marchand_Ambulant", True, 300, 0.6, "server.interactionHints.eldanior_commercer"),
+    ("Eldanior_Npc_Commercant", True, 300, 0.6, "server.interactionHints.eldanior_commercer"),
+    ("Eldanior_Npc_Forgeron_Legendaire", True, 600, 0.4, "server.interactionHints.eldanior_commercer"),
     ("Eldanior_Npc_Sensei", False, 800, 0.4, "server.interactionHints.eldanior_talk"),       # 2026-11-10 : un par famille ; coups annules par Sensei.onAttacked (riposte)
     ("Eldanior_Npc_Tutoriel", True, 300, 0.4, "server.interactionHints.eldanior_talk"),      # 2026-12-03 : Guide des nouveaux joueurs (accueil.TutorialPage)
     ("Eldanior_Npc_Artisan", True, 300, 0.4, "server.interactionHints.eldanior_talk"),       # 2026-12-06 : PNJ Artisans (ateliers.AtelierPage)

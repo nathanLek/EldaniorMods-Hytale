@@ -188,7 +188,7 @@ public final class Generateurs {
     private static void tick() {
         long now = System.currentTimeMillis();
         Map<String, List<String>> byWorld = new HashMap<>();
-        for (String k : ACTIVE.keySet()) byWorld.computeIfAbsent(k.substring(0, k.indexOf('|')), w -> new ArrayList<>()).add(k);
+        for (String k : ACTIVE.keySet()) byWorld.computeIfAbsent(k.substring(0, k.indexOf('|')), _ -> new ArrayList<>()).add(k);
         for (Map.Entry<String, List<String>> e : byWorld.entrySet()) {
             World w = Universe.get().getWorld(e.getKey());
             if (w == null || FailleManager.isEditWorld(w.getName())) continue;
@@ -196,7 +196,7 @@ public final class Generateurs {
             if (players.isEmpty()) continue;
             for (String k : e.getValue()) {
                 Config c = ACTIVE.get(k);
-                State s = STATE.computeIfAbsent(k, x -> new State());
+                State s = STATE.computeIfAbsent(k, _ -> new State());
                 if (c == null || s.busy || now < s.nextAt) continue;
                 Vector3d at = pos(k);
                 boolean near = false;

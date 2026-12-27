@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ReglementDeComptes",
+  "spell": "ReglementDeComptes",
+  "javaClass": "ReglementDeComptes",
+  "page": "rune_page_reglement_de_comptes",
+  "name": "Rune du Règlement de Comptes",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "Reglement",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "tous les ennemis a 20 blocs (10 au plus) sont designes ; 1,5 s plus tard, une lame d'ombre frappe chacun : 500, doubles sous 25 % de PV ; les survivants sont etourdis 2 s.",
+  "description": "Rune légendaire de ténèbres (Marchand, Dragon), rune du Roi des Bas-Fonds. Vous désignez tous les ennemis à 20 blocs (10 au plus) ; 1,5 s plus tard, une lame d'ombre règle chaque compte : 500 dégâts, le double sous 25 % de PV, et les survivants restent étourdis 2 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une liste de noms, tous barrés sauf le dernier. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "Guard",
+    "release": "GuardBash",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "underworld_king"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

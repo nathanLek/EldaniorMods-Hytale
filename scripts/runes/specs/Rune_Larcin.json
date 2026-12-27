@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Larcin",
+  "spell": "Larcin",
+  "javaClass": "Larcin",
+  "page": "rune_page_larcin",
+  "name": "Rune du Larcin",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Larcin",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "coup leste sur l'ennemi devant (45) ; il est ralenti 3 s et vous gagnez 3 s de hate.",
+  "description": "Rune commune de combat (Assassin, Dragon), rune du Voleur. Vous frappez l'ennemi devant vous (4 blocs) d'un coup de main leste : 45 dégâts, et vous lui volez son élan : il est ralenti 3 s, vous gagnez 3 s de hâte.",
+  "pageDescription": "Un carnet de pickpocket : une colonne « bourses », une colonne « secondes ». Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "RazorstrikeCharging",
+    "release": "RazorstrikeLunge",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "voleur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 1,
+      "duration": 1,
+      "mobility": 2,
+      "control": 1,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

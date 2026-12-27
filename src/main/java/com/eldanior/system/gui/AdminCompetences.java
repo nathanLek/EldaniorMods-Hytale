@@ -83,12 +83,8 @@ final class AdminCompetences {
 
     static AdminScreen.View view(Mode mode) {
         List<AdminScreen.Card> cards = new ArrayList<>();
-        cards.add(nav(Mode.PASSIFS, mode, "P", "Passifs", PassiveSkill.values().length + " passifs (séries à rangs, Anges, Péchés)"));
-        cards.add(nav(Mode.METIERS, mode, "M", "Métiers", Metier.values().length + " métiers (accès aux établis)"));
         int nbEffets = 0;
         for (List<Effet> l : effets().values()) nbEffets += l.size();
-        cards.add(nav(Mode.EFFETS, mode, "FX", "Effets de statut", nbEffets + " effets du mod, par dossier"));
-        cards.add(nav(Mode.RUNES, mode, "R", "Runes actives", RuneStats.catalogue().size() + " runes : lancers, possession, par type"));
 
         int learned = 0, online = 0;
         for (PlayerRef pr : Universe.get().getPlayers()) {
@@ -106,7 +102,7 @@ final class AdminCompetences {
         String section;
         switch (mode) {
             case PASSIFS -> {
-                section = "Compétences  »  Passifs";
+                section = "Passifs";
                 for (PassiveSkill p : PassiveSkill.values()) {
                     String ranks = p.isDivine() ? "Divin" : p.getMinRank() == p.getMaxRank() ? PassiveSkill.rankLabel(p.getMinRank())
                             : PassiveSkill.rankLabel(p.getMinRank()) + " → " + PassiveSkill.rankLabel(p.getMaxRank());
@@ -114,11 +110,11 @@ final class AdminCompetences {
                     for (PlayerRef pr : Universe.get().getPlayers()) { PlayerLevelData d = data(pr); if (d != null && d.hasActivePassive(p)) owners++; }
                     cards.add(new AdminScreen.Card("ps:" + p.name(), SkillManager.pageFor(p.name(), p.isDivine() ? 7 : p.getMaxRank()),
                             p.getDisplayName().substring(0, 1), p.getDisplayName(), p.getTheme().label + "  ·  " + ranks + "\n"
-                            + shorten(p.getDescription(p.getMaxRank()), 70), owners > 0 ? owners + " actif(s)" : null, themeColor(p)));
+                            + shorten(p.getDescription(p.getMaxRank()), 56), owners > 0 ? owners + " actif(s)" : null, themeColor(p)));
                 }
             }
             case METIERS -> {
-                section = "Compétences  »  Métiers";
+                section = "Métiers";
                 for (Metier m : Metier.values()) {
                     int owners = 0;
                     for (PlayerRef pr : Universe.get().getPlayers()) { PlayerLevelData d = data(pr); if (d != null && d.hasMetier(m)) owners++; }
@@ -127,10 +123,10 @@ final class AdminCompetences {
                 }
             }
             case RUNES -> {
-                section = "Compétences  »  Runes actives";
+                section = "Runes actives";
                 Census c = census();
                 Map<String, List<RuneStats.Info>> byType = new TreeMap<>();
-                for (RuneStats.Info i : RuneStats.catalogue()) byType.computeIfAbsent(i.type(), t -> new ArrayList<>()).add(i);
+                for (RuneStats.Info i : RuneStats.catalogue()) byType.computeIfAbsent(i.type(), _ -> new ArrayList<>()).add(i);
                 for (var e : byType.entrySet()) {
                     long casts = 0; int owned = 0, equipped = 0;
                     for (RuneStats.Info i : e.getValue()) {
@@ -148,7 +144,7 @@ final class AdminCompetences {
                         new AdminScreen.Stat(String.valueOf(c.equipped.size()), "Runes équipées (connectés)"));
             }
             default -> {
-                section = "Compétences  »  Effets de statut";
+                section = "Effets de statut";
                 for (var e : effets().entrySet()) {
                     long neg = e.getValue().stream().filter(Effet::negatif).count();
                     cards.add(new AdminScreen.Card("fx:" + e.getKey(), null, "FX", e.getKey(),
@@ -161,16 +157,17 @@ final class AdminCompetences {
         intro.mark = "C";
         intro.kicker = "Administration";
         intro.title = "Compétences";
-        intro.tagline = "Passifs, métiers et effets de statut.";
-        intro.text = "Choisissez une vue dans les trois premières cartes, puis une carte pour sa fiche. Les gestes visent le joueur écrit dans le "
+        intro.tagline = "Passifs, métiers, effets de statut et runes.";
+        intro.text = "Choisissez une vue au-dessus des cartes, puis une carte. Les gestes visent le joueur écrit dans le "
                 + "champ « Joueur » (vide : vous-même). Pour un joueur précis : Joueurs › Gérer › Passifs.";
         intro.note("Passifs : " + PassiveSkill.values().length + " (" + countSeries() + " séries de rang Commun à Légendaire, 7 Anges, 7 Péchés).");
         intro.note("Limite : " + PlayerLevelData.MAX_LEARNED_PASSIVES + " passifs appris par joueur (les métiers et les passifs de classe n'y comptent pas).");
-        return new AdminScreen.View(section, "Choisissez une carte", "Rien à afficher.", cards, stats, intro);
+        return new AdminScreen.View(section, "Rien à afficher.", cards, stats, intro, List.of(
+                chip(Mode.PASSIFS, mode, "Passifs"), chip(Mode.METIERS, mode, "Métiers"), chip(Mode.EFFETS, mode, "Effets"), chip(Mode.RUNES, mode, "Runes")));
     }
 
-    private static AdminScreen.Card nav(Mode m, Mode current, String mark, String name, String meta) {
-        return new AdminScreen.Card("nav:sk:" + m.name(), null, mark, (m == current ? "» " : "") + name, meta, null, m == current ? C_GOLD : C_GREY);
+    private static AdminScreen.Chip chip(Mode m, Mode current, String label) {
+        return new AdminScreen.Chip(label, "nav:sk:" + m.name(), m == current);
     }
 
     private static int countSeries() {
@@ -291,7 +288,7 @@ final class AdminCompetences {
         Census c = new Census();
         for (PlayerRef pr : Universe.get().getPlayers()) {
             Ref<EntityStore> ref = pr.getReference();
-            if (ref == null || !ref.isValid()) continue;
+            if (ref == null || !ref.isValid() || !AdminPlayers.local(pr)) continue;      // autre monde : illisible d'ici
             try {
                 for (String id : RuneManager.ownedRunes(ref, ref.getStore())) c.owned.merge(id, 1, Integer::sum);
                 for (String id : new HashSet<>(RuneManager.equippedRunes(ref, ref.getStore()))) c.equipped.merge(id, 1, Integer::sum);
@@ -351,6 +348,14 @@ final class AdminCompetences {
         out.title = "Runes actives";
         Ref<EntityStore> ref = pr != null ? pr.getReference() : null;
         if (ref == null || !ref.isValid()) { out.tagline = "Hors ligne."; return out; }
+        if (!AdminPlayers.local(pr)) {                                              // autre monde : gestes possibles, detail illisible d'ici
+            out.tagline = "Dans un autre monde : le détail de ses runes ne se lit que dans le même monde que lui.";
+            out.t0 = "Rune (identifiant ou nom)";
+            out.s0 = "";
+            out.btn("Donner la rune", "prngive");
+            out.btn("Donner son manuel", "prnbook");
+            return out;
+        }
         Set<String> owned = RuneManager.ownedRunes(ref, ref.getStore());
         List<String> equipped = RuneManager.equippedRunes(ref, ref.getStore());
         Map<String, Long> casts = RuneStats.playerCasts(pr.getUuid());
@@ -581,7 +586,7 @@ final class AdminCompetences {
             case "fxclear" -> { EffectsManager.clearAllEffects(ref, store); return Result.ok("Tous les effets de " + who + " sont retirés."); }
             case "fxlist" -> {
                 int[] total = {0};
-                EffectsManager.forEachActiveEffect(ref, store, (i, a) -> total[0]++);
+                EffectsManager.forEachActiveEffect(ref, store, (_, _) -> total[0]++);
                 List<String> known = new ArrayList<>();
                 for (List<Effet> l : effets().values()) for (Effet e : l) if (EffectsManager.hasEffect(ref, e.id(), store)) known.add(e.id());
                 return Result.ok(who + " : " + total[0] + " effet(s) actif(s)" + (known.isEmpty() ? "" : " dont " + String.join(", ", known))
@@ -612,12 +617,7 @@ final class AdminCompetences {
         return res.succeeded() ? Result.ok(itemId + " donné à " + who + ".") : Result.err("Inventaire de " + who + " plein.");
     }
 
-    private static PlayerLevelData data(PlayerRef pr) {
-        try {
-            var r = pr != null ? pr.getReference() : null;
-            return r != null && r.isValid() ? r.getStore().getComponent(r, EldaniorSystem.get().getPlayerLevelDataType()) : null;
-        } catch (Exception e) { return null; }
-    }
+    private static PlayerLevelData data(PlayerRef pr) { return AdminPlayers.data(pr); }
 
     static PassiveSkill findPassive(String text) {
         if (text == null || text.isBlank()) return null;

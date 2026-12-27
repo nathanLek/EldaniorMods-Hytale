@@ -34,8 +34,6 @@ public final class ParcelInviteCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Nom du joueur", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -75,7 +73,7 @@ public final class ParcelInviteCommand extends AbstractAsyncCommand {
                 Players.send(sender, Message.raw("" + capturedPlayerName + " ajoute a la parcelle " + parcel.getName()));
                 targetRef.sendMessage(Message.raw("Vous avez ete ajoute a la parcelle " + parcel.getName() + " par " + Players.name(sender)));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelInviteCommand", e);
             }
         }, world);
     }

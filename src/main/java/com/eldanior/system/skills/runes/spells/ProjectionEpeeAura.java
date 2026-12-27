@@ -33,7 +33,7 @@ public final class ProjectionEpeeAura implements RuneSpell {
     private static final int[] SWORDS = {1, 1, 1, 1, 1, 3, 6, 12};
     private static final float[] DAMAGE = {45, 45, 45, 45, 45, 55, 65, 80};
     private static final int ATTACKS = 3;
-    private static final double RANGE = 16.0, CHAIN = 0.65, WAVE_AMP = 1.2, ARC = 1.4;
+    private static final double RANGE = 16.0, CHAIN = 0.65, WAVE_AMP = 1.2;
     /** Fluidite (retour du 2026-11-10 nuit) : lissage de l'orientation, recul de la prise d'elan, elan au-dela de la cible. */
     private static final double TURN = 0.35, PULL = 0.7, OVERSHOOT = 3.0;
     private static final long WINDUP_MS = 180;

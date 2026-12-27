@@ -2,7 +2,7 @@
   "$Comment": "Manuel de magie, genere par scripts/runes/gen_manuels_magie.py. Maintenir le clic droit : lecture, puis le sort Java ManuelMagieApprendre enseigne Rune_PoisonImbue (remplace le parchemin rune_page_poison_imbue).",
   "TranslationProperties": {
     "Name": "Manuel des Ténèbres : Imprégnation de poison",
-    "Description": "Imprégnez votre arme de poison pendant 8 secondes. Les attaques au corps à corps et à distance appliquent un poison cumulable jusqu’à 3 fois. Chaque cumul inflige 4 dégâts de poison toutes les 2 secondes pendant 6 secondes. Classes : Assassin, Dragon.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
+    "Description": "Imprégnez votre arme de poison pendant {imbue.duration} secondes. Les attaques au corps à corps et à distance appliquent un poison cumulable jusqu’à 3 fois. Chaque cumul inflige {poison.damage.poison} dégâts de poison toutes les {poison.interval} secondes pendant {poison.duration} secondes. Classes : Assassin, Dragon.\n\nMaintenez le clic droit pour lire le manuel et apprendre la rune. Le manuel se consume une fois lu."
   },
   "Categories": [
     "Eldanior_Runes.Tenebres"

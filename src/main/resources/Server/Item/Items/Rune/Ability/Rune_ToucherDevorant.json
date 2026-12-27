@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune du Toucher Dévorant",
+    "Description": "Technique de Ki légendaire. Le sol se fend d'ombre sous l'ennemi visé (8 blocs) et une main d'ombre géante en sort dans son dos pour l'envelopper. Pendant 3 s, elle le tient immobile et se serre à chaque seconde : à la prise, 30 % de son mana et de son endurance vous reviennent ; à chaque serrement, il perd 6 % de ses PV max (900 au plus en tout), qui remontent jusqu'à vous en un filet d'ombre. Puis la main replonge dans le sol. Un coup reçu de plus de 10 % de vos PV max rompt la prise. Coût : 1200 mana. Recharge : 300 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_ToucherDevorant.png",
+  "Quality": "Legendary",
+  "ItemLevel": 90,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_ToucherDevorant.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 300,
+    "Cost": 1200,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Control",
+      "Drain"
+    ],
+    "Cast": "Root_Ability_ToucherDevorant"
+  }
+}

@@ -55,7 +55,7 @@ public final class NpcTrades {
         /** Ce que le metier rachete (onglet Rachat), en plus de la liste de sa BarterShop. */
         ShopPage.Buys buys() {
             return switch (this) {
-                case BANQUIER, INTENDANT, IMMOBILIER, DRESSEUR, MAROQUINIER, BAILLI, PASSEUR -> new ShopPage.Buys("", id -> false);
+                case BANQUIER, INTENDANT, IMMOBILIER, DRESSEUR, MAROQUINIER, BAILLI, PASSEUR -> new ShopPage.Buys("", _ -> false);
                 case MEUBLES -> buys("meubles et décorations", "Furniture_", "Deco_");
                 case ALCHIMISTE -> buys("potions, plantes médicinales, cristaux, butins de monstres",
                         "Potion_", "Eld_Potion_", "Elixir_", "Plant_Crop_Health", "Plant_Crop_Mana", "Plant_Crop_Stamina", "Plant_Flower",

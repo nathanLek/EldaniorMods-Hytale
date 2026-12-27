@@ -29,7 +29,6 @@ import org.bson.BsonString;
 import org.bson.BsonValue;
 
 public class PlayerChestData implements Component<EntityStore> {
-    private transient int tickTimer = 0;
 
     // Mise à jour du CODEC principal pour inclure notre nouvelle Map de Cooldowns
     public static final BuilderCodec<PlayerChestData> CODEC = BuilderCodec.builder(PlayerChestData.class, PlayerChestData::new)
@@ -125,7 +124,7 @@ public class PlayerChestData implements Component<EntityStore> {
 
     public void setDiscovered(int x, int y, int z, String world_name, boolean discovered) {
         String key = getKey(x, y, z, world_name);
-        this.lootData.compute(key, (k, v) -> {
+        this.lootData.compute(key, (_, v) -> {
             if (v == null) {
                 return new ChestData(new ArrayList<>(), discovered);
             } else {
@@ -146,7 +145,7 @@ public class PlayerChestData implements Component<EntityStore> {
 
     public void setInventory(int x, int y, int z, String world_name, List<ItemStack> items) {
         String key = getKey(x, y, z, world_name);
-        this.lootData.compute(key, (k, v) -> {
+        this.lootData.compute(key, (_, v) -> {
             if (v == null) {
                 return new ChestData(new ArrayList<>(items), true);
             } else {
@@ -154,18 +153,6 @@ public class PlayerChestData implements Component<EntityStore> {
                 return v;
             }
         });
-    }
-
-    public void incrementTimer() {
-        ++this.tickTimer;
-    }
-
-    public int getTimer() {
-        return this.tickTimer;
-    }
-
-    public void resetTimer() {
-        this.tickTimer = 0;
     }
 
     // --- ChestData ---

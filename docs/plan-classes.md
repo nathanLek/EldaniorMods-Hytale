@@ -17,7 +17,7 @@ Demande : retravailler les classes (check-up, équilibrage, 1 image par classe d
 ## Ce qui est fait (non vu en jeu, jar non reconstruit)
 
 **Catalogue (E).** `scripts/classes/classes.json` (une classe par objet) → `python3 scripts/classes/class_catalog.py`
-vérifie (ids et noms uniques, liens, passifs, runes, armes, métiers) et génère `classes/catalog/ClassCatalog.java`.
+vérifie (ids et noms uniques, liens, passifs, runes, armes, métiers) et écrit `src/main/resources/eldanior/catalogue_classes.json`, lu au démarrage par `ClassCatalog` (2026-12-23 : plus de Java généré).
 Les ~400 fichiers `definitions/<famille>/**.java` sont supprimés ; restent en Java : Novice, DragonAncestral, Observateur,
 Mousquetaire, `luo/VoieMartiale`. `ClassManager` : catalogue + spéciales, ordre gardé (LinkedHashMap).
 `class_runes.py` retiré (il réécrivait les runes de toutes les classes) ; `stats_sim.py`, `build-index.sh`,

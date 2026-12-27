@@ -71,7 +71,7 @@ public final class FleurPrunier implements RuneSpell {
                 Vector3d chest = new Vector3d(p).add(0, 1.1, 0);
                 SpellFx.fx(FX_PETAL, chest, 0.5f, store, cb);
                 if (thrown % 3 == 0) SpellFx.sound(SFX_PETAL, chest, cb);
-                SpellFx.damage(caster, t, "Physical", PETAL_DAMAGE, null, null, cb);
+                SpellFx.damage(caster, t, "Physical", Degats.effet(PETAL_DAMAGE), null, null, cb);
                 int n = count.merge(t, 1, Integer::sum);
                 if (n >= BLOOM_AT && bloomed.add(t)) bloom(caster, p, store, cb);
             }
@@ -99,7 +99,7 @@ public final class FleurPrunier implements RuneSpell {
                 Vector3d q = SpellFx.position(e, store);
                 Vector3d away = q == null ? new Vector3d(0, 1, 0) : new Vector3d(q.x - p.x, 0, q.z - p.z);
                 if (away.lengthSquared() < 1e-4) away.set(0, 0, 1);
-                SpellFx.damage(caster, e, "Physical", BLOOM_DAMAGE, away.normalize().mul(5).add(0, 3, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Physical", Degats.zone(BLOOM_DAMAGE), away.normalize().mul(5).add(0, 3, 0), "Impact_Strong", cb);
             }
         }
     }

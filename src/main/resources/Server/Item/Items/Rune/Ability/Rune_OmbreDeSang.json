@@ -1,0 +1,45 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de l'Ombre de Sang",
+    "Description": "Technique de déplacement rare, payée de votre sang (5 % de vos PV actuels). Vous entaillez votre paume : votre sang tombe au sol et une ombre de sang à votre image s'en relève, puis court 40 blocs droit devant en laissant des flaques de sang. Pendant 12 s, vous voyez seul les ennemis à 15 blocs d'elle ; un clic droit échange vos places une fois. Si elle est détruite, elle éclate en sang et vous êtes Épuisé. Coût : 0 mana. Recharge : 60 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_OmbreDeSang.png",
+  "Quality": "Rare",
+  "ItemLevel": 40,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_OmbreDeSang.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 60,
+    "Cost": 0,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Scout",
+      "Teleport"
+    ],
+    "Cast": "Root_Ability_OmbreDeSang"
+  }
+}

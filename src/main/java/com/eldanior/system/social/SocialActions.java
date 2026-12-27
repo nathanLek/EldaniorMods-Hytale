@@ -99,22 +99,6 @@ public final class SocialActions {
         };
     }
 
-    /** Titre et description de l'action, selon l'etat (ami, demande en attente...). */
-    public static String[] label(Kind k, UUID me, PlayerLevelData md, Target t) {
-        return switch (k) {
-            case FRIEND -> Amis.areFriends(me, t.uuid()) ? new String[]{"Retirer des amis", "Il ne sera plus dans votre liste d'amis."}
-                    : Amis.hasRequest(me, t.uuid()) ? new String[]{"Accepter son amitié", t.name() + " vous a demandé en ami."}
-                    : Amis.hasRequest(t.uuid(), me) ? new String[]{"Demande envoyée", "En attente de sa réponse."}
-                    : new String[]{"Ajouter en ami", "Il recevra votre demande dans ses notifications."};
-            case PARTY -> PartyManager.getParty(me) == null ? new String[]{"Inviter dans un groupe", "Crée votre groupe (vous en serez le capitaine)."}
-                    : new String[]{"Inviter dans le groupe", "Votre groupe : " + PartyManager.getParty(me).getSize() + "/" + Party.MAX_MEMBERS + " membres."};
-            case GUILD -> new String[]{"Recruter dans la guilde", "Guilde " + guildName(me) + "."};
-            case FAMILY -> new String[]{"Recruter dans la famille", "Maison " + (family(md) != null ? family(md).getDisplayName() : "?") + "."};
-            case DUEL -> new String[]{"Défier en duel", "Il a 60 secondes pour accepter."};
-            case TRADE -> new String[]{"Proposer un échange", "Une fenêtre d'échange s'ouvre s'il accepte."};
-        };
-    }
-
     // ===== actions =====
 
     public static Outcome run(Kind k, Ref<EntityStore> meRef, Store<EntityStore> store, Target t) {
@@ -237,11 +221,6 @@ public final class SocialActions {
         if (!accept) return Outcome.yes("Invitation de famille refusée.");
         var r = com.eldanior.system.gui.tabs.FamilleTab.inviteByName(inv.famId(), inv.role(), myName);
         return new Outcome(r.ok(), r.message());
-    }
-
-    private static String guildName(UUID me) {
-        Guild g = GuildManager.getPlayerGuild(me);
-        return g != null ? g.getFormattedName() : "?";
     }
 
     /** Petite notification a l'ecran du joueur vise ; la demande l'attend aussi dans la cloche. */

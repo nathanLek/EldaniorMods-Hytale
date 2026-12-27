@@ -25,10 +25,19 @@ public final class PatriarchOutfit {
     private PatriarchOutfit() {}
 
     /** Maison -> prefixe de la tenue (pieces _Head, _Chest, _Hands, _Legs). */
-    private static final Map<String, String> OUTFITS = Map.of(
-            "luo", "Armor_Kimono_Empereur",
-            "runkandel", "Armor_Runkandel_Patriarche",
-            "eldanior", "Armor_Eldanior_Roi");
+    private static final Map<String, String> OUTFITS = Map.ofEntries(
+            Map.entry("luo", "Armor_Kimono_Empereur"),
+            Map.entry("eldanior", "Armor_Eldanior_Roi"),
+            // maisons nobles (2026-12-15, scripts/armures/gen_maisons.py et gen_runkandel.py)
+            Map.entry("runkandel", "Armor_Runkandel_Patriarche"),
+            Map.entry("zippel", "Armor_Zippel_Patriarche"),
+            Map.entry("valmontis", "Armor_Valmontis_Patriarche"),
+            Map.entry("ironveil", "Armor_Ironveil_Patriarche"),
+            Map.entry("warbane", "Armor_Warbane_Patriarche"),
+            Map.entry("frostguard", "Armor_Frostguard_Patriarche"),
+            Map.entry("spellweave", "Armor_Spellweave_Patriarche"),
+            Map.entry("goldcrest", "Armor_Goldcrest_Patriarche"),
+            Map.entry("silkroad", "Armor_Silkroad_Patriarche"));
 
     private static final List<String> PIECES = List.of("_Head", "_Chest", "_Hands", "_Legs");
 

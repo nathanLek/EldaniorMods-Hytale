@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Mysteres",
+  "spell": "Mysteres",
+  "javaClass": "Mysteres",
+  "page": "rune_page_mysteres",
+  "name": "Rune des Mystères Sacrés",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "Mysteres",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "onde des mysteres a 15 blocs : allies +15 % de PV ; ennemis 250 et aveugles 3 s.",
+  "description": "Rune épique de lumière (Mage, Dragon), rune du Hiérophante. Vous dévoilez les mystères sacrés : une onde de lumière part de vous sur 15 blocs, vos alliés regagnent 15 % de leurs PV et les ennemis subissent 250 dégâts et restent aveuglés 3 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un œil ouvert au centre d'un triangle. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Heal",
+    "Damage",
+    "Aoe",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastPushCharging",
+    "release": "CastPushCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "hierophante"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

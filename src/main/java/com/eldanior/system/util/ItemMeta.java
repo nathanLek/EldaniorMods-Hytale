@@ -22,8 +22,4 @@ public final class ItemMeta {
         return md != null && md.isDocument() && !md.asDocument().isEmpty() ? md.asDocument().clone() : null;
     }
 
-    /** L'objet a-t-il des metadonnees ? */
-    public static boolean has(ItemStack st) {
-        return of(st) != null;
-    }
 }

@@ -111,7 +111,7 @@ public final class ApolloSanctuary {
         UUID uuid = SpellFx.uuid(caster, store);
         if (uuid == null) return;
         Vector3d center = SpellFx.targetPoint(caster, store, TARGET_RANGE, FALLBACK_DISTANCE);
-        sanctuaries.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>())
+        sanctuaries.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>())
                 .add(new Sanctuary(center, SpellFx.forward(caster, store), System.currentTimeMillis()));
     }
 

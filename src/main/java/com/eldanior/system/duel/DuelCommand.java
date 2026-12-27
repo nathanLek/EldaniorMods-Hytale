@@ -1,5 +1,6 @@
 package com.eldanior.system.duel;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -94,7 +95,7 @@ public final class DuelCommand extends AbstractAsyncCommand {
                         targetRef.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire), 60 s pour accepter."));
                     }
                 }
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) { EldaniorLogger.error("DuelCommand", e); }
         }, world);
     }
 

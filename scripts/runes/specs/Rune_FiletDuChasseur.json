@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FiletDuChasseur",
+  "spell": "FiletDuChasseur",
+  "javaClass": "FiletDuChasseur",
+  "page": "rune_page_filet_du_chasseur",
+  "name": "Rune du Filet du Chasseur",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "Filet",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "filet lance (18 blocs) : 60, immobilise 1,5 s, +15 % de degats subis 4 s.",
+  "description": "Rune rare de combat (Assassin, Dragon), rune du Chasseur de Primes. Vous lancez un filet lesté (18 blocs) : le premier ennemi pris subit 60 dégâts, est immobilisé 1,5 s, et sa prime est ouverte : il subit 15 % de dégâts en plus pendant 4 s.",
+  "pageDescription": "Un avis de recherche, la récompense entourée trois fois. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Duration",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "chasseur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

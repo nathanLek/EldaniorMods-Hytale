@@ -3,12 +3,12 @@ package com.eldanior.system.TreasureChest.systems;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.TitleManager;
-import com.eldanior.system.titles.models.TitleModel;
 import com.eldanior.system.TreasureChest.components.PlayerChestData;
 import com.eldanior.system.TreasureChest.resources.TreasureChestConfig;
 import com.eldanior.system.TreasureChest.resources.TreasureChestTemplate;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
+import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
@@ -41,17 +41,18 @@ public class TreasureChestRangeSystem extends EntityTickingSystem<EntityStore> {
 
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> archetypeChunk, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
+        // 2026-12-23 : cadence verifiee AVANT de differer (avant : une commande differee par joueur et par tick, pour faire
+        // avancer un compteur) ; composants relus par la reference (l'index du chunk peut avoir change une fois differe).
+        Ref<EntityStore> self = archetypeChunk.getReferenceTo(index);
+        if (!com.eldanior.system.util.TickGate.everyTicks(store, self, 10)) return;
         commandBuffer.run(deferredStore -> {
             try {
-                Player player = archetypeChunk.getComponent(index, Player.getComponentType());
-                PlayerChestData playerChestData = archetypeChunk.getComponent(index, EldaniorSystem.get().getPlayerChestDataType());
-                PlayerRef playerRef = archetypeChunk.getComponent(index, PlayerRef.getComponentType());
+                if (!self.isValid()) return;
+                Player player = deferredStore.getComponent(self, Player.getComponentType());
+                PlayerChestData playerChestData = deferredStore.getComponent(self, EldaniorSystem.get().getPlayerChestDataType());
+                PlayerRef playerRef = deferredStore.getComponent(self, PlayerRef.getComponentType());
 
                 if (player == null || playerChestData == null || playerRef == null) return;
-
-                playerChestData.incrementTimer();
-                if (playerChestData.getTimer() < 10) return;
-                playerChestData.resetTimer();
 
                 assert player.getReference() != null;
                 TransformComponent transform = deferredStore.getComponent(player.getReference(), TransformComponent.getComponentType());
@@ -106,12 +107,7 @@ public class TreasureChestRangeSystem extends EntityTickingSystem<EntityStore> {
                         PlayerLevelData levelData = deferredStore.getComponent(player.getReference(),
                                 EldaniorSystem.get().getPlayerLevelDataType());
                         if (levelData != null) {
-                            java.util.List<TitleModel> newTitles = TitleManager.checkTitleUnlocks(levelData);
-                            for (TitleModel title : newTitles) {
-                                levelData.addTitle(title.getId());
-                                com.eldanior.system.Leveling.utils.NotificationHelper.showEventTitle(
-                                        playerRef, "TITRE DEBLOQUE", title.getDisplayName(), true);
-                            }
+                            TitleManager.update(levelData, playerRef);
                             deferredStore.putComponent(player.getReference(),
                                     EldaniorSystem.get().getPlayerLevelDataType(), levelData);
                         }

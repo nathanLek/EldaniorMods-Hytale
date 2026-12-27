@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Contrat",
+  "spell": "Contrat",
+  "javaClass": "Contrat",
+  "page": "rune_page_contrat",
+  "name": "Rune du Contrat",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Contrat",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "marque l'ennemi vise 10 s : votre prochain coup sur lui +60 ; mort sous la marque = 10 % PV et hate 3 s.",
+  "description": "Rune commune de combat (Guerrier, Dragon), rune du Mercenaire. Vous mettez à prix l'ennemi visé (20 blocs) pendant 10 s : votre prochain coup sur lui inflige 60 dégâts de plus. S'il meurt marqué, vous encaissez la prime : 10 % de vos PV rendus et 3 s de hâte.",
+  "pageDescription": "Un contrat froissé, la somme raturée trois fois. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Sword_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "SwingLeftCharging",
+    "release": "SwingLeftCharged",
+    "chargeTime": 0.25,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.7
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "mercenaire"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 2,
+      "mobility": 1,
+      "control": 0,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -280,9 +280,6 @@ items.PortalKey_Dungeon_V1.description=<i>Clé d'ouverture du DONJON D'ENTRAINEM
 
 portals.dungeon_v1.name=DONJON D'ENTRAINEMENT
 portals.dungeon_v1.description= <i>Une petite cave poussiéreuse de <b>Rank E</b>.</i>\n\nIdéal pour tester vos premières armes. Attention tout de même aux toiles d'araignées.
-portals.dungeon_v1.tip1= Le <b>Rank E</b> est parfait pour s'échauffer.\nNe gaspillez pas vos meilleures potions ici !\n
-portals.dungeon_v1.tip2= Pensez à fouiller les tonneaux,\nles donjons de <b>Rank E</b> regorgent souvent de \npetites ressources utiles.\n
-portals.dungeon_v1.tip3= </b> Si vous survivez et tuez le Boss ici, \nvous serez bientôt prêt pour le Rank D !
 
 # Categorie - EldaniorSystem
 
@@ -339,14 +336,11 @@ title.craft_recyclage_maitre.name=Maitre Recycleur
 notification.double_craft=Double craft !
 
 # --- Causes de mort ---
-general.deathCause.burn=a succombé aux flammes
 general.deathCause.drown=s'est noyé
-general.deathCause.lavaBurn=a été consumé par la lave
-general.deathCause.poison=a succombé au poison
 
 # --- Indices d'interaction ---
-interactionHints.openDoor=Ouvrir la porte
-interactionHints.trade=Commercer
+interactionHints.eldanior_ouvrir_porte=Ouvrir la porte
+interactionHints.eldanior_commercer=Commercer
 interactionHints.quest=Appuyez sur [{key}] pour parler
 interactionHints.eldanior_talk=Appuyez sur [{key}] pour parler
 interactionHints.eldanior_recruit=Appuyez sur [{key}] pour parler à l'aventurier
@@ -356,10 +350,8 @@ interactionHints.eldanior_borne_ville=Appuyez sur [{key}] pour ouvrir le registr
 interactionHints.eldanior_npcpost=Gérer le poste de PNJ
 
 # --- Marchands ---
-barter.kweebec_merchant.title=Marchand Kweebec
 
 # --- Rôles PNJ ---
-npcRoles.Skeleton_Knight.name=Chevalier Squelette
 npcRoles.Eldanior_Clone_Lumiere.name=Clone de lumière
 npcRoles.Eldanior_Doppel.name=Doppelgänger
 npcRoles.Eldanior_Guard_Ville.name=Garde de ville
@@ -386,15 +378,13 @@ npcRoles.Eldanior_Npc_Tutoriel.name=Guide
 npcRoles.Eldanior_Npc_Artisan.name=Artisan
 
 # --- Items manquants ---
-items.Bench_Memories.name=Banc des Souvenirs
-items.Bench_Memories.description=<b>Un établi mystique</b>\n<i>Permet de choisir et de gérer votre classe.</i>
 items.Bench_Class_System.name=Statue des Classes
 items.Bench_Class_System.description=<b>La Gardienne des Voies</b>\n<i>Les cinq voies du royaume brillent sur son auréole. Approchez-vous pour choisir et gérer votre classe.</i>
-items.Deco_Scroll.name=Parchemin Décoratif
-items.Potion_Health_Lesser.name=Potion de Soin Mineure
-items.Potion_Health_Lesser.description=<b>Consommable</b>\n<i>Restaure une petite quantité de points de vie.</i>
-items.Template_Weapon_Sword.name=Masamune Céleste
-items.Template_Weapon_Daggers.name=Éclipse Sanglante
+items.Eldanior_Parchemin_Deco.name=Parchemin Décoratif
+items.Potion_Stats_Small.name=Potion de Soin Mineure
+items.Potion_Stats_Small.description=<b>Consommable</b>\n<i>Restaure une petite quantité de points de vie.</i>
+items.Template_Masamune_Celeste.name=Masamune Céleste
+items.Template_Eclipse_Sanglante.name=Éclipse Sanglante
 
 # ===================== SKILLS DIVINS — 7 PÉCHÉS CAPITAUX =====================
 
@@ -514,6 +504,32 @@ items.Eldanior_Indice_Sceau_Brise.description=<i>…le Sceau d'Eldanior n'a jama
 # --- Pages de competence et parchemins de metier (scripts/passifs/gen_passifs.py) ---
 npcRoles.Eldanior_Corps.name=Corps
 interactionHints.eldanior_fouiller=Appuyez sur [{key}] pour fouiller
+
+# --- Pages de competence et parchemins de metier (scripts/passifs/gen_passifs.py) ---
+npcRoles.Eldanior_Kitsune.name=Kitsune
+npcRoles.Eldanior_Alpha_Loup.name=Loup alpha
+npcRoles.Eldanior_Alpha_Ours.name=Ours alpha
+npcRoles.Eldanior_Alpha_Tigre.name=Tigre alpha
+npcRoles.Eldanior_Alpha_Leopard.name=Panthère alpha
+npcRoles.Eldanior_Alpha_Hyene.name=Hyène alpha
+npcRoles.Eldanior_Alpha_Raptor.name=Raptor alpha
+npcRoles.Eldanior_Alpha_Crocodile.name=Crocodile alpha
+npcRoles.Eldanior_Alpha_Araignee.name=Araignée alpha
+npcRoles.Eldanior_Alpha_Scorpion.name=Scorpion alpha
+npcRoles.Eldanior_Alpha_Yeti.name=Yéti alpha
+npcRoles.Eldanior_Alpha_Renard.name=Renard alpha
+npcRoles.Eldanior_Alpha_Lapin.name=Lapin alpha
+npcRoles.Eldanior_Alpha_Sanglier.name=Sanglier alpha
+npcRoles.Eldanior_Alpha_Phacochere.name=Phacochère alpha
+npcRoles.Eldanior_Alpha_Cerf.name=Cerf alpha
+npcRoles.Eldanior_Alpha_Elan.name=Élan alpha
+npcRoles.Eldanior_Alpha_Bison.name=Bison alpha
+npcRoles.Eldanior_Alpha_Belier.name=Bélier alpha
+npcRoles.Eldanior_Alpha_Chevre.name=Chèvre alpha
+npcRoles.Eldanior_Alpha_Antilope.name=Antilope alpha
+npcRoles.Eldanior_Alpha_Mosshorn.name=Mosshorn alpha
+npcRoles.Eldanior_Alpha_Poulet.name=Coq alpha
+npcRoles.Eldanior_Alpha_Dindon.name=Dindon alpha
 
 # --- Pages de competence et parchemins de metier (scripts/passifs/gen_passifs.py) ---
 items.skill_page_mauvais_presage.name=Brise-Armure : Briseur de Remparts (Unique)
@@ -1716,6 +1732,114 @@ items.skill_page_straight_spine_5.name=Échine Droite : Fierté Inébranlable (U
 items.skill_page_straight_spine_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>L'aura de dignité d'un autre te fait plier de 3 degré(s) de moins (et ses malus avec).</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
 items.skill_page_straight_spine_6.name=Échine Droite : Genou Jamais Plié (Légendaire)
 items.skill_page_straight_spine_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>L'aura de dignité d'un autre te fait plier de 4 degré(s) de moins (et ses malus avec).</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_heavenly_demon_art_1.name=Grande Transformation du Démon Céleste : Souffle Démoniaque (Commun)
+items.skill_page_heavenly_demon_art_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>20 % de chance de rendre 3 de mana à chaque coup donné.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_heavenly_demon_art_2.name=Grande Transformation du Démon Céleste : Veine Démoniaque (Inhabituel)
+items.skill_page_heavenly_demon_art_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>25 % de chance de rendre 4 de mana à chaque coup donné.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_heavenly_demon_art_3.name=Grande Transformation du Démon Céleste : Cœur Démoniaque (Rare)
+items.skill_page_heavenly_demon_art_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>30 % de chance de rendre 6 de mana à chaque coup donné.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_heavenly_demon_art_4.name=Grande Transformation du Démon Céleste : Transformation Démoniaque (Épique)
+items.skill_page_heavenly_demon_art_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>35 % de chance de rendre 8 de mana à chaque coup donné.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_heavenly_demon_art_5.name=Grande Transformation du Démon Céleste : Démon Éveillé (Unique)
+items.skill_page_heavenly_demon_art_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>40 % de chance de rendre 10 de mana à chaque coup donné.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_heavenly_demon_art_6.name=Grande Transformation du Démon Céleste : Démon Céleste (Légendaire)
+items.skill_page_heavenly_demon_art_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>45 % de chance de rendre 12 de mana à chaque coup donné.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_demon_body_1.name=Raffinement du Corps Démoniaque : Corps Trempé (Commun)
+items.skill_page_demon_body_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>+2 % de vie max, +1 % de dégâts reçus en moins.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_demon_body_2.name=Raffinement du Corps Démoniaque : Corps Raffiné (Inhabituel)
+items.skill_page_demon_body_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>+4 % de vie max, +2 % de dégâts reçus en moins.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_demon_body_3.name=Raffinement du Corps Démoniaque : Os Démoniaques (Rare)
+items.skill_page_demon_body_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>+5 % de vie max, +3 % de dégâts reçus en moins.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_demon_body_4.name=Raffinement du Corps Démoniaque : Chair Démoniaque (Épique)
+items.skill_page_demon_body_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>+6 % de vie max, +4 % de dégâts reçus en moins.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_demon_body_5.name=Raffinement du Corps Démoniaque : Corps Démoniaque (Unique)
+items.skill_page_demon_body_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>+8 % de vie max, +5 % de dégâts reçus en moins.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_demon_body_6.name=Raffinement du Corps Démoniaque : Corps du Démon Céleste (Légendaire)
+items.skill_page_demon_body_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>+10 % de vie max, +6 % de dégâts reçus en moins.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_blood_heart_1.name=Cœur de Sang : Sang Chaud (Commun)
+items.skill_page_blood_heart_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>Rend 1 % des dégâts infligés en vie.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_blood_heart_2.name=Cœur de Sang : Sang Vif (Inhabituel)
+items.skill_page_blood_heart_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>Rend 1,5 % des dégâts infligés en vie.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_blood_heart_3.name=Cœur de Sang : Sang Avide (Rare)
+items.skill_page_blood_heart_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>Rend 2 % des dégâts infligés en vie.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_blood_heart_4.name=Cœur de Sang : Cœur Rouge (Épique)
+items.skill_page_blood_heart_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>Rend 2,5 % des dégâts infligés en vie.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_blood_heart_5.name=Cœur de Sang : Cœur Pourpre (Unique)
+items.skill_page_blood_heart_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>Rend 3 % des dégâts infligés en vie.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_blood_heart_6.name=Cœur de Sang (Légendaire)
+items.skill_page_blood_heart_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>Rend 4 % des dégâts infligés en vie.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_tyrant_body_1.name=Corps du Tyran Impérial : Corps Robuste (Commun)
+items.skill_page_tyrant_body_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>+1,5 % de dégâts reçus en moins, +1 % de vie max.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_tyrant_body_2.name=Corps du Tyran Impérial : Corps d'Airain (Inhabituel)
+items.skill_page_tyrant_body_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>+3 % de dégâts reçus en moins, +2 % de vie max.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_tyrant_body_3.name=Corps du Tyran Impérial : Corps Doré (Rare)
+items.skill_page_tyrant_body_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>+4,5 % de dégâts reçus en moins, +3 % de vie max.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_tyrant_body_4.name=Corps du Tyran Impérial : Corps Royal (Épique)
+items.skill_page_tyrant_body_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>+6 % de dégâts reçus en moins, +4 % de vie max.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_tyrant_body_5.name=Corps du Tyran Impérial : Corps Impérial (Unique)
+items.skill_page_tyrant_body_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>+7,5 % de dégâts reçus en moins, +6 % de vie max.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_tyrant_body_6.name=Corps du Tyran Impérial : Corps du Tyran (Légendaire)
+items.skill_page_tyrant_body_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>+9 % de dégâts reçus en moins, +10 % de vie max.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_dragon_scales_1.name=Armure d'Écailles du Dragon : Peau Rêche (Commun)
+items.skill_page_dragon_scales_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>-3 % de dégâts de physiques.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_dragon_scales_2.name=Armure d'Écailles du Dragon : Écailles Naissantes (Inhabituel)
+items.skill_page_dragon_scales_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>-4 % de dégâts de physiques.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_dragon_scales_3.name=Armure d'Écailles du Dragon : Écailles de Cuivre (Rare)
+items.skill_page_dragon_scales_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>-5 % de dégâts de physiques.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_dragon_scales_4.name=Armure d'Écailles du Dragon : Écailles d'Or (Épique)
+items.skill_page_dragon_scales_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>-8 % de dégâts de physiques.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_dragon_scales_5.name=Armure d'Écailles du Dragon : Écailles Inversées (Unique)
+items.skill_page_dragon_scales_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>-10 % de dégâts de physiques.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_dragon_scales_6.name=Armure d'Écailles du Dragon : Armure du Dragon (Légendaire)
+items.skill_page_dragon_scales_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>-12 % de dégâts de physiques.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_sword_heart_1.name=Cœur d'Épée : Lame Docile (Commun)
+items.skill_page_sword_heart_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>+2 % de dégâts avec une épée.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_sword_heart_2.name=Cœur d'Épée : Lame Fidèle (Inhabituel)
+items.skill_page_sword_heart_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>+4 % de dégâts avec une épée.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_sword_heart_3.name=Cœur d'Épée : Lame Vivante (Rare)
+items.skill_page_sword_heart_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>+6 % de dégâts avec une épée.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_sword_heart_4.name=Cœur d'Épée : Lame Sœur (Épique)
+items.skill_page_sword_heart_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>+8 % de dégâts avec une épée.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_sword_heart_5.name=Cœur d'Épée : Lame de l'Âme (Unique)
+items.skill_page_sword_heart_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>+10 % de dégâts avec une épée.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_sword_heart_6.name=Cœur d'Épée (Légendaire)
+items.skill_page_sword_heart_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>+12 % de dégâts avec une épée.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_qilin_force_1.name=Force du Qilin : Poing Ferme (Commun)
+items.skill_page_qilin_force_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>+4 % de dégâts à mains nues.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_qilin_force_2.name=Force du Qilin : Poing de Pierre (Inhabituel)
+items.skill_page_qilin_force_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>+8 % de dégâts à mains nues.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_qilin_force_3.name=Force du Qilin : Poing de Fer (Rare)
+items.skill_page_qilin_force_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>+12 % de dégâts à mains nues.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_qilin_force_4.name=Force du Qilin : Poing de Bronze (Épique)
+items.skill_page_qilin_force_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>+16 % de dégâts à mains nues.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_qilin_force_5.name=Force du Qilin : Poing du Qilin (Unique)
+items.skill_page_qilin_force_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>+20 % de dégâts à mains nues.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_qilin_force_6.name=Force du Qilin (Légendaire)
+items.skill_page_qilin_force_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>+25 % de dégâts à mains nues.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_two_souls_1.name=Art des Deux Âmes : Âme Double (Commun)
+items.skill_page_two_souls_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>Durée de la Peur et de l'Aveuglement -10 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_two_souls_2.name=Art des Deux Âmes : Âme Jumelle (Inhabituel)
+items.skill_page_two_souls_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>Durée de la Peur et de l'Aveuglement -15 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_two_souls_3.name=Art des Deux Âmes : Âme Sœur (Rare)
+items.skill_page_two_souls_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>Durée de la Peur et de l'Aveuglement -20 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_two_souls_4.name=Art des Deux Âmes : Seconde Âme (Épique)
+items.skill_page_two_souls_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>Durée de la Peur et de l'Aveuglement -25 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_two_souls_5.name=Art des Deux Âmes : Âme Gardienne (Unique)
+items.skill_page_two_souls_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>Durée de la Peur et de l'Aveuglement -30 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_two_souls_6.name=Art des Deux Âmes : Deux Âmes (Légendaire)
+items.skill_page_two_souls_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>Durée de la Peur et de l'Aveuglement -35 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_azure_flame_1.name=Flamme Azur Primordiale : Étincelle Azur (Commun)
+items.skill_page_azure_flame_1.description=<b>Passif · Rang 1 (Commun)</b>\n<i>Durée de l'Esprit Embrumé -10 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_azure_flame_2.name=Flamme Azur Primordiale : Flamme Pâle (Inhabituel)
+items.skill_page_azure_flame_2.description=<b>Passif · Rang 2 (Inhabituel)</b>\n<i>Durée de l'Esprit Embrumé -15 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_azure_flame_3.name=Flamme Azur Primordiale : Flamme Bleue (Rare)
+items.skill_page_azure_flame_3.description=<b>Passif · Rang 3 (Rare)</b>\n<i>Durée de l'Esprit Embrumé -20 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_azure_flame_4.name=Flamme Azur Primordiale : Flamme Azur (Épique)
+items.skill_page_azure_flame_4.description=<b>Passif · Rang 4 (Épique)</b>\n<i>Durée de l'Esprit Embrumé -25 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_azure_flame_5.name=Flamme Azur Primordiale : Flamme Céleste (Unique)
+items.skill_page_azure_flame_5.description=<b>Passif · Rang 5 (Unique)</b>\n<i>Durée de l'Esprit Embrumé -30 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
+items.skill_page_azure_flame_6.name=Flamme Azur Primordiale : Flamme Primordiale (Légendaire)
+items.skill_page_azure_flame_6.description=<b>Passif · Rang 6 (Légendaire)</b>\n<i>Durée de l'Esprit Embrumé -40 %.</i>\nApprend ce passif, ou le fait monter à ce rang. Toutes les classes.\n\n<b>[Clic F]</b> pour apprendre.
 items.Eldanior_Parchemin_Metier_Artisanat.name=Parchemin de Métier : Artisanat
 items.Eldanior_Parchemin_Metier_Artisanat.description=<b>Métier</b>\n<i>Permet d'utiliser tous les établis (passe-partout).</i>\nNe compte pas dans la limite de passifs.\n\n<b>[Clic F]</b> pour apprendre.
 items.Eldanior_Parchemin_Metier_Artisan.name=Parchemin de Métier : Artisan
@@ -1750,4 +1874,3 @@ items.Eldanior_Parchemin_Metier_Peche.name=Parchemin de Métier : Pêche
 items.Eldanior_Parchemin_Metier_Peche.description=<b>Métier</b>\n<i>Permet d'utiliser la pêcherie.</i>\nNe compte pas dans la limite de passifs.\n\n<b>[Clic F]</b> pour apprendre.
 items.Eldanior_Parchemin_Metier_Arcanes.name=Parchemin de Métier : Arcanes
 items.Eldanior_Parchemin_Metier_Arcanes.description=<b>Métier</b>\n<i>Permet d'utiliser l'atelier de l'arcaniste.</i>\nNe compte pas dans la limite de passifs.\n\n<b>[Clic F]</b> pour apprendre.
-npcRoles.Eldanior_Kitsune.name=Kitsune

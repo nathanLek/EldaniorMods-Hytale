@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PluieCeleste",
+  "spell": "PluieCeleste",
+  "javaClass": "PluieCeleste",
+  "page": "rune_page_pluie_celeste",
+  "name": "Rune de la Pluie Céleste",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "PluieCeleste",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "8 s de pluie de lumiere au point vise (40 blocs, 10 blocs) : 60 par fleche, allies +2 % PV/s ; colonne finale 600.",
+  "description": "Rune légendaire de lumière (Archer, Dragon), rune de l'Ascendant de l'Arc. Une pluie de flèches de lumière tombe 8 s au point visé (40 blocs), sur 10 blocs : 60 dégâts par flèche autour de son impact, et vos alliés dans la zone regagnent 2 % de PV par seconde. À la fin, une colonne de lumière frappe le centre : 600 dégâts à 5 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page dorée où tombent des traits fins. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Heal",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": "SFX_Bow_T2_Signature_Nock",
+    "releaseSound": "SFX_Bow_T2_Signature_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Bow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.6,
+    "releaseTime": 0.4,
+    "moveSpeed": 0.4
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "ascendant_de_l_arc"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -23,8 +23,11 @@ public final class TrackMarkers implements WorldMapManager.MarkerProvider {
     @Override
     public void update(World world, Player player, MarkersCollector collector) {
         try {
-            if (player == null || Players.ref(player) == null) return;
-            List<TrackTarget> targets = TrackHud.targetsOf(Players.uuid(player));
+            // appele par le fil de la carte, pas celui du monde : Players.uuid(Player) lit un composant (refuse hors du fil, null)
+            // et TrackHud.targetsOf(null) plantait 10 fois par seconde (2026-12-14). Le PlayerRef porte l'UUID sans lire le store.
+            var pr = Players.ref(player);
+            if (pr == null || pr.getUuid() == null) return;
+            List<TrackTarget> targets = TrackHud.targetsOf(pr.getUuid());
             for (TrackTarget t : targets) {
                 if (!world.getName().equals(t.world()) || t.pos() == null) continue;
                 MapMarkerBuilder b = new MapMarkerBuilder("eldanior_suivi_" + t.id(), t.kind().image(),

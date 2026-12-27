@@ -7,10 +7,336 @@
   "MaxScale": 1.9,
   "Icon": "Icons/ModelsGenerated/Fox.png",
   "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Idle.blockyanim",
+          "Speed": 0.6
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Walk.blockyanim",
+          "Speed": 1.4
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Walk_Backward.blockyanim",
+          "Speed": 1
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Run.blockyanim",
+          "SoundEventId": "SFX_Fox_Run",
+          "Speed": 1.1
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Crouch.blockyanim",
+          "BlendingDuration": 0.1
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Crouch_Walk.blockyanim",
+          "BlendingDuration": 0.1,
+          "Speed": 1.2
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Crouch_Walk_Backward.blockyanim",
+          "BlendingDuration": 0.1
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Jump.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false,
+          "Speed": 0.8
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Jump.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false,
+          "Speed": 0.8
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Jump_Far.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false,
+          "Speed": 0.8
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Fall.blockyanim",
+          "BlendingDuration": 0.4
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Alerted.blockyanim",
+          "Looping": false,
+          "SoundEventId": "SFX_Fox_Alerted"
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Fly_Idle.blockyanim"
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Fly.blockyanim"
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Fly_Backward.blockyanim"
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Fly_Fast.blockyanim"
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Idle.blockyanim"
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim.blockyanim"
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Backward.blockyanim"
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Fast.blockyanim"
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Jump.blockyanim",
+          "BlendingDuration": 0.4,
+          "Looping": false,
+          "Speed": 0.8
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Idle.blockyanim"
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Fall.blockyanim",
+          "Speed": 0.6
+        }
+      ]
+    },
+    "SwimDive": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim.blockyanim",
+          "Speed": 0.8
+        }
+      ]
+    },
+    "SwimDiveBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Backward.blockyanim",
+          "Speed": 0.9
+        }
+      ]
+    },
+    "SwimDiveFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Swim_Fast.blockyanim",
+          "Speed": 0.8
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Idle.blockyanim",
+          "Speed": 0.6
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Walk.blockyanim",
+          "Speed": 0.6
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Walk_Backward.blockyanim",
+          "Speed": 0.6
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Run.blockyanim",
+          "Speed": 0.6
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Hurt.blockyanim",
+          "BlendingDuration": 0.1,
+          "Looping": false,
+          "SoundEventId": "SFX_Fox_Hurt"
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Death.blockyanim",
+          "Looping": false,
+          "SoundEventId": "SFX_Fox_Death"
+        }
+      ]
+    },
+    "Laydown": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Laydown.blockyanim",
+          "Looping": false
+        }
+      ]
+    },
+    "Sleep": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Sleep.blockyanim",
+          "SoundEventId": "SFX_Fox_Sleep"
+        }
+      ]
+    },
+    "Wake": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Wake.blockyanim",
+          "Looping": false
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Spawn.blockyanim",
+          "BlendingDuration": 0,
+          "Looping": false
+        }
+      ]
+    },
+    "TiltHead": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Tilt_Head.blockyanim"
+        }
+      ]
+    },
+    "Threaten": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Threaten.blockyanim",
+          "SoundEventId": "SFX_Fox_Alerted"
+        }
+      ]
+    },
+    "Dig": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Crouch_Walk.blockyanim",
+          "Speed": 2
+        }
+      ]
+    },
+    "Howl": {
+      "Animations": [
+        {
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Threaten.blockyanim",
+          "Looping": false,
+          "SoundEventId": "SFX_Fox_Alerted"
+        }
+      ]
+    },
     "HurtHeavy": {
       "Animations": [
         {
-          "Animation": "NPC/Beast/Fox/Animations/Damage/Hurt.blockyanim",
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Hurt.blockyanim",
           "BlendingDuration": 0.1,
           "Looping": false,
           "SoundEventId": "SFX_Fox_Hurt"
@@ -20,7 +346,7 @@
     "Eat": {
       "Animations": [
         {
-          "Animation": "NPC/Beast/Fox/Animations/Default/Crouch_Walk.blockyanim",
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Crouch_Walk.blockyanim",
           "Speed": 2
         }
       ]
@@ -28,22 +354,82 @@
     "Curious": {
       "Animations": [
         {
-          "Animation": "NPC/Beast/Fox/Animations/Flavor/Tilt_Head.blockyanim"
+          "Animation": "NPC/Eldanior/Montures/Animations/Kitsune/Tilt_Head.blockyanim"
         }
       ]
     }
   },
+  "Light": {
+    "Color": "#641"
+  },
   "Particles": [
     {
-      "SystemId": "Fire_Blue",
-      "TargetNodeName": "Tail",
-      "Color": "#ffd24a",
-      "Scale": 0.55,
-      "PositionOffset": {
-        "X": 0,
-        "Y": 0.35,
-        "Z": -0.35
-      }
+      "SystemId": "Eldanior_Kitsune_Or_Queue",
+      "TargetNodeName": "Kitsune_Q0_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pointe",
+      "TargetNodeName": "Kitsune_Q1_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Queue",
+      "TargetNodeName": "Kitsune_Q2_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pointe",
+      "TargetNodeName": "Kitsune_Q3_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Queue",
+      "TargetNodeName": "Kitsune_Q4_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pointe",
+      "TargetNodeName": "Kitsune_Q5_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Queue",
+      "TargetNodeName": "Kitsune_Q6_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pointe",
+      "TargetNodeName": "Kitsune_Q7_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Queue",
+      "TargetNodeName": "Kitsune_Q8_Feu"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Esprit",
+      "TargetNodeName": "Kitsune_Esprit0"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Esprit",
+      "TargetNodeName": "Kitsune_Esprit1"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Esprit",
+      "TargetNodeName": "Kitsune_Esprit2"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pas",
+      "TargetNodeName": "Kitsune_Pas_Main_G"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pas",
+      "TargetNodeName": "Kitsune_Pas_Main_D"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pas",
+      "TargetNodeName": "Kitsune_Pas_Pied_G"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Pas",
+      "TargetNodeName": "Kitsune_Pas_Pied_D"
+    },
+    {
+      "SystemId": "Eldanior_Kitsune_Or_Aura",
+      "TargetNodeName": "Tail"
     }
   ]
 }

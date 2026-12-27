@@ -211,7 +211,7 @@ public class TargetHud extends CustomUIHud {
         String id = npc.getNPCTypeId() != null ? npc.getNPCTypeId() : npc.getRoleName();
         if (id == null) return "Créature";
         String lang = viewer != null && viewer.getLanguage() != null ? viewer.getLanguage() : "fr-FR";
-        return NAMES.computeIfAbsent(lang + "|" + id, k -> {
+        return NAMES.computeIfAbsent(lang + "|" + id, _ -> {
             try {
                 String title = com.eldanior.system.config.configs.MobXP.getMobDataForId(id).getCustomTitle();
                 if (title != null && !title.isBlank()) return title;
@@ -233,7 +233,8 @@ public class TargetHud extends CustomUIHud {
     // ===================================================================== visee
 
     private static boolean alive(Ref<EntityStore> e, Store<EntityStore> store) {
-        if (e == null || !e.isValid()) return false;
+        // cible gardee d'un autre monde (joueur passe en donjon) : « Incorrect store for entity reference » (2026-12-26)
+        if (e == null || !e.isValid() || e.getStore() != store) return false;
         EntityStatMap stats = store.getComponent(e, EntityStatsModule.get().getEntityStatMapComponentType());
         var h = stats != null ? stats.get(DefaultEntityStatTypes.getHealth()) : null;
         return h != null && h.get() > 0;
@@ -300,13 +301,12 @@ public class TargetHud extends CustomUIHud {
 
     /** Pose le cadre sur chaque joueur et le tient a jour (toutes les ~0,2 s, seulement s'il a change). */
     public static class UpdateSystem extends EntityTickingSystem<EntityStore> {
-        private int tick;
+        private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(6);   // par joueur (2026-12-15)
 
         @Override
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
-            if (index == 0) tick++;
-            if (tick % 6 != 0) return;
+            if (!gate.due(chunk.getReferenceTo(index))) return;
             try {
                 Ref<EntityStore> ref = chunk.getReferenceTo(index);
                 if (!ref.isValid()) return;

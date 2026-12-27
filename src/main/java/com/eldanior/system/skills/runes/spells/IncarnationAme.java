@@ -76,7 +76,7 @@ public final class IncarnationAme implements RuneSpell {
         final int slot;
         Vector3d lastPos;
         Ref<EntityStore> target;
-        boolean ready, gone;
+        boolean gone;
         Spirit(CloneFx.Npc npc, int slot, Vector3d pos) { this.npc = npc; this.slot = slot; this.lastPos = pos; }
     }
 
@@ -131,7 +131,6 @@ public final class IncarnationAme implements RuneSpell {
                 alive++;
                 Vector3d cp = SpellFx.position(ref, store);
                 if (cp != null) d.lastPos = cp;
-                d.ready = true;
                 CloneFx.leash(ref, slot(pos, fwd, d.slot), store);
                 if (signature) CloneFx.fillStat(ref, DefaultEntityStatTypes.getSignatureEnergy(), store);
                 if (!detect) continue;

@@ -20,8 +20,6 @@ public class AdminCommand extends AbstractAsyncCommand {
         super("admin", "Ouvre l'interface d'administration Eldanior (OP uniquement)");
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

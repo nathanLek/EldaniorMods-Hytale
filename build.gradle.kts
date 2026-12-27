@@ -62,8 +62,8 @@ java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(25))
     }
-    withSourcesJar()
-    withJavadocJar()
+    // 2026-12-23 : plus de jar de sources (134 Mo, ressources comprises) ni de javadoc (10 Mo) a chaque build : inutiles
+    // pour un mod, ils doublaient la duree d'un ./gradlew build.
 }
 
 tasks.withType<JavaCompile> {
@@ -77,7 +77,7 @@ tasks.withType<JavaCompile> {
 // SystemPage.ui fait ~2 Mo : le client le relit a chaque ouverture du menu. Dans le jar seulement (src/ reste entier, les
 // generateurs de scripts/system continuent de l'ecrire en un seul fichier), le contenu de ces groupes part dans
 // System/SystemPage_<Groupe>.ui ; SystemScreen l'ajoute (ui.append) a la premiere ouverture de l'onglet.
-val lazyMenuGroups = listOf("TabCompetences", "TlModal", "TabTitres", "TabGuilde", "TabCarteMonde")   // TabCarteMonde : 2026-12-13
+val lazyMenuGroups = listOf("TabCompetences", "TlModal", "TabTitres", "TabGuilde")
 
 /** Coupe le groupe #name de la page : (page sans ses enfants, enfants seuls). Les proprietes du groupe restent en place. */
 fun splitLazyGroup(s: String, name: String): Pair<String, String> {
@@ -133,11 +133,53 @@ tasks.named<ProcessResources>("processResources") {
         page.writeText(s)
         println("Menu systeme : ${lazyMenuGroups.size} onglets a la demande, SystemPage.ui ${s.length / 1024} Ko")
     }
+    // --- ASSETS COMPACTES DANS LE JAR (2026-12-23) ---
+    // src/ reste lisible (les generateurs Python l'ecrivent indente) ; seule la copie du jar est compactee, sans perte :
+    //  - modeles, animations et particules (JSON) : espaces hors chaines retires (.blockymodel 111 Mo -> 49 Mo) ;
+    //  - interfaces .ui : indentation et lignes de commentaire retirees, MEMES numeros de ligne (erreurs du client.log).
+    // Ces fichiers partent au client a la connexion : moins a telecharger et a lire.
+    doLast {
+        var before = 0L
+        var after = 0L
+        destinationDir.walkTopDown().filter { it.isFile }.forEach { f ->
+            val ext = f.extension
+            val out = when (ext) {
+                "blockymodel", "blockyanim", "particlesystem", "particlespawner" -> compactJson(f.readText())
+                "ui" -> f.readLines().joinToString("\n") { l -> val t = l.trim(); if (t.startsWith("//")) "" else t }
+                else -> null
+            } ?: return@forEach
+            before += f.length()
+            f.writeText(out)
+            after += f.length()
+        }
+        println("Assets compactes : ${before / 1024 / 1024} Mo -> ${after / 1024 / 1024} Mo")
+    }
+}
+
+/** JSON sans les espaces hors chaines (les chaines, echappements compris, sont recopiees telles quelles). */
+fun compactJson(s: String): String {
+    val sb = StringBuilder(s.length / 2)
+    var i = 0
+    var inStr = false
+    while (i < s.length) {
+        val c = s[i]
+        if (inStr) {
+            sb.append(c)
+            if (c == '\\' && i + 1 < s.length) { sb.append(s[i + 1]); i++ }
+            else if (c == '"') inStr = false
+        } else if (c == '"') {
+            inStr = true
+            sb.append(c)
+        } else if (!c.isWhitespace()) sb.append(c)
+        i++
+    }
+    return sb.toString()
 }
 
 tasks.withType<ProcessResources> {
     // AJOUT DE CETTE LIGNE POUR RÉGLER L'ERREUR DE DOUBLON
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude("**/*.bak", "**/*.bbmodel")   // sauvegardes du serveur dans les instances, source Blockbench : hors du jar
 
     val replaceProperties = mapOf(
         "plugin_name" to project.name,
@@ -219,10 +261,8 @@ tasks.register<Exec>("runServer") {
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     destinationDirectory.set(file("/Users/nathanlecat/Library/Application Support/Hytale/UserData/Mods"))
-    from("src/main/resources") {
-        include("**/*")
-        exclude("Common/UI/Custom/System/SystemPage.ui")   // seule la version coupee (processResources) va dans le jar
-    }
+    // Les ressources viennent de processResources seul (SystemPage.ui coupe, assets compactes). L'ancien
+    // from("src/main/resources") les ajoutait une 2e fois (ignorees par EXCLUDE) : 363 Mo relus pour rien a chaque jar.
 }
 
 tasks.withType<Jar> {

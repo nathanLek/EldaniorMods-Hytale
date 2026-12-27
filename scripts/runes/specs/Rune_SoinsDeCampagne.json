@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SoinsDeCampagne",
+  "spell": "SoinsDeCampagne",
+  "javaClass": "SoinsDeCampagne",
+  "page": "rune_page_soins_de_campagne",
+  "name": "Rune des Soins de Campagne",
+  "type": "Lumiere",
+  "rarity": "Common",
+  "emblem": "SoinsCampagne",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "vous bandez vos plaies : +10 % de PV et +20 % de resistance 3 s.",
+  "description": "Rune commune de lumière (Mage, Dragon), rune du Frère Hospitalier. Vous bandez vos plaies en un instant : vous regagnez 10 % de vos PV et gagnez 20 % de résistance pendant 3 s.",
+  "pageDescription": "Une bande de lin roulée, tachée d'un peu de sang. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Heal",
+    "Buff"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "hospitalier"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 0,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

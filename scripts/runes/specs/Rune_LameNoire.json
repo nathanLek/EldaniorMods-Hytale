@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_LameNoire",
+  "spell": "LameNoire",
+  "javaClass": "LameNoire",
+  "page": "rune_page_lame_noire",
+  "name": "Rune de la Lame Noire",
+  "type": "Tenebres",
+  "rarity": "Rare",
+  "emblem": "LameNoire",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "8 s : chaque coup ajoute une plaie noire (5 au plus) ; 6 d'ombre par plaie toutes les 0,5 s pendant 3 s.",
+  "description": "Rune rare de ténèbres (Assassin, Dragon), rune de la Lame Noire. Vos lames s'enduisent d'encre noire 8 s : chaque coup ajoute une plaie noire à la cible (5 au plus). Chaque plaie inflige 6 dégâts d'ombre toutes les 0,5 s pendant 3 s, renouvelés à chaque coup. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une page entièrement couverte d'encre, sauf la forme d'une lame. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "RazorstrikeCharging",
+    "release": "RazorstrikeLunge",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "lame_noire"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 0,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

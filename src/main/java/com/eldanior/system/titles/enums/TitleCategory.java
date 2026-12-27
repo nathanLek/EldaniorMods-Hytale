@@ -1,36 +1,37 @@
 package com.eldanior.system.titles.enums;
 
+/** Categories des titres (refonte du 2026-12-20) : colonne de gauche de l'onglet Titres, dans cet ordre. */
 public enum TitleCategory {
-    COMBAT("Combat", ""),
-    PVP("PvP", ""),
-    EXPLORATION("Exploration", ""),
-    SOCIAL("Social", ""),
-    CRAFT("Artisanat", ""),
-    QUEST("Quete", ""),
-    PROGRESSION("Progression", ""),
-    ECONOMIE("Economie", ""),
-    DIGNITE("Dignite", ""),
-    FOI("Foi", ""),
-    DUEL("Duel", ""),
-    SURVIE("Survie", ""),
-    STATS("Stats", ""),
-    CLASSE("Classe", ""),
-    COMPETENCES("Competences", ""),
-    TERRITOIRE("Territoire", ""),
-    GUILDE("Guilde", ""),
-    FAMILLE("Famille", ""),
-    COLLECTION("Collection", ""),
-    LEGENDAIRE("Legendaire", ""),
-    SPECIAL("Special", "");
+    PROGRESSION("Progression"),
+    STATS("Développement"),
+    COMBAT("Combat"),
+    BOSS("Boss"),
+    PVP("PvP"),
+    DUEL("Duel"),
+    ARTS_MARTIAUX("Arts martiaux"),
+    EXPLORATION("Exploration"),
+    ECONOMIE("Économie"),
+    SOCIAL("Social"),
+    FOI("Foi"),
+    DIGNITE("Dignité"),
+    CRAFT("Artisanat"),
+    MAGIE("Magie"),
+    FAMILIERS("Familiers"),
+    CLASSE("Classe"),
+    SURVIE("Survie"),
+    COLLECTION("Collection"),
+    LEGENDAIRE("Légendaire"),
+    SPECIAL("Spécial");
 
     private final String displayName;
-    private final String colorCode;
 
-    TitleCategory(String displayName, String colorCode) {
+    TitleCategory(String displayName) {
         this.displayName = displayName;
-        this.colorCode = colorCode;
     }
 
     public String getDisplayName() { return displayName; }
-    public String getColorCode() { return colorCode; }
+
+    public static TitleCategory of(String name) {
+        try { return valueOf(name); } catch (Exception e) { return SPECIAL; }
+    }
 }

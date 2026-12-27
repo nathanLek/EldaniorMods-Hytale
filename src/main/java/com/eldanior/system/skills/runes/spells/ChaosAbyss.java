@@ -160,7 +160,7 @@ public final class ChaosAbyss {
         if (uuid == null) return;
         Abyss a = new Abyss(SpellFx.targetPoint(caster, store, TARGET_RANGE, FALLBACK_DISTANCE), System.currentTimeMillis());
         a.seenClicks = SpellFx.chains(caster, store, InteractionType.Secondary);
-        abysses.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(a);
+        abysses.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(a);
     }
 
     static void tick(UUID uuid, Ref<EntityStore> caster, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
@@ -602,7 +602,7 @@ public final class ChaosAbyss {
             out.y = 0;
             if (out.lengthSquared() < 1e-4) out.set(1, 0, 0);
             out.normalize().mul(SUPERNOVA_PUSH * ratio).add(0, SUPERNOVA_LIFT * ratio, 0);
-            SpellFx.damage(caster, e, "Physical", (float) (SUPERNOVA_DAMAGE * ratio), out, "Impact_Strong", cb);
+            SpellFx.damage(caster, e, "Physical", Degats.zone((float) (SUPERNOVA_DAMAGE * ratio)), out, "Impact_Strong", cb);
         }
     }
 

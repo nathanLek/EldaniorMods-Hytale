@@ -59,7 +59,7 @@ public final class EspritFollet implements RuneSpell {
             tp.add(0, 1, 0);
             SpellFx.arc(FX_WISP, wisp, tp, 0.25f, store, cb);
             SpellFx.sound(SFX_SHOT, tp, cb);
-            SpellFx.damage(caster, target, "Elemental", DAMAGE, null, null, cb);
+            SpellFx.damage(caster, target, "Elemental", Degats.effet(DAMAGE), null, null, cb);
             return false;
         }
 

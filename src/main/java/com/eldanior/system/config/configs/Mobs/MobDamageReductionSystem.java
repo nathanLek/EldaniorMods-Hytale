@@ -114,22 +114,17 @@ public class MobDamageReductionSystem extends DamageEventSystem {
         }
     }
 
+    /**
+     * Ecart de niveau (2026-12-21, docs/plan-degats-rarete.md) : l'avantage du joueur grandit avec son avance jusqu'a
+     * GAP_FULL niveaux et plafonne a x GAP_MAX_BONUS ; le monstre garde toujours ses PV virtuels. Avant, a 100 niveaux
+     * d'avance il n'avait plus que ses PV reels et fondait en un coup, quelle que soit l'arme.
+     */
+    private static final float GAP_FULL = 300f, GAP_MAX_BONUS = 3f;
+
     private float computeFinalDamage(float originalDamage, float multiplier, int playerLevel, int mobLevel) {
         float levelGap = playerLevel - mobLevel;
-
-        if (levelGap >= MAX_LEVEL_GAP) {
-            return originalDamage;
-        }
-
-        float reductionFactor;
-        if (levelGap > 0) {
-            reductionFactor = 1.0f - (levelGap / MAX_LEVEL_GAP);
-        } else {
-            reductionFactor = 1.0f;
-        }
-
-        float effectiveDivisor = 1.0f + (multiplier - 1.0f) * reductionFactor;
-        float reducedDamage = originalDamage / effectiveDivisor;
+        float bonus = levelGap > 0 ? 1f + (GAP_MAX_BONUS - 1f) * Math.min(1f, levelGap / GAP_FULL) : 1f;
+        float reducedDamage = originalDamage / Math.max(0.01f, multiplier) * bonus;
 
         if (levelGap > -MAX_LEVEL_GAP && reducedDamage < MIN_DAMAGE) {
             return MIN_DAMAGE;

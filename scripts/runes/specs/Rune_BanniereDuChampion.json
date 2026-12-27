@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_BanniereDuChampion",
+  "spell": "BanniereDuChampion",
+  "javaClass": "BanniereDuChampion",
+  "page": "rune_page_banniere_du_champion",
+  "name": "Rune de la Bannière du Champion",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "Banniere",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "banniere plantee 10 s (rayon 8) : allies +20 % de degats et +1 % PV/s, ennemis ralentis.",
+  "description": "Rune épique de combat (Guerrier, Dragon), rune du Champion. Vous plantez votre bannière pour 10 s : vos alliés à 8 blocs gagnent 20 % de dégâts et 1 % de PV par seconde ; les ennemis qui s'en approchent sont ralentis. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un étendard brodé, plié en manuel. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "champion"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

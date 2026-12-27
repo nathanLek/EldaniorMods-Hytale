@@ -91,34 +91,4 @@ public final class DungeonScaling {
         }
     }
 
-    /**
-     * Retourne le rang du donjon dans lequel se trouve le joueur, ou "E" par defaut.
-     */
-    public static String getDungeonRank(UUID playerUUID) {
-        if (playerUUID == null) return "E";
-        try {
-            org.joml.Vector3d pos = com.eldanior.system.config.Player.PlayerPositionTracker.PLAYER_POSITIONS.get(playerUUID);
-            if (pos == null) return "E";
-
-            com.hypixel.hytale.server.core.universe.PlayerRef pRef =
-                    com.hypixel.hytale.server.core.universe.Universe.get().getPlayer(playerUUID);
-            if (pRef == null) return "E";
-
-            var entityRef = pRef.getReference();
-            if (entityRef == null) return "E";
-
-            var store = entityRef.getStore();
-            var player = store.getComponent(entityRef, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
-            if (player == null || player.getWorld() == null) return "E";
-
-            String worldName = player.getWorld().getName();
-            ParcelData parcel = ParcelManager.getParcelAt(worldName, pos.x, pos.y, pos.z);
-            if (parcel != null && parcel.getType() == ParcelType.DUNGEON) {
-                return parcel.getDungeonRank();
-            }
-        } catch (Exception e) {
-            // Silently fail
-        }
-        return "E";
-    }
 }

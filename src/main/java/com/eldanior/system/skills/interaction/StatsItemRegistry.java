@@ -1,5 +1,6 @@
 package com.eldanior.system.skills.interaction;
 
+import com.eldanior.system.config.EldaniorLogger;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -67,7 +68,7 @@ public class StatsItemRegistry {
         register("Benediction_Archeveque", StatsItemEffect.rank("Benediction d'Archeveque", StatType.CHURCH_RANK, "ARCHEVEQUE"));
         register("Benediction_Cardinal", StatsItemEffect.rank("Benediction de Cardinal", StatType.CHURCH_RANK, "CARDINAL"));
 
-        System.out.println("[Eldanior] " + REGISTRY.size() + " items consommables stats charges.");
+        EldaniorLogger.info("" + REGISTRY.size() + " items consommables stats charges.");
     }
 
     public static void register(String itemId, StatsItemEffect effect) {

@@ -15,13 +15,10 @@ public class TerritoiresTab {
     private static final java.util.concurrent.ConcurrentHashMap<UUID, TerrState> playerStates = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static TerrState getState(UUID uuid) {
-        return playerStates.computeIfAbsent(uuid, k -> new TerrState());
+        return playerStates.computeIfAbsent(uuid, _ -> new TerrState());
     }
 
     private static class TerrState {
-        final List<String> cachedTerrIds = new ArrayList<>();
-        int selectedIndex = -1;
-        String selectedTerrId = null;
         int terrPage = 0;
         List<ParcelData> allTerritories = new ArrayList<>();
     }
@@ -30,33 +27,18 @@ public class TerritoiresTab {
 
     public static boolean handlePrev(UUID uuid) {
         TerrState st = getState(uuid);
-        if (st.terrPage > 0) { st.terrPage--; st.selectedIndex = -1; st.selectedTerrId = null; return true; }
+        if (st.terrPage > 0) { st.terrPage--; return true; }
         return false;
     }
 
     public static boolean handleNext(UUID uuid) {
         TerrState st = getState(uuid);
         int totalPages = Math.max(1, (int) Math.ceil((double) st.allTerritories.size() / MAX_TERR_SLOTS));
-        if (st.terrPage < totalPages - 1) { st.terrPage++; st.selectedIndex = -1; st.selectedTerrId = null; return true; }
+        if (st.terrPage < totalPages - 1) { st.terrPage++; return true; }
         return false;
     }
 
     // === HANDLERS ===
-
-    public static boolean handleSelect(int index, UUID uuid) {
-        TerrState st = getState(uuid);
-        if (index < 0 || index >= st.cachedTerrIds.size()) return false;
-        String id = st.cachedTerrIds.get(index);
-        if (id == null || id.isEmpty()) return false;
-        if (st.selectedIndex == index) {
-            st.selectedIndex = -1;
-            st.selectedTerrId = null;
-        } else {
-            st.selectedIndex = index;
-            st.selectedTerrId = id;
-        }
-        return true;
-    }
 
     /** Taux de levee de l'impot sur les zones filles (0 : la zone ne leve pas d'impot, une ville par exemple). */
     public static double collectionRate(ParcelData p) {
@@ -145,43 +127,7 @@ public class TerritoiresTab {
         return transferred ? transferAmount : 0;
     }
 
-    public static boolean handleDelete(UUID uuid) {
-        TerrState st = getState(uuid);
-        if (st.selectedTerrId == null) return false;
-        ParcelManager.deleteParcel(st.selectedTerrId);
-        st.selectedTerrId = null;
-        st.selectedIndex = -1;
-        return true;
-    }
-
     // === UTILS ===
-
-    private static void countChildrenRecursive(String parentId, int[] counts, int depth) {
-        if (depth > 5) return;
-        for (String childId : ParcelManager.getChildrenOf(parentId)) {
-            ParcelData child = ParcelManager.get(childId);
-            if (child == null) continue;
-            switch (child.getType()) {
-                case GRAND_TERRITORY, TERRITORY -> counts[0]++;
-                case CITY -> counts[1]++;
-                case HOUSING, ROOM -> counts[2]++;
-                case PLOT, FARM -> counts[3]++;
-                default -> {}
-            }
-            countChildrenRecursive(childId, counts, depth + 1);
-        }
-    }
-
-    private static void countOwnersRecursive(String parentId, Set<UUID> owners, int depth) {
-        if (depth > 5) return;
-        for (String childId : ParcelManager.getChildrenOf(parentId)) {
-            ParcelData child = ParcelManager.get(childId);
-            if (child == null) continue;
-            if (child.getOwnerUUID() != null) owners.add(child.getOwnerUUID());
-            if (child.getRenterUUID() != null) owners.add(child.getRenterUUID());
-            countOwnersRecursive(childId, owners, depth + 1);
-        }
-    }
 
     /** Nettoyage memoire quand un joueur se deconnecte */
     public static void cleanupPlayer(java.util.UUID uuid) {

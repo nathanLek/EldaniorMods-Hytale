@@ -132,11 +132,6 @@ public class EffectsManager {
         return controller != null && controller.getActiveEffects().containsKey(index);
     }
 
-    public static boolean isInvulnerable(Ref<EntityStore> entityRef, ComponentAccessor<EntityStore> store) {
-        EffectControllerComponent controller = getController(entityRef, store);
-        return controller != null && controller.isInvulnerable();
-    }
-
     public static void forEachActiveEffect(Ref<EntityStore> entityRef, ComponentAccessor<EntityStore> store, BiConsumer<Integer, ActiveEntityEffect> action) {
         EffectControllerComponent controller = getController(entityRef, store);
         if (controller != null) {
@@ -148,14 +143,6 @@ public class EffectsManager {
 
     // --- LECTURE DE L'INSTANCE (ActiveEntityEffect) ---
 
-    public static float getInitialDuration(ActiveEntityEffect active) { return active.getInitialDuration(); }
-    public static boolean isInfinite(ActiveEntityEffect active) { return active.isInfinite(); }
-    public static boolean isDebuff(ActiveEntityEffect active) { return active.isDebuff(); }
-    public static int getEffectIndex(ActiveEntityEffect active) { return active.getEntityEffectIndex(); }
-
     // --- LECTURE DE LA CONFIGURATION (EntityEffect JSON) ---
 
-    public static String getModelChange(EntityEffect effect) { return effect.getModelChange(); }
-    public static Object getDamageCalculator(EntityEffect effect) { return effect.getDamageCalculator(); }
-    public static String getValueType(EntityEffect effect) { return effect.getValueType().toString(); }
 }

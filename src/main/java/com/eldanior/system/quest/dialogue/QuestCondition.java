@@ -20,7 +20,6 @@ public class QuestCondition {
     public QuestCondition level(int level) { this.requiredLevel = level; return this; }
     public QuestCondition item(String itemId) { this.requiredItemId = itemId; return this; }
     public QuestCondition questCompleted(String questId) { this.requiredQuestCompleted = questId; return this; }
-    public QuestCondition pk() { this.requirePK = true; return this; }
 
     public int getRequiredLevel() { return requiredLevel; }
     public String getRequiredItemId() { return requiredItemId; }
@@ -62,10 +61,6 @@ public class QuestCondition {
         }
 
         return failures;
-    }
-
-    private boolean hasItem(Player player, String itemId) {
-        return com.eldanior.system.quest.QuestManager.hasItemInFullInventory(player, itemId);
     }
 
     /**

@@ -37,7 +37,7 @@ public final class AdventurerBehavior {
 
     private static final float RETREAT_BELOW = 0.30f, POTION_HEAL = 0.40f;
     private static final long RETREAT_MAX_MS = 6_000, TALK_COOLDOWN_MS = 20_000;
-    private static final double LOOT_RANGE = 6.0, NEAR_OWNER = 4.0;
+    private static final double NEAR_OWNER = 4.0;
     private static final int STRONG_ENEMY_GAP = 30;                                  // niveaux de plus que lui
 
     // ===== Paroles =====

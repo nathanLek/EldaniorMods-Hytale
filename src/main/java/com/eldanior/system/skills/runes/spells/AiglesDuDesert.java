@@ -108,7 +108,7 @@ public final class AiglesDuDesert {
     /** Une touche (balle, crosse, bout portant, colonne) : le rythme monte ; eclat dore a 5 cumuls, aura au maximum. */
     public static void onRhythmHit(Ref<EntityStore> attacker, Store<EntityStore> store, CommandBuffer<EntityStore> cb) {
         long now = System.currentTimeMillis();
-        long[] r = RHYTHM.computeIfAbsent(attacker, k -> new long[3]);
+        long[] r = RHYTHM.computeIfAbsent(attacker, _ -> new long[3]);
         if (now - r[1] > RHYTHM_WINDOW_MS) r[0] = 0;
         r[1] = now;
         if (now - r[2] < RHYTHM_STEP_MS || r[0] >= RHYTHM_MAX) return;      // une colonne qui touche 8 ennemis ne compte qu'une fois

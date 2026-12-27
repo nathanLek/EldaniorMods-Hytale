@@ -28,7 +28,6 @@ import com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.configs.Mobs.MobLevelData;
 import com.eldanior.system.util.NpcFacing;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.physics.util.PhysicsMath;
 import org.joml.Vector3d;
 
@@ -204,29 +203,11 @@ public final class GuardManager {
 
     public static Collection<Post> getPosts() { return posts.values(); }
 
-    /** Cree un poste a la position (et l'orientation) donnee et y fait apparaitre son garde. Appeler dans le thread du monde. */
-    public static Post place(GuardType type, World world, Vector3d pos, float yaw) {
-        return place(type, world, pos, yaw, null, null, 0);
-    }
-
     /**
-     * Comme ci-dessus ; pour un aventurier ou un chasseur de prime, type, statut et niveau peuvent etre imposes (null / 0 : au
-     * hasard). Type et statut venant de la graine du poste, on tire des graines jusqu'a en trouver une qui les donne (chasseur :
-     * jamais mage).
+     * Cree un poste a la position (et l'orientation) donnee et y fait apparaitre son garde (thread du monde). Pour un
+     * aventurier ou un chasseur de prime, type, statut et niveau peuvent etre imposes (null / 0 : au hasard) ; marchand Luo :
+     * boutique et rang imposes ; commercant : metier impose (null : au hasard).
      */
-    public static Post place(GuardType type, World world, Vector3d pos, float yaw,
-                             AdventurerType wantType, AdventurerTier wantTier, int level) {
-        return place(type, world, pos, yaw, wantType, wantTier, level, null, null);
-    }
-
-    /** Comme ci-dessus ; marchand Luo : boutique et rang imposes (null : au hasard). */
-    public static Post place(GuardType type, World world, Vector3d pos, float yaw,
-                             AdventurerType wantType, AdventurerTier wantTier, int level,
-                             LuoMerchants.Shop shop, LuoMerchants.Rank rank) {
-        return place(type, world, pos, yaw, wantType, wantTier, level, shop, rank, null);
-    }
-
-    /** Comme ci-dessus ; commercant : metier impose (null : au hasard). */
     public static Post place(GuardType type, World world, Vector3d pos, float yaw,
                              AdventurerType wantType, AdventurerTier wantTier, int level,
                              LuoMerchants.Shop shop, LuoMerchants.Rank rank, NpcTrades.Metier metier) {
@@ -249,7 +230,7 @@ public final class GuardManager {
                              LuoMerchants.Shop shop, LuoMerchants.Rank rank, NpcTrades.Metier metier, String presetShop, String statut) {
         if (type == GuardType.COMMERCANT) {                                               // 2026-12-06 : metier -> artisan
             NpcTrades.Metier m = metier != null ? metier : NpcTrades.of(presetShop);
-            if (m == null) m = NpcTrades.Metier.values()[new java.util.Random().nextInt(NpcTrades.Metier.RANDOM)];
+            if (m == null) m = NpcTrades.Metier.values()[java.util.concurrent.ThreadLocalRandom.current().nextInt(NpcTrades.Metier.RANDOM)];
             com.eldanior.system.ateliers.Atelier a = ArtisanShops.atelierFor(m);
             if (a != null) {
                 NpcTrades.Rang r = null;
@@ -261,7 +242,7 @@ public final class GuardManager {
             } else metier = m;
         }
         Post p = new Post("garde_" + nextId.getAndIncrement(), type, world.getName(), pos.x, pos.y, pos.z, yaw);
-        java.util.Random rng = new java.util.Random();
+        java.util.Random rng = java.util.concurrent.ThreadLocalRandom.current();
         p.skinSeed = rng.nextLong();
         if (type == GuardType.MARCHAND) p.shop = LuoMerchants.draw(shop, rank, rng);
         if (type == GuardType.LEGENDAIRE)                                                 // forgeron legendaire : Humain par defaut
@@ -373,7 +354,7 @@ public final class GuardManager {
     private static void dress(Post p, Ref<EntityStore> ref, String roleId, Store<EntityStore> store) {
         if (randomSkin(p)) applySkin(p, ref, store);
         SKINNED.add(ref);                                                      // habille pour cette session (voir SKINNED)
-        store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(plate(p)));
+        com.eldanior.system.util.Plates.set(store, ref, plate(p));
         AdventurerType adv = p.type == GuardType.AVENTURIER || p.type == GuardType.CHASSEUR_PRIME || p.type == GuardType.CRIMINEL
                              ? AdventurerType.of(p.skinSeed) : null;
         List<String> armor = armorOf(p);
@@ -541,10 +522,16 @@ public final class GuardManager {
         return VILLAGER_NAMES[(int) Math.floorMod(p.skinSeed, (long) VILLAGER_NAMES.length)];
     }
 
-    /** Tenues de chevalier des familles hors Empire Luo (id de famille -> pieces) ; les autres gardent l'armure du type. */
-    private static final java.util.Map<String, List<String>> KNIGHT_ARMOR = java.util.Map.of(
-            "runkandel", List.of("Armor_Runkandel_Capitaine_Head", "Armor_Runkandel_Capitaine_Chest",
-                    "Armor_Runkandel_Capitaine_Hands", "Armor_Runkandel_Capitaine_Legs"));
+    /** Maisons nobles hors Empire Luo qui ont leurs tenues (scripts/armures/gen_maisons.py, 2026-12-15). */
+    private static final java.util.Set<String> HOUSES = java.util.Set.of("eldanior", "runkandel", "zippel", "valmontis",
+            "ironveil", "warbane", "frostguard", "spellweave", "goldcrest", "silkroad");
+
+    /** Tenue d'une maison noble (tier : Recrue, Chevalier, ChevalierRoyal, Mage, Noble), null si la maison n'en a pas. */
+    static List<String> houseArmor(String familyId, String tier) {
+        if (familyId == null || !HOUSES.contains(familyId)) return null;
+        String prefix = "Armor_" + Character.toUpperCase(familyId.charAt(0)) + familyId.substring(1) + "_" + tier;
+        return List.of(prefix + "_Head", prefix + "_Chest", prefix + "_Hands", prefix + "_Legs");
+    }
 
     /** Id de la famille du PNJ (reglage du poste, sinon celle du territoire), null si neutre ou sans famille. */
     static String familyIdOf(Post p) {
@@ -563,7 +550,7 @@ public final class GuardManager {
         if (adv != null) return adv.getArmor(p);
         if (p.type == GuardType.SENSEI) return Sensei.armor(p);               // tenue noble hors de l'Empire Luo
         if (p.type == GuardType.CHEVALIER) {                                  // tenue de chevalier de sa famille, si elle en a une
-            List<String> family = KNIGHT_ARMOR.get(familyIdOf(p) == null ? "" : familyIdOf(p));
+            List<String> family = houseArmor(familyIdOf(p), "Chevalier");
             if (family != null) return family;
         }
         if (p.type == GuardType.ARTISAN && com.eldanior.system.ateliers.Atelier.of(p.shop) != null)   // tenue de l'atelier
@@ -927,9 +914,8 @@ public final class GuardManager {
                     }
                     if (slow) {
                         if (needsSkin(p, ref)) dress(p, ref, null, store);
-                        Nameplate np = store.getComponent(ref, Nameplate.getComponentType());
                         String name = plate(p);
-                        if (np == null || !name.equals(np.getText())) store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(name));
+                        com.eldanior.system.util.Plates.set(store, ref, name);
                         if (p.type == GuardType.AVENTURIER) AdventurerNameplate.show(p, ref, store);   // plaque 3D (test du 2026-12-07)
                         else NpcNameplate.show(p, ref, store);                                        // icones, nom, metier (2026-12-08)
                         if (p.bench != null) ArtisanBenches.removeLegacy(p, world);   // etabli pose automatiquement (essai annule le 2026-12-09)
@@ -980,9 +966,8 @@ public final class GuardManager {
     /** Skin et nom d'un PNJ hors des postes enregistres (complice) : regeneres s'ils ont ete perdus (rechargement de la zone). */
     static void refreshLook(Post p, Ref<EntityStore> ref, Store<EntityStore> store) {
         if (needsSkin(p, ref)) dress(p, ref, null, store);
-        Nameplate np = store.getComponent(ref, Nameplate.getComponentType());
         String name = plate(p);
-        if (np == null || !name.equals(np.getText())) store.putComponent(ref, Nameplate.getComponentType(), new Nameplate(name));
+        com.eldanior.system.util.Plates.set(store, ref, name);
     }
 
     /**

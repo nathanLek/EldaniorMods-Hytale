@@ -1,0 +1,18 @@
+{
+  "$Comment": "Bouffee de flammes et de braises qui montent (1 s) : appel du phenix, trainee, explosion.",
+  "Spawners": [
+    {
+      "SpawnerId": "StatusFire_Fire"
+    },
+    {
+      "SpawnerId": "StatusFire_Sparks_Up"
+    },
+    {
+      "SpawnerId": "FireSword_Sparks"
+    }
+  ],
+  "LifeSpan": 1.0,
+  "IsImportant": true,
+  "BoundingRadius": 6,
+  "CullDistance": 120
+}

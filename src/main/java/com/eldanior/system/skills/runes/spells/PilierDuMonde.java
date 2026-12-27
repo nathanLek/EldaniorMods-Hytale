@@ -150,7 +150,7 @@ public final class PilierDuMonde implements RuneSpell {
                 double d = SpellFx.horizontalDistance(p, base);
                 if (d > r || d < r - WAVE_WIDTH || d > WAVE_END || Math.abs(p.y - by) > GROUND_TOLERANCE) continue;
                 w.hit.add(e);
-                SpellFx.damage(caster, e, "Earth", WAVE, null, "Impact_Light", cb);
+                SpellFx.damage(caster, e, "Earth", Degats.zone(WAVE), null, "Impact_Light", cb);
                 SpellFx.stun(e, STUN, STUN_MS, store, cb);
             }
         }
@@ -166,7 +166,7 @@ public final class PilierDuMonde implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, base, COLLAPSE_RADIUS + GROUND_TOLERANCE, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, base) > COLLAPSE_RADIUS || p.y < by - 2 || p.y > by + LAYERS) continue;
-                SpellFx.damage(caster, e, "Bludgeoning", COLLAPSE, new Vector3d(0, 3, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Bludgeoning", Degats.zone(COLLAPSE), new Vector3d(0, 3, 0), "Impact_Strong", cb);
             }
         }
 

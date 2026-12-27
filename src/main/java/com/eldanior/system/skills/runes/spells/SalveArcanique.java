@@ -74,11 +74,10 @@ public final class SalveArcanique implements RuneSpell {
         final List<Orb> orbs;
         final List<Ref<EntityStore>> targets;
         final World world;
-        final long startAt;
         long lastTick, lastFx;
 
         Salvo(List<Orb> orbs, List<Ref<EntityStore>> targets, World world, long startAt) {
-            this.orbs = orbs; this.targets = targets; this.world = world; this.startAt = startAt; this.lastTick = startAt;
+            this.orbs = orbs; this.targets = targets; this.world = world; this.lastTick = startAt;
         }
 
         @Override

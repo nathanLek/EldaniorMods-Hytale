@@ -178,7 +178,7 @@ public final class GaiaAwakening {
         if (uuid == null || pos == null) return;
         Quake q = new Quake(new Vector3d(pos), System.currentTimeMillis());
         plan(q, SpellFx.world(store));
-        quakes.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(q);
+        quakes.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(q);
         SpellFx.protectFromFall(caster, 40_000, store);
         SpellFx.shake(pos, RADIUS * 2, "Impact_Strong", store);
         SpellFx.fx(FX_DUST, new Vector3d(pos).add(0, 0.5, 0), 5.0f, store, store);
@@ -478,7 +478,7 @@ public final class GaiaAwakening {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, at, GEYSER_RADIUS + 1, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, at) > GEYSER_RADIUS) continue;
-                SpellFx.damage(caster, e, "Fire", GEYSER_DAMAGE, new Vector3d(0, 7, 0), null, cb);
+                SpellFx.damage(caster, e, "Fire", Degats.zone(GEYSER_DAMAGE), new Vector3d(0, 7, 0), null, cb);
             }
         }
     }
@@ -768,7 +768,7 @@ public final class GaiaAwakening {
             Vector3d push = new Vector3d(p.x - w.origin.x, 0, p.z - w.origin.z);
             if (push.lengthSquared() < 1e-4) push.set(1, 0, 0);
             push.normalize().mul(WAVE_PUSH * w.power).add(0, WAVE_LAUNCH * w.power, 0);
-            SpellFx.damage(caster, e, "Physical", (float) (WAVE_DAMAGE * w.power), push, "Impact_Strong", cb);
+            SpellFx.damage(caster, e, "Physical", Degats.zone((float) (WAVE_DAMAGE * w.power)), push, "Impact_Strong", cb);
             SpellFx.effect(e, STUN_EFFECT, cb);
         }
     }

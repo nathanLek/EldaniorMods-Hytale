@@ -1,5 +1,6 @@
 package com.eldanior.system.guild.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guild.Guild;
@@ -32,8 +33,6 @@ public final class GuildCreateCommand extends AbstractAsyncCommand {
         this.nameArg = this.withRequiredArg("nom", "Nom de la guilde", ArgTypes.STRING);
         this.tagArg = this.withRequiredArg("tag", "Tag court (3-5 lettres)", ArgTypes.STRING);
     }
-
-    protected boolean canGeneratePermission() { return false; }
 
     @Nonnull
     @Override
@@ -121,7 +120,7 @@ public final class GuildCreateCommand extends AbstractAsyncCommand {
                 Players.send(sender, Message.raw("Guilde " + guild.getFormattedName() + " " + guild.getFormattedTag() + " creee !"));
                 Players.send(sender, Message.raw("Vous etes le Chef. -150,000 or."));
                 Players.send(sender, Message.raw("Invitez des membres : touche F en regardant un joueur, ou onglet Guilde du menu."));
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) { EldaniorLogger.error("GuildCreateCommand", e); }
         }, world);
     }
 

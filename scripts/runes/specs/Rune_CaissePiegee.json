@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CaissePiegee",
+  "spell": "CaissePiegee",
+  "javaClass": "CaissePiegee",
+  "page": "rune_page_caisse_piegee",
+  "name": "Rune de la Caisse Piégée",
+  "type": "Feu",
+  "rarity": "Rare",
+  "emblem": "CaissePiegee",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "caisse posee au point vise (12 blocs), 6 s : explose quand un ennemi passe a 2 blocs (ou a la fin) : 180 a 4 blocs et brulure 3 s.",
+  "description": "Rune rare de feu (Marchand, Dragon), rune du Contrebandier. Vous posez une caisse de contrebande au point visé (12 blocs) pour 6 s : quand un ennemi passe à 2 blocs, ou au bout du temps, elle explose : 180 dégâts à 4 blocs et brûlure 3 s (15 toutes les 0,5 s). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un bordereau de douane, tamponné « rien à déclarer ». Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Elemental"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "smuggler"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 2,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -21,10 +21,29 @@ ATLAS_W = 512
 D = 2
 
 
-def set_density(density, atlas_width):
-    """Densite d'un generateur : a appeler avant de construire les modeles. Les kimonos restent a 2 px par unite."""
-    global D, ATLAS_W
+EXACT = False                       # vrai : une boite garde sa taille exacte meme si size x D n'est pas un nombre entier de pixels
+PACK = False                        # vrai : rangement differe des morceaux de texture (tries par hauteur) au lieu de l'ordre d'arrivee
+
+
+def set_density(density, atlas_width, exact=None, pack=None):
+    """Densite d'un generateur : a appeler avant de construire les modeles. Les kimonos restent a 2 px par unite.
+    exact : etirement propre a chaque axe (taille en unites / pixels) pour ne pas arrondir la geometrie a 1/D d'unite.
+    pack : texture rangee serree (environ deux fois moins de surface : l'atlas d'entites du client est limite)."""
+    global D, ATLAS_W, EXACT, PACK
     D, ATLAS_W = density, atlas_width
+    if exact is not None:
+        EXACT = exact
+    if pack is not None:
+        PACK = pack
+
+
+class Slot:
+    """Place d'un morceau de texture, connue seulement au rangement (PACK) : les uv qui la citent sont corriges ensuite."""
+    def __init__(self, w, h):
+        self.w, self.h, self.x, self.y, self.refs = w, h, 0, 0, []
+
+    def __getitem__(self, i):
+        return (self.x, self.y)[i]
 
 # Communes
 IVORY = (238, 230, 210)
@@ -290,6 +309,10 @@ class Model:
 
     def put(self, img):
         h, w = len(img), len(img[0])
+        if PACK:
+            slot = Slot(w, h)
+            self.blits.append((slot, img))
+            return slot
         if self.x + w > ATLAS_W:
             self.x, self.y, self.row = 0, self.y + self.row + 1, 0
         pos = (self.x, self.y)
@@ -298,7 +321,23 @@ class Model:
         self.row = max(self.row, h)
         return pos
 
+    def pack(self):
+        """Rangement en etageres, du plus haut au plus bas morceau : les uv deja ecrits sont mis a jour."""
+        x = y = row = 0
+        for slot, img in sorted(self.blits, key=lambda b: (-b[0].h, -b[0].w)):
+            if x + slot.w > ATLAS_W:
+                x, y, row = 0, y + row + 1, 0
+            slot.x, slot.y = x, y
+            for ref in slot.refs:
+                ref["x"], ref["y"] = x, y
+            x += slot.w + 1
+            row = max(row, slot.h)
+        self.x, self.y, self.row = x, y, row
+        self.blits = [((slot.x, slot.y), img) for slot, img in self.blits]
+
     def texture(self):
+        if self.blits and isinstance(self.blits[0][0], Slot):
+            self.pack()
         H = (self.y + self.row + 31) // 32 * 32
         tex = [[[0, 0, 0, 0] for _ in range(ATLAS_W)] for _ in range(H)]
         for (x0, y0), img in self.blits:
@@ -319,8 +358,23 @@ def vec(v):
     return {"x": round(v[0], 3), "y": round(v[1], 3), "z": round(v[2], 3)}
 
 
+class SlotOffset(dict):
+    """Decalage uv relie a sa place (PACK) ; ses copies (miroirs, deepcopy) restent reliees et sont corrigees aussi."""
+    def __deepcopy__(self, memo):
+        o = SlotOffset(self)
+        o.slot = self.slot
+        self.slot.refs.append(o)
+        return o
+
+
 def uv(pos):
-    return {"offset": {"x": pos[0], "y": pos[1]}, "mirror": {"x": False, "y": False}, "angle": 0}
+    if isinstance(pos, Slot):
+        off = SlotOffset(x=pos.x, y=pos.y)
+        off.slot = pos
+        pos.refs.append(off)
+    else:
+        off = {"x": pos[0], "y": pos[1]}
+    return {"offset": off, "mirror": {"x": False, "y": False}, "angle": 0}
 
 
 def q_axis(axis, deg):
@@ -394,8 +448,11 @@ def box(model, name, pos, size, paint, q=ID_Q, shading="flat", double=False, hid
     for i, (face, (w, h)) in enumerate(dims.items()):
         layout[face] = uv(place(face, w, h, seed + 3 * i + 1))
     s = 1.0 / D
+    st = {"x": s, "y": s, "z": s}
+    if EXACT:
+        st = {k: round(size[i] / float(px), 6) for i, (k, px) in enumerate((("x", sx), ("y", sy), ("z", sz)))}
     return {"id": model.nid(), "name": name, "position": vec(pos), "orientation": round_q(q),
-            "shape": {"type": "box", "offset": vec((0, 0, 0)), "stretch": {"x": s, "y": s, "z": s}, "settings": {"size": {"x": sx, "y": sy, "z": sz}},
+            "shape": {"type": "box", "offset": vec((0, 0, 0)), "stretch": st, "settings": {"size": {"x": sx, "y": sy, "z": sz}},
                       "textureLayout": layout, "unwrapMode": "custom", "visible": True, "doubleSided": double, "shadingMode": shading},
             "children": []}
 

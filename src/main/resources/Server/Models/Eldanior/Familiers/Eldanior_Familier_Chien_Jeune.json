@@ -1,5 +1,25 @@
 {
   "Parent": "Dog",
   "MinScale": 0.45,
-  "MaxScale": 0.45
+  "MaxScale": 0.45,
+  "AnimationSets": {
+    "Laydown": {
+      "Animations": [
+        {
+          "Animation": "NPC/Pets/Dog/Animations/Sleep.blockyanim",
+          "Looping": false,
+          "Speed": 0.5
+        }
+      ]
+    },
+    "Wake": {
+      "Animations": [
+        {
+          "Animation": "NPC/Pets/Dog/Animations/Idle.blockyanim",
+          "Looping": false,
+          "Speed": 1.0
+        }
+      ]
+    }
+  }
 }

@@ -1,5 +1,6 @@
 package com.eldanior.system.Leveling.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.Leveling.utils.StatCalculator; // <-- L'import vital pour appliquer les stats
 import com.eldanior.system.config.Player.PlayerLevelData;
@@ -33,8 +34,6 @@ public final class SetLevelCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Nom du joueur", ArgTypes.STRING);
         this.levelArg  = this.withRequiredArg("niveau", "Niveau", ArgTypes.INTEGER);
     }
-
-    protected boolean canGeneratePermission() { return false; }
 
     @Nonnull
     @Override
@@ -147,7 +146,7 @@ public final class SetLevelCommand extends AbstractAsyncCommand {
                     data.setEvolutionRerolls(0);
                     com.eldanior.system.quest.QuestManager.getPlayerQuests(targetUUID).clear();
 
-                    System.out.println("[RESET] Money=" + data.getMoney() + " QuestData='" + data.getQuestData() + "' Cooldowns='" + data.getCooldownData() + "'");
+                    EldaniorLogger.info("[RESET] Money=" + data.getMoney() + " QuestData='" + data.getQuestData() + "' Cooldowns='" + data.getCooldownData() + "'");
 
                 } else {
                     // --- GESTION DES POINTS SI ON LE MONTÉ DE NIVEAU ---
@@ -170,7 +169,7 @@ public final class SetLevelCommand extends AbstractAsyncCommand {
                 targetPlayer.sendMessage(Message.raw("Votre niveau a été changé à : " + clampedLevel + "."));
 
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("SetLevelCommand", e);
             }
         }, world);
     }

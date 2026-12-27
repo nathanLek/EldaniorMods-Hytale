@@ -63,7 +63,7 @@ public final class NuageToxique implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, center, RADIUS + 2, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || SpellFx.horizontalDistance(p, center) > RADIUS || Math.abs(p.y - center.y) > 3.5) continue;
-                    SpellFx.damage(caster, e, "Poison", DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, e, "Poison", Degats.effet(DAMAGE), null, null, cb);
                     Long until = tintedUntil.get(e);
                     if (until == null || until - now < HIT_EVERY_MS * 2) {      // renouvelee avant expiration : pas de clignotement
                         EffectsManager.applyCustomEffect(e, TOXIC, TINT_MS / 1000f, OverlapBehavior.OVERWRITE, cb);

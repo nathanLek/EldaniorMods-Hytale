@@ -31,6 +31,12 @@ public final class WorldBlockUtil {
         return BlockType.getAssetMap().getAsset(blockId);
     }
 
+    /** Identifiant reseau (index d'asset) du bloc, -1 si la section n'est pas chargee. */
+    public static int getBlockId(World world, int x, int y, int z) {
+        BlockSection blockSection = section(world, x, y, z);
+        return blockSection != null ? blockSection.get(x, y, z) : -1;
+    }
+
     /** Index de rotation du bloc (0 = aucune), -1 si la section n'est pas chargee. */
     public static int getRotationIndex(World world, int x, int y, int z) {
         BlockSection blockSection = section(world, x, y, z);

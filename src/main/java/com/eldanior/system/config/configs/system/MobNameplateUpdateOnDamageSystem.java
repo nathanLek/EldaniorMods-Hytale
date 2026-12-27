@@ -6,7 +6,6 @@ import com.eldanior.system.config.configs.Mobs.IMobConfig;
 import com.eldanior.system.config.configs.Mobs.MobLevelData;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
@@ -43,7 +42,7 @@ public class MobNameplateUpdateOnDamageSystem extends DamageEventSystem {
         // 2026-12-06 : plus de « Lv.X » au-dessus des monstres (niveau dans le cadre de la cible du HUD) ; PNJ a titre : nom seul.
         IMobConfig mobXPData = MobXP.getMobDataForId(npc.getNPCTypeId());
         if (mobXPData.getCustomTitle() != null) {
-            commandBuffer.putComponent(targetRef, Nameplate.getComponentType(), new Nameplate(mobXPData.getCustomTitle()));
+            com.eldanior.system.util.Plates.set(store, commandBuffer, targetRef, mobXPData.getCustomTitle());
             return;
         }
         MobLevelData mobData = store.getComponent(targetRef, EldaniorSystem.get().getMobLevelDataType());

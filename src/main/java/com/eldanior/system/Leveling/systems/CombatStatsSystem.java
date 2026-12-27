@@ -7,17 +7,14 @@ import com.eldanior.system.classes.models.ClassModel;
 import com.eldanior.system.config.configs.Mobs.MobLevelData;
 import com.eldanior.system.config.configs.StatConfig;
 import com.eldanior.system.skills.skillsInteraction.PassiveSkill;
-import com.eldanior.system.titles.TitleManager;
-import com.eldanior.system.titles.models.TitleEffect;
-import com.eldanior.system.titles.models.TitleModel;
-import com.eldanior.system.titles.nobility.systems.DignityAuraSystem;
+import com.eldanior.system.titles.Counters;
+import com.eldanior.system.titles.TitleBonuses;
 import com.eldanior.system.config.EldaniorLogger;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -186,7 +183,9 @@ public class CombatStatsSystem extends DamageEventSystem {
         ClassModel attackerClass = ClassManager.get(attackerData.getPlayerClassId());
 
         // Force : +0,5 % de degats par point (2026-11-25 ; avant, +0,5 degat fixe par point plafonne a +50 des le niveau ~35)
-        float strengthPct = StatConfig.STRENGTH_DAMAGE.getFinalValue(attackerData, attackerClass);
+        // Runes de magie : l'Intelligence remplace la Force (2026-12-21, docs/plan-degats-rarete.md)
+        StatConfig powerStat = com.eldanior.system.skills.runes.spells.Degats.isMagic(damage) ? StatConfig.INTELLIGENCE_DAMAGE : StatConfig.STRENGTH_DAMAGE;
+        float strengthPct = powerStat.getFinalValue(attackerData, attackerClass);
         float currentDamage = damage.getAmount() * (1f + strengthPct / 100f);
 
         currentDamage = com.eldanior.system.skills.runes.spells.ArtefactWeapons.modifyDamage(currentDamage, attackerRef, victimRef, store);  // Excalibur, Gram, Roi Dechu, Ryukiri
@@ -257,29 +256,19 @@ public class CombatStatsSystem extends DamageEventSystem {
             commandBuffer.putComponent(attackerRef, EldaniorSystem.get().getPlayerLevelDataType(), attackerData);
         }
 
-        // --- TITLE EFFECTS (bonus degats vs mob type) — cumul de TOUS les titres debloqués ---
+        // --- TITRE EQUIPE (refonte du 2026-12-20, seul le titre equipe compte) : contre ce monstre, contre les joueurs, a mains nues
         if (!damage.isCancelled()) {
-            String victimMobType = null;
-            if (victimRef != null) {
-                NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
-                if (npc != null) {
-                    victimMobType = npc.getNPCTypeId().toLowerCase();
-                }
+            float pct = 0f;
+            NPCComponent victimNpc = victimRef != null ? store.getComponent(victimRef, NPCComponent.getComponentType()) : null;
+            if (victimNpc != null) pct += (float) TitleBonuses.vsMob(attackerData, "DMG_MOB", victimNpc.getNPCTypeId());
+            else if (victimRef != null && store.getComponent(victimRef, Player.getComponentType()) != null)
+                pct += (float) TitleBonuses.pct(attackerData, "DMG_PVP");
+            var hand = com.eldanior.system.util.Inv.of(attackerRef, store).getItemInHand();
+            if (hand == null || hand.isEmpty()) {                                    // coup a mains nues (titres d'arts martiaux)
+                pct += (float) TitleBonuses.pct(attackerData, "UNARMED");
+                Counters.add(attackerData, "mains_nues", 1);
             }
-
-            for (String titleId : attackerData.getUnlockedTitles()) {
-                TitleModel title = TitleManager.get(titleId);
-                if (title != null && !title.getEffects().isEmpty()) {
-                    for (TitleEffect effect : title.getEffects()) {
-                        if (effect.type() == TitleEffect.TitleEffectType.DAMAGE_BONUS_VS_MOB) {
-                            String target = effect.target();
-                            if ("all".equals(target) || (victimMobType != null && victimMobType.contains(target))) {
-                                damage.setAmount(damage.getAmount() * (1.0f + (float) effect.value()));
-                            }
-                        }
-                    }
-                }
-            }
+            if (pct != 0f) damage.setAmount(damage.getAmount() * (1f + pct / 100f));
         }
 
         // Bonus de degats de l'aura retire — l'aura ralentit/paralyse les mobs via DignityAuraSystem
@@ -350,29 +339,13 @@ public class CombatStatsSystem extends DamageEventSystem {
             commandBuffer.putComponent(victimRef, EldaniorSystem.get().getPlayerLevelDataType(), victimData);
         }
 
-        // --- TITLE EFFECTS (reduction degats from mob type) — cumul de TOUS les titres debloqués ---
-        if (!damage.isCancelled()) {
-            String attackerMobType = null;
-            if (attackerRef != null) {
-                NPCComponent npc = store.getComponent(attackerRef, NPCComponent.getComponentType());
-                if (npc != null) {
-                    attackerMobType = npc.getNPCTypeId().toLowerCase();
-                }
-            }
-
-            for (String titleId : victimData.getUnlockedTitles()) {
-                TitleModel title = TitleManager.get(titleId);
-                if (title != null && !title.getEffects().isEmpty()) {
-                    for (TitleEffect effect : title.getEffects()) {
-                        if (effect.type() == TitleEffect.TitleEffectType.DAMAGE_REDUCTION_FROM_MOB) {
-                            String target = effect.target();
-                            if ("all".equals(target) || (attackerMobType != null && attackerMobType.contains(target))) {
-                                damage.setAmount(damage.getAmount() * (1.0f - (float) effect.value()));
-                            }
-                        }
-                    }
-                }
-            }
+        // --- TITRE EQUIPE (refonte du 2026-12-20) : degats recus de ce monstre ou des joueurs en moins
+        if (!damage.isCancelled() && attackerRef != null && attackerRef.isValid()) {
+            float red = 0f;
+            NPCComponent attackerNpc = store.getComponent(attackerRef, NPCComponent.getComponentType());
+            if (attackerNpc != null) red = (float) TitleBonuses.vsMob(victimData, "RED_MOB", attackerNpc.getNPCTypeId());
+            else if (store.getComponent(attackerRef, Player.getComponentType()) != null) red = (float) TitleBonuses.pct(victimData, "RED_PVP");
+            if (red > 0f) damage.setAmount(damage.getAmount() * (1f - Math.min(0.9f, red / 100f)));
         }
 
         // Effets de statut : Fragilite, Armure Brisee, Expose, vulnerabilites elementaires (2026-11-29)

@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Sacrifice",
+  "spell": "Sacrifice",
+  "javaClass": "Sacrifice",
+  "page": "rune_page_sacrifice",
+  "name": "Rune du Sacrifice",
+  "type": "Lumiere",
+  "rarity": "Epic",
+  "emblem": "Sacrifice",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "vous perdez 20 % de vos PV : allies a 15 blocs +25 % de PV ; 10 s : la moitie des degats que vous subissez soigne vos allies a 10 blocs.",
+  "description": "Rune épique de lumière (Mage, Dragon), rune du Martyr. Vous offrez votre sang : vous perdez 20 % de vos PV actuels, et vos alliés à 15 blocs regagnent 25 % des leurs ; pendant 10 s, la moitié des dégâts que vous subissez est rendue en soins à vos alliés à 10 blocs.",
+  "pageDescription": "Une page percée d'une épine, une goutte séchée autour. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Heal",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "allie",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "martyr"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

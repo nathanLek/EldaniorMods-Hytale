@@ -443,7 +443,7 @@ def family_door(fid, name, color):
         "BlockType": {"BlockParticleSetId": "Stone", "CustomModel": MODEL, "CustomModelTexture": [{"Texture": "Blocks/Eldanior/Porte_Tresor_%s_Texture.png" % fid}],
                       "DrawType": "Model", "Opacity": "Transparent", "HitboxType": HITBOX, "Material": "Solid", "State": {"Definitions": door_states()}, "VariantRotation": "NESW",
                       "ParticleColor": "#%02x%02x%02x" % color, "BlockSoundSetId": "Stone", "PhysicalMaterialId": "Stone", "SoundOcclusionOpacity": 2.0,
-                      "InteractionHint": "server.interactionHints.openDoor", "IsDoor": True, "Interactions": {"Use": "Door"}},
+                      "InteractionHint": "server.interactionHints.eldanior_ouvrir_porte", "IsDoor": True, "Interactions": {"Use": "Door"}},
         "Scale": 0.2,
         "MaxStack": 1,
         "Quality": "Legendary",

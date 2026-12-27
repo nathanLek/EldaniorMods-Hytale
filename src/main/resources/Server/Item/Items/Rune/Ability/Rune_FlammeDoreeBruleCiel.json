@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune de la Flamme Dorée Brûle-Ciel",
+    "Description": "Technique de Ki unique. Vous aspirez le Ki d'or, puis soufflez un torrent de flammes d'or dont le front avance jusqu'à 12 blocs ; le cône (60°) suit votre regard pendant 2 s. Six vagues : chaque ennemi pris dedans subit 70 dégâts de feu et brûle 4 s. L'herbe calcinée et les plantes brûlées reprennent leur place après 30 s. Coût : 600 mana. Recharge : 180 s."
+  },
+  "Icon": "Icons/ItemsGenerated/Rune_FlammeDoreeBruleCiel.png",
+  "Quality": "Unique",
+  "ItemLevel": 75,
+  "Categories": [
+    "Items.Ingredients",
+    "Eldanior_Empire_Luo.Runes"
+  ],
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_FlammeDoreeBruleCiel.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 180,
+    "Cost": 600,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Physical",
+      "Melee",
+      "Damage",
+      "Aoe",
+      "Channel",
+      "Elemental"
+    ],
+    "Cast": "Root_Ability_FlammeDoreeBruleCiel"
+  }
+}

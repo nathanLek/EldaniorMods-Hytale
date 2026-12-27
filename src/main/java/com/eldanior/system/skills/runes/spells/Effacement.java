@@ -77,7 +77,7 @@ public final class Effacement implements RuneSpell {
         float amount = clamp(max * PERCENT);
         boolean erased = fraction - amount / max <= ERASE_BELOW;
         if (erased) amount = clamp(amount + max * Math.max(0f, fraction - amount / max));
-        SpellFx.damage(caster, e, "Elemental", amount, null, erased ? "Impact_Strong" : "Impact_Light", cb);
+        SpellFx.damage(caster, e, "Elemental", Degats.effet(amount), null, erased ? "Impact_Strong" : "Impact_Light", cb);
         SpellFx.fx(FX_HIT, new Vector3d(p).add(0, 0.5, 0), 1.0f, store, cb);
         if (erased) {
             SpellFx.fx(FX_ERASE, new Vector3d(p).add(0, 1, 0), 0.8f, store, cb);

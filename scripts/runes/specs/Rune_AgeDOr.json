@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_AgeDOr",
+  "spell": "AgeDOr",
+  "javaClass": "AgeDOr",
+  "page": "rune_page_age_d_or",
+  "name": "Rune de l'Âge d'Or",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "AgeOr",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "20 s autour de vous (15 blocs) : allies +25 % de degats, +20 % de resistance, +2 % de PV/s ; toutes les 2 s, onde d'or : 120 a 8 blocs.",
+  "description": "Rune légendaire de lumière (Marchand, Dragon), rune de l'Avatar de la Prospérité. Un âge d'or s'ouvre autour de vous pendant 20 s : vos alliés à 15 blocs (vous compris) gagnent 25 % de dégâts, 20 % de résistance et 2 % de PV par seconde ; toutes les 2 s, une onde d'or part de vous : 120 dégâts aux ennemis à 8 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une pièce frappée d'un soleil, cousue au centre du livre. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Damage",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "prosperity_avatar"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

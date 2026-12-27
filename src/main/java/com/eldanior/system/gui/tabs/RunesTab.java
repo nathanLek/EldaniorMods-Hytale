@@ -10,7 +10,6 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
-import com.hypixel.hytale.server.core.ui.ItemGridSlot;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
@@ -42,16 +41,6 @@ public final class RunesTab {
 
     /** Joueur -> [grille du dernier depot ("slot"/"bag"), heure] : le client envoie un clic juste apres chaque depot. */
     private static final Map<PlayerRef, Object[]> LAST_DROP = Collections.synchronizedMap(new WeakHashMap<>());
-
-    private static int count(ItemContainer c) {
-        if (c == null) return 0;
-        int n = 0;
-        for (short s = 0; s < c.getCapacity(); s++) {
-            ItemStack st = c.getItemStack(s);
-            if (!ItemStack.isEmpty(st) && RuneManager.isRune(st)) n++;
-        }
-        return n;
-    }
 
     // ===================================== gestes =====================================
 

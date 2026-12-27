@@ -109,7 +109,7 @@ public final class ChainesNoires implements RuneSpell {
             for (Ref<EntityStore> e : alive) {
                 if (e.equals(hit)) continue;
                 RuneSpellRuntime.markEcho(e, part);
-                SpellFx.damage(caster, e, "Elemental", part, null, null, cb);
+                SpellFx.damage(caster, e, "Elemental", Degats.zone(part), null, null, cb);
             }
         }
 

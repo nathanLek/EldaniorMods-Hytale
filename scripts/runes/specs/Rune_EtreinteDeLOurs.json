@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_EtreinteDeLOurs",
+  "spell": "EtreinteDeLOurs",
+  "javaClass": "EtreinteDeLOurs",
+  "page": "rune_page_etreinte_de_l_ours",
+  "name": "Rune de l'Étreinte de l'Ours",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "EtreinteOurs",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque un grizzly (400 PV) pres de l'ennemi vise (20 blocs) pour 10 s : il s'abat (150 a 4 blocs, etourdis 1,5 s) puis frappe 35 chaque seconde.",
+  "description": "Rune rare de combat (Marchand, Dragon), rune du Dresseur d'Ours. Votre grizzly (400 PV) s'abat près de l'ennemi visé (20 blocs) pour 10 s : 150 dégâts aux ennemis à 4 blocs, étourdis 1,5 s ; il se bat ensuite et frappe chaque seconde (35 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Une empreinte de patte d'ours, plus large que la page. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Mace_T1_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Mace",
+    "charging": "SwingDownCharging",
+    "release": "SwingDownCharged",
+    "chargeTime": 0.4,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "dresseur_d_ours"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 2,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

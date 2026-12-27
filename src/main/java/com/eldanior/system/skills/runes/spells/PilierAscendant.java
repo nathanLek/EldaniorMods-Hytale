@@ -48,7 +48,7 @@ public final class PilierAscendant implements RuneSpell {
         SpellFx.fx(FX_DUST, pos, 1.5f, store, cb);
         SpellFx.sound(SFX_RISE, pos, cb);
         long now = System.currentTimeMillis();
-        return new Pillar(world, bx, by, bz, riders, TerrainRestore.open(world, now + SAFETY_RESTORE_MS), now);
+        return new Pillar(world, bx, by, bz, riders, TerrainRestore.open(world, now + SAFETY_RESTORE_MS));
     }
 
     private static final class Pillar implements Instance {
@@ -56,13 +56,12 @@ public final class PilierAscendant implements RuneSpell {
         final int bx, by, bz;
         final List<Ref<EntityStore>> riders;
         final TerrainRestore.Restore batch;
-        final long startAt;
         int raised = 0, pendingLayer = -1;                                       // couches deja montees / a poser au tick suivant
         boolean blocked;
         long topAt, lastLayer;
 
-        Pillar(World world, int bx, int by, int bz, List<Ref<EntityStore>> riders, TerrainRestore.Restore batch, long startAt) {
-            this.world = world; this.bx = bx; this.by = by; this.bz = bz; this.riders = riders; this.batch = batch; this.startAt = startAt;
+        Pillar(World world, int bx, int by, int bz, List<Ref<EntityStore>> riders, TerrainRestore.Restore batch) {
+            this.world = world; this.bx = bx; this.by = by; this.bz = bz; this.riders = riders; this.batch = batch;
         }
 
         @Override

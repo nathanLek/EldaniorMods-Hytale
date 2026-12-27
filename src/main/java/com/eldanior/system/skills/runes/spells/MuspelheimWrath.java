@@ -248,7 +248,7 @@ public final class MuspelheimWrath {
         UUID uuid = getUuid(caster, store);
         if (uuid == null) return;
         long now = System.currentTimeMillis();
-        activeRains.computeIfAbsent(uuid, k -> new java.util.concurrent.CopyOnWriteArrayList<>())
+        activeRains.computeIfAbsent(uuid, _ -> new java.util.concurrent.CopyOnWriteArrayList<>())
                 .add(new Rain(now + (long) (LEVITATE_AT * 1000), now + (long) (SEED_AT * 1000), now + (long) (RELEASE_AT * 1000)));
     }
 
@@ -388,7 +388,7 @@ public final class MuspelheimWrath {
             rain.lastBurnPulse = now;
             for (Burning b : rain.burning) {
                 for (Ref<EntityStore> target : SpellFx.enemiesAround(caster, b.pos(), BURNING_RADIUS, store)) {
-                    SpellFx.damage(caster, target, "Fire", BURNING_DAMAGE, null, null, cb);
+                    SpellFx.damage(caster, target, "Fire", Degats.effet(BURNING_DAMAGE), null, null, cb);
                     SpellFx.effect(target, BURNING_EFFECT, cb);
                 }
             }

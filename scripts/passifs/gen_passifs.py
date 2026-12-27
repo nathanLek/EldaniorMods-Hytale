@@ -3,8 +3,8 @@
 
 Produit :
   - PassiveSkill.java          (les series a rangs + Anges + Peches)
-  - PassiveMigration.java      (ancien identifiant -> serie et rang, anciens passifs supprimes)
-  - SkillManager.java          (pages de competence -> serie et rang ; parchemins de metier)
+  - eldanior/passifs_migration.json (ancien identifiant -> serie et rang, anciens passifs supprimes ; PassiveMigration.java)
+  - eldanior/pages_competences.json (pages de competence -> serie et rang ; parchemins de metier ; SkillManager.java)
   - Metier.java                (metiers, sortis des passifs)
   - classes : PassiveSkill.X -> PassiveSkill.SERIE.r(rang)
   - pages : nom et description en jeu, pages en double cachees du mode creatif, retirees du butin et des prix
@@ -253,52 +253,13 @@ public enum PassiveSkill {{
     /** Le passif de cet identifiant, ou null (sans exception). */
     public static PassiveSkill fromName(String name) {{ return name == null ? null : LOOKUP.get(name.toUpperCase()); }}
 
-    public static boolean isDivineSkill(String id) {{ PassiveSkill p = fromName(id); return p != null && p.isDivine(); }}
-    public static boolean isPecheSkill(String id) {{ PassiveSkill p = fromName(id); return p != null && p.isPeche(); }}
-    public static boolean isAngeSkill(String id) {{ PassiveSkill p = fromName(id); return p != null && p.isAnge(); }}
 }}
 '''
 
-# ------------------------------------------------------------------------------------------------ PassiveMigration.java
-mig_lines = []
-for oid, (sid, r) in sorted(mapping.items()):
-    mig_lines.append(f'        m("{oid}", "{sid}", {r});')
-sup = ", ".join(f'"{x}"' for x in sorted(SUPPRIMES))
-MIG = f'''package com.eldanior.system.skills.skillsInteraction;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
-
-/**
- * Anciens identifiants de passifs (avant la refonte du 2026-11-24) -> serie et rang. Sert a convertir les sauvegardes :
- * « FURY_STRIKE » devient « INSTINCTIVE_STRIKE » au rang 3.
- *
- * FICHIER GENERE par scripts/passifs/gen_passifs.py : ne pas modifier a la main.
- */
-public final class PassiveMigration {{
-
-    private PassiveMigration() {{}}
-
-    /** Serie et rang d'un ancien passif. */
-    public record Target(String skillId, int rank) {{}}
-
-    private static final Map<String, Target> MAP = new HashMap<>();
-    /** Anciens passifs supprimes (ne faisaient rien, faux actifs, divins isoles, aura de dignite). */
-    public static final Set<String> REMOVED = Set.of({sup});
-
-    private static void m(String oldId, String skillId, int rank) {{ MAP.put(oldId, new Target(skillId, rank)); }}
-
-    static {{
-{chr(10).join(mig_lines)}
-    }}
-
-    /** Destination d'un ancien identifiant (null s'il n'en a pas : identifiant actuel, metier, ou inconnu). */
-    public static Target of(String oldId) {{ return oldId == null ? null : MAP.get(oldId.toUpperCase()); }}
-
-    public static boolean isRemoved(String id) {{ return id != null && REMOVED.contains(id.toUpperCase()); }}
-}}
-'''
+# ------------------------------------------------------------------------------------------------ passifs_migration.json
+# Lu par PassiveMigration.java (2026-12-23 : JSON au lieu d'un fichier Java genere). Une entree par ligne.
+MIG = ('{"genere_par":"scripts/passifs/gen_passifs.py",\n"supprimes":' + json.dumps(sorted(SUPPRIMES)) + ',\n"anciens":{\n'
+       + ",\n".join(f'"{oid}":["{sid}",{r}]' for oid, (sid, r) in sorted(mapping.items())) + "\n}}\n")
 
 # ------------------------------------------------------------------------------------------------ pages
 page_map = {}      # item -> (sid, rang) ou ("METIER", id) ou ("PERDU", None)
@@ -347,81 +308,24 @@ if still_lost:
 missing_canon = [(s.id, r) for s in SERIES for r in ranks_of(s) if (s.id, r) not in seen_canon]
 assert not missing_canon, f"rangs sans page : {missing_canon}"
 
+# pages_competences.json, lu par SkillManager.java (2026-12-23 : JSON au lieu d'un fichier Java genere)
 reg = []
+lost = []
 for item, (a, b, classes) in page_map.items():
     if a == "METIER":
         continue  # les anciennes pages de metier sont lues comme les parchemins de metier (plus bas)
     if a == "PERDU":
-        reg.append(f'        lost("{item}");')
+        lost.append(item)
     else:
-        reg.append(f'        page("{item}", "{a}", {b}, {jstr(classes)}, {"true" if item in visible else "false"});')
+        reg.append(json.dumps([item, a, b, classes, item in visible], ensure_ascii=False, separators=(",", ":")))
 met_reg = []
 old_metier_pages = {oid: item for item, (a, oid, _c) in page_map.items() if a == "METIER"}
 for mid, nom, etabli, q, obj in METIERS:
-    met_reg.append(f'        metier("{obj}", "{mid}");')
+    met_reg.append(f'"{obj}":"{mid}"')
     if mid in old_metier_pages:
-        met_reg.append(f'        metier("{old_metier_pages[mid]}", "{mid}");')
-
-SM = f'''package com.eldanior.system.skills;
-
-import java.util.*;
-
-/**
- * Pages de competence -> passif et rang ; parchemins de Metier -> metier.
- *
- * FICHIER GENERE par scripts/passifs/gen_passifs.py (refonte des passifs du 2026-11-24) : ne pas modifier a la main.
- * Les anciennes pages d'un meme rang (series fusionnees) et les pages Divines des series restent lisibles, mais ne
- * sont plus dans le butin ni dans le mode creatif.
- */
-public final class SkillManager {{
-
-    private SkillManager() {{}}
-
-    /** Une page : le passif qu'elle apprend, son rang, les classes qui peuvent la lire ("all" = toutes), et si c'est la page
-     *  de reference de ce rang (dans le butin et le mode creatif). */
-    public record Page(String itemId, String skillId, int rank, String requiredClass, boolean main) {{}}
-
-    private static final Map<String, Page> PAGES = new HashMap<>();
-    private static final Map<String, String> METIERS = new HashMap<>();
-    private static final Set<String> LOST = new HashSet<>();
-
-    public static void init() {{
-        if (!PAGES.isEmpty()) return;
-{chr(10).join(reg)}
-{chr(10).join(met_reg)}
-    }}
-
-    private static void page(String item, String skillId, int rank, String classes, boolean main) {{
-        PAGES.put(item, new Page(item, skillId, rank, classes, main));
-    }}
-
-    private static void metier(String item, String metierId) {{ METIERS.put(item, metierId); }}
-
-    private static void lost(String item) {{ LOST.add(item); }}
-
-    public static Optional<Page> getPage(String itemId) {{ return Optional.ofNullable(PAGES.get(itemId)); }}
-
-    /** Metier appris par ce parchemin (ou ancienne page de metier). */
-    public static Optional<String> getMetier(String itemId) {{ return Optional.ofNullable(METIERS.get(itemId)); }}
-
-    /** Page d'un passif supprime le 2026-11-24 : elle ne s'apprend plus. */
-    public static boolean isLost(String itemId) {{ return LOST.contains(itemId); }}
-
-    public static Collection<Page> getAllPages() {{ return Collections.unmodifiableCollection(PAGES.values()); }}
-
-    /** Page de reference d'un passif a un rang (null s'il n'y en a pas). */
-    public static String pageFor(String skillId, int rank) {{
-        for (Page p : PAGES.values()) if (p.main() && p.skillId().equals(skillId) && p.rank() == rank) return p.itemId();
-        return null;
-    }}
-
-    /** Parchemin d'un metier. */
-    public static String scrollFor(String metierId) {{
-        com.eldanior.system.skills.skillsInteraction.Metier m = com.eldanior.system.skills.skillsInteraction.Metier.fromName(metierId);
-        return m != null ? m.getScrollItem() : null;
-    }}
-}}
-'''
+        met_reg.append(f'"{old_metier_pages[mid]}":"{mid}"')
+SM = ('{"genere_par":"scripts/passifs/gen_passifs.py",\n"pages":[\n' + ",\n".join(reg) + '\n],\n"perdues":'
+      + json.dumps(lost) + ',\n"metiers":{\n' + ",\n".join(met_reg) + "\n}}\n")
 
 # ------------------------------------------------------------------------------------------------ Metier.java
 met_enum = ",\n".join(
@@ -476,8 +380,8 @@ def write(path, text):
 
 
 write("src/main/java/com/eldanior/system/skills/skillsInteraction/PassiveSkill.java", ENUM)
-write("src/main/java/com/eldanior/system/skills/skillsInteraction/PassiveMigration.java", MIG)
-write("src/main/java/com/eldanior/system/skills/SkillManager.java", SM)
+write("src/main/resources/eldanior/passifs_migration.json", MIG)
+write("src/main/resources/eldanior/pages_competences.json", SM)
 write("src/main/java/com/eldanior/system/skills/skillsInteraction/Metier.java", METIER)
 
 # ------------------------------------------------------------------------------------------------ classes
@@ -651,7 +555,7 @@ if not CHECK and out != open(LANG).read():
     print("traductions ecrites")
 
 # ------------------------------------------------------------------------------------------------ butin
-LOOT = os.path.join(J, "config/configs/LootTableConfig.java")
+LOOT = os.path.join(RES, "eldanior", "tables_butin.txt")   # 2026-12-23 : tables sorties de LootTableConfig.java
 loot = open(LOOT).read()
 met_item = {old_metier_pages[mid]: obj for mid, nom, e, q, obj in METIERS if mid in old_metier_pages}
 removed_loot = 0

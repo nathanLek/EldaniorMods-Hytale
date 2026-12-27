@@ -94,7 +94,7 @@ public class NotifHud extends CustomUIHud {
         if (pr == null || message == null || message.isBlank()) return;
         Kind kind = Kind.of(style);
         String[] tb = split(strip(message), kind);
-        ConcurrentLinkedDeque<Toast> q = PENDING.computeIfAbsent(pr.getUuid(), k -> new ConcurrentLinkedDeque<>());
+        ConcurrentLinkedDeque<Toast> q = PENDING.computeIfAbsent(pr.getUuid(), _ -> new ConcurrentLinkedDeque<>());
         q.addLast(new Toast(tb[0], tb[1], kind, System.currentTimeMillis()));
         while (q.size() > PENDING_CAP) q.pollFirst();
     }
@@ -191,13 +191,12 @@ public class NotifHud extends CustomUIHud {
 
     /** Pose le HUD des notifications sur chaque joueur et le tient a jour (~0,2 s). */
     public static class UpdateSystem extends EntityTickingSystem<EntityStore> {
-        private int tick;
+        private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(6);   // par joueur (2026-12-15)
 
         @Override
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
-            if (index == 0) tick++;
-            if (tick % 6 != 0) return;
+            if (!gate.due(chunk.getReferenceTo(index))) return;
             try {
                 Ref<EntityStore> ref = chunk.getReferenceTo(index);
                 if (!ref.isValid()) return;

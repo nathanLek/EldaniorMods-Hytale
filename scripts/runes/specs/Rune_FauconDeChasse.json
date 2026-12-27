@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FauconDeChasse",
+  "spell": "FauconDeChasse",
+  "javaClass": "FauconDeChasse",
+  "page": "rune_page_faucon_de_chasse",
+  "name": "Rune du Faucon de Chasse",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "FauconChasse",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "un faucon plonge trois fois sur l'ennemi vise (30 blocs) : 60 par piqué, +15 % de degats subis 5 s.",
+  "description": "Rune rare de combat (Archer, Dragon), rune du Maître de la Chasse. Votre faucon plonge trois fois sur l'ennemi visé (30 blocs) en 3 s : 60 dégâts par piqué, et la proie subit 15 % de dégâts en plus pendant 5 s.",
+  "pageDescription": "Une plume de faucon et un sifflet dessinés côte à côte. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "maitre_chasse"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

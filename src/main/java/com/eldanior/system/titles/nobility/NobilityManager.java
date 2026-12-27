@@ -1,6 +1,6 @@
 package com.eldanior.system.titles.nobility;
 
-
+import com.eldanior.system.config.EldaniorLogger;
 import java.util.*;
 
 public class NobilityManager {
@@ -27,7 +27,7 @@ public class NobilityManager {
         for (NobilityRank rank : NobilityRank.values()) {
             kingdomCounts.put(rank, 0);
         }
-        System.out.println("[Eldanior] Systeme de Noblesse initialise.");
+        EldaniorLogger.info("Systeme de Noblesse initialise.");
     }
 
     // ==================== ROI ====================
@@ -140,11 +140,6 @@ public class NobilityManager {
         return base + (luoMarquis ? LUO_BONUS.getOrDefault(target, 0) : 0);
     }
 
-    /** Titres de ce rang que ce noble peut encore conferer avec son rang actuel. */
-    public static int remaining(UUID granter, NobilityRank granterRank, NobilityRank target) {
-        return remaining(granter, granterRank, target, false);
-    }
-
     public static int remaining(UUID granter, NobilityRank granterRank, NobilityRank target, boolean luoMarquis) {
         if (granter == null) return 0;
         return Math.max(0, quota(granterRank, target, luoMarquis) - given(granter, target));
@@ -152,8 +147,8 @@ public class NobilityManager {
 
     public static void recordGrant(UUID granter, NobilityRank target) {
         if (granter == null || target == null) return;
-        grants.computeIfAbsent(granter, k -> new java.util.concurrent.ConcurrentHashMap<>()).merge(target, 1, Integer::sum);
-        grantLog.computeIfAbsent(granter, k -> new java.util.concurrent.CopyOnWriteArrayList<>())
+        grants.computeIfAbsent(granter, _ -> new java.util.concurrent.ConcurrentHashMap<>()).merge(target, 1, Integer::sum);
+        grantLog.computeIfAbsent(granter, _ -> new java.util.concurrent.CopyOnWriteArrayList<>())
                 .add(0, new long[]{System.currentTimeMillis(), target.ordinal()});
         if (target != null && granter.equals(currentKingUUID)) kingdomCounts.merge(target, 1, Integer::sum);
     }
@@ -177,7 +172,7 @@ public class NobilityManager {
     }
 
     public static void addKnight(UUID lordUUID, UUID knightUUID) {
-        knightsOf.computeIfAbsent(lordUUID, k -> new ArrayList<>()).add(knightUUID);
+        knightsOf.computeIfAbsent(lordUUID, _ -> new ArrayList<>()).add(knightUUID);
         lordOf.put(knightUUID, lordUUID);
     }
 
@@ -264,7 +259,7 @@ public class NobilityManager {
                     UUID knightUUID = UUID.fromString(knightStr);
                     UUID lordUUID = UUID.fromString(lordStr);
                     lordOf.put(knightUUID, lordUUID);
-                    knightsOf.computeIfAbsent(lordUUID, k -> new ArrayList<>()).add(knightUUID);
+                    knightsOf.computeIfAbsent(lordUUID, _ -> new ArrayList<>()).add(knightUUID);
                 } catch (Exception e) { /* skip invalid */ }
             }
         }
@@ -288,12 +283,12 @@ public class NobilityManager {
                 if (k.startsWith("nobility.grant.")) {
                     String[] p = k.substring("nobility.grant.".length()).split("\\.");
                     NobilityRank r = NobilityRank.fromString(p[1]);
-                    if (r != null) grants.computeIfAbsent(UUID.fromString(p[0]), x -> new java.util.concurrent.ConcurrentHashMap<>())
+                    if (r != null) grants.computeIfAbsent(UUID.fromString(p[0]), _ -> new java.util.concurrent.ConcurrentHashMap<>())
                             .put(r, Integer.parseInt(props.getProperty(k)));
                 } else if (k.startsWith("nobility.grantlog.")) {
                     String[] p = k.substring("nobility.grantlog.".length()).split("\\.");
                     String[] v = props.getProperty(k).split("\\|");
-                    logs.computeIfAbsent(UUID.fromString(p[0]), x -> new java.util.TreeMap<>())
+                    logs.computeIfAbsent(UUID.fromString(p[0]), _ -> new java.util.TreeMap<>())
                             .put(Integer.parseInt(p[1]), new long[]{Long.parseLong(v[0]), Long.parseLong(v[1])});
                 }
             } catch (Exception e) { /* skip */ }

@@ -1,5 +1,6 @@
 package com.eldanior.system.territory;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.PersistenceUtils;
 import com.eldanior.system.titles.nobility.family.FamilyManager;
 import com.eldanior.system.titles.nobility.family.NobleFamilyModel;
@@ -43,7 +44,7 @@ public class ParcelManager {
             rooms = true;
         }
         if (rooms) save();
-        System.out.println("[Eldanior] ParcelManager: " + parcels.size() + " parcelles chargees.");
+        EldaniorLogger.info("ParcelManager: " + parcels.size() + " parcelles chargees.");
     }
 
     // ==================== PENDING EARNINGS (ventes offline) ====================
@@ -64,13 +65,13 @@ public class ParcelManager {
     // ==================== SELECTION (pos1/pos2) ====================
 
     public static void setPos1(UUID playerUUID, int x, int y, int z) {
-        int[] sel = playerSelections.computeIfAbsent(playerUUID, k -> new int[6]);
+        int[] sel = playerSelections.computeIfAbsent(playerUUID, _ -> new int[6]);
         sel[0] = x; sel[1] = y; sel[2] = z;
         pos1Set.add(playerUUID);
     }
 
     public static void setPos2(UUID playerUUID, int x, int y, int z) {
-        int[] sel = playerSelections.computeIfAbsent(playerUUID, k -> new int[6]);
+        int[] sel = playerSelections.computeIfAbsent(playerUUID, _ -> new int[6]);
         sel[3] = x; sel[4] = y; sel[5] = z;
         pos2Set.add(playerUUID);
     }
@@ -157,12 +158,12 @@ public class ParcelManager {
         if (parentId != null && !parentId.isEmpty()) {
             ParcelData parent = parcels.get(parentId);
             if (parent == null) {
-                System.err.println("[Eldanior] Parent inexistant: " + parentId);
+                EldaniorLogger.error("Parent inexistant: " + parentId);
                 return null;
             }
             java.util.Set<ParcelType> allowed = VALID_CHILDREN.getOrDefault(parent.getType(), java.util.Set.of());
             if (!allowed.contains(type)) {
-                System.err.println("[Eldanior] " + type + " ne peut pas etre enfant de " + parent.getType());
+                EldaniorLogger.error("" + type + " ne peut pas etre enfant de " + parent.getType());
                 return null;
             }
         }
@@ -201,12 +202,12 @@ public class ParcelManager {
                     && newParent.contains(p.getMaxX(), p.getMaxY(), p.getMaxZ())) {
                 p.setParentId(newParent.getId());
                 adopted++;
-                System.out.println("[Eldanior] [Parcel] " + p.getName() + " (" + p.getType() +
+                EldaniorLogger.info("[Parcel] " + p.getName() + " (" + p.getType() +
                         ") adopte par " + newParent.getName() + " (" + newParent.getType() + ")");
             }
         }
         if (adopted > 0) {
-            System.out.println("[Eldanior] [Parcel] " + adopted + " parcelles orphelines adoptees par " + newParent.getName());
+            EldaniorLogger.info("[Parcel] " + adopted + " parcelles orphelines adoptees par " + newParent.getName());
         }
     }
 
@@ -261,17 +262,17 @@ public class ParcelManager {
                                     com.eldanior.system.titles.nobility.family.FamilyManager.get(bestParent.getFamilyId());
                             if (fam != null) p.setOwnerName("Famille " + fam.getDisplayName());
                         }
-                        System.out.println("[Eldanior] [Hierarchy] " + p.getName() +
+                        EldaniorLogger.info("[Hierarchy] " + p.getName() +
                                 " herite famille " + bestParent.getFamilyId());
                     }
                     moved++;
-                    System.out.println("[Eldanior] [Hierarchy] " + p.getName() +
+                    EldaniorLogger.info("[Hierarchy] " + p.getName() +
                             " -> " + bestParent.getName() + " (" + bestParent.getType() + ")");
                 }
             }
         }
         if (moved > 0) {
-            System.out.println("[Eldanior] [Hierarchy] " + moved + " parcelles re-optimisees");
+            EldaniorLogger.info("[Hierarchy] " + moved + " parcelles re-optimisees");
             save();
         }
     }
@@ -292,7 +293,7 @@ public class ParcelManager {
             ParcelData child = parcels.get(childId);
             if (child != null) {
                 child.setParentId(grandParentId);
-                System.out.println("[Eldanior] [Parcel] " + child.getName() + " re-parente vers " +
+                EldaniorLogger.info("[Parcel] " + child.getName() + " re-parente vers " +
                         (grandParentId != null ? grandParentId : "aucun (top-level)"));
             }
         }
@@ -495,18 +496,6 @@ public class ParcelManager {
         return true;
     }
 
-    public static void evict(String parcelId) {
-        ParcelData parcel = get(parcelId);
-        if (parcel == null) return;
-        restoreAll(parcel);
-        parcel.clearOwnership();
-        parcel.setEvictionAt(0);
-        parcel.setOwnerGuests("");
-        parcel.setForRent(true); // Remet en location
-        syncRooms(parcel, null, null);
-        save();
-    }
-
     /**
      * Chambres d'un logement (2026-11-19, regle rappelee par l'utilisateur : « comme un joueur qui achete une auberge et loue
      * des chambres ») : celui qui ACHETE ou LOUE le logement devient le proprietaire (bailleur) de toutes ses chambres. Il en
@@ -526,16 +515,6 @@ public class ParcelManager {
             if (landlord != null) room.addMember(landlord, ParcelRole.OWNER);
             if (!room.isRented()) room.setPurchaseType(landlord != null ? "BOUGHT" : "");
             room.setForSale(false);                                          // une chambre se loue, elle ne se vend pas a part
-        }
-    }
-
-    /** Bien rendu a personne : la photo de l'achat (la plus ancienne) si elle existe, sinon celle de la location. */
-    private static void restoreAll(ParcelData parcel) {
-        if (ZoneSnapshots.has(parcel, ZoneSnapshots.BUY)) {
-            ZoneSnapshots.discard(parcel, ZoneSnapshots.RENT);
-            ZoneSnapshots.restore(parcel, ZoneSnapshots.BUY);
-        } else {
-            ZoneSnapshots.restore(parcel, ZoneSnapshots.RENT);
         }
     }
 
@@ -729,7 +708,7 @@ public class ParcelManager {
 
             PersistenceUtils.writeAtomicWithBackup(dataDir.resolve("parcels.properties"), props, "Eldanior Parcels");
         } catch (Exception e) {
-            System.err.println("[ParcelManager] Erreur sauvegarde: " + e.getMessage());
+            EldaniorLogger.error("[ParcelManager] Erreur sauvegarde: " + e.getMessage());
         }
     }
 
@@ -747,7 +726,7 @@ public class ParcelManager {
             // Version check
             String fileVersion = props.getProperty("_version");
             if (fileVersion == null) {
-                System.out.println("[ParcelManager] WARNING: parcels.properties n'a pas de _version — fichier ancien, migration future possible.");
+                EldaniorLogger.info("[ParcelManager] WARNING: parcels.properties n'a pas de _version — fichier ancien, migration future possible.");
             }
 
             // Collecter les IDs uniques
@@ -828,7 +807,7 @@ public class ParcelManager {
                 // Fix: si location et proprio == locataire, enlever le proprio
                 if (p.isRented() && p.getOwnerUUID() != null && p.getRenterUUID() != null
                         && p.getOwnerUUID().equals(p.getRenterUUID())) {
-                    System.out.println("[ParcelManager] Fix location corrompue: " + p.getName());
+                    EldaniorLogger.info("[ParcelManager] Fix location corrompue: " + p.getName());
                     p.setOwnerUUID(null);
                     p.setOwnerName("");
                     assignCityAsOwner(p);
@@ -850,8 +829,8 @@ public class ParcelManager {
                 save();
             }
         } catch (Exception e) {
-            System.err.println("[ParcelManager] Erreur chargement: " + e.getMessage());
-            e.printStackTrace();
+            EldaniorLogger.error("[ParcelManager] Erreur chargement: " + e.getMessage());
+            EldaniorLogger.error("ParcelManager", e);
         }
     }
 
@@ -869,7 +848,7 @@ public class ParcelManager {
             String f = p.getFamilyId();
             if (p.getType() != ParcelType.TERRITORY || !("kage".equals(f) || "hanazakura".equals(f))) continue;
             if (!p.getBorne().isEmpty()) continue;                     // territoire pose avec une borne : on le garde
-            System.out.println("[ParcelManager] Duche du clan " + f + " supprime : " + p.getName() + " (" + p.getId() + ")");
+            EldaniorLogger.info("[ParcelManager] Duche du clan " + f + " supprime : " + p.getName() + " (" + p.getId() + ")");
             deleteParcel(p.getId());
         }
     }
@@ -883,7 +862,7 @@ public class ParcelManager {
         String oldName = Character.toUpperCase(oldId.charAt(0)) + oldId.substring(1);
         p.setName(p.getName().replace(oldName, family.getDisplayName()));
         p.setOwnerName(p.getOwnerName().replace(oldName, family.getDisplayName()));
-        System.out.println("[ParcelManager] Parcelle " + p.getId() + " : famille " + oldId + " -> " + newId);
+        EldaniorLogger.info("[ParcelManager] Parcelle " + p.getId() + " : famille " + oldId + " -> " + newId);
     }
 
     private static void checkOwnershipTitles(UUID ownerUUID, ParcelData parcel) {
@@ -924,14 +903,7 @@ public class ParcelManager {
 
     private static void grantTitle(com.eldanior.system.config.Player.PlayerLevelData data, String titleId,
                                    com.hypixel.hytale.server.core.universe.PlayerRef playerRef) {
-        if (!data.getUnlockedTitles().contains(titleId)) {
-            data.addTitle(titleId);
-            com.eldanior.system.titles.models.TitleModel title = com.eldanior.system.titles.TitleManager.get(titleId);
-            if (title != null && playerRef != null) {
-                com.eldanior.system.Leveling.utils.NotificationHelper.showEventTitle(playerRef,
-                        "TITRE DEBLOQUE", title.getDisplayName(), true);
-            }
-        }
+        com.eldanior.system.titles.TitleManager.grant(data, titleId, 1, playerRef);
     }
 
     /** Parcelle sous les pieds du joueur qui lance une commande (null hors parcelle). */

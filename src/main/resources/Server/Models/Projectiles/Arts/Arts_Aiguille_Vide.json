@@ -1,0 +1,39 @@
+{
+  "$Comment": "Aiguille de Ki du vide tiree du doigt (Doigt de la Mort). Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Aiguille_Vide.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Aiguille_Vide.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "Fuseau0",
+      "TrailId": "Arts_Sillage_Ombre",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Light": {
+    "Color": "#a070ff",
+    "Radius": 6
+  }
+}

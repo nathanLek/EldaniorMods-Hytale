@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.nobility.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.titles.nobility.NobilityManager;
 import com.eldanior.system.titles.nobility.NobilityRank;
 import com.hypixel.hytale.component.Ref;
@@ -55,7 +56,7 @@ public final class KingdomCommand extends AbstractAsyncCommand {
                             + remaining + "/" + rank.getMaxPerKingdom() + " places"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("KingdomCommand", e);
             }
         }, world);
     }

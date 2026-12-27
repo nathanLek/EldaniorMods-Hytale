@@ -195,13 +195,6 @@ public enum MessageConfig {
     // ==================== CLASS ====================
     CLASS_SET("Classe : {0}"),
 
-    // ==================== HOLOGRAM ====================
-    HOLOGRAM_CREATED("Hologramme cree ! ID: {0}"),
-    HOLOGRAM_DELETED("Hologramme {0} supprime ! (restart pour despawn)"),
-    HOLOGRAM_NOT_FOUND("Hologramme introuvable: {0}"),
-    HOLOGRAM_NONE("Aucun hologramme."),
-    HOLOGRAM_POSITION_ERROR("Position introuvable."),
-
     // ==================== ADMIN ====================
     ADMIN_PLAYER_RESET("Joueur reset !"),
     ADMIN_TITLES_RESET("Titres reinitialises !"),
@@ -246,10 +239,6 @@ public enum MessageConfig {
 
     MessageConfig(String template) {
         this.template = template;
-    }
-
-    public String get() {
-        return template;
     }
 
     /**

@@ -1,17 +1,10 @@
 package com.eldanior.system.Leveling;
 
+/** Paliers d'artisanat (fabrications requises, chance de fabriquer en double). */
 public enum CraftTier {
-    NOVICE(0, 0.0),
-    APPRENTI(500, 0.0),
-    COMPAGNON(2000, 0.05),
-    EXPERT(5000, 0.08),
-    MAITRE(10000, 0.10);
-
-    private final int requiredProcs;
-    private final double doubleCraftChance;
-
-    CraftTier(int requiredProcs, double doubleCraftChance) {
-        this.requiredProcs = requiredProcs;
-        this.doubleCraftChance = doubleCraftChance;
-    }
+    NOVICE,       // 0, aucune
+    APPRENTI,     // 500, aucune
+    COMPAGNON,    // 2000, 5 %
+    EXPERT,       // 5000, 8 %
+    MAITRE        // 10000, 10 %
 }

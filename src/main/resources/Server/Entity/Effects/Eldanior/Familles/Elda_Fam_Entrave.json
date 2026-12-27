@@ -1,0 +1,10 @@
+{
+  "$Comment": "Runes de famille : entrave (x0,15), avec le verrou des monstres (Kit.root). Duree posee par le code (Kit.buff). Genere par gen_effets_familles.py.",
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Poison.png",
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 0.15
+  }
+}

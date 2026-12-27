@@ -47,7 +47,7 @@ public final class PersistenceUtils {
             try {
                 Files.copy(target, bakFile, StandardCopyOption.REPLACE_EXISTING);
             } catch (IOException e) {
-                System.err.println("[PersistenceUtils] Backup echoue pour " + target + ": " + e.getMessage());
+                EldaniorLogger.error("[PersistenceUtils] Backup echoue pour " + target + ": " + e.getMessage());
                 // On continue quand meme - le backup est best-effort
             }
         }

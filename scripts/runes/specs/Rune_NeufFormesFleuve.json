@@ -1,0 +1,141 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_NeufFormesFleuve",
+  "spell": "NeufFormesFleuve",
+  "javaClass": "NeufFormesFleuve",
+  "page": "rune_page_neuf_formes_fleuve",
+  "name": "Rune des Neuf Formes du Fleuve",
+  "type": "Luo",
+  "rarity": "Epic",
+  "emblem": "NeufFormes",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "neuf coups enchaines en 2,5 s, chacun laisse un croissant de Ki : 8 x 35 puis un grand croissant de 220.",
+  "description": "Technique d'épée épique. Vous enchaînez seul neuf formes en 2,5 s ; chacune laisse devant la lame un croissant de Ki blanc dans le sens de la taille, et vous avancez vers l'ennemi s'il recule. Les huit premières infligent 35 dégâts chacune ; la neuvième abat un grand croissant vertical qui traverse la cible : 220 dégâts dont la moitié passe l'armure, et la projette.",
+  "pageDescription": "Un rouleau d'un maître de l'épée, aux neuf caractères tracés d'un seul trait. Technique martiale : toutes les classes de la voie martiale, niveau 280.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Combo"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "Guard",
+    "chargeTime": 0.1,
+    "releaseTime": 0.1,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Simple",
+        "RunTime": 0.15,
+        "HorizontalSpeedMultiplier": 0.6,
+        "Effects": {
+          "ItemPlayerAnimationsId": "Sword",
+          "ItemAnimationId": "SwingLeftCharging",
+          "WaitForAnimationToFinish": false,
+          "Particles": [
+            {
+              "SystemId": "Sword_Charged_Trail_Blade",
+              "TargetNodeName": "Handle",
+              "Scale": 1.0,
+              "PositionOffset": {
+                "X": 0.0,
+                "Y": 0
+              },
+              "RotationOffset": {
+                "Pitch": 0,
+                "Roll": 0,
+                "Yaw": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              "$spell"
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 2.75,
+                "HorizontalSpeedMultiplier": 0.7,
+                "Effects": {
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Arts_Lame_Blanche"
+                    },
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Sword_Distortion"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "cible",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 1,
+      "mobility": 0,
+      "control": 0,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_NeufFormesFleuve"
+}

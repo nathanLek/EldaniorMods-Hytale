@@ -23,8 +23,6 @@ public final class PortalCommand extends AbstractAsyncCommand {
         this.actionArg = this.withRequiredArg("action", "info ou retirer", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {

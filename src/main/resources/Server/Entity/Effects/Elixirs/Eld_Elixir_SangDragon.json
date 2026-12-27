@@ -1,0 +1,36 @@
+{
+  "$Comment": "Consommable Pilule du Sang de Dragon (gen_elixirs.py) : duree posee par le Java.",
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "StatusEffectIcon": "Icons/ItemsGenerated/Eldanior_Pilule_SangDragon.png",
+  "Duration": 600,
+  "RawStatModifiers": {
+    "Health": [
+      {
+        "Amount": 1.15,
+        "CalculationType": "Multiplicative",
+        "Target": "Max"
+      }
+    ]
+  },
+  "OutgoingDamage": {
+    "Physical": [
+      {
+        "Amount": 0.1,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Elemental": [
+      {
+        "Amount": 0.1,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Projectile": [
+      {
+        "Amount": 0.1,
+        "CalculationType": "Percent"
+      }
+    ]
+  }
+}

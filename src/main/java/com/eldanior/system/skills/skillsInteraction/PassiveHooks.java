@@ -101,7 +101,7 @@ public final class PassiveHooks {
     static void addArmorBreak(Ref<EntityStore> victim, float percentPerStack) {
         long now = System.currentTimeMillis();
         if (ARMOR_BREAK.size() > 512) ARMOR_BREAK.entrySet().removeIf(e -> e.getValue()[2] < now || !e.getKey().isValid());
-        ARMOR_BREAK.compute(victim, (k, cur) -> {
+        ARMOR_BREAK.compute(victim, (_, cur) -> {
             if (cur == null || cur[2] < now) return new float[]{percentPerStack, 1, now + ARMOR_BREAK_MS};
             return new float[]{Math.max(cur[0], percentPerStack), Math.min(ARMOR_BREAK_MAX, cur[1] + 1), now + ARMOR_BREAK_MS};
         });
@@ -418,6 +418,8 @@ public final class PassiveHooks {
     /** Fortune : or d'une recompense (prime, contrat, quete, faille) augmente. */
     public static long fortune(PlayerLevelData data, long amount) {
         if (amount <= 0) return amount;
+        double title = com.eldanior.system.titles.TitleBonuses.pct(data, "MONEY");    // titre equipe (2026-12-20)
+        if (title > 0) amount = Math.round(amount * (1.0 + title / 100.0));
         float v = value(data, PassiveSkill.FORTUNE);
         if (v <= 0) return amount;
         data.addSkillProc(PassiveSkill.FORTUNE.name());

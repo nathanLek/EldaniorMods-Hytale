@@ -105,7 +105,7 @@ public final class BouleDeFeu implements RuneSpell {
                 if (push.lengthSquared() < 1e-4) push.set(dir.x, 0, dir.z);
                 if (push.lengthSquared() > 1e-4) push.normalize();
                 double force = d <= CORE ? 9 : 6;
-                SpellFx.damage(caster, e, "Fire", d <= CORE ? CORE_DAMAGE : BLAST_DAMAGE,
+                SpellFx.damage(caster, e, "Fire", Degats.zone(d <= CORE ? CORE_DAMAGE : BLAST_DAMAGE),
                         push.mul(force).add(0, d <= CORE ? 5 : 3.5, 0), "Impact_Light", cb);
                 SpellFx.effect(e, BURN, cb);
             }

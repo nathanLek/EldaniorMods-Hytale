@@ -124,6 +124,7 @@ public final class BankLoans {
         if (l.due <= 0) {
             loans.remove(l.player);
             if (l.defaulted) liftStar(pr, copy, l);
+            else com.eldanior.system.titles.Counters.add(copy, "pret_rembourse", 1);     // titre Bon Payeur (2026-12-20)
         }
         save();
         return pay;
@@ -191,6 +192,7 @@ public final class BankLoans {
         if (l.defaulted && !l.starApplied) {
             PlayerLevelData copy = (PlayerLevelData) data.clone();
             copy.setForcePK(true);
+            com.eldanior.system.titles.Counters.add(copy, "pret_defaut", 1);              // titre caché Endetté Notoire (2026-12-20)
             store.putComponent(ref, type, copy);
             l.starApplied = true;
             save();

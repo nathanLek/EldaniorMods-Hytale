@@ -149,7 +149,7 @@ public final class ArtefactWeapons {
                 if (p == null) return;
                 SpellFx.fx("Gilgamesh_Sword_Burst", new Vector3d(p).add(0, 1, 0), 1.2f, store, cb);
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(attacker, p, 3.5, store))
-                    if (!e.equals(victim)) SpellFx.damage(attacker, e, "Physical", dealt * 0.5f, null, "Impact_Light", cb);
+                    if (!e.equals(victim)) SpellFx.damage(attacker, e, "Physical", Degats.effet(dealt * 0.5f), null, "Impact_Light", cb);
             }
             default -> { }
         }

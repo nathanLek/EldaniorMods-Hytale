@@ -1,0 +1,151 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (arts.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SceauEspace",
+  "spell": "SceauEspace",
+  "javaClass": "SceauEspace",
+  "page": "rune_page_sceau_espace",
+  "name": "Rune du Sceau de l'Espace",
+  "type": "Luo",
+  "rarity": "Legendaire",
+  "emblem": "SceauEspace",
+  "classes": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+  "persistent": true,
+  "summary": "lame plantee : l'espace se fige sur 10 blocs (fissures de lumiere), ennemis figes 3 s, retenus 8 s, puis 600 degats.",
+  "description": "Technique d'épée légendaire. Vous plantez la lame : au point visé (20 blocs), l'espace se fige sur 10 blocs — des fissures de lumière restent suspendues dans l'air et la poussière s'arrête. Les ennemis dedans sont figés 3 s ; pendant 8 s, celui qui tente de s'échapper d'une ruée ou d'une téléportation est ramené à sa place. À la fin, les fissures se précipitent au centre et l'espace se brise : 600 dégâts à chaque ennemi resté dedans.",
+  "pageDescription": "Le rouleau le plus ancien d'un maître de l'épée. L'air semble plus lourd autour de lui. Technique martiale : toutes les classes de la voie martiale, niveau 650.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Control"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "Guard",
+    "release": "Guard",
+    "chargeTime": 0.1,
+    "releaseTime": 0.1,
+    "moveSpeed": 0.5,
+    "steps": [
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 1.7,
+                "HorizontalSpeedMultiplier": 0.0,
+                "Effects": {
+                  "ItemPlayerAnimationsId": "Eldanior_Arts",
+                  "ItemAnimationId": "LamePlantee",
+                  "WaitForAnimationToFinish": false,
+                  "ClearAnimationOnFinish": true
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Simple",
+                "RunTime": 0.45,
+                "HorizontalSpeedMultiplier": 0.0,
+                "Effects": {
+                  "Trails": [
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Arts_Lame_Azur"
+                    },
+                    {
+                      "PositionOffset": {
+                        "X": 0.8,
+                        "Y": 0,
+                        "Z": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 90,
+                        "Yaw": 0
+                      },
+                      "TargetNodeName": "Handle",
+                      "TrailId": "Sword_Distortion"
+                    }
+                  ],
+                  "Particles": [
+                    {
+                      "SystemId": "Sword_Charged_Trail_Blade",
+                      "TargetNodeName": "Handle",
+                      "Scale": 1.0,
+                      "PositionOffset": {
+                        "X": 0.0,
+                        "Y": 0
+                      },
+                      "RotationOffset": {
+                        "Pitch": 0,
+                        "Roll": 0,
+                        "Yaw": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.05,
+                "HorizontalSpeedMultiplier": 0.0,
+                "Effects": {
+                  "CameraEffect": "Impact_Strong",
+                  "WorldSoundEventId": "SFX_Longsword_Special_Impact"
+                }
+              },
+              "$spell"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "apprenti_arts_martiaux, disciple_martial, expert_martial, maitre_martial, grand_maitre_martial, saint_martial, maitre_supreme, dieu_martial",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "category": "Eldanior_Empire_Luo.Runes",
+  "manual": "Eldanior_Manuel_Luo_SceauEspace"
+}

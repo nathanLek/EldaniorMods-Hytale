@@ -1,0 +1,26 @@
+{
+  "LifeSpan": 2.2,
+  "Spawners": [
+    {
+      "SpawnerId": "Block_Treasure_Spark",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": 0.5
+      }
+    },
+    {
+      "SpawnerId": "Block_Treasure_Glitter",
+      "PositionOffset": {
+        "Y": 0.5
+      }
+    },
+    {
+      "SpawnerId": "Block_Treasure_Star",
+      "PositionOffset": {
+        "Y": 0.3
+      }
+    }
+  ],
+  "CullDistance": 60.0,
+  "IsImportant": true
+}

@@ -29,7 +29,6 @@ public final class TransactionsCommand extends AbstractAsyncCommand {
         super("transactions", "Affiche les dernieres transactions economiques (admin)");
         this.countArg = this.withOptionalArg("count", "Nombre de lignes (defaut 20)", ArgTypes.INTEGER);
     }
-    protected boolean canGeneratePermission() { return false; }
 
     @Nonnull
     @Override

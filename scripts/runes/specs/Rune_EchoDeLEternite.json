@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_EchoDeLEternite",
+  "spell": "EchoDeLEternite",
+  "javaClass": "EchoDeLEternite",
+  "page": "rune_page_echo_de_l_eternite",
+  "name": "Rune de l'Écho de l'Éternité",
+  "type": "Temps",
+  "rarity": "Legendaire",
+  "emblem": "EchoEternite",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "20 s, une cloche sonne toutes les 4 s (20 blocs) : chaque ennemi resubit 40 % des PV perdus depuis le glas precedent (100 a 1 200) ; vos allies regagnent 40 % des PV perdus.",
+  "description": "Rune légendaire de temps (Mage, Dragon), rune de la Voix de l'Éternel. La cloche de l'éternité sonne cinq fois en 20 s, une fois toutes les 4 s, et le passé résonne sur 20 blocs : chaque ennemi subit de nouveau 40 % des PV qu'il a perdus depuis le glas précédent (100 au moins, 1 200 au plus), et chacun de vos alliés regagne 40 % des PV qu'il a perdus dans le même temps. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une cloche dessinée cinq fois, chaque trait plus pâle. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Heal",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "voix_de_l_eternel"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

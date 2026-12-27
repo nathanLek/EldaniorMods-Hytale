@@ -44,8 +44,6 @@ public final class WithdrawCommand extends AbstractPlayerCommand {
         this.amountArg = this.withRequiredArg("montant", "Montant a retirer", ArgTypes.INTEGER);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Override
     protected void execute(@Nonnull CommandContext ctx, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull PlayerRef playerRef, @Nonnull World world) {
         Player player = store.getComponent(ref, Player.getComponentType());

@@ -101,7 +101,7 @@ public final class PresentoirManager {
 
     private static void tick() {
         Map<String, List<Presentoir>> byWorld = new java.util.HashMap<>();
-        for (Presentoir p : STANDS.values()) byWorld.computeIfAbsent(p.world, w -> new ArrayList<>()).add(p);
+        for (Presentoir p : STANDS.values()) byWorld.computeIfAbsent(p.world, _ -> new ArrayList<>()).add(p);
         byWorld.forEach((name, stands) -> {
             World world = Universe.get().getWorld(name);
             if (world != null) world.execute(() -> stands.forEach(p -> refresh(world, p)));

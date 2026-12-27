@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.church.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.church.ChurchManager;
@@ -34,8 +35,6 @@ public final class ChurchPromoteCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Joueur cible", ArgTypes.STRING);
         this.rankArg = this.withRequiredArg("rang", "pretre|archeveque|cardinal", ArgTypes.STRING);
     }
-
-    protected boolean canGeneratePermission() { return true; }
 
     @Nonnull
     @Override
@@ -102,7 +101,7 @@ public final class ChurchPromoteCommand extends AbstractAsyncCommand {
                 Players.send(sender, Message.raw("" + targetName + " promu au rang de " + newRank.getFormattedName()));
                 com.eldanior.system.Leveling.utils.NotificationHelper.showEventTitle(targetPlayer,
                         "PROMOTION EGLISE", newRank.getFormattedName(), true);
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) { EldaniorLogger.error("ChurchPromoteCommand", e); }
         }, world);
     }
 

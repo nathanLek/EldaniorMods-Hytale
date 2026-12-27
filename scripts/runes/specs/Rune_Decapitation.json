@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Decapitation",
+  "spell": "Decapitation",
+  "javaClass": "Decapitation",
+  "page": "rune_page_decapitation",
+  "name": "Rune de la Décapitation",
+  "type": "Combat",
+  "rarity": "Unique",
+  "emblem": "Decapitation",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "execution sur l'ennemi devant : 550 (x2,2 sous 30 % PV) ; une mise a mort terrifie les monstres a 10 blocs 3 s.",
+  "description": "Rune unique de combat (Guerrier, Dragon), rune de l'Exécuteur. Un coup de bourreau sur l'ennemi devant vous (4 blocs) : 550 dégâts, 1 210 s'il lui reste moins de 30 % de ses PV. S'il en meurt, les monstres à 10 blocs sont terrifiés : ils perdent votre trace et fuient 3 s.",
+  "pageDescription": "L'acte d'un bourreau royal, scellé à la cire rouge. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Battleaxe_T2_Swing_Charged",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Battleaxe",
+    "charging": "DownstrikeCharging",
+    "release": "DownstrikeCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "executeur"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 1,
+      "duration": 1,
+      "mobility": 0,
+      "control": 2,
+      "defense": 0,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 2
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

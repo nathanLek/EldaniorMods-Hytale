@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_FlechesElementaires",
+  "spell": "FlechesElementaires",
+  "javaClass": "FlechesElementaires",
+  "page": "rune_page_fleches_elementaires",
+  "name": "Rune des Flèches Élémentaires",
+  "type": "Foudre",
+  "rarity": "Epic",
+  "emblem": "FlechesElementaires",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "trois fleches (feu, glace, foudre) vers la cible (30 blocs) : 120 chacune + brulure, ralenti, arc sur 2 voisins.",
+  "description": "Rune épique de foudre (Archer, Dragon), rune du Tireur Élémentaire. Trois flèches partent vers l'ennemi visé (30 blocs) : feu (120 dégâts, brûlure 4 s : 10 toutes les 0,5 s), glace (120 dégâts, ralenti 3 s) et foudre (120 dégâts, l'arc saute sur 2 ennemis à 6 blocs : 80 chacun). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Trois plumes, rouge, bleue et jaune. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Elemental",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": "SFX_Bow_T2_Draw",
+    "releaseSound": "SFX_Bow_T2_Shoot",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Shortbow",
+    "charging": "ShootCharging",
+    "release": "ShootCharged",
+    "chargeTime": 0.35,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "tireur_elementaire"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 1,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -80,7 +80,7 @@ public final class VoileDeFumee implements RuneSpell {
                 float bonus = ambushAmount * BONUS;
                 if (p != null && bonus >= 0.5f) {
                     RuneSpellRuntime.markEcho(target, bonus);
-                    SpellFx.damage(caster, target, "Physical", bonus, null, "Impact_Strong", cb);
+                    SpellFx.damage(caster, target, "Physical", Degats.effet(bonus), null, "Impact_Strong", cb);
                     SpellFx.fx(FX_AMBUSH, new Vector3d(p).add(0, 1, 0), 1.0f, store, cb);
                 }
                 return true;

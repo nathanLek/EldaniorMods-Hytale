@@ -4,11 +4,8 @@ import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.config.configs.StatConfig;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-
-import java.util.List;
 
 /**
  * Effet d'un passif. Depuis la refonte du 2026-11-24, chaque appel recoit le RANG du passif (1 Commun .. 6 Legendaire,
@@ -18,11 +15,6 @@ import java.util.List;
  * Les donnees du joueur (data) sont null pour un aventurier PNJ : l'effet doit alors s'en passer.
  */
 public interface IPassiveCombatSkill {
-
-    record RadarTarget(String name, int distance, boolean isPlayer) implements Comparable<RadarTarget> {
-        @Override
-        public int compareTo(RadarTarget o) { return Integer.compare(this.distance, o.distance); }
-    }
 
     default boolean onAttack(Damage damage, PlayerLevelData data, Store<EntityStore> store, Ref<EntityStore> attackerRef,
                              Ref<EntityStore> victimRef, int rank, boolean mastered) { return false; }
@@ -55,9 +47,4 @@ public interface IPassiveCombatSkill {
      * false pour les passifs permanents qui « se declenchent » a chaque coup (degats fixes, reduction, stats...).
      */
     default boolean notifies() { return true; }
-
-    /** Message du radar (Instinct de Survie) ; null = ce passif n'est pas un radar. */
-    default String getRadarMessage(List<RadarTarget> closestTargets, int extraMobs, int extraPlayers) { return null; }
-
-    default NotificationStyle getRadarStyle() { return null; }
 }

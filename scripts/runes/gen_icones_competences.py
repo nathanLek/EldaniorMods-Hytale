@@ -14,7 +14,9 @@ Common/Icons/ItemsGenerated/Eldanior_SkIcon_<Rune>.png et l'objet pointe dessus.
 une image de 128 etait vue « zoomee » dans les cases (le client n'en garde qu'une partie). Elle est donc reduite a 64 px
 (moyenne de chaque carre de 2 x 2 pixels, alpha pris en compte).
 
-Usage : python3 scripts/runes/gen_icones_competences.py
+Usage : python3 scripts/runes/gen_icones_competences.py [Rune_X ...]   (sans argument : toutes les runes)
+2026-12-15 : rune_tool.py new et icons appellent write_one pour la rune traitee (les 146 runes des familles n'avaient pas
+leur objet : le HUD montrait la pierre de rune) ; rune_tool.py check signale une rune sans objet-icone ou perimee.
 """
 import json, os, sys, tempfile, zipfile
 
@@ -72,44 +74,54 @@ def rune_name(rid, game):
     return rid
 
 
-def main():
-    ids = set()
-    mod = os.path.join(RES, "Common", "Icons", "Abilities")
-    for f in os.listdir(mod):
-        if f.endswith(".png"): ids.add(f[:-4])
-    game = zipfile.ZipFile(GAME) if os.path.exists(GAME) else None
-    if game is not None:
-        for n in game.namelist():
-            if n.startswith("Common/Icons/Abilities/") and n.endswith(".png") and "Debug" not in n:
-                ids.add(n.rsplit("/", 1)[1][:-4])
+def write_one(rid, game=None):
+    """Ecrit l'image 64 px et l'objet cache Eldanior_SkIcon_<rid> ; False si la rune n'a pas d'icone de competence."""
+    src = os.path.join(RES, "Common", "Icons", "Abilities", rid + ".png")   # icone du mod d'abord, sinon celle du jeu
+    if os.path.exists(src):
+        data_png = open(src, "rb").read()
+    elif game is not None and f"Common/Icons/Abilities/{rid}.png" in game.namelist():
+        data_png = game.read(f"Common/Icons/Abilities/{rid}.png")
+    else:
+        return False
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(ICONS, exist_ok=True)
-    for rid in sorted(ids):
-        src = os.path.join(mod, rid + ".png")                  # icone du mod d'abord, sinon celle du jeu
-        if os.path.exists(src):
-            data_png = open(src, "rb").read()
-        else:
-            data_png = game.read(f"Common/Icons/Abilities/{rid}.png")
-        dest = os.path.join(ICONS, f"Eldanior_SkIcon_{rid}.png")
-        small = to_size(data_png)
-        if small is None:
-            with open(dest, "wb") as fh:
-                fh.write(data_png)
-        else:
-            png.write(dest, SIZE, SIZE, small)
-        data = {
-            "$Comment": "Genere par scripts/runes/gen_icones_competences.py : icone de competence de " + rid
-                        + " (HUD et menu Classes). Objet cache, ne pas donner.",
-            "TranslationProperties": {"Name": rune_name(rid, game)},
-            "Icon": f"Icons/ItemsGenerated/Eldanior_SkIcon_{rid}.png",
-            "Quality": "Developer",
-            "MaxStack": 1,
-            "DropOnDeath": False,
-        }
-        with open(os.path.join(OUT, f"Eldanior_SkIcon_{rid}.json"), "w", encoding="utf-8") as fh:
-            json.dump(data, fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
-    print(f"{len(ids)} objets-icones de competence ecrits dans {os.path.relpath(OUT, RES)}")
+    dest = os.path.join(ICONS, f"Eldanior_SkIcon_{rid}.png")
+    small = to_size(data_png)
+    if small is None:
+        with open(dest, "wb") as fh:
+            fh.write(data_png)
+    else:
+        png.write(dest, SIZE, SIZE, small)
+    data = {
+        "$Comment": "Genere par scripts/runes/gen_icones_competences.py : icone de competence de " + rid
+                    + " (HUD et menu Classes). Objet cache, ne pas donner.",
+        "TranslationProperties": {"Name": rune_name(rid, game)},
+        "Icon": f"Icons/ItemsGenerated/Eldanior_SkIcon_{rid}.png",
+        "Quality": "Developer",
+        "MaxStack": 1,
+        "DropOnDeath": False,
+    }
+    with open(os.path.join(OUT, f"Eldanior_SkIcon_{rid}.json"), "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return True
 
 
-main()
+def main(only=None):
+    game = zipfile.ZipFile(GAME) if os.path.exists(GAME) else None
+    ids = set(only or [])
+    if not ids:
+        mod = os.path.join(RES, "Common", "Icons", "Abilities")
+        for f in os.listdir(mod):
+            if f.endswith(".png"): ids.add(f[:-4])
+        if game is not None:
+            for n in game.namelist():
+                if n.startswith("Common/Icons/Abilities/") and n.endswith(".png") and "Debug" not in n:
+                    ids.add(n.rsplit("/", 1)[1][:-4])
+    done = [rid for rid in sorted(ids) if write_one(rid, game)]
+    for rid in sorted(ids - set(done)): print("  sans icone de competence :", rid)
+    print(f"{len(done)} objets-icones de competence ecrits dans {os.path.relpath(OUT, RES)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

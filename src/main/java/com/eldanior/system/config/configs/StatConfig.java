@@ -56,6 +56,11 @@ public enum StatConfig {
     STRENGTH_DAMAGE(StatType.MECHANIC, -1, "Strength_Dmg", 0.0f, 0.5f, 0.0f, 0.0f,
             PlayerLevelData::getStrength, ClassModel::getBonusStr),
 
+    // 5 bis. DEGATS MAGIQUES : +0,5 % par point d'Intelligence (2026-12-21, docs/plan-degats-rarete.md) ; remplace la Force
+    //    sur les runes de magie (Degats.isMagic). Armes et techniques martiales gardent la Force.
+    INTELLIGENCE_DAMAGE(StatType.MECHANIC, -1, "Intelligence_Dmg", 0.0f, 0.5f, 0.0f, 0.0f,
+            PlayerLevelData::getIntelligence, ClassModel::getBonusInt),
+
     // 6. DEFENSE ENDURANCE : % de dégâts reçus en moins, courbe 50 × pts / (pts + 1 000), passifs compris plafond dur 60 %
     //    (2026-11-25 ; avant -0,1 dégât fixe par point, plafond 35)
     ENDURANCE_DEFENSE(StatType.MECHANIC, -1, "Endurance_Def", 0.0f, 0.0f, 0.0f, 60.0f,
@@ -135,40 +140,53 @@ public enum StatConfig {
 
     // --- MÉTHODES UTILES ---
 
-    // Récupère les points totaux (Joueur + Classe + Titres cumulés)
+    // Récupère les points totaux (Joueur + Classe + titre équipé + talents + équipement)
     public int getTotalPoints(PlayerLevelData data, ClassModel model) {
+        int total = getDevelopmentPoints(data, model) + titleIndex(data);
+        return data != null ? data.boosted(total) : total;   // x2 pendant la rune Arkies Domini (2026-11-17)
+    }
+
+    /**
+     * Points de DEVELOPPEMENT (refonte des titres du 2026-12-20) : base + classe + talents + equipement, sans le titre ni effet
+     * temporaire. Mesure des titres de developpement (Surhumain...) : un titre ne s'obtient pas sous buff et ne se maintient pas seul.
+     */
+    public int getDevelopmentPoints(PlayerLevelData data, ClassModel model) {
         int playerPoints = playerProvider.applyAsInt(data);
         int classPoints = (model != null && classProvider != null) ? classProvider.applyAsInt(model) : 0;
-        // Bonus titres cumulés : on utilise le même provider pour extraire le bon champ du TitleBonus
-        int titlePoints = 0;
-        if (data != null && data.getUnlockedTitles() != null) {
-            for (String titleId : data.getUnlockedTitles()) {
-                com.eldanior.system.titles.models.TitleModel title = com.eldanior.system.titles.TitleManager.get(titleId);
-                if (title != null && title.getBonus() != null) {
-                    com.eldanior.system.titles.models.TitleBonus b = title.getBonus();
-                    titlePoints += getTitleBonusForStat(b);
-                }
-            }
-        }
         // Arbre de talents (2026-12-02) : points de caracteristique des talents appris (classes/talents/Talents)
         int talentPoints = data != null ? com.eldanior.system.classes.talents.Talents.attributePoints(this, data, model) : 0;
         // Equipement fabrique chez les artisans (2026-12-06) : bonus de caracteristique des objets portes (ateliers/CraftBonuses)
         int craftPoints = com.eldanior.system.ateliers.CraftBonuses.points(this, data);
-        int total = playerPoints + classPoints + titlePoints + talentPoints + craftPoints;
-        return data != null ? data.boosted(total) : total;   // x2 pendant la rune Arkies Domini (2026-11-17)
+        return playerPoints + classPoints + talentPoints + craftPoints;
     }
 
-    private int getTitleBonusForStat(com.eldanior.system.titles.models.TitleBonus b) {
-        return switch (this) {
-            case VITALITY -> b.vitality();
-            case INTELLIGENCE -> b.intelligence();
-            case ENDURANCE, ENDURANCE_DEFENSE -> b.endurance();
-            case STRENGTH_DAMAGE -> b.strength();
-            case AGILITY_SPEED, AGILITY_JUMP, AGILITY_FALL_RESISTANCE, DODGE_CHANCE,
-                 DETECTION_RANGE, STEALTH_DETECTION -> b.agility();
-            case LUCK_CRITICAL, LUCK_LOOT, LUCK_EVENT, THREAT_AWARENESS,
-                 LOW_LIGHT_VISIBILITY, TRACKING_EVIDENCE -> b.luck();
+    /** Points du TITRE EQUIPE pour cette stat (seul le titre equipe compte, refonte du 2026-12-20). */
+    private int titleIndex(PlayerLevelData data) {
+        if (data == null) return 0;
+        int k = switch (this) {
+            case STRENGTH_DAMAGE -> 0;
+            case VITALITY -> 1;
+            case INTELLIGENCE, INTELLIGENCE_DAMAGE -> 2;
+            case ENDURANCE, ENDURANCE_DEFENSE -> 3;
+            case AGILITY_SPEED, AGILITY_JUMP, AGILITY_FALL_RESISTANCE, DODGE_CHANCE, DETECTION_RANGE, STEALTH_DETECTION -> 4;
+            case LUCK_CRITICAL, LUCK_LOOT, LUCK_EVENT, THREAT_AWARENESS, LOW_LIGHT_VISIBILITY, TRACKING_EVIDENCE -> 5;
         };
+        return com.eldanior.system.titles.TitleBonuses.stat(data, k);
+    }
+
+    /** Effet du titre equipe sur cette stat : PV et mana bruts, critique / esquive / defense / degats / butin en %. */
+    private float titleFlat(PlayerLevelData data) {
+        String fx = switch (this) {
+            case VITALITY -> "HP";
+            case INTELLIGENCE -> "MANA";
+            case LUCK_CRITICAL -> "CRIT";
+            case DODGE_CHANCE -> "DODGE";
+            case ENDURANCE_DEFENSE -> "DEF";
+            case STRENGTH_DAMAGE, INTELLIGENCE_DAMAGE -> "DMG";
+            case LUCK_LOOT -> "LOOT";
+            default -> null;
+        };
+        return fx != null ? (float) com.eldanior.system.titles.TitleBonuses.pct(data, fx) : 0f;
     }
 
     /**
@@ -204,6 +222,11 @@ public enum StatConfig {
         if (data != null) value += com.eldanior.system.classes.talents.Talents.flat(this, data, model);
         // Equipement fabrique porte (2026-12-06) : critique, esquive, defense, degats en %
         value += com.eldanior.system.ateliers.CraftBonuses.flat(this, data);
+        // Titre equipe (refonte du 2026-12-20) : PV, mana, critique, esquive, defense, degats, butin ; vitesse en %
+        if (data != null) {
+            value += titleFlat(data);
+            if (this == AGILITY_SPEED) value *= 1f + (float) com.eldanior.system.titles.TitleBonuses.pct(data, "SPEED") / 100f;
+        }
 
         // Bonus physique de la Rune d'Aura active (scale sur le palier de dignite)
         if (data != null && data.getAuraPhysicalBonus() > 0 && isAuraPhysicalStat()) {
@@ -213,6 +236,8 @@ public enum StatConfig {
         if (data != null) {
             // Effets de statut : maledictions et effets de combat (package statuts, 2026-11-29)
             value *= com.eldanior.system.statuts.Statuts.statMultiplier(data, name());
+            // Consommables de cultivation (2026-12-20) : Vin des Cent Fruits, Pilule du Sang Aile
+            value *= com.eldanior.system.skills.runes.spells.Elixirs.statMultiplier(data, name());
             // Aura de dignite (2026-11-29) : domination du porteur, soumission de celui qui plie. Pas la vie (boucle de soin).
             if (this != VITALITY) {
                 if (data.getAuraDominationBonus() > 0) value *= 1f + data.getAuraDominationBonus();

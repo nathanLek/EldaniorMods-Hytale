@@ -1,0 +1,36 @@
+{
+  "$Comment": "Kata du Dragon d'Or : coup 10 (gen_luo_katanas.py).",
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "RuneSpell",
+      "RunTime": 0.0,
+      "Spell": "LuoPas"
+    },
+    {
+      "Type": "RuneSpell",
+      "RunTime": 0.0,
+      "Spell": "KiEpeeCoup_V"
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.35,
+      "HorizontalSpeedMultiplier": 0.75,
+      "Effects": {
+        "ItemAnimationId": "LuoSalto",
+        "WorldSoundEventId": "SFX_Sword_T2_Swing",
+        "LocalSoundEventId": "SFX_Sword_T2_Swing_RL_Local"
+      }
+    },
+    {
+      "Type": "Replace",
+      "Var": "Swing_Down_Selector",
+      "DefaultOk": true,
+      "DefaultValue": {
+        "Interactions": [
+          "Weapon_Sword_Primary_Swing_Down_Selector"
+        ]
+      }
+    }
+  ]
+}

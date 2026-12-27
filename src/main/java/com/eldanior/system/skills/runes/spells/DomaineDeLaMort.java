@@ -72,7 +72,7 @@ public final class DomaineDeLaMort implements RuneSpell {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || SpellFx.horizontalDistance(p, center) > RADIUS || p.y < center.y - 4 || p.y > center.y + HEIGHT) continue;
                 marked.add(e);
-                SpellFx.damage(caster, e, "Poison", DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Poison", Degats.effet(DAMAGE), null, null, cb);
                 SpellFx.effect(e, SLOW, cb);
                 SpellFx.fx(FX_WITHER, p.add(0, 1, 0), 0.5f, store, cb);
             }

@@ -38,7 +38,8 @@ public final class LuoManuels {
         var mv = com.eldanior.system.titles.nobility.family.FamilyMovements.ofRune(runeId);
         if (mv != null) return mv.item();
         return runeId != null && runeId.startsWith("Rune_")
-                && (VoieMartiale.runeTier(runeId) > 0 || com.eldanior.system.luo.LuoClans.technique(runeId) != null)
+                && (VoieMartiale.runeTier(runeId) > 0 || com.eldanior.system.luo.LuoClans.technique(runeId) != null
+                    || ArtsMartiaux.is(runeId))                                          // techniques martiales (2026-12-20)
                 ? PREFIX + runeId.substring(5) : null;
     }
 
@@ -90,6 +91,7 @@ public final class LuoManuels {
         if (RuneManager.ownsRune(ref, store, rune)) return false;
         var technique = com.eldanior.system.luo.LuoClans.technique(rune);
         if (technique != null) return data != null && data.getLevel() >= technique.level();
+        if (ArtsMartiaux.is(rune)) return tier >= 1 && data != null && data.getLevel() >= ArtsMartiaux.level(rune);
         return tier >= VoieMartiale.runeTier(rune);
     }
 
@@ -166,7 +168,20 @@ public final class LuoManuels {
                 }
             }
             int need = VoieMartiale.runeTier(rune), tier = VoieMartiale.tier(data);
-            if (mv == null && technique == null && !admin && tier < need) {
+            boolean art = mv == null && technique == null && ArtsMartiaux.is(rune);     // technique martiale (2026-12-20)
+            if (art && !admin) {
+                if (tier < 1) {
+                    MartialKi.notify(caster, store, "<color:red>Seuls les artistes martiaux (voie martiale) peuvent apprendre cette "
+                            + "technique.</color>", NotificationStyle.Warning);
+                    return null;
+                }
+                if (data == null || data.getLevel() < ArtsMartiaux.level(rune)) {
+                    MartialKi.notify(caster, store, "<color:red>Il faut être niveau " + ArtsMartiaux.level(rune)
+                            + " pour comprendre cette technique.</color>", NotificationStyle.Warning);
+                    return null;
+                }
+            }
+            if (mv == null && technique == null && !art && !admin && tier < need) {
                 MartialKi.notify(caster, store, "<color:red>Vous n'êtes pas encore digne de cette technique : il faut être "
                         + VoieMartiale.className(need) + ".</color>", NotificationStyle.Warning);
                 return null;
@@ -183,6 +198,7 @@ public final class LuoManuels {
             if (held.getQuantity() > 1) hotbar.setItemStackForSlot(slot, held.withQuantity(held.getQuantity() - 1));
             else hotbar.removeItemStackFromSlot(slot);
             hotbarSection.markDirty();
+            if (art && data != null) com.eldanior.system.titles.Counters.add(data, "technique_martiale", 1);   // titres (2026-12-20)
             Vector3d pos = SpellFx.position(caster, store);
             if (pos != null) {
                 SpellFx.fx(FX_LEARN, new Vector3d(pos).add(0, 0.1, 0), 1.6f, store, cb);
@@ -193,6 +209,7 @@ public final class LuoManuels {
                     + "<color:gold>Classes</color><color:gray>, pour l'équiper.</color>";              // 2026-11-26
             MartialKi.notify(caster, store, (mv != null
                     ? "<color:gold>" + mv.title() + " appris !</color>"
+                    : art ? "<color:gold>Technique martiale apprise !</color>"
                     : "<color:gold>Technique du Clan Luo apprise !</color>") + where,
                     NotificationStyle.Success);
             return null;

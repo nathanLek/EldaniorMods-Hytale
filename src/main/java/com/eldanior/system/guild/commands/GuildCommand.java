@@ -1,5 +1,6 @@
 package com.eldanior.system.guild.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.guild.Guild;
@@ -71,7 +72,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
                     default -> senderRef.sendMessage(Message.raw("Usage : /es guild <invite|kick|promote|demote|info|leave|accept|decline|recruitment|join> <arg>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("GuildCommand", e);
             }
         }, world);
     }
@@ -128,7 +129,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
             Players.send(sender, Message.raw("Invitation envoyee a " + targetName + " pour rejoindre " + guild.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("" + Players.name(sender) + " vous invite a rejoindre la guilde " + guild.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Répondez dans la cloche du menu (touche d'inventaire)."));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== ACCEPT ====================
@@ -171,7 +172,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
             com.eldanior.system.titles.TitleManager.checkAndUnlockTitles(ref, store, copy, Players.ref(sender));
 
             Players.send(sender, Message.raw("Vous avez rejoint la guilde " + guild.getFormattedName() + " !"));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== DECLINE ====================
@@ -184,7 +185,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
             }
             GuildManager.clearInvite(senderUUID);
             Players.send(sender, Message.raw("Invitation refusee."));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== KICK ====================
@@ -237,7 +238,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
 
             GuildManager.leaveGuild(targetUUID);
             Players.send(sender, Message.raw("" + targetName + " a ete exclu de la guilde."));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== PROMOTE ====================
@@ -285,7 +286,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " est maintenant " + GuildRole.OFFICER.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous etes maintenant " + GuildRole.OFFICER.getFormattedName() + " de votre guilde !"));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== DEMOTE ====================
@@ -330,7 +331,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " retrogade a " + GuildRole.MEMBER.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete retrogade a " + GuildRole.MEMBER.getFormattedName()));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== LEAVE ====================
@@ -366,7 +367,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
 
             GuildManager.leaveGuild(senderUUID);
             Players.send(sender, Message.raw("Vous avez quitte votre guilde."));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== INFO ====================
@@ -424,7 +425,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
             } else {
                 Players.send(sender, Message.raw("Recrutement ferme. Les joueurs doivent etre invites pour rejoindre."));
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
     // ==================== JOIN (open recruitment) ====================
@@ -487,7 +488,7 @@ public final class GuildCommand extends AbstractAsyncCommand {
             if (founderRef != null) {
                 founderRef.sendMessage(Message.raw("" + Players.name(sender) + " a rejoint votre guilde via recrutement ouvert."));
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("GuildCommand", e); }
     }
 
 }

@@ -1108,7 +1108,7 @@ def interactions():
         "Interactions": [{"Type": "RuneSpell", "RunTime": 0.0, "Spell": "MousquetVisee"}, tiers(MUSKET_ZOOM, OVERLAY_MUSKET)]})
     damage = {"Type": "DamageEntity", "DamageCalculator": {"BaseDamage": {"Physical": BAYONET_DAMAGE}},
               "EntityStatsOnHit": [{"EntityStatId": "SignatureEnergy", "Amount": 3}],
-              "DamageEffects": {"Knockback": {"Force": 1, "RelativeX": 0, "RelativeZ": -5, "VelocityY": 3},
+              "DamageEffects": {"Knockback": {"Type": "Angled", "Force": 6.0, "Angle": 0, "AngleReference": "HeadRotation", "VelocityY": 3},
                                 "WorldSoundEventId": "SFX_Spear_Impact", "WorldParticles": [{"SystemId": "Impact_Blade_01"}]}}
     keep = {"OnItemChangeBehavior": "Ignore"}
     dump(os.path.join(d_int, "Mousquet_Baionnette.json"), {

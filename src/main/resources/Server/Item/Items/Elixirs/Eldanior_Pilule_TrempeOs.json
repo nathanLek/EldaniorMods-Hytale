@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Pilule de Trempe des Os",
+    "Description": "Pilule de percée (une par 24 h réelles) : +2 % de l'expérience du niveau, paliers Maître à Saint Martial ; insensible à la Peste pendant 10 min."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Pilule_TrempeOs.png",
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Pilule_TrempeOs.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Pilule_TrempeOs.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

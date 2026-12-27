@@ -11,7 +11,7 @@ public class Hanazakura extends NobleFamilyModel {
 
     public Hanazakura() {
         super(ID, "Hanazakura", "Qu'un seul petale tombe, et la lame a deja frappe.",
-                "Les Hanazakura sont les epeistes elegants de la vallee des Mille Cerisiers. Anciens gardiens des cols (les Swiftquiver de la couronne), ils ont pris le nom des fleurs qu'ils veillent. Leurs techniques florales, rapides et precises, imitent la chute des petales. Leur Doyen siege au conseil de l'Empereur en kimono violet ; leurs epeistes portent le kimono Sakura.",
+                "Les Hanazakura sont les epeistes elegants de la vallee des Mille Cerisiers. Anciens gardiens des cols, ils ont pris le nom des fleurs qu'ils veillent. Leurs techniques florales, rapides et precises, imitent la chute des petales. Leur Doyen siege au conseil de l'Empereur en kimono violet ; leurs epeistes portent le kimono Sakura.",
                 Rarity.EPIC, NobilityRank.COMTE);
     }
 }

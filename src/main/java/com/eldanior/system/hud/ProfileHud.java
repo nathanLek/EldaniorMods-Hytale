@@ -195,13 +195,12 @@ public class ProfileHud extends CustomUIHud {
 
     /** Pose le profil sur chaque joueur et le tient a jour (toutes les ~0,5 s, seulement s'il a change). */
     public static class UpdateSystem extends EntityTickingSystem<EntityStore> {
-        private int tick;
+        private final com.eldanior.system.util.TickGate gate = new com.eldanior.system.util.TickGate(10);   // par joueur (2026-12-15)
 
         @Override
         public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
                          @Nonnull CommandBuffer<EntityStore> cb) {
-            if (index == 0) tick++;
-            if (tick % 10 != 0) return;
+            if (!gate.due(chunk.getReferenceTo(index))) return;
             try {
                 Ref<EntityStore> ref = chunk.getReferenceTo(index);
                 if (!ref.isValid()) return;

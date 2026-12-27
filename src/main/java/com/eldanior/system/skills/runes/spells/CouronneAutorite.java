@@ -87,7 +87,7 @@ public final class CouronneAutorite implements RuneSpell {
                 Long last = lastContact.get(e);
                 if (last == null || now - last >= CONTACT_EVERY_MS) {
                     lastContact.put(e, now);
-                    SpellFx.damage(caster, e, "Crush", CONTACT, out, null, cb);
+                    SpellFx.damage(caster, e, "Crush", Degats.effet(CONTACT), out, null, cb);
                     SpellFx.fx(FX_SPARK, new Vector3d(p).add(0, 1, 0), 0.5f, store, cb);
                 } else {
                     SpellFx.push(e, out, false, cb);

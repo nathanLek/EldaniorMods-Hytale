@@ -86,7 +86,7 @@ public final class MarketView {
     }
 
     private static State state(Market m, UUID me) {
-        return STATES.get(m).computeIfAbsent(me, k -> new State());
+        return STATES.get(m).computeIfAbsent(me, _ -> new State());
     }
 
     /** Qui voit le Marche noir : criminels, Observateur, admins (meme regle que l'onglet). */

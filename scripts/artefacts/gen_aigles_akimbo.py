@@ -497,7 +497,8 @@ def crosse(anim, direction, yaw, knock_x):
     """Coup de crosse (gun-kata) : balayage horizontal au corps a corps, comme Gun_Swing_Left vanilla, plus fort."""
     damage = {"Type": "DamageEntity", "DamageCalculator": {"BaseDamage": {"Physical": BASH_DAMAGE}},
               "EntityStatsOnHit": [{"EntityStatId": "SignatureEnergy", "Amount": 2}],
-              "DamageEffects": {"Knockback": {"Force": 1.0, "RelativeX": knock_x, "RelativeZ": -5, "VelocityY": 5},
+              "DamageEffects": {"Knockback": {"Type": "Angled", "Force": 7.81, "Angle": 39.8 if knock_x < 0 else -39.8,
+                                              "AngleReference": "HeadRotation", "VelocityY": 5},
                                 "WorldSoundEventId": "SFX_Unarmed_Impact", "WorldParticles": [{"SystemId": "Impact_Blade_01"}]}}
     return {"Type": "Simple", "RunTime": 0.15,
             "Effects": {"ItemAnimationId": anim, "WorldSoundEventId": "SFX_Unarmed_Swing",

@@ -33,7 +33,7 @@ public final class AdventurerPassives {
     private AdventurerPassives() {}
 
     /** Bonus de stats de ses passifs, convertis pour un PNJ. */
-    private record Stats(float power, float toughness, float flatDamage, float flatReduce, float crit, float dodge, float regen) {}
+    private record Stats(float power, float toughness, float flatReduce, float crit, float dodge, float regen) {}
 
     private static final Map<String, Stats> STATS = new ConcurrentHashMap<>();
     /** Passifs qui lisent des donnees de joueur : jamais rappeles pour un aventurier. */
@@ -48,8 +48,8 @@ public final class AdventurerPassives {
     }
 
     private static Stats stats(GuardManager.Post p) {
-        return STATS.computeIfAbsent(p.id + ":" + p.level + ":" + p.skinSeed, k -> {
-            float power = 1f, toughness = 1f, flatDamage = 0f, flatReduce = 0f, crit = 0f, dodge = 0f, regen = 1f;
+        return STATS.computeIfAbsent(p.id + ":" + p.level + ":" + p.skinSeed, _ -> {
+            float power = 1f, toughness = 1f, flatReduce = 0f, crit = 0f, dodge = 0f, regen = 1f;
             for (PassiveSkill.Ranked pr : of(p)) {
                 IPassiveCombatSkill l = pr.skill().getLogic();
                 int r = pr.rank();
@@ -62,7 +62,7 @@ public final class AdventurerPassives {
                 dodge += l.getFlatStatBonus(StatConfig.DODGE_CHANCE, r, false) + (l.getStatMultiplier(StatConfig.DODGE_CHANCE, r, false) - 1f) * 100f;
                 regen *= l.getRegenMultiplier(StatConfig.VITALITY, r, false);
             }
-            return new Stats(power, toughness, 0f, Math.min(35f, flatReduce), Math.min(80f, crit), Math.min(20f, dodge), regen);
+            return new Stats(power, toughness, Math.min(35f, flatReduce), Math.min(80f, crit), Math.min(20f, dodge), regen);
         });
     }
 
@@ -113,7 +113,7 @@ public final class AdventurerPassives {
         GuardManager.Post p = adventurer(attacker, store);
         if (p == null) return;
         Stats st = stats(p);
-        damage.setAmount((damage.getAmount() + st.flatDamage()) * st.power() * AdventurerTier.power(p));
+        damage.setAmount(damage.getAmount() * st.power() * AdventurerTier.power(p));
         float before = health(attacker, store);
         for (PassiveSkill.Ranked s : of(p)) run(p, s, (l, r) -> l.onAttack(damage, null, store, attacker, victim, r, false));
         keepHeal(p, before, attacker, store);

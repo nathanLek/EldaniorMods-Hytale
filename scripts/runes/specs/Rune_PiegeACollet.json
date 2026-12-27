@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PiegeACollet",
+  "spell": "PiegeACollet",
+  "javaClass": "PiegeACollet",
+  "page": "rune_page_piege_a_collet",
+  "name": "Rune du Piège à Collet",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "PiegeCollet",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "collet pose au point vise (10 blocs), 20 s : le premier ennemi qui y passe subit 50 et est immobilise 0,5 s.",
+  "description": "Rune commune de combat (Archer, Dragon), rune du Chasseur. Vous posez un collet au point visé (10 blocs) pour 20 s : le premier ennemi qui passe à 1,5 bloc subit 50 dégâts et reste pris 0,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un nœud coulant dessiné pas à pas. Classes : Archer, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "chasseur_archer"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 0,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 1,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

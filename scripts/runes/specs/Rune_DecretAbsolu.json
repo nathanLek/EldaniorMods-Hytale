@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (mage.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DecretAbsolu",
+  "spell": "DecretAbsolu",
+  "javaClass": "DecretAbsolu",
+  "page": "rune_page_decret_absolu",
+  "name": "Rune du Décret Absolu",
+  "type": "Temps",
+  "rarity": "Unique",
+  "emblem": "DecretAbsolu",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "les 6 ennemis les plus proches (15 blocs) sont lies a leur place 12 s : toutes les 3 s, ramenes la ou le decret les a trouves, 100 et figes 0,5 s.",
+  "description": "Rune unique de temps (Mage, Dragon), rune du Prophète Absolu. Vous décrétez l'instant : les 6 ennemis les plus proches (15 blocs) sont liés à l'endroit où ils se tiennent pendant 12 s ; toutes les 3 s, le temps les ramène là où le décret les a trouvés, leur inflige 100 dégâts et les fige 0,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un décret scellé, la date écrite avant même la signature. Classes : Mage, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "prophete_absolu"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 3,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

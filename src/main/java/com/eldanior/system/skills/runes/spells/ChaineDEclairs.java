@@ -63,7 +63,7 @@ public final class ChaineDEclairs implements RuneSpell {
             SpellFx.arc(FX_SPARK, from, to, 0.45f, store, cb);
             SpellFx.fx(FX_SPARK, to, 1.0f, store, cb);
             SpellFx.sound(SFX_ZAP, to, cb);
-            SpellFx.damage(caster, target, "Lightning", damage, null, "Impact_Light", cb);
+            SpellFx.damage(caster, target, "Lightning", Degats.rapport(damage, DAMAGE), null, "Impact_Light", cb);
             SpellFx.stun(target, STUN, STUN_MS, store, cb);
             damage *= FALLOFF;
             from = to;

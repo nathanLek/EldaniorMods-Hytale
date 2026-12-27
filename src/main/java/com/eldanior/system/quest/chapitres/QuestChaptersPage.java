@@ -66,7 +66,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
     }
 
     /** Tableau de prime (2026-11-13) : lieu, monde et position du bloc, pour la fenetre des mises a prix. */
-    private String boardPlace, boardWorld;
+    private String boardWorld;
     private org.joml.Vector3d boardPos;
 
     private boolean bountyBoard() { return ChapterQuests.PRIMES.equals(giver) && boardWorld != null; }
@@ -142,7 +142,6 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
         if (player == null || pr == null) return;
         QuestChaptersPage page = new QuestChaptersPage(pr, ChapterQuests.PRIMES, "Tableau de prime" + (place != null ? " · " + place : ""),
                 null, admin);
-        page.boardPlace = place;
         page.boardWorld = world;
         page.boardPos = pos;
         player.getPageManager().openCustomPage(ref, store, page);
@@ -806,7 +805,7 @@ public class QuestChaptersPage extends InteractiveCustomUIPage<QuestChaptersPage
                 case MONEY -> com.eldanior.system.shop.CoinWallet.receive(player, com.eldanior.system.skills.skillsInteraction.PassiveHooks.fortune(data, guild ? GuildQuests.gold(me, r.amount()) : r.amount()));
                 case ITEM -> Players.giveOrDrop(ref, store, player, new ItemStack(r.itemId(), (int) r.amount()));
                 case OEUF -> {                                                          // oeuf tire au hasard (rare, epique, legendaire)
-                    com.eldanior.system.familiers.Espece sp = com.eldanior.system.familiers.Espece.rollHighRarity(new java.util.Random());
+                    com.eldanior.system.familiers.Espece sp = com.eldanior.system.familiers.Espece.rollHighRarity(java.util.concurrent.ThreadLocalRandom.current());
                     Players.giveOrDrop(ref, store, player, new ItemStack(sp.eggItem, 1));
                     if (pr != null) pr.sendMessage(com.hypixel.hytale.server.core.Message.raw("Le Dresseur vous confie un œuf de " + sp.label
                             + " (" + sp.rarete.label + ") !").color(sp.rarete.color));

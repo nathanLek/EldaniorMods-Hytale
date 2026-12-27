@@ -28,8 +28,18 @@ public final class EldaniorLogger {
         System.err.println(PREFIX + "ERROR: " + msg);
     }
 
+    /** Erreur avec son type et l'endroit du mod ou elle est nee (2026-12-23 : remplace les e.printStackTrace() du mod). */
     public static void error(String msg, Throwable e) {
-        System.err.println(PREFIX + "ERROR: " + msg + " - " + e.getMessage());
+        if (e == null) { error(msg); return; }
+        StackTraceElement at = null;
+        for (StackTraceElement el : e.getStackTrace()) {
+            if (el.getClassName().startsWith("com.eldanior.")) { at = el; break; }
+        }
+        if (at == null && e.getStackTrace().length > 0) at = e.getStackTrace()[0];
+        System.err.println(PREFIX + "ERROR: " + msg + " - " + e.getClass().getSimpleName() + ": " + e.getMessage()
+                + (at != null ? " (" + at.getClassName().substring(at.getClassName().lastIndexOf('.') + 1) + "." + at.getMethodName()
+                + ":" + at.getLineNumber() + ")" : ""));
+        if (debugMode) e.printStackTrace();
     }
 
     public static void debug(String msg) {

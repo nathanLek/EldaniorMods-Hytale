@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DestrierDeGuerre",
+  "spell": "DestrierDeGuerre",
+  "javaClass": "DestrierDeGuerre",
+  "page": "rune_page_destrier_de_guerre",
+  "name": "Rune du Destrier de Guerre",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "Destrier",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque un destrier de guerre (200 PV) pour 6 s : il rue a son arrivee (40, renverses a 3 blocs devant vous) puis frappe 10 chaque seconde.",
+  "description": "Rune commune de combat (Marchand, Dragon), rune du Chevaucheur. Un destrier de guerre (200 PV) surgit devant vous pour 6 s : il rue en arrivant (40 dégâts aux ennemis à 3 blocs, renversés), puis se bat à vos côtés et frappe chaque seconde (10 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Un fer à cheval cloué au plat de la couverture. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Physical"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "chevaucheur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 1,
+      "duration": 2,
+      "mobility": 0,
+      "control": 1,
+      "defense": 1,
+      "targets": 1,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

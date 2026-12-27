@@ -90,7 +90,7 @@ public final class Presage implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, RANGE + 4, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null) continue;
-                Deque<Vector3d> h = history.computeIfAbsent(e, k -> new ArrayDeque<>());
+                Deque<Vector3d> h = history.computeIfAbsent(e, _ -> new ArrayDeque<>());
                 h.addLast(p);
                 while (h.size() > HISTORY) h.removeFirst();
             }

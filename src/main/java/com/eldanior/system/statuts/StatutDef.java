@@ -40,7 +40,7 @@ public final class StatutDef {
 
     StatutDef stat(String name, float pct) { stats.put(name, pct); return this; }
     StatutDef recus(float v) { recus = v; return this; }
-    StatutDef infliges(float v) { infliges = v; return this; }
+    StatutDef infliges(float v) { infliges = v; return this; }   // appele par le code genere (scripts/statuts/gen_statuts.py)
     StatutDef soins(float v) { soins = v; return this; }
     StatutDef manaRegen(float v) { manaRegen = v; return this; }
     StatutDef coutRunes(float v) { coutRunes = v; return this; }

@@ -1,5 +1,25 @@
 {
   "Parent": "Cat",
   "MinScale": 0.85,
-  "MaxScale": 0.85
+  "MaxScale": 0.85,
+  "AnimationSets": {
+    "Laydown": {
+      "Animations": [
+        {
+          "Animation": "NPC/Pets/Cat/Animations/Sleep.blockyanim",
+          "Looping": false,
+          "Speed": 0.5
+        }
+      ]
+    },
+    "Wake": {
+      "Animations": [
+        {
+          "Animation": "NPC/Pets/Cat/Animations/Idle.blockyanim",
+          "Looping": false,
+          "Speed": 1.0
+        }
+      ]
+    }
+  }
 }

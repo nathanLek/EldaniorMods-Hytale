@@ -32,8 +32,6 @@ public final class ParcelSetRentCommand extends AbstractAsyncCommand {
         this.priceArg = this.withRequiredArg("prix", "Prix en Or/7j", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return false; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -69,7 +67,7 @@ public final class ParcelSetRentCommand extends AbstractAsyncCommand {
                 ParcelManager.save();
                 Players.send(sender, Message.raw("Prix de location defini : " + rentPrice + " Or/7j" + (rentPrice == 0 ? " (retire de la location)" : "")));
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("ParcelSetRentCommand", e);
             }
         }, world);
     }

@@ -97,7 +97,9 @@ public class FamilyKeySystem extends DelayedEntitySystem<EntityStore> {
 
         // 2026-11-12 : en rejoignant une famille, le manuel de son 1er Mouvement (une seule fois, FamilyRegistry)
         String movement = com.eldanior.system.skills.runes.spells.LuoManuels.welcome(ref, store, data, pr.getUuid());
-        if (movement != null) NotificationHelper.sendSuccess(pr, "Votre famille vous confie le manuel du " + movement + ".");
+        if (movement != null) NotificationHelper.sendSuccess(pr, movement.startsWith("Rune de famille")
+                ? "Votre maison vous confie le manuel de sa " + movement.replace("Rune de famille : ", "rune : ") + "."
+                : "Votre famille vous confie le manuel du " + movement + ".");
 
         List<String> mine = ownRelics(data);
         boolean admin = pr.hasPermission(com.eldanior.system.config.EldaniorLogger.ADMIN_PERMISSION);

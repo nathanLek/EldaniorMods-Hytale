@@ -1,7 +1,6 @@
 package com.eldanior.system.gui.tabs;
 
 import com.eldanior.system.EldaniorSystem;
-import com.eldanior.system.Leveling.CraftTier;
 import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.skills.skillsInteraction.Metier;
@@ -208,10 +207,13 @@ public final class ApercuTab {
             int slot = GridSlots.findInt(json, "SlotId", "SlotIndex", "Slot", "Index");
             if (c != null && slot >= 0 && slot < c.getCapacity()) st = c.getItemStack((short) slot);
         }
-        int r = st != null && !ItemStack.isEmpty(st) ? com.eldanior.system.ateliers.CraftBonuses.rarityOf(st) : -1;
+        var bijou = st != null && !ItemStack.isEmpty(st) ? com.eldanior.system.bijoux.BijouCatalog.get(st.getItemId()) : null;
+        int r = bijou != null ? bijou.rarete()
+                : st != null && !ItemStack.isEmpty(st) ? com.eldanior.system.ateliers.CraftBonuses.rarityOf(st) : -1;
         ui.set("#ApItemView.Visible", r >= 0);
         ui.set("#ApMetView.Visible", r < 0);
         if (r < 0) return;
+        if (bijou != null) { bijouCard(ui, st, bijou, store.getComponent(ref, PlayerRef.getComponentType())); return; }
         String color = com.eldanior.system.ateliers.CraftBonuses.RARITY_COLOR[r];
         ui.set("#ApItIcon.ItemId", st.getItemId());
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
@@ -228,6 +230,31 @@ public final class ApercuTab {
             var b = bonuses.get(i);
             ui.set("#ApItL" + i + ".Text", b.kind().format(b.value()) + "  " + b.kind().label);
             ui.set("#ApItL" + i + ".Style.TextColor", b.kind().resist() ? "#7fd6c4" : "#eef2f8");
+        }
+    }
+
+    /** Fiche d'un bijou (2026-12-14) : rarete fixe du catalogue, phrase d'ambiance, bonus puis resistances et effets. */
+    private static void bijouCard(UICommandBuilder ui, ItemStack st, com.eldanior.system.bijoux.BijouCatalog.Def b, PlayerRef pr) {
+        int r = Math.max(0, Math.min(com.eldanior.system.ateliers.CraftBonuses.RARITY.length - 1, b.rarete()));
+        String color = com.eldanior.system.ateliers.CraftBonuses.RARITY_COLOR[r];
+        ui.set("#ApItIcon.ItemId", st.getItemId());
+        ui.set("#ApItName.Text", name(st.getItemId(), pr));
+        ui.set("#ApItName.Style.TextColor", color);
+        ui.set("#ApItRar.Text", com.eldanior.system.ateliers.CraftBonuses.RARITY[r]);
+        ui.set("#ApItRar.Style.TextColor", color);
+        ui.set("#ApItFlavor.Text", (b.id().startsWith("Bijou_Collier_") ? "Collier" : "Bague") + "  ·  " + b.texte());
+        for (int i = 0; i < IT_LINES; i++) {
+            boolean on = i < b.lines().size();
+            ui.set("#ApItL" + i + ".Visible", on);
+            if (!on) continue;
+            var l = b.lines().get(i);
+            ui.set("#ApItL" + i + ".Text", l.text());
+            ui.set("#ApItL" + i + ".Style.TextColor", switch (l.kind()) {
+                case "prot" -> "#7fd6c4";
+                case "resist" -> "#c9a6ff";
+                case "special" -> "#ffd57a";
+                default -> "#eef2f8";
+            });
         }
     }
 

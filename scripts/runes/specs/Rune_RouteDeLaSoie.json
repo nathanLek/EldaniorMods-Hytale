@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (maisons.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_RouteDeLaSoie",
+  "spell": "RouteDeLaSoie",
+  "javaClass": "RouteDeLaSoie",
+  "page": "rune_page_route_de_la_soie",
+  "name": "Rune de la Route de la Soie",
+  "type": "Air",
+  "rarity": "Epic",
+  "emblem": "RouteSoie",
+  "classes": "all",
+  "persistent": true,
+  "summary": "route de vent de 24 blocs devant vous 8 s : allies dessus hate forte et -20 % de degats ; ennemis ralentis et 30 / 0,5 s.",
+  "description": "Rune épique d'air, rune de la maison Silkroad. Vous ouvrez une route de vent large de 4 blocs, sur 24 blocs devant vous, pendant 8 s : vous et vos alliés qui la suivez gagnez une hâte forte et 20 % de dégâts subis en moins ; les ennemis qui s'y trouvent sont ralentis et subissent 30 dégâts toutes les 0,5 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une carte de caravanier, tracée à l'encre de soie. Les routes y bougent quand on ne les regarde pas. Rune de maison : réservée aux membres de la famille, toutes classes.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Damage"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": {},
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Goblin_Feastmaster_Whoosh_Quick",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Item",
+    "charging": "Interact",
+    "release": "Throw",
+    "chargeTime": 0.2,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "all",
+    "classesDonnees": [],
+    "balance": {
+      "damage": 1,
+      "range": 3,
+      "duration": 2,
+      "mobility": 2,
+      "control": 1,
+      "defense": 1,
+      "targets": 2,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  },
+  "manual": "Eldanior_Mouvement_Silkroad_01"
+}

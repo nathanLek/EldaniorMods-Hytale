@@ -255,7 +255,7 @@ public class FarmRegenSystem extends EntityEventSystem<EntityStore, BreakBlockEv
         }
 
         Set<String> pending = pendingSnapshotRegen.computeIfAbsent(parcelId,
-                k -> ConcurrentHashMap.newKeySet());
+                _ -> ConcurrentHashMap.newKeySet());
 
         List<String[]> toRegen = new ArrayList<>();
 

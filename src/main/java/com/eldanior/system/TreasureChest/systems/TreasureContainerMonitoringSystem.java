@@ -46,12 +46,13 @@ public class TreasureContainerMonitoringSystem extends EntityTickingSystem<Entit
                 ItemContainerBlock.getComponentType(), world, monitor.getX(), monitor.getY(), monitor.getZ()
         );
 
-        boolean stillOpen = false;
-        if (container != null) {
-            if (!container.getWindows().isEmpty()) {
-                stillOpen = true;
-            }
-        }
+        // la fenetre de CE joueur (les fenetres sont rangees par UUID de joueur), pas celle d'un autre
+        java.util.UUID uuid = com.eldanior.system.util.Players.uuid(playerRef, store);
+        boolean stillOpen = container != null && (uuid != null
+                ? container.getWindows().containsKey(uuid)
+                : !container.getWindows().isEmpty());
+        // coffre de boss vide : sa fenetre se ferme seule, puis il disparait (BossChests, 2026-12-14)
+        if (stillOpen) com.eldanior.system.TreasureChest.BossChests.checkEmpty(world, monitor.getX(), monitor.getY(), monitor.getZ(), container);
 
         if (!stillOpen) {
             PlayerChestData playerChestData = store.getComponent(playerRef, EldaniorSystem.get().getPlayerChestDataType());
@@ -70,6 +71,9 @@ public class TreasureContainerMonitoringSystem extends EntityTickingSystem<Entit
                             itemsRemaining.add(ItemStack.isEmpty(stack) ? null : stack);
                         }
 
+                        // coffre de boss (BossChests) : fouille finie, le reste part dans le sac du joueur
+                        if (com.eldanior.system.TreasureChest.BossChests.onSearched(world, monitor.getX(), monitor.getY(), monitor.getZ(),
+                                playerRef, store, itemsRemaining)) itemsRemaining.clear();
                         // MISE À JOUR DE LA PERSISTANCE (Si vide, on enregistre une liste vide)
                         if (itemsRemaining.stream().allMatch(java.util.Objects::isNull)) itemsRemaining.clear();
                         playerChestData.setInventory(monitor.getX(), monitor.getY(), monitor.getZ(), world.getName(), itemsRemaining);
@@ -80,7 +84,9 @@ public class TreasureContainerMonitoringSystem extends EntityTickingSystem<Entit
                     }
                 }
             }
-            commandBuffer.removeComponent(playerRef, this.containerComponentType);
+            com.eldanior.system.TreasureChest.events.TreasureChestInteractEvent.release(world.getName(),
+                    monitor.getX(), monitor.getY(), monitor.getZ(), uuid);
+            commandBuffer.tryRemoveComponent(playerRef, this.containerComponentType);
         }
     }
 

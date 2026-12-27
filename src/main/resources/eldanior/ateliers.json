@@ -3984,6 +3984,28 @@
             "label": "Plats préparés",
             "r": [
               {
+                "id": "CUISINE:Eldanior_Elixir_VinCentFruits",
+                "out": "Eldanior_Elixir_VinCentFruits",
+                "q": 1,
+                "in": [
+                  [
+                    "Plant_Fruit_Berries_Red",
+                    4
+                  ],
+                  [
+                    "Plant_Fruit_Apple",
+                    2
+                  ],
+                  [
+                    "Ingredient_Tree_Sap",
+                    1
+                  ]
+                ],
+                "l": 1,
+                "x": 14,
+                "s": 20.0
+              },
+              {
                 "id": "CUISINE:Food_Kebab_Fruit",
                 "out": "Food_Kebab_Fruit",
                 "q": 1,
@@ -39765,6 +39787,462 @@
                 "s": 12.0
               }
             ]
+          },
+          {
+            "label": "Pilules martiales",
+            "r": [
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_DragonYang",
+                "out": "Eldanior_Pilule_DragonYang",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Fire_Essence",
+                    1
+                  ],
+                  [
+                    "Plant_Petals_Blood",
+                    2
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 3,
+                "x": 28,
+                "s": 8.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_SangAile",
+                "out": "Eldanior_Pilule_SangAile",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Feathers_Red",
+                    2
+                  ],
+                  [
+                    "Ingredient_Lightning_Essence",
+                    1
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 3,
+                "x": 28,
+                "s": 8.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_Fondation",
+                "out": "Eldanior_Pilule_Fondation",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Tresor_PierreSpirituelle_Basse",
+                    3
+                  ],
+                  [
+                    "Eldanior_Herbe_Ginseng100",
+                    1
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 15,
+                "x": 100,
+                "s": 16.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_RetourYang",
+                "out": "Eldanior_Pilule_RetourYang",
+                "q": 2,
+                "in": [
+                  [
+                    "Eldanior_Herbe_Ginseng100",
+                    1
+                  ],
+                  [
+                    "Ingredient_Life_Essence",
+                    2
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 15,
+                "x": 100,
+                "s": 12.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_Yang",
+                "out": "Eldanior_Pilule_Yang",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Fire_Essence",
+                    2
+                  ],
+                  [
+                    "Eldanior_Herbe_SangDeDragon",
+                    1
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 15,
+                "x": 100,
+                "s": 12.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_Yin",
+                "out": "Eldanior_Pilule_Yin",
+                "q": 2,
+                "in": [
+                  [
+                    "Eldanior_Herbe_LotusNeiges",
+                    1
+                  ],
+                  [
+                    "Ingredient_Ice_Essence",
+                    1
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 15,
+                "x": 100,
+                "s": 12.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_Dissimulation",
+                "out": "Eldanior_Pilule_Dissimulation",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_ChampignonYin",
+                    1
+                  ],
+                  [
+                    "Ingredient_Void_Essence",
+                    1
+                  ],
+                  [
+                    "Ingredient_Flour",
+                    1
+                  ]
+                ],
+                "l": 23,
+                "x": 148,
+                "s": 16.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_EspritOriginel",
+                "out": "Eldanior_Pilule_EspritOriginel",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_FruitEspritRouge",
+                    2
+                  ],
+                  [
+                    "Eldanior_Tresor_PierreSpirituelle_Moyenne",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Rare",
+                    1
+                  ]
+                ],
+                "l": 23,
+                "x": 148,
+                "s": 16.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_EveilMeridiens",
+                "out": "Eldanior_Pilule_EveilMeridiens",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_Ginseng100",
+                    1
+                  ],
+                  [
+                    "Eldanior_Herbe_FruitEspritRouge",
+                    1
+                  ]
+                ],
+                "l": 23,
+                "x": 148,
+                "s": 16.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_RetourAme",
+                "out": "Eldanior_Pilule_RetourAme",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_LingzhiPourpre",
+                    1
+                  ],
+                  [
+                    "Ingredient_Void_Essence",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Epique",
+                    1
+                  ]
+                ],
+                "l": 23,
+                "x": 148,
+                "s": 16.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_SangSauvage",
+                "out": "Eldanior_Pilule_SangSauvage",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_SangDeDragon",
+                    2
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Rare",
+                    1
+                  ],
+                  [
+                    "Plant_Petals_Blood",
+                    2
+                  ]
+                ],
+                "l": 23,
+                "x": 148,
+                "s": 16.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_TrempeOs",
+                "out": "Eldanior_Pilule_TrempeOs",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Tresor_PierreSpirituelle_Moyenne",
+                    2
+                  ],
+                  [
+                    "Eldanior_Herbe_Ginseng500",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Epique",
+                    1
+                  ]
+                ],
+                "l": 23,
+                "x": 148,
+                "s": 20.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_AtteinteCiel",
+                "out": "Eldanior_Pilule_AtteinteCiel",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_Ginseng500",
+                    1
+                  ],
+                  [
+                    "Eldanior_Herbe_RacineBodhi",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Unique",
+                    1
+                  ]
+                ],
+                "l": 27,
+                "x": 172,
+                "s": 20.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_CondensationAme",
+                "out": "Eldanior_Pilule_CondensationAme",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Tresor_PierreSpirituelle_Haute",
+                    2
+                  ],
+                  [
+                    "Eldanior_Herbe_Ginseng1000",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Unique",
+                    1
+                  ]
+                ],
+                "l": 27,
+                "x": 172,
+                "s": 24.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_SangDragon",
+                "out": "Eldanior_Pilule_SangDragon",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_SangDeDragon",
+                    2
+                  ],
+                  [
+                    "Eldanior_Herbe_Ginseng500",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Rare",
+                    1
+                  ]
+                ],
+                "l": 27,
+                "x": 172,
+                "s": 20.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_AmeNaissante",
+                "out": "Eldanior_Pilule_AmeNaissante",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_Ginseng1000",
+                    1
+                  ],
+                  [
+                    "Eldanior_Herbe_RacineBodhi",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Legendaire",
+                    1
+                  ]
+                ],
+                "l": 30,
+                "x": 190,
+                "s": 24.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_PhenixRenaissant",
+                "out": "Eldanior_Pilule_PhenixRenaissant",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Herbe_FleurAutreRive",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_SangDragonOr",
+                    1
+                  ],
+                  [
+                    "Eldanior_Tresor_Flamme_Legendaire",
+                    1
+                  ]
+                ],
+                "l": 30,
+                "x": 190,
+                "s": 30.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Pilule_PurificationMoelle",
+                "out": "Eldanior_Pilule_PurificationMoelle",
+                "q": 1,
+                "in": [
+                  [
+                    "Eldanior_Tresor_LaitPierre",
+                    1
+                  ],
+                  [
+                    "Eldanior_Herbe_RacineBodhi",
+                    1
+                  ],
+                  [
+                    "Eldanior_Herbe_GraineLotusDore",
+                    1
+                  ]
+                ],
+                "l": 30,
+                "x": 190,
+                "s": 30.0
+              }
+            ]
+          },
+          {
+            "label": "Poudres et encens",
+            "r": [
+              {
+                "id": "ALCHIMIE:Eldanior_Elixir_EncensApaisant",
+                "out": "Eldanior_Elixir_EncensApaisant",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Tree_Sap",
+                    1
+                  ],
+                  [
+                    "Plant_Petals_White",
+                    2
+                  ]
+                ],
+                "l": 1,
+                "x": 16,
+                "s": 8.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Elixir_EncensLotus",
+                "out": "Eldanior_Elixir_EncensLotus",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Tree_Sap",
+                    1
+                  ],
+                  [
+                    "Eldanior_Herbe_LotusNeiges",
+                    1
+                  ]
+                ],
+                "l": 1,
+                "x": 16,
+                "s": 12.0
+              },
+              {
+                "id": "ALCHIMIE:Eldanior_Elixir_PoudreCinqVenins",
+                "out": "Eldanior_Elixir_PoudreCinqVenins",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Sac_Venom",
+                    2
+                  ],
+                  [
+                    "Ingredient_Powder_Boom",
+                    1
+                  ]
+                ],
+                "l": 1,
+                "x": 16,
+                "s": 10.0
+              }
+            ]
           }
         ]
       }
@@ -40637,6 +41115,28 @@
           {
             "label": "Totems",
             "r": [
+              {
+                "id": "ARCANES:Eldanior_Elixir_TalismanGarde",
+                "out": "Eldanior_Elixir_TalismanGarde",
+                "q": 2,
+                "in": [
+                  [
+                    "Ingredient_Rune_Shard",
+                    1
+                  ],
+                  [
+                    "Ingredient_Fibre",
+                    2
+                  ],
+                  [
+                    "Eldanior_Tresor_PierreSpirituelle_Basse",
+                    1
+                  ]
+                ],
+                "l": 1,
+                "x": 5,
+                "s": 6.0
+              },
               {
                 "id": "ARCANES:Weapon_Deployable_Slowness_Totem",
                 "out": "Weapon_Deployable_Slowness_Totem",

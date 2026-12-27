@@ -38,10 +38,6 @@ public final class NpcFacing {
         if (npc != null) HELD.remove(npc);
     }
 
-    public static void clear(Ref<EntityStore> npc) {
-        if (npc != null) LOOKS.remove(npc);
-    }
-
     /** Regard en cours (null si aucun ou expire) : le regard tenu d'abord. */
     public static Look get(Ref<EntityStore> npc) {
         if (!HELD.isEmpty()) {

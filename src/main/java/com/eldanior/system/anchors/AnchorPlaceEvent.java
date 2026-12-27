@@ -65,7 +65,7 @@ public class AnchorPlaceEvent extends EntityEventSystem<EntityStore, PlaceBlockE
             } catch (Exception e) {
                 EldaniorLogger.error("[Ancres] pose", e);
             } finally {
-                PENDING.computeIfPresent(uuid, (k, n) -> n > 1 ? n - 1 : null);
+                PENDING.computeIfPresent(uuid, (_, n) -> n > 1 ? n - 1 : null);
             }
         }), 250, TimeUnit.MILLISECONDS);
     }

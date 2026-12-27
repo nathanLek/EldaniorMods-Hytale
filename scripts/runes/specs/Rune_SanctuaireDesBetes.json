@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (dompteur.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_SanctuaireDesBetes",
+  "spell": "SanctuaireDesBetes",
+  "javaClass": "SanctuaireDesBetes",
+  "page": "rune_page_sanctuaire_des_betes",
+  "name": "Rune du Sanctuaire des Bêtes",
+  "type": "Lumiere",
+  "rarity": "Unique",
+  "emblem": "SanctuaireBetes",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "invoque un cerf sacre (600 PV) pour 15 s : allies a 10 blocs de lui +25 % de resistance et +2 % de PV/s ; ennemis a 4 blocs repousses (80, toutes les 2 s) ; il frappe 50 chaque seconde.",
+  "description": "Rune unique de lumière (Marchand, Dragon), rune du Gardien des Bêtes Sacrées. Un cerf sacré (600 PV) apparaît à vos côtés pour 15 s : vos alliés à 10 blocs de lui (vous compris) gagnent 25 % de résistance et 2 % de PV par seconde ; les ennemis qui l'approchent à 4 blocs sont repoussés (80 dégâts, toutes les 2 s), et il frappe chaque seconde (50 dégâts). Les bêtes invoquées épargnent votre groupe, votre guilde et votre famille, et se dissipent si elles tombent.",
+  "pageDescription": "Un bois de cerf couvert de mousse, posé en travers. Classes : Dompteur, Dragon.",
+  "keywords": [
+    "Buff",
+    "Heal",
+    "Damage"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "gardien_des_betes_sacrees"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

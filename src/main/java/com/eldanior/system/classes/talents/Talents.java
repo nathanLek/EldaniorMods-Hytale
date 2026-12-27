@@ -196,7 +196,7 @@ public final class Talents {
     public static int attributePoints(StatConfig stat, PlayerLevelData data, ClassModel model) {
         TalentEffect e = switch (stat) {
             case VITALITY -> TalentEffect.VIT;
-            case INTELLIGENCE -> TalentEffect.INT;
+            case INTELLIGENCE, INTELLIGENCE_DAMAGE -> TalentEffect.INT;
             case ENDURANCE, ENDURANCE_DEFENSE -> TalentEffect.END;
             case STRENGTH_DAMAGE -> TalentEffect.STR;
             case AGILITY_SPEED, AGILITY_JUMP, AGILITY_FALL_RESISTANCE, DODGE_CHANCE,
@@ -213,7 +213,7 @@ public final class Talents {
             case LUCK_CRITICAL -> total(data, model, TalentEffect.CRIT);
             case DODGE_CHANCE -> total(data, model, TalentEffect.DODGE);
             case ENDURANCE_DEFENSE -> total(data, model, TalentEffect.DEF);
-            case STRENGTH_DAMAGE -> total(data, model, TalentEffect.DMG);
+            case STRENGTH_DAMAGE, INTELLIGENCE_DAMAGE -> total(data, model, TalentEffect.DMG);
             case AGILITY_SPEED -> total(data, model, TalentEffect.SPEED);
             default -> 0f;
         };

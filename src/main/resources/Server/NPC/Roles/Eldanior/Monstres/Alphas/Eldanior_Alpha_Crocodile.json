@@ -1,0 +1,70 @@
+{
+  "$Comment": "Alpha « Crocodile alpha » (gen_alphas.py) : Crocodile du jeu recolore, taille x1.3 (1.69), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Crocodile",
+    "AttitudeGroup": "PredatorsBig",
+    "WanderRadius": 4,
+    "ViewRange": 24.0,
+    "AlertedRange": 24,
+    "FleeRange": 0.5,
+    "HearingRange": 16,
+    "LeashDistance": 60,
+    "LeashMinPlayerDistance": 3,
+    "LeashTimer": [
+      2,
+      4
+    ],
+    "HitInterruptEnabled": false,
+    "Chase": false,
+    "DropList": "Drop_Crocodile",
+    "MaxSpeed": 4,
+    "Attack": "Root_NPC_Attack_Melee",
+    "AttackDistance": 3,
+    "TargetRange": 3,
+    "TimidDuringDay": false,
+    "AlwaysSleepAtNight": false,
+    "MaxHealth": 362,
+    "IsMemory": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Simple",
+            "$Comment": "Sets animations and delay before hit",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Crocodile_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.333
+          }
+        ]
+      },
+      "Melee_Damage": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Damage",
+            "$Comment": "Sets damage and onhit effects",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 77
+              },
+              "RandomPercentageModifier": 0.1
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Crocodile.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

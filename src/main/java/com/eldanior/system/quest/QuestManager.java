@@ -102,7 +102,7 @@ public class QuestManager {
         registerQuests();
         currentDay = getDayOfYear();
         refreshDailySelection();
-        System.out.println("[Eldanior] Systeme de Quetes initialise. " + allQuests.size() + " quetes, " + todaysDailyIds.size() + " journalieres du jour.");
+        EldaniorLogger.info("Systeme de Quetes initialise. " + allQuests.size() + " quetes, " + todaysDailyIds.size() + " journalieres du jour.");
     }
 
     private static void registerQuests() {
@@ -161,7 +161,7 @@ public class QuestManager {
         for (QuestModel quest : allQuests.values()) {
             if (!npcId.equals(quest.getNpcGiverId())) continue;
             if (completedIds.contains(quest.getId())) continue;
-            if (!(quest instanceof com.eldanior.system.quest.dialogue.NpcDialogueQuest nq)) continue;
+            if (!(quest instanceof com.eldanior.system.quest.dialogue.NpcDialogueQuest)) continue;
 
             // Verifier cooldown
             if (quest.getCooldownMinutes() > 0 && playerUUID != null) {
@@ -205,7 +205,7 @@ public class QuestManager {
         Set<String> ownedIds = new HashSet<>();
         for (PlayerQuest pq : owned) ownedIds.add(pq.getQuestId());
 
-        Map<String, Long> playerCooldowns = cooldowns.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>());
+        Map<String, Long> playerCooldowns = cooldowns.computeIfAbsent(playerUUID, _ -> new ConcurrentHashMap<>());
         long now = System.currentTimeMillis();
 
         for (QuestModel quest : allQuests.values()) {
@@ -267,14 +267,14 @@ public class QuestManager {
         // Remplacement atomique — les lecteurs voient l'ancienne ou la nouvelle liste, jamais un etat intermediaire
         todaysDailyIds = Collections.unmodifiableList(newDailyIds);
 
-        System.out.println("[Quests] Journalieres du jour: " + todaysDailyIds);
+        EldaniorLogger.info("[Quests] Journalieres du jour: " + todaysDailyIds);
     }
 
     public static List<String> getTodaysDailyIds() { return todaysDailyIds; }
 
     public static void setCooldown(UUID playerUUID, String questId, int minutes) {
         if (minutes <= 0) return;
-        cooldowns.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>())
+        cooldowns.computeIfAbsent(playerUUID, _ -> new ConcurrentHashMap<>())
                 .put(questId, System.currentTimeMillis() + (minutes * 60000L));
     }
 
@@ -301,7 +301,7 @@ public class QuestManager {
 
     public static void deserializeCooldowns(UUID playerUUID, String data) {
         if (data == null || data.isEmpty()) return;
-        Map<String, Long> playerCooldowns = cooldowns.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>());
+        Map<String, Long> playerCooldowns = cooldowns.computeIfAbsent(playerUUID, _ -> new ConcurrentHashMap<>());
         long now = System.currentTimeMillis();
         for (String entry : data.split("\\|")) {
             String[] parts = entry.split("=");
@@ -334,7 +334,7 @@ public class QuestManager {
     // ==================== PLAYER QUESTS ====================
 
     public static List<PlayerQuest> getPlayerQuests(UUID playerUUID) {
-        return playerQuests.computeIfAbsent(playerUUID, k -> new CopyOnWriteArrayList<>());
+        return playerQuests.computeIfAbsent(playerUUID, _ -> new CopyOnWriteArrayList<>());
     }
 
     /** Parcourt les quetes de tous les joueurs en memoire (listes modifiables : CopyOnWriteArrayList). */
@@ -629,7 +629,7 @@ public class QuestManager {
             }
             // Nouvelle selection aleatoire
             refreshDailySelection();
-            System.out.println("[Quests] Nouveau jour ! Journalieres resetees + nouvelle selection.");
+            EldaniorLogger.info("[Quests] Nouveau jour ! Journalieres resetees + nouvelle selection.");
         }
     }
 
@@ -674,7 +674,7 @@ public class QuestManager {
                     props.setProperty(uuid + ".cooldowns", serializeCooldowns(uuid));
                 }
                 PersistenceUtils.writeAtomicWithBackup(file, props, "Quest & cooldown data saved at shutdown");
-                System.out.println("[Quests] Donnees de " + playerQuests.size() + " joueur(s) connecte(s) sauvegardees au shutdown.");
+                EldaniorLogger.info("[Quests] Donnees de " + playerQuests.size() + " joueur(s) connecte(s) sauvegardees au shutdown.");
             } catch (Exception e) {
                 EldaniorLogger.error("QuestManager.saveAllToFile", e);
             }

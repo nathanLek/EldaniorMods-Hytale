@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ContratNoir",
+  "spell": "ContratNoir",
+  "javaClass": "ContratNoir",
+  "page": "rune_page_contrat_noir",
+  "name": "Rune du Contrat Noir",
+  "type": "Tenebres",
+  "rarity": "Epic",
+  "emblem": "ContratNoir",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "contrat sur l'ennemi vise (30 blocs), 10 s : +30 % de degats subis ; s'il meurt avant la fin, vous regagnez 30 % de PV et de mana.",
+  "description": "Rune épique de ténèbres (Marchand, Dragon), rune du Prince du Marché Noir. Vous signez un contrat sur l'ennemi visé (30 blocs) : pendant 10 s, il subit 30 % de dégâts en plus ; s'il meurt avant la fin, le contrat est payé : vous regagnez 30 % de vos PV et de votre mana.",
+  "pageDescription": "Un contrat scellé de cire noire, sans nom de signataire. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "black_market_prince"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 1,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

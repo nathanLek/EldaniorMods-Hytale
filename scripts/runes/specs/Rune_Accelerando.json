@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Accelerando",
+  "spell": "Accelerando",
+  "javaClass": "Accelerando",
+  "page": "rune_page_accelerando",
+  "name": "Rune de l'Accelerando",
+  "type": "Temps",
+  "rarity": "Rare",
+  "emblem": "Accelerando",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "tempo : vous et vos allies a 10 blocs hate 6 s ; ennemis a 10 blocs ralentis 4 s.",
+  "description": "Rune rare de temps (Mage, Dragon), rune du Virtuose. Vous pressez le tempo : vous et vos alliés à 10 blocs gagnez la hâte pendant 6 s, et les ennemis à 10 blocs, hors mesure, restent ralentis 4 s. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une portée où les notes se resserrent jusqu'à se toucher. Classes : Barde, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "virtuose"
+    ],
+    "balance": {
+      "damage": 0,
+      "range": 2,
+      "duration": 2,
+      "mobility": 2,
+      "control": 2,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

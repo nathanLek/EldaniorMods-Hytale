@@ -87,9 +87,6 @@ public final class BountyBoard {
 
     // ===== Zones =====
 
-    /** Derniere zone connue, null si jamais vu. */
-    static String zone(UUID player) { return zones.get(player); }
-
     /** Dernier releve de sa position (ms), 0 si jamais vu. */
     static long seenAt(UUID player) { return seen.getOrDefault(player, 0L); }
 

@@ -104,7 +104,7 @@ public final class ArtisanShops {
             case ARCANES -> new ShopPage.Buys("bâtons, baguettes, grimoires, cristaux, gemmes et essences", id ->
                     id.startsWith("Weapon_Staff_") || id.startsWith("Weapon_Wand_") || id.startsWith("Weapon_Spellbook_")
                             || id.startsWith("Ingredient_Crystal") || id.startsWith("Rock_Gem_") || id.contains("_Essence"));
-            default -> new ShopPage.Buys("", id -> false);
+            default -> new ShopPage.Buys("", _ -> false);
         };
     }
 

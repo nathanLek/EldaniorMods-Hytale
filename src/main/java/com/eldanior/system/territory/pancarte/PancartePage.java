@@ -117,6 +117,7 @@ public class PancartePage extends InteractiveCustomUIPage<PancartePage.Data> {
         ui.set("#PcOwner.Text", ownerName);
         ui.set("#PcRenter.Text", rented ? Pancartes.name(p.getRenterUUID(), "un locataire") : "Aucun");
         ui.set("#PcLease.Text", rented && p.getEvictionAt() > 0 ? "congé dans " + Pancartes.remaining(p.getEvictionAt())
+                : rented && Pancartes.inGrace(p) ? "échu, départ dans " + Pancartes.remaining(Pancartes.graceEnd(p))
                 : rented ? "encore " + Pancartes.remaining(p.getRentEndTime()) : p.getRentPrice() > 0 ? "7 jours" : "—");
         ui.set("#PcParent.Text", parent != null ? parent.getType().getLabel() + " " + parent.getName() : "Terres sauvages");
         int members = 0;
@@ -191,9 +192,11 @@ public class PancartePage extends InteractiveCustomUIPage<PancartePage.Data> {
         if (!access) ui.set("#PgAccessLocked.Text", "Votre bien est loué : son locataire décide qui entre. Vous pouvez lui donner congé ci-dessous.");
 
         long notice = p.getEvictionAt();
-        String noticeText = notice > 0 ? "préavis : départ dans " + Pancartes.remaining(notice) : null;
+        String noticeText = notice > 0 ? "préavis : départ dans " + Pancartes.remaining(notice)
+                : Pancartes.inGrace(p) ? "bail échu : départ dans " + Pancartes.remaining(Pancartes.graceEnd(p)) : null;
         if (renter) {
-            ui.set("#PgRenter.Text", "Bail : encore " + Pancartes.remaining(p.getRentEndTime()) + (noticeText != null ? "\n" + noticeText : ""));
+            ui.set("#PgRenter.Text", (Pancartes.inGrace(p) ? "Bail : échu" : "Bail : encore " + Pancartes.remaining(p.getRentEndTime()))
+                    + (noticeText != null ? "\n" + noticeText : ""));
             ui.set("#PgBtnEvict.Visible", false);
         } else {
             ui.set("#PgRenter.Text", rented ? "Locataire : " + Pancartes.name(p.getRenterUUID(), "hors ligne") + " ("
@@ -202,7 +205,7 @@ public class PancartePage extends InteractiveCustomUIPage<PancartePage.Data> {
             if (rented) ui.set("#PgBtnEvict.Text", owner ? (notice > 0 ? "Annuler le préavis" : "Préavis (2 j)") : "Expulser");
         }
         ui.set("#PgRowUnlink.Visible", key != null && settings);
-        ui.set("#PgHint.Text", renter ? (notice > 0 ? "À votre départ, ce que vous avez posé sera retiré." : "")
+        ui.set("#PgHint.Text", renter ? (notice > 0 || Pancartes.inGrace(p) ? "À votre départ, ce que vous avez posé sera retiré." : "")
                 : rented && p.isForSale() ? "Loué : la vente attend le départ du locataire." : "");
     }
 
@@ -219,6 +222,8 @@ public class PancartePage extends InteractiveCustomUIPage<PancartePage.Data> {
                 p.isForRent() ? "Votre bien attend un locataire." : "Votre bien n'est proposé à personne.";
         if (renter && p.getEvictionAt() > 0) return "Le propriétaire vous a donné congé : partez dans " + Pancartes.remaining(p.getEvictionAt())
                 + ". Videz vos coffres, ce que vous avez posé sera retiré.";
+        if (renter && Pancartes.inGrace(p)) return "Votre bail est échu : prolongez-le dans les " + Pancartes.remaining(Pancartes.graceEnd(p))
+                + ", sinon vous devrez partir et ce que vous avez posé sera retiré.";
         if (renter) return "Votre bail court encore " + Pancartes.remaining(p.getRentEndTime()) + ". Prolongez-le avant son terme.";
         if (rented) return "Ce bien est occupé par un locataire.";
         if (p.isForSale() && p.isForRent()) return "À acheter pour de bon, ou à louer sept jours renouvelables : à vous de choisir.";

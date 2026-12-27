@@ -6,7 +6,6 @@ import com.eldanior.system.shop.Eclats;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -235,7 +234,7 @@ public final class BoutiqueTab {
 
     private static State state(Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        return pr == null ? new State() : STATES.computeIfAbsent(pr.getUuid(), u -> new State());
+        return pr == null ? new State() : STATES.computeIfAbsent(pr.getUuid(), _ -> new State());
     }
 
     // ------------------------------------------------------------------ evenements

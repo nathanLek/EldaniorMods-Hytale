@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_CercleRunique",
+  "spell": "CercleRunique",
+  "javaClass": "CercleRunique",
+  "page": "rune_page_cercle_runique",
+  "name": "Rune du Cercle Runique",
+  "type": "Terre",
+  "rarity": "Unique",
+  "emblem": "CercleRunique",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "6 pierres runiques en orbite 15 s : chacune annule un coup recu puis eclate (150, rayon 3).",
+  "description": "Rune unique de terre (Guerrier, Dragon), rune du Gardien Runique. Six pierres runiques tournent autour de vous 15 s. Chaque coup reçu est annulé par une pierre, qui éclate aussitôt : 150 dégâts aux ennemis à 3 blocs de vous. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un cercle de runes gravé sur une ardoise, qui vibre doucement. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnchant",
+    "chargeTime": 0.4,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "gardien_runique"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

@@ -162,7 +162,7 @@ public final class NiflheimGate {
         // La porte apparait et s'ouvre (tickZones), puis l'onde de givre part une fois les battants ouverts
         long now = System.currentTimeMillis();
         Wave w = new Wave(world, pos, now + GATE_OPEN_MS);
-        waves.computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>()).add(w);
+        waves.computeIfAbsent(uuid, _ -> new CopyOnWriteArrayList<>()).add(w);
         zones.add(new Zone(caster, world.getName(), pos, SpellFx.lookDirection(caster, store), w.startAt, w.restore.restoreAt));
     }
 
@@ -438,7 +438,7 @@ public final class NiflheimGate {
                 Vector3d p = SpellFx.position(target, store);
                 if (p == null || Math.hypot(p.x - z.center.x, p.z - z.center.z) > RADIUS) continue;
                 SpellFx.effect(target, FROSTBITE_EFFECT, cb);
-                SpellFx.damage(casterHere ? z.caster : target, target, "Ice", FROSTBITE_DAMAGE, null, null, cb);
+                SpellFx.damage(casterHere ? z.caster : target, target, "Ice", Degats.effet(FROSTBITE_DAMAGE), null, null, cb);
             }
         }
     }
@@ -601,9 +601,9 @@ public final class NiflheimGate {
         SpellFx.sound(SFX_FREEZE, pos, cb);
         SpellFx.sound(SFX_CAST, pos, cb);
         if (!p.caster.isValid()) return;
-        SpellFx.damage(p.caster, p.target, "Ice", SHATTER_BURST, null, "Impact_Strong", cb);
+        SpellFx.damage(p.caster, p.target, "Ice", Degats.zone(SHATTER_BURST), null, "Impact_Strong", cb);
         for (Ref<EntityStore> e : SpellFx.enemiesAround(p.caster, pos, SHATTER_SPLASH, store)) {
-            if (!e.equals(p.target)) SpellFx.damage(p.caster, e, "Ice", SHATTER_BURST / 2, null, null, cb);
+            if (!e.equals(p.target)) SpellFx.damage(p.caster, e, "Ice", Degats.zone(SHATTER_BURST / 2), null, null, cb);
         }
     }
 

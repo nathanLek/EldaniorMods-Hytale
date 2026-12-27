@@ -135,7 +135,7 @@ public final class LoiArcanique implements RuneSpell {
                 int n = Math.min(MAX_VERDICT_COUNT, en.getValue());
                 Vector3d p = SpellFx.position(en.getKey(), store);
                 if (n == 0 || p == null) continue;
-                SpellFx.damage(caster, en.getKey(), "Elemental", VERDICT_PER_ESCAPE * n, null, "Impact_Strong", cb);
+                SpellFx.damage(caster, en.getKey(), "Elemental", Degats.zone(VERDICT_PER_ESCAPE * n), null, "Impact_Strong", cb);
                 SpellFx.fx(FX_LAW, new Vector3d(p).add(0, 1, 0), 1.5f, store, cb);
             }
             SpellFx.sound(SFX_RETURN, center, cb);

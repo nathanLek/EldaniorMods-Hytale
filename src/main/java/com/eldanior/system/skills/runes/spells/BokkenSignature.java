@@ -147,7 +147,7 @@ public final class BokkenSignature {
             cleave(c, pos, f, dmg, s, b);
             if (tier >= 5) {                                                      // impact en cercle a la retombee
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(c, pos, 4.0, s))
-                    SpellFx.damage(c, e, "Physical", dmg * 0.5f, new Vector3d(0, 6, 0), "Impact_Strong", b);
+                    SpellFx.damage(c, e, "Physical", Degats.rapport(dmg * 0.5f, dmg), new Vector3d(0, 6, 0), "Impact_Strong", b);
                 SpellFx.fx("Ki_Anneau_T" + tier, new Vector3d(pos).add(0, 0.05, 0), 2.2f, s, b);
             }
             double wave = WAVE[tier - 1];
@@ -203,7 +203,7 @@ public final class BokkenSignature {
             SpellFx.fx("Ki_Anneau_T8", new Vector3d(target).add(0, 0.05, 0), 3.0f, s, b);
             SpellFx.sound("SFX_Longsword_Special_Impact", target, b);
             for (Ref<EntityStore> e : SpellFx.enemiesAround(c, target, 6.0, s))
-                SpellFx.damage(c, e, "Physical", 200f * power, new Vector3d(0, 10, 0), "Impact_Strong", b);
+                SpellFx.damage(c, e, "Physical", Degats.rapport(200f * power, 200f), new Vector3d(0, 10, 0), "Impact_Strong", b);
             MartialTerrain.fissure(SpellFx.world(s), target, rotateY(strikeDir, 90), 12, s, b);
         }
 

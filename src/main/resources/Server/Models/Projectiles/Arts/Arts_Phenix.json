@@ -1,0 +1,151 @@
+{
+  "$Comment": "Phenix de feu (Phenix Devoreur de Ciel) : faucon du jeu en flammes, longues plumes de feu, vole par battements d'ailes. Genere par scripts/runes/arts/gen_figures_martiales.py ; deplace par Figures.java. HitBox large en X : le serveur masque (LOD) les entites a hitbox trop petite.",
+  "Model": "Items/Projectiles/Arts/Phenix.blockymodel",
+  "Texture": "Items/Projectiles/Arts/Phenix.png",
+  "MinScale": 0.5,
+  "MaxScale": 8.0,
+  "HitBox": {
+    "Max": {
+      "X": 2.0,
+      "Y": 0.01,
+      "Z": 0.01
+    },
+    "Min": {
+      "X": -2.0,
+      "Y": -0.01,
+      "Z": -0.01
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Flying_Wildlife/Hawk/Animations/Fly/Fly.blockyanim",
+          "Speed": 1.4,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Flamingo_Fly"
+        }
+      ]
+    },
+    "Plane": {
+      "Animations": [
+        {
+          "Animation": "NPC/Flying_Wildlife/Hawk/Animations/Fly/Fly_Glide.blockyanim",
+          "Speed": 1.4,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Player_Glide_Motion"
+        }
+      ]
+    },
+    "Surplace": {
+      "Animations": [
+        {
+          "Animation": "NPC/Flying_Wildlife/Hawk/Animations/Fly/Fly_Idle.blockyanim",
+          "Speed": 1.4,
+          "BlendingDuration": 0.2,
+          "SoundEventId": "SFX_Flamingo_Fly"
+        }
+      ]
+    },
+    "Cri": {
+      "Animations": [
+        {
+          "Animation": "NPC/Flying_Wildlife/Hawk/Animations/Default/Alerted.blockyanim",
+          "Speed": 1.4,
+          "BlendingDuration": 0.2,
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Trails": [
+    {
+      "TargetNodeName": "L-Wing-Feathers",
+      "TrailId": "Large_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "R-Wing-Feathers",
+      "TrailId": "Large_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    },
+    {
+      "TargetNodeName": "Tail",
+      "TrailId": "Medium_Flame",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90,
+        "Yaw": 0
+      }
+    }
+  ],
+  "Particles": [
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "Head",
+      "Scale": 1.4
+    },
+    {
+      "SystemId": "Effect_Fire",
+      "TargetNodeName": "Chest",
+      "Scale": 1.8
+    },
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "L-Wing2",
+      "Scale": 1.6
+    },
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "R-Wing2",
+      "Scale": 1.6
+    },
+    {
+      "SystemId": "FireSword",
+      "TargetNodeName": "L-Wing-Feathers",
+      "Scale": 1.4
+    },
+    {
+      "SystemId": "FireSword",
+      "TargetNodeName": "R-Wing-Feathers",
+      "Scale": 1.4
+    },
+    {
+      "SystemId": "Fire_Crest",
+      "TargetNodeName": "Tail",
+      "Scale": 2.0
+    },
+    {
+      "SystemId": "Arts_Braises",
+      "TargetNodeName": "Tail",
+      "Scale": 1.0
+    }
+  ],
+  "Light": {
+    "Color": "#ff8a2a",
+    "Radius": 18
+  }
+}

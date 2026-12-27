@@ -1,5 +1,6 @@
 package com.eldanior.system.titles.nobility.commands;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.titles.nobility.NobilityManager;
@@ -37,8 +38,6 @@ public final class RankCommand extends AbstractAsyncCommand {
         this.playerArg = this.withRequiredArg("joueur", "Joueur cible", ArgTypes.STRING);
     }
 
-    protected boolean canGeneratePermission() { return true; }
-
     @Nonnull
     @Override
     public CompletableFuture<Void> executeAsync(@Nonnull CommandContext ctx) {
@@ -65,7 +64,7 @@ public final class RankCommand extends AbstractAsyncCommand {
                     default -> senderRef.sendMessage(Message.raw("Usage : /es rank <setking|demote|knight|info> <joueur>"));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                EldaniorLogger.error("RankCommand", e);
             }
         }, world);
     }
@@ -129,7 +128,7 @@ public final class RankCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " est maintenant " + NobilityRank.ROI.getFormattedName() + " !"));
             targetPlayer.sendMessage(Message.raw("Vous etes desormais le " + NobilityRank.ROI.getFormattedName() + " !"));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("RankCommand", e); }
     }
 
     private void handleDemote(Player sender, CommandContext ctx, World world) {
@@ -189,7 +188,7 @@ public final class RankCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " retrogade a " + newRank.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete retrogade a " + newRank.getFormattedName()));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("RankCommand", e); }
     }
 
     private void handleKnight(Player sender, CommandContext ctx, World world) {
@@ -243,7 +242,7 @@ public final class RankCommand extends AbstractAsyncCommand {
 
             Players.send(sender, Message.raw("" + targetName + " est maintenant votre " + NobilityRank.CHEVALIER.getFormattedName()));
             targetPlayer.sendMessage(Message.raw("Vous avez ete adoube " + NobilityRank.CHEVALIER.getFormattedName() + " par " + Players.name(sender) + " !"));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("RankCommand", e); }
     }
 
     private void handleInfo(Player sender, CommandContext ctx, World world) {
@@ -299,7 +298,7 @@ public final class RankCommand extends AbstractAsyncCommand {
                 int knightCount = NobilityManager.getKnightsOf(targetUUID).size();
                 Players.send(sender, Message.raw("Chevaliers : " + knightCount + "/" + rank.getMaxKnights()));
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { EldaniorLogger.error("RankCommand", e); }
     }
 
 }

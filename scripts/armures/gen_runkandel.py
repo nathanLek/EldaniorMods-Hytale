@@ -1,7 +1,7 @@
 """Armures de la famille Runkandel, lignee noble de guerriers tueurs de dragons : trois tenues de 4 pieces, trois rangs.
 
   Recrue      Rare        brigandine de velours cramoisi cloutee de laiton, hauberk de mailles, bassinet ouvert, bottes cirees
-  Capitaine   Epique      armure de parade cannelee, rinceaux d'or, bourguignotte a panache, cape de velours damasse
+  ChevRoyal   Unique      (ex-Capitaine) armure de parade cannelee, rinceaux d'or, bourguignotte a panache, cape de velours damasse
   Patriarche  Legendaire  acier noir mat grave d'or, armet couronne aux cornes d'ivoire, cape de velours noir bordee de fourrure
                           brodee d'or, medaillon au dragon, longs gantelets de cuir, bottes de montagne
 
@@ -23,7 +23,7 @@ from armor_kit import HIDE_HELMET, coplanar_report, write_sets
 import blason
 from blason import arms_sized, curve, fill as fill_poly, layer
 
-armor_kit.set_density(4, 1024)
+armor_kit.set_density(4, 1024, pack=True)              # rangement serre : l atlas d entites du client est limite (2026-12-16)
 D = 4
 
 RES = sys.argv[1]
@@ -136,7 +136,7 @@ def steel(c=STEEL, dark=STEEL_DARK, light=STEEL_LIGHT, gold=None, ground=None, f
             for v, size in runes:
                 y0 = int(v * h)
                 rune_band(img, y0, y0 + size, ground or tuple(v2 * 0.5 for v2 in dark), gold or GOLD_MID)
-            if spine and face in ("front", "back"):
+            if spine and face in ("front", "back") and w >= 12:
                 rinceau_v(img, w // 2 - 5, w // 2 + 5, ground or tuple(v2 * 0.5 for v2 in dark))
             if edge in ("top", "both") and gold:
                 rect(img, 0, 0, w, 2, gold)
@@ -1156,14 +1156,15 @@ SETS = {
             "Legs": ("Chausses de Recrue", "Tenue de Recrue Runkandel. Des chausses de laine fine, des genouillères d'acier et de hautes bottes cirées.", 10, 2, 0.07),
         },
     },
-    "Capitaine": {
-        "prefix": "Armor_Runkandel_Capitaine_", "quality": "Epic", "level": 250, "durability": 260, "sound": "ISS_Armor_Heavy", "fire": 0.5, "hide": HELM,
+    # ex-Capitaine, devenu Chevalier royal le 2026-12-15 (docs/plan-familles.md) : Unique 400
+    "ChevalierRoyal": {
+        "prefix": "Armor_Runkandel_ChevalierRoyal_", "quality": "Unique", "level": 400, "durability": 380, "sound": "ISS_Armor_Heavy", "fire": 0.5, "hide": HELM,
         "build": {"Head": build_capitaine_head, "Chest": build_capitaine_chest, "Hands": build_capitaine_hands, "Legs": build_capitaine_legs},
         "pieces": {
-            "Head": ("Bourguignotte de Capitaine", "Harnois de Capitaine Runkandel. Une bourguignotte gravée d'or au panache écarlate, que les soldats suivent au cœur des flammes.", 15, 5, 0.084),
-            "Chest": ("Cuirasse de Capitaine", "Harnois de Capitaine Runkandel. Une armure de parade cannelée et un manteau de velours damassé aux armes de la maison.", 28, 9, 0.151),
-            "Hands": ("Gantelets de Capitaine", "Harnois de Capitaine Runkandel. Des gantelets articulés, cannelés et rehaussés d'or.", 12, 4, 0.067),
-            "Legs": ("Jambières de Capitaine", "Harnois de Capitaine Runkandel. Des jambières cannelées, aux genouillères gravées de rinceaux.", 20, 6, 0.118),
+            "Head": ("Bourguignotte de Chevalier royal Runkandel", "Harnois de Chevalier royal Runkandel. Une bourguignotte gravée d'or au panache écarlate, que les soldats suivent au cœur des flammes.", 22, 8, 0.1),
+            "Chest": ("Cuirasse de Chevalier royal Runkandel", "Harnois de Chevalier royal Runkandel. Une armure de parade cannelée et un manteau de velours damassé aux armes de la maison.", 40, 14, 0.18),
+            "Hands": ("Gantelets de Chevalier royal Runkandel", "Harnois de Chevalier royal Runkandel. Des gantelets articulés, cannelés et rehaussés d'or.", 17, 6, 0.08),
+            "Legs": ("Jambières de Chevalier royal Runkandel", "Harnois de Chevalier royal Runkandel. Des jambières cannelées, aux genouillères gravées de rinceaux.", 30, 10, 0.14),
         },
     },
     "Patriarche": {

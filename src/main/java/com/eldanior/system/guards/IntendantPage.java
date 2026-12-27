@@ -71,7 +71,7 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
             "ban", "curfewoff", "border:closed", "unsell", "estwithdraw", "leave", "odisband", "oleave", "bfire", "cleave");
     private static final String C_GREEN = "#00e7b6", C_RED = "#e0574a", C_GOLD = "#f2c45e", C_BLUE = "#6fa8e8", C_GREY = "#56677a",
             C_VIOLET = "#b47be8", C_ORANGE = "#e8a050";
-    private static final long ARM_MS = 6_000, WEEK_MS = 7L * 24 * 3600 * 1000;
+    private static final long ARM_MS = 6_000;
     /** Taxe Imperiale des clans vassaux vers le Clan Luo (2026-11-18, taux laisse a mon choix) : 10 % par semaine. */
     static final double IMPERIAL_RATE = 0.10;
 
@@ -305,12 +305,6 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
     }
 
     // ==================== OUVERTURE ====================
-
-    public static void open(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef pr, String familyId, String stewardName) {
-        Player player = store.getComponent(ref, Player.getComponentType());
-        if (player == null) return;
-        player.getPageManager().openCustomPage(ref, store, new IntendantPage(pr, familyId, stewardName));
-    }
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, @Nonnull Store<EntityStore> store) {
@@ -896,7 +890,6 @@ public final class IntendantPage extends InteractiveCustomUIPage<IntendantPage.E
         List<Card> cards = new ArrayList<>();
         UUID mine = Players.uuid(ref, store);
         cards.add(new Card("nav:orders", null, "«", "Retour aux ordres", "Revenir à la liste des ordres de la maison.", null, C_VIOLET));
-        var actorRank = orderActor(k, ref, store);
         for (var c : k.getCandidates().entrySet()) {
             FamilyRole fr = houseRole(c.getKey());
             cards.add(new Card("oc:" + c.getKey(), roleItem(fr != null ? fr : FamilyRole.MEMBER), "?", c.getValue(), "Demande à entrer dans l'ordre\n"

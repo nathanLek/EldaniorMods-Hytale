@@ -1,0 +1,61 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_PasDuRodeur",
+  "spell": "PasDuRodeur",
+  "javaClass": "PasDuRodeur",
+  "page": "rune_page_pas_du_rodeur",
+  "name": "Rune du Pas du Rôdeur",
+  "type": "Combat",
+  "rarity": "Common",
+  "emblem": "PasRodeur",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "4 s invisible, les monstres a 15 blocs perdent votre trace ; le premier coup inflige 40 de plus.",
+  "description": "Rune commune de combat (Assassin, Dragon), rune du Rôdeur. Vous vous fondez dans le décor 4 s : invisible, et les monstres à 15 blocs perdent votre trace. Votre premier coup rompt le camouflage et inflige 40 dégâts de plus.",
+  "pageDescription": "Une page couverte de traces de pas qui ne mènent nulle part. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Buff",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "Guard",
+    "release": "DashBackward",
+    "chargeTime": 0.15,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.9
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "rodeur"
+    ],
+    "balance": {
+      "damage": 1,
+      "range": 0,
+      "duration": 1,
+      "mobility": 1,
+      "control": 1,
+      "defense": 2,
+      "targets": 0,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

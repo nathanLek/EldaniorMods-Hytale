@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (assassin.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_DanseDesLames",
+  "spell": "DanseDesLames",
+  "javaClass": "DanseDesLames",
+  "page": "rune_page_danse_des_lames",
+  "name": "Rune de la Danse des Lames",
+  "type": "Combat",
+  "rarity": "Rare",
+  "emblem": "DanseLames",
+  "classes": "assassin, dragon",
+  "persistent": true,
+  "summary": "2 s de lames tournoyantes : 35 toutes les 0,33 s a 3,5 blocs (210 au plus), hate.",
+  "description": "Rune rare de combat (Assassin, Dragon), rune du Maître des Lames. Vos lames tournoient autour de vous 2 s : les ennemis à 3,5 blocs subissent 35 dégâts toutes les 0,33 s (210 au plus), et vous vous déplacez avec hâte. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un traité de danse dont chaque figure finit par une estocade. Classes : Assassin, Dragon.",
+  "keywords": [
+    "Damage",
+    "Aoe",
+    "Melee"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Daggers_T2_Swing_Double",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Daggers",
+    "charging": "StabDoubleSpinCharging",
+    "release": "KickTornadoRight",
+    "chargeTime": 0.25,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.8
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "assassin, dragon",
+    "classesDonnees": [
+      "maitre_lame"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 1,
+      "duration": 1,
+      "mobility": 2,
+      "control": 0,
+      "defense": 0,
+      "targets": 2,
+      "frequency": 2,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

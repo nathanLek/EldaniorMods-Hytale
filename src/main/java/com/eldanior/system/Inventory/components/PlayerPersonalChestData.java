@@ -52,17 +52,6 @@ public class PlayerPersonalChestData implements Component<EntityStore> {
         return result;
     }
 
-    public ItemStack getItem(int slot) {
-        if (slot < 0 || slot >= CHEST_SIZE) return ItemStack.EMPTY;
-        ItemStack item = storedItems.get(slot);
-        return (item != null) ? item : ItemStack.EMPTY;
-    }
-
-    public void setItem(int slot, ItemStack item) {
-        if (slot < 0 || slot >= CHEST_SIZE) return;
-        storedItems.set(slot, (item != null && !item.isEmpty()) ? item : ItemStack.EMPTY);
-    }
-
     public int findFirstEmptySlot() {
         for (int i = 0; i < CHEST_SIZE; i++) {
             ItemStack item = storedItems.get(i);

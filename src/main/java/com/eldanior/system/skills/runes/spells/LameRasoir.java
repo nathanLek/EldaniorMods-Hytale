@@ -38,7 +38,7 @@ public final class LameRasoir implements RuneSpell {
         for (Ref<EntityStore> e : SignatureStrikes.inFront(caster, pos, dir, 0.1, reach, halfWidth, store)) {
             Vector3d p = SpellFx.position(e, store);
             boolean back = SignatureStrikes.fromBehind(e, dir, store);
-            SpellFx.damage(caster, e, "Physical", back ? (float) (damage * BACKSTAB) : damage,
+            SpellFx.damage(caster, e, "Physical", Degats.rapport(back ? (float) (damage * BACKSTAB) : damage, damage),
                     new Vector3d(dir).mul(push).add(0, pushUp, 0), "Impact_Light", cb);
             if (p != null) SpellFx.fx(back ? FX_BACKSTAB : FX_HIT, p.add(0, 1, 0), 1.0f, store, cb);
         }

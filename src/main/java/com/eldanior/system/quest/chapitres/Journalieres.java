@@ -35,7 +35,7 @@ public final class Journalieres {
         for (String id : QuestManager.getTodaysDailyIds()) {
             QuestModel m = QuestManager.getQuest(id);
             if (m == null || !m.isDaily() || m.isPKOnly() != pk) continue;
-            out.add(CACHE.computeIfAbsent(id, k -> build(m)));
+            out.add(CACHE.computeIfAbsent(id, _ -> build(m)));
         }
         return out;
     }

@@ -79,7 +79,7 @@ public final class Petrification implements RuneSpell {
                 float bonus = h.amount() * BONUS;
                 if (SpellFx.position(h.target(), store) == null || bonus < 0.5f) continue;
                 RuneSpellRuntime.markEcho(h.target(), bonus);
-                SpellFx.damage(caster, h.target(), "Bludgeoning", bonus, null, null, cb);
+                SpellFx.damage(caster, h.target(), "Bludgeoning", Degats.effet(bonus), null, null, cb);
                 Vector3d p = SpellFx.position(h.target(), store);
                 if (p != null) SpellFx.fx(FX_CRUMBS, new Vector3d(p).add(0, 1, 0), 0.6f, store, cb);
             }
@@ -89,7 +89,7 @@ public final class Petrification implements RuneSpell {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null) continue;
                 try { EffectsManager.removeEffect(e, STONE, cb); } catch (Exception ex) { EldaniorLogger.error("Petrification: effet", ex); }
-                SpellFx.damage(caster, e, "Bludgeoning", SHATTER, new Vector3d(0, 2, 0), "Impact_Strong", cb);
+                SpellFx.damage(caster, e, "Bludgeoning", Degats.zone(SHATTER), new Vector3d(0, 2, 0), "Impact_Strong", cb);
                 SpellFx.fx(FX_CRUMBS, new Vector3d(p).add(0, 1, 0), 1.6f, store, cb);
                 SpellFx.fx(FX_DUST, p, 1.0f, store, cb);
                 SpellFx.sound(SFX_SHATTER, p, cb);

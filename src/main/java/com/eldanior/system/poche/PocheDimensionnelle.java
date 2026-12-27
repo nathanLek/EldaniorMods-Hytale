@@ -100,7 +100,7 @@ public final class PocheDimensionnelle {
             }
         }
         for (short s = 0; s < CAPACITY; s++) p.items.setSlotFilter(FilterActionType.ADD, s, NO_POCHE);   // filtres non sauvegardes
-        p.items.registerChangeEvent(e -> saveLater(uuid, p));
+        p.items.registerChangeEvent(_ -> saveLater(uuid, p));
         return p;
     }
 

@@ -1,0 +1,97 @@
+{
+  "$Comment": "Alpha « Renard alpha » (gen_alphas.py) : Fox du jeu recolore, taille x1.3 (1.3), vie x2.5, degats x1.6.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Modify": {
+    "Appearance": "Eldanior_Alpha_Renard",
+    "DropList": "Drop_Fox",
+    "MaxHealth": 95,
+    "MaxSpeed": 8,
+    "WanderRadius": 10,
+    "ViewRange": 24.0,
+    "HearingRange": 16,
+    "AbsoluteDetectionRange": 2,
+    "AlertedRange": 27.0,
+    "AlertedTime": [
+      2,
+      3
+    ],
+    "MaintainDistanceWhileAlerted": false,
+    "ThreatenDelayRange": [
+      2,
+      2
+    ],
+    "ThreatenAnimation": "Threaten",
+    "FleeIfNotThreatened": true,
+    "FleeRange": 0.5,
+    "HardLeashDistance": 100,
+    "LeashDistance": 60,
+    "LeashMinPlayerDistance": 7,
+    "LeashTimer": [
+      4,
+      5
+    ],
+    "Attack": "Root_NPC_Fox_Attack",
+    "AttackDistance": 2.5,
+    "CombatBehaviorDistance": 6,
+    "CombatDirectWeight": 0,
+    "CombatStrafeWeight": 10,
+    "CombatBackOffAfterAttack": false,
+    "ChaseRelativeSpeed": 1,
+    "CombatMovingRelativeSpeed": 0.6,
+    "AlwaysSleepAtNight": false,
+    "NightFlavorAnimation": "Howl",
+    "DayTimeNapWeight": 6,
+    "DayTimeNapTimeRange": [
+      10,
+      12
+    ],
+    "TimidDuringDay": true,
+    "IsMemory": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "Fox_Bite",
+            "$Comment": "Sets animations and delay before hit",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Fox_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.167
+          }
+        ]
+      },
+      "Bite_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Fox_Bite_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 27
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 0.5,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Eldanior_Alpha_Renard.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

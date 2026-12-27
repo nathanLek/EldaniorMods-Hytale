@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (marchand.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_TaxeDeSang",
+  "spell": "TaxeDeSang",
+  "javaClass": "TaxeDeSang",
+  "page": "rune_page_taxe_de_sang",
+  "name": "Rune de la Taxe de Sang",
+  "type": "Tenebres",
+  "rarity": "Legendaire",
+  "emblem": "TaxeSang",
+  "classes": "merchant, dragon",
+  "persistent": true,
+  "summary": "15 s : chaque ennemi a 15 blocs perd 3 % de ses PV max par seconde (150 au plus) ; vous regagnez la moitie du preleve.",
+  "description": "Rune légendaire de ténèbres (Marchand, Dragon), rune de l'Empereur Souterrain. Pendant 15 s, l'impôt tombe : chaque ennemi à 15 blocs perd 3 % de ses PV max chaque seconde (150 au plus par seconde), et vous regagnez la moitié de ce qui est prélevé. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un registre d'impôts écrit à l'encre rouge sombre. Classes : Marchand, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Heal",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "merchant, dragon",
+    "classesDonnees": [
+      "empereur_souterrain"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 2,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 0
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

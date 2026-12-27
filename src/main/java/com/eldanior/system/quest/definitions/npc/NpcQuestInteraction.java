@@ -1,5 +1,6 @@
 package com.eldanior.system.quest.definitions.npc;
 
+import com.eldanior.system.config.EldaniorLogger;
 import com.eldanior.system.EldaniorSystem;
 import com.eldanior.system.config.Player.PlayerLevelData;
 import com.eldanior.system.quest.QuestManager;
@@ -193,7 +194,7 @@ public class NpcQuestInteraction {
                 playerRef.sendMessage(Message.raw("Nouvelle quete disponible : parlez au PNJ !"));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            EldaniorLogger.error("NpcQuestInteraction", e);
         }
     }
 

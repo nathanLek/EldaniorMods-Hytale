@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (archer.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_OrdreDeTir",
+  "spell": "OrdreDeTir",
+  "javaClass": "OrdreDeTir",
+  "page": "rune_page_ordre_de_tir",
+  "name": "Rune de l'Ordre de Tir",
+  "type": "Combat",
+  "rarity": "Epic",
+  "emblem": "OrdreTir",
+  "classes": "archer, dragon",
+  "persistent": true,
+  "summary": "allies a 15 blocs +25 % et hate 8 s ; salve : 2 fleches sur chaque ennemi a 25 blocs devant (60 chacune).",
+  "description": "Rune épique de combat (Archer, Dragon), rune du Général des Archers. Vous ordonnez la salve : vos alliés à 15 blocs (vous compris) gagnent 25 % de dégâts et la hâte pendant 8 s, et deux flèches partent vers chaque ennemi à 25 blocs devant vous (60 dégâts chacune). Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Un ordre de bataille, la dernière ligne en capitales : TIREZ. Classes : Archer, Dragon.",
+  "keywords": [
+    "Buff",
+    "Damage",
+    "Projectile"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "CastLeftCharging",
+    "release": "CastEnrage",
+    "chargeTime": 0.35,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.5
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "archer, dragon",
+    "classesDonnees": [
+      "general_archer"
+    ],
+    "balance": {
+      "damage": 2,
+      "range": 3,
+      "duration": 2,
+      "mobility": 1,
+      "control": 0,
+      "defense": 0,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

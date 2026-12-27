@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (barde.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_Complainte",
+  "spell": "Complainte",
+  "javaClass": "Complainte",
+  "page": "rune_page_complainte",
+  "name": "Rune de la Complainte des Enfers",
+  "type": "Tenebres",
+  "rarity": "Unique",
+  "emblem": "Complainte",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "12 s, 12 blocs autour de vous : ennemis -2 % de PV max par seconde (80 au plus), ralentis ; une ame arrachee a chaque mort : vous +5 % de PV, 150 a 4 blocs.",
+  "description": "Rune unique de ténèbres (Mage, Dragon), rune de la Voix des Enfers. Pendant 12 s, votre complainte arrache les âmes à 12 blocs : les ennemis perdent 2 % de leurs PV max par seconde (80 au plus) et restent ralentis ; quand l'un d'eux meurt, son âme vous rend 5 % de PV et éclate : 150 dégâts à 4 blocs. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Une partition écrite à l'encre noire sur du papier noir. Classes : Barde, Dragon.",
+  "keywords": [
+    "Damage",
+    "Duration",
+    "Aoe",
+    "Heal"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Spellbook",
+    "charging": "CastHurlCharging",
+    "release": "CastHurlCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.35,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "soi",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "voix_des_enfers"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 2,
+      "duration": 3,
+      "mobility": 0,
+      "control": 1,
+      "defense": 1,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

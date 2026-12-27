@@ -16,24 +16,12 @@ import com.eldanior.system.util.Players;
 
 public class PlayerNameplateSystem extends EntityTickingSystem<EntityStore> {
 
-    private float updateTimer = 0;
-    private boolean shouldUpdate = false;
-
     @Override
     public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk,
                      @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
-        if (index == 0) {
-            updateTimer += dt;
-            if (updateTimer >= 2.0f) {
-                shouldUpdate = true;
-                updateTimer = 0;
-            } else {
-                shouldUpdate = false;
-            }
-        }
-        if (!shouldUpdate) return;
+        if (!com.eldanior.system.util.TickGate.every(store, chunk.getReferenceTo(index), 2.0f)) return;
 
         Ref<EntityStore> playerRef = chunk.getReferenceTo(index);
         if (!playerRef.isValid()) return;
@@ -84,7 +72,8 @@ public class PlayerNameplateSystem extends EntityTickingSystem<EntityStore> {
         String titleId = data.getCurrentTitle();
         com.eldanior.system.titles.models.TitleModel t =
                 titleId != null && !titleId.isEmpty() ? com.eldanior.system.titles.TitleManager.get(titleId) : null;
-        if (t != null) title = PlaqueNom.titleLine(t.getDisplayName(), t.getRarity());
+        int rank = t != null ? data.getTitleRank(titleId) : 0;
+        if (t != null && rank > 0) title = PlaqueNom.titleLine(t.getDisplayName(rank), t.getRarity(rank));
         java.util.List<String> emblems = new java.util.ArrayList<>();
         String base = baseClass(data);
         if (base != null) emblems.add(base);

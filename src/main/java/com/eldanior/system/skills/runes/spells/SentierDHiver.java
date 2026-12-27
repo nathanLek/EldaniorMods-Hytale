@@ -115,7 +115,7 @@ public final class SentierDHiver implements RuneSpell {
             for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, pos, SCAN_RADIUS, store)) {
                 Vector3d p = SpellFx.position(e, store);
                 if (p == null || !onCell(p)) continue;
-                SpellFx.damage(caster, e, "Ice", DAMAGE, null, null, cb);
+                SpellFx.damage(caster, e, "Ice", Degats.effet(DAMAGE), null, null, cb);
                 SpellFx.effect(e, SLOW, cb);
                 long total = onTrail.merge(e, PULSE_EVERY_MS, Long::sum);
                 if (total >= FREEZE_AFTER_MS && frozen.add(e)) {

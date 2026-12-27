@@ -35,7 +35,7 @@ import com.eldanior.system.util.Players;
 public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEventData> {
 
     private static final String[] TAB_IDS = {
-            "Apercu", "Competences", "Quetes", "Guilde", "Groupe", "Amis", "Famille", "Titres", "Shop", "BlackMarket", "Observateur", "Echanges", "Wiki", "Boutique", "Familier", "CarteMonde"
+            "Apercu", "Competences", "Quetes", "Guilde", "Groupe", "Amis", "Famille", "Titres", "Shop", "BlackMarket", "Observateur", "Echanges", "Wiki", "Boutique", "Familier"
     };
 
     /** Titre du panneau de contenu par onglet (refonte du 2026-11-12, categories facon inventaire). */
@@ -47,8 +47,7 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
             java.util.Map.entry("Titres", "Titres"), java.util.Map.entry("Shop", "Marché"), java.util.Map.entry("BlackMarket", "Marché noir"),
             java.util.Map.entry("Echanges", "Échanges"), java.util.Map.entry("Wiki", "Wiki"),
             java.util.Map.entry("Boutique", "Boutique"),                          // bouton de la barre du haut (2026-12-02)
-            java.util.Map.entry("Familier", "Familier"),                          // case Familier de l'Apercu (2026-12-07)
-            java.util.Map.entry("CarteMonde", "Carte du monde"));                 // carte peinte des Marquisats (2026-12-13)
+            java.util.Map.entry("Familier", "Familier"));                         // case Familier de l'Apercu (2026-12-07)
     /** Sous-titre de l'en-tete de page (v4, 2026-12-01, facon « Overview »). */
     private static final java.util.Map<String, String> TAB_SUBTITLES = java.util.Map.ofEntries(
             java.util.Map.entry("Apercu", "Votre équipement, votre inventaire et vos métiers"),
@@ -65,8 +64,7 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
             java.util.Map.entry("Wiki", "Le guide d'Eldanior"),
             java.util.Map.entry("Amis", "Vos amis, ceux qui sont en ligne et vos demandes"),
             java.util.Map.entry("Boutique", "Lots, cosmétiques, familiers, montures et objets  ·  en développement"),
-            java.util.Map.entry("Familier", "Votre compagnon : sa fiche, ses soins, son évolution et sa monture"),
-            java.util.Map.entry("CarteMonde", "Les Marquisats du royaume, leurs joueurs et les événements en cours"));
+            java.util.Map.entry("Familier", "Votre compagnon : sa fiche, ses soins, son évolution et sa monture"));
 
     /** Libelles des onglets de la barre du haut (v2, 2026-12-03) : creme sur l'onglet d'or, gris-bleu sinon (= gen_barre_ui.py). */
     private static final String TAB_LBL_ON = "#efe1b2", TAB_LBL_OFF = "#7f8cac";
@@ -171,10 +169,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
                 ui.append("#TabGuilde", "System/SystemPage_TabGuilde.ui");
                 bindGuilde(events);
             }
-            case "Cartemonde" -> {                                                // carte du monde (2026-12-13, 68 Ko)
-                ui.append("#TabCarteMonde", "System/SystemPage_TabCarteMonde.ui");
-                com.eldanior.system.gui.tabs.CarteTab.bind(events);
-            }
             default -> {
                 return false;
             }
@@ -230,19 +224,15 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
         events.addEventBinding(CustomUIEventBindingType.Activating, "#SkUnassign", EventData.of("Action", "skill_unassign"), false);
     }
 
-    /** Boutons de l'onglet Titres. */
+    /** Boutons de l'onglet Titres (refonte du 2026-12-20, design v2 : titres obtenus seulement, fiche, recherche). */
     private static void bindTitres(UIEventBuilder events) {
-        // Titres equip buttons
-        for (int i = 0; i < TitresTab.MAX_TITLE_SLOTS; i++) {
-            events.addEventBinding(CustomUIEventBindingType.Activating, "#TitleBtn" + i,
-                    EventData.of("Action", "title_equip").append("Param", String.valueOf(i)));
-        }
-        // Titres v2 (2026-12-03) : vue Obtenus / A decouvrir, filtre de rarete, « Ne rien afficher »
-        for (int k = 0; k < 2; k++)
-            events.addEventBinding(CustomUIEventBindingType.Activating, "#TtView" + k, EventData.of("Action", "title_filter").append("Param", "view" + k), false);
-        for (int k = 0; k < TitresTab.RARITY_FILTERS; k++)
-            events.addEventBinding(CustomUIEventBindingType.Activating, "#TtRar" + k, EventData.of("Action", "title_filter").append("Param", "rar" + k), false);
+        for (int i = 0; i < TitresTab.MAX_ROWS; i++)
+            events.addEventBinding(CustomUIEventBindingType.Activating, "#TtRow" + i,
+                    EventData.of("Action", "title_select").append("Param", String.valueOf(i)), false);
+        events.addEventBinding(CustomUIEventBindingType.Activating, "#TtEquip", EventData.of("Action", "title_equip"), false);
         events.addEventBinding(CustomUIEventBindingType.Activating, "#TtClear", EventData.of("Action", "title_clear"), false);
+        events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#TtSearch",
+                EventData.of("Action", "title_search").append(TitresTab.SEARCH_KEY, "#TtSearch.Value"), false);
     }
 
     /** Boutons de l'onglet Guilde. */
@@ -273,7 +263,7 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
     }
 
     /** Onglets sans la carte du personnage : le contenu prend toute la fenetre (Classes, demande du 2026-12-01). */
-    private static final java.util.Set<String> FULL_WIDTH = java.util.Set.of("Competences", "Boutique", "Familier", "CarteMonde");   // Boutique : 2026-12-03, Familier : 2026-12-07
+    private static final java.util.Set<String> FULL_WIDTH = java.util.Set.of("Competences", "Boutique", "Familier");   // Boutique : 2026-12-03, Familier : 2026-12-07
 
     /** Carte du personnage (et son ecart) visible ou non ; #ContentPanel (FlexWeight) prend la place laissee. */
     private void sidebar(UICommandBuilder ui, boolean shown) {
@@ -429,8 +419,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
 
     // Timer pour refresh automatique des cooldowns dans l'onglet compétences
     private java.util.concurrent.ScheduledFuture<?> cooldownRefreshTask = null;
-    private Ref<EntityStore> cachedRef = null;
-    private Store<EntityStore> cachedStore = null;
 
     /**
      * Mode intendant (guards/LuoMerchants, PNJ intendant du territoire) : seul l'onglet Famille, sans la barre laterale, avec
@@ -550,7 +538,7 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
 
         // Titres, Classes (et son arbre de talents), Guilde : charges a la premiere ouverture de l'onglet (ensureLoaded,
         // 2026-12-13) ; sans les fichiers coupes dans le jar, tout est dans la page et lie ici comme avant.
-        if (!LAZY) { bindCompetences(events); bindTitres(events); bindGuilde(events); com.eldanior.system.gui.tabs.CarteTab.bind(events); }
+        if (!LAZY) { bindCompetences(events); bindTitres(events); bindGuilde(events); }
         // Groupe : rempli a l'ouverture de son onglet (switchTab), comme les autres onglets caches (2026-12-13)
         // Groupe buttons
         events.addEventBinding(CustomUIEventBindingType.Activating, "#GroupeBtnCreate", EventData.of("Action", "grp_create"));
@@ -675,7 +663,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
         events.addEventBinding(CustomUIEventBindingType.Activating, "#TabBtnEchanges",   EventData.of("Action", "tab_echanges"));
         events.addEventBinding(CustomUIEventBindingType.Activating, "#TabBtnWiki",       EventData.of("Action", "tab_wiki"));
         events.addEventBinding(CustomUIEventBindingType.Activating, "#TabBtnQuetes",     EventData.of("Action", "tab_quetes"));
-        events.addEventBinding(CustomUIEventBindingType.Activating, "#TabBtnCarteMonde", EventData.of("Action", "tab_cartemonde"));   // 2026-12-13
         events.addEventBinding(CustomUIEventBindingType.Activating, "#WikiBtnPrev",      EventData.of("Action", "wiki_prev"));
         events.addEventBinding(CustomUIEventBindingType.Activating, "#WikiBtnNext",      EventData.of("Action", "wiki_next"));
         // Admin tab removed — /es admin
@@ -846,22 +833,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
                 sendUpdate(u);
             } catch (Exception e) {
                 EldaniorLogger.error("[Amis] menu systeme", e);
-            }
-            return;
-        }
-
-        if (eventData.action.startsWith(com.eldanior.system.gui.tabs.CarteTab.PREFIX)) {      // carte du monde (2026-12-13)
-            if (!loaded("Cartemonde")) return;
-            try {
-                UICommandBuilder u = new UICommandBuilder();
-                if (com.eldanior.system.gui.tabs.CarteTab.handle(eventData.action.substring(com.eldanior.system.gui.tabs.CarteTab.PREFIX.length()),
-                        eventData.param, playerRef))
-                    com.eldanior.system.gui.tabs.CarteTab.glows(u, playerRef);
-                else
-                    com.eldanior.system.gui.tabs.CarteTab.populate(u, ref, store, playerRef);
-                sendUpdate(u);
-            } catch (Exception e) {
-                EldaniorLogger.error("[Carte] menu systeme", e);
             }
             return;
         }
@@ -1377,17 +1348,20 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
             return;
         }
 
-        if ("title_filter".equals(eventData.action) && eventData.param != null) {
-            if (TitresTab.handleFilter(eventData.param, ref, store)) refreshTitresTab(ref, store);
-            return;
-        }
         if ("title_clear".equals(eventData.action)) {
             if (TitresTab.handleClear(ref, store)) refreshTitresTab(ref, store);
             return;
         }
-        // Title equip
-        if ("title_equip".equals(eventData.action) && eventData.param != null) {
-            if (TitresTab.handleEquip(eventData.param, ref, store)) {
+        if ("title_select".equals(eventData.action) && eventData.param != null) {
+            if (TitresTab.handleSelect(eventData.param, ref, store)) refreshTitresTab(ref, store);
+            return;
+        }
+        if ("title_search".equals(eventData.action)) {
+            if (TitresTab.handleSearch(eventData.ttSearch, ref, store)) refreshTitresTab(ref, store);
+            return;
+        }
+        if ("title_equip".equals(eventData.action)) {
+            if (TitresTab.handleEquip(ref, store)) {
                 refreshTitresTab(ref, store);
                 // Also refresh profil tab sidebar
                 refreshProfilTab(ref, store);
@@ -1446,8 +1420,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
     }
 
     private void startCooldownRefresh(Ref<EntityStore> ref, Store<EntityStore> store) {
-        this.cachedRef = ref;
-        this.cachedStore = store;
         if (cooldownRefreshTask != null && !cooldownRefreshTask.isCancelled()) return; // déjà actif
         cooldownRefreshTask = EldaniorLogger.SCHEDULER.scheduleAtFixedRate(() -> {
             try {
@@ -1691,8 +1663,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
             CompetencesTab.populate(update, ref, store);
             if (CompetencesTab.hasCooldownActive()) {
                 // Defer le start pour après l'envoi de l'update
-                this.cachedRef = ref;
-                this.cachedStore = store;
                 EldaniorLogger.SCHEDULER.schedule(() -> startCooldownRefresh(ref, store), 500, java.util.concurrent.TimeUnit.MILLISECONDS);
             }
         }
@@ -1724,9 +1694,6 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
         }
         if ("wiki".equals(tabName)) {
             WikiTab.populate(update, ref, store);
-        }
-        if ("cartemonde".equals(tabName)) {
-            com.eldanior.system.gui.tabs.CarteTab.populate(update, ref, store, playerRef);
         }
         if ("echanges".equals(tabName)) {
             com.hypixel.hytale.server.core.entity.entities.Player pc = store.getComponent(ref, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
@@ -1794,6 +1761,7 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
                 .append(new KeyedCodec<>("InputText", Codec.STRING), (d, v) -> d.inputText = v, d -> d.inputText).add()
                 .append(new KeyedCodec<>(com.eldanior.system.classes.observateur.ObservateurCourTab.ALIAS_KEY, Codec.STRING), (d, v) -> d.ocAlias = v, d -> d.ocAlias).add()
                 .append(new KeyedCodec<>(com.eldanior.system.gui.tabs.BoutiqueTab.SEARCH_KEY, Codec.STRING), (d, v) -> d.stSearch = v, d -> d.stSearch).add()
+                .append(new KeyedCodec<>(TitresTab.SEARCH_KEY, Codec.STRING), (d, v) -> d.ttSearch = v, d -> d.ttSearch).add()
                 .build();
         public String action;
         public String param;
@@ -1802,5 +1770,7 @@ public class SystemScreen extends InteractiveCustomUIPage<SystemScreen.SystemEve
         public String ocAlias;
         /** Recherche de la Boutique (#StSearch, 2026-12-03). */
         public String stSearch;
+        /** Recherche de l'onglet Titres (#TtSearch, 2026-12-20). */
+        public String ttSearch;
     }
 }

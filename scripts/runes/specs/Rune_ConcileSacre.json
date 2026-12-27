@@ -1,0 +1,63 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (clerc.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_ConcileSacre",
+  "spell": "ConcileSacre",
+  "javaClass": "ConcileSacre",
+  "page": "rune_page_concile_sacre",
+  "name": "Rune du Concile Sacré",
+  "type": "Lumiere",
+  "rarity": "Legendaire",
+  "emblem": "ConcileSacre",
+  "classes": "mage, dragon",
+  "persistent": true,
+  "summary": "domaine sacre au point vise (25 blocs), rayon 15, 20 s : allies +3 % de PV/s, purges toutes les 5 s ; ennemis 60/s et +20 % de degats subis ; a la fin, jugement : 800.",
+  "description": "Rune légendaire de lumière (Mage, Dragon), rune du Grand Pontife. Vous réunissez le concile au point visé (25 blocs) : pendant 20 s, sur 15 blocs, vos alliés regagnent 3 % de PV par seconde et sont purgés toutes les 5 s, et les ennemis subissent 60 dégâts par seconde et 20 % de dégâts en plus ; à la fin, le jugement tombe : 800 dégâts à tous les ennemis du domaine. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Sept sceaux d'évêques alignés au bas d'une page. Classes : Clerc, Dragon.",
+  "keywords": [
+    "Heal",
+    "Damage",
+    "Aoe",
+    "Duration"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": "Ability_Cast_Generic",
+    "sound": null,
+    "releaseSound": null,
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Staff",
+    "charging": "CastSummonCharging",
+    "release": "CastSummon",
+    "chargeTime": 1.0,
+    "releaseTime": 0.5,
+    "moveSpeed": 0.2
+  },
+  "design": {
+    "targets": "zone",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "mage, dragon",
+    "classesDonnees": [
+      "grand_pontife"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 3,
+      "mobility": 0,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 3,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

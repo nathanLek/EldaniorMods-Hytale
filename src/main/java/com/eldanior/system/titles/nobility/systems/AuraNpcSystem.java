@@ -87,7 +87,7 @@ public class AuraNpcSystem extends EntityTickingSystem<EntityStore> {
         NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         ModelComponent mc = store.getComponent(ref, ModelComponent.getComponentType());
         Model model = mc != null ? mc.getModel() : null;
-        boolean eligible = npc != null && model != null && "Player".equals(model.getModelAssetId())
+        boolean eligible = npc != null && model != null && ("Player".equals(model.getModelAssetId()) || "Eldanior_Humain".equals(model.getModelAssetId()))
                 && !com.eldanior.system.skills.runes.spells.RuneSpellRuntime.isSummonRole(npc.getRoleName())
                 && store.getComponent(ref, DeathComponent.getComponentType()) == null;
         int degree = 0;

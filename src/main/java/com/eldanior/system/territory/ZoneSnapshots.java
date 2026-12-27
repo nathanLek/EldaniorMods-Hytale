@@ -67,11 +67,6 @@ public final class ZoneSnapshots {
         return d != null ? d.resolve(parcelId.replaceAll("[^A-Za-z0-9_.-]", "_") + "." + kind + ext) : null;
     }
 
-    public static boolean has(ParcelData p, String kind) {
-        Path f = p != null ? file(p.getId(), kind, ".snap") : null;
-        return f != null && Files.exists(f);
-    }
-
     public static void discard(ParcelData p, String kind) {
         Path f = p != null ? file(p.getId(), kind, ".snap") : null;
         try { if (f != null) Files.deleteIfExists(f); } catch (Exception e) { EldaniorLogger.error("[Remise en etat] suppression", e); }
@@ -112,7 +107,7 @@ public final class ZoneSnapshots {
                     }
             if (loads.isEmpty()) { run(work); return; }
             CompletableFuture.allOf(loads.toArray(new CompletableFuture<?>[0])).orTimeout(60, TimeUnit.SECONDS)
-                    .whenComplete((v, err) -> world.execute(() -> run(work)));
+                    .whenComplete((_, _) -> world.execute(() -> run(work)));
         });
     }
 

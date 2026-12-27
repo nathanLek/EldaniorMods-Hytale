@@ -1,0 +1,132 @@
+{
+  "$Comment": "Rune de la Lame de la Voûte : incantation en etapes (cast.steps), sort(s) Java RuneSpell aux instants des coups. Genere par rune_tool.py, cout : start.",
+  "Type": "StatsCondition",
+  "UseAbilityCost": true,
+  "Failed": "Ability_Cast_Fail",
+  "Next": {
+    "Type": "Parallel",
+    "Interactions": [
+      {
+        "Interactions": [
+          {
+            "Type": "Parallel",
+            "Interactions": [
+              {
+                "Interactions": [
+                  {
+                    "Type": "RuneSpell",
+                    "RunTime": 0.05,
+                    "Spell": "LameVoute"
+                  }
+                ]
+              },
+              {
+                "Interactions": [
+                  {
+                    "Type": "Simple",
+                    "RunTime": 2.0,
+                    "HorizontalSpeedMultiplier": 0.25,
+                    "Effects": {
+                      "ItemPlayerAnimationsId": "Sword",
+                      "ItemAnimationId": "Guard",
+                      "WaitForAnimationToFinish": false,
+                      "Particles": [
+                        {
+                          "SystemId": "Sword_Charged_Trail_Blade",
+                          "TargetNodeName": "Handle",
+                          "Scale": 1.0,
+                          "PositionOffset": {
+                            "X": 0.0,
+                            "Y": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 0,
+                            "Yaw": 0
+                          }
+                        },
+                        {
+                          "SystemId": "Arts_Ki_Spectral",
+                          "TargetNodeName": "Handle",
+                          "Scale": 0.5,
+                          "PositionOffset": {
+                            "X": 0.6,
+                            "Y": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 0,
+                            "Yaw": 0
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "Type": "Simple",
+                    "RunTime": 0.45,
+                    "HorizontalSpeedMultiplier": 0.5,
+                    "Effects": {
+                      "ItemPlayerAnimationsId": "Sword",
+                      "ItemAnimationId": "SwingLeftCharged",
+                      "WaitForAnimationToFinish": false,
+                      "Trails": [
+                        {
+                          "PositionOffset": {
+                            "X": 0.8,
+                            "Y": 0,
+                            "Z": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 90,
+                            "Yaw": 0
+                          },
+                          "TargetNodeName": "Handle",
+                          "TrailId": "Arts_Lame_Pourpre"
+                        },
+                        {
+                          "PositionOffset": {
+                            "X": 0.8,
+                            "Y": 0,
+                            "Z": 0
+                          },
+                          "RotationOffset": {
+                            "Pitch": 0,
+                            "Roll": 90,
+                            "Yaw": 0
+                          },
+                          "TargetNodeName": "Handle",
+                          "TrailId": "Sword_Distortion"
+                        }
+                      ],
+                      "CameraEffect": "Sword_Swing_Diagonal_Right",
+                      "WorldSoundEventId": "SFX_Longsword_Special_Swing",
+                      "ClearAnimationOnFinish": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "TriggerCooldown",
+            "UseAbilityCooldown": true
+          }
+        ]
+      },
+      {
+        "Interactions": [
+          {
+            "Type": "ChangeStat",
+            "UseAbilityCost": true
+          }
+        ]
+      }
+    ]
+  }
+}

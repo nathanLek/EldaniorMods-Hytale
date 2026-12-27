@@ -109,7 +109,7 @@ public final class RuneStats {
     public static void onCast(UUID player, String spell) {
         if (player == null || spell == null) return;
         CASTS.merge(spell, 1L, Long::sum);
-        PLAYER_CASTS.computeIfAbsent(player, k -> new ConcurrentHashMap<>()).merge(spell, 1L, Long::sum);
+        PLAYER_CASTS.computeIfAbsent(player, _ -> new ConcurrentHashMap<>()).merge(spell, 1L, Long::sum);
         LAST_CAST.put(spell, System.currentTimeMillis());
         dirty = true;
     }

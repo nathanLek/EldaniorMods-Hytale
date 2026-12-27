@@ -148,7 +148,7 @@ public final class SculpteurDeGlace implements RuneSpell {
                 for (Ref<EntityStore> e : SpellFx.enemiesAround(caster, s.center, SHATTER_RADIUS + 1, store)) {
                     Vector3d p = SpellFx.position(e, store);
                     if (p == null || !hit.add(e) || p.distance(s.center) > SHATTER_RADIUS + 1) continue;
-                    SpellFx.damage(caster, e, "Ice", SHATTER, null, "Impact_Light", cb);
+                    SpellFx.damage(caster, e, "Ice", Degats.zone(SHATTER), null, "Impact_Light", cb);
                     SpellFx.effect(e, FROST, cb);
                 }
             }

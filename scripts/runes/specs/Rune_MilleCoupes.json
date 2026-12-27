@@ -1,0 +1,62 @@
+{
+  "$Comment": "Fiche generee par scripts/runes/familles/gen_familles.py (guerrier.py) : modifier la conception, pas ce fichier.",
+  "id": "Rune_MilleCoupes",
+  "spell": "MilleCoupes",
+  "javaClass": "MilleCoupes",
+  "page": "rune_page_mille_coupes",
+  "name": "Rune des Mille Coupes",
+  "type": "Combat",
+  "rarity": "Legendaire",
+  "emblem": "MilleCoupes",
+  "classes": "warrior, dragon",
+  "persistent": true,
+  "summary": "3 s intouchable : vous apparaissez derriere 10 ennemis au plus (15 blocs) et frappez chacun 2 fois (280).",
+  "description": "Rune légendaire de combat (Guerrier, Dragon), rune du Héros Mythique. Pendant 3 s vous devenez intouchable : vous surgissez derrière jusqu'à 10 ennemis à 15 blocs, l'un après l'autre, et frappez chacun deux fois (280 dégâts par coup), puis revenez à votre point de départ. Épargne votre groupe, votre guilde et votre famille.",
+  "pageDescription": "Mille traits d'encre, et pas un ne se touche. Classes : Guerrier, Dragon.",
+  "keywords": [
+    "Damage",
+    "Melee",
+    "Aoe"
+  ],
+  "overrides": {
+    "mana": null,
+    "cooldown": null,
+    "reason": ""
+  },
+  "loot": null,
+  "cast": {
+    "cameraEffect": null,
+    "sound": null,
+    "releaseSound": "SFX_Sword_T2_Swing",
+    "handParticles": null,
+    "costMoment": "start",
+    "animationSet": "Sword",
+    "charging": "SpinRightCharging",
+    "release": "SpinRightCharged",
+    "chargeTime": 0.3,
+    "releaseTime": 0.45,
+    "moveSpeed": 0.6
+  },
+  "design": {
+    "targets": "ennemis",
+    "triggers": "clic de la rune equipee",
+    "restrictions": "warrior, dragon",
+    "classesDonnees": [
+      "heros_mythique"
+    ],
+    "balance": {
+      "damage": 3,
+      "range": 3,
+      "duration": 1,
+      "mobility": 3,
+      "control": 0,
+      "defense": 3,
+      "targets": 3,
+      "frequency": 1,
+      "terrain": 0,
+      "difficulty": 1
+    },
+    "edgeCases": "cible morte ou absente : rien (ou effet sur soi) ; lanceur deconnecte : abort ; zone protegee : pas de terrain modifie",
+    "limitations": "voir la javadoc de la classe Java"
+  }
+}

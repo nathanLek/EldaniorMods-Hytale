@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "Pilule de Dissimulation du Souffle",
+    "Description": "Avaler : pendant 30 min, votre aura n'impose plus de posture de soumission ; s'arrête si vous lancez une technique Unique ou Légendaire."
+  },
+  "Icon": "Icons/ItemsGenerated/Eldanior_Pilule_Dissimulation.png",
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 25,
+  "Categories": [
+    "Eldanior_System.Consommables"
+  ],
+  "Model": "Items/Elixirs/Eldanior_Pilule_Dissimulation.blockymodel",
+  "Texture": "Items/Elixirs/Eldanior_Pilule_Dissimulation.png",
+  "IconProperties": {
+    "Scale": 0.9,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      -13
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "Scale": 1.0,
+  "DropOnDeath": true,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "Consume": {
+        "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
+        "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+        "Speed": 1,
+        "Looping": true
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": "Root_Elixir_Prendre"
+  },
+  "Consumable": true
+}

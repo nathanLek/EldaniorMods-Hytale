@@ -124,7 +124,7 @@ public final class NpcPostBlocks {
     private static void markers() {
         if (links.isEmpty()) return;
         Map<String, List<String>> byWorld = new ConcurrentHashMap<>();
-        for (String k : links.keySet()) byWorld.computeIfAbsent(world(k), w -> new ArrayList<>()).add(k);
+        for (String k : links.keySet()) byWorld.computeIfAbsent(world(k), _ -> new ArrayList<>()).add(k);
         for (Map.Entry<String, List<String>> e : byWorld.entrySet()) {
             World world = Universe.get().getWorld(e.getKey());
             if (world == null) continue;
